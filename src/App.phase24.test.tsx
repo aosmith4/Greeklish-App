@@ -43,7 +43,7 @@ async function typeAnswer(input: HTMLInputElement, value: string) {
 
 afterEach(() => document.body.replaceChildren())
 
-test('one eligible typed entry completes through Next and returns to a clean Exercises view', async () => {
+test('one eligible typed entry continues with a clean next prompt', async () => {
   const { container } = await renderApp(undefined, oneEntry)
   await select(container, 0, 'strict-answer')
   await select(container, 1, 'english-to-greek')
@@ -53,8 +53,7 @@ test('one eligible typed entry completes through Next and returns to a clean Exe
   await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
   expect(container.textContent).toContain('Expected answer: γεια')
   await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Next') as HTMLButtonElement).click() })
-  expect(container.textContent).toContain('Choose what to practise')
-  expect(container.querySelector('#typed-answer')).toBeNull()
+  expect(container.querySelector('#typed-answer')).not.toBeNull()
   expect(container.textContent).not.toContain('Expected answer:')
 })
 
