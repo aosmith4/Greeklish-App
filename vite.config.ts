@@ -3,5 +3,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   base: '/Greeklish-App/',
-  plugins: [VitePWA({ manifest: false, registerType: 'autoUpdate', workbox: { globPatterns: ['**/*.{css,html,js,svg,webmanifest}'] } })],
+  plugins: [VitePWA({ manifest: false, registerType: 'autoUpdate', workbox: { globPatterns: ['**/*.{css,html,js,svg,webmanifest,csv}'] } })],
 })
