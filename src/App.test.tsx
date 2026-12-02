@@ -92,3 +92,46 @@ test('continues rendering with broken local storage', async () => {
   const { container } = await renderApp(broken)
   expect(container.textContent).toContain('2 eligible entries')
 })
+
+test('starts a strict Greek typed review and exposes the language hint and accessible feedback', async () => {
+  const { container } = await renderApp(new MemoryStorage())
+  const level = container.querySelectorAll('select')[0] as HTMLSelectElement
+  await act(async () => { level.value = 'strict-answer'; level.dispatchEvent(new Event('change', { bubbles: true })) })
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Begin review') as HTMLButtonElement).click() })
+  const input = container.querySelector('#typed-answer') as HTMLInputElement
+  expect(input.lang).toBe('el')
+  expect(container.textContent).toContain('Switch to your Greek keyboard')
+  await act(async () => { input.value = 'wrong'; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })) })
+  await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+  expect(container.querySelector('[role="status"]')?.textContent).toContain('Expected answer:')
+  expect(container.textContent).toContain('Next')
+})
+
+test('multiple choice unavailable explains the limitation and keeps a route to exercises', async () => {
+  const { container } = await renderApp(new MemoryStorage())
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Begin review') as HTMLButtonElement).click() })
+  expect(container.textContent).toContain('Multiple choice is not available')
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Change challenge level') as HTMLButtonElement).click() })
+  expect(container.textContent).toContain('Choose what to practise')
+})
+
+test('multiple choice submits from its choice value and locks choices after feedback', async () => {
+  const threeRows = `${rows}\nbook,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three`
+  const { container } = await renderApp(new MemoryStorage(), async () => new Response(`${headers}\n${threeRows}`, { status: 200 }))
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Begin review') as HTMLButtonElement).click() })
+  const choices = container.querySelectorAll('.choice')
+  expect(choices.length).toBe(3)
+  await act(async () => { (choices[0] as HTMLButtonElement).click() })
+  expect(Array.from(container.querySelectorAll('.choice')).every((button) => (button as HTMLButtonElement).disabled)).toBe(true)
+  expect(container.querySelector('[role="status"]')?.textContent).toMatch(/Correct|Not quite/)
+})
+
+test('opens settings and persists the light appearance preference', async () => {
+  const storage = new MemoryStorage()
+  const { container } = await renderApp(storage)
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Settings') as HTMLButtonElement).click() })
+  expect(container.textContent).toContain('Vocabulary status')
+  await act(async () => { (Array.from(container.querySelectorAll('input')).find((input) => input.type === 'radio' && input.parentElement?.textContent === 'Light') as HTMLInputElement).click() })
+  expect(loadSettings(storage).appearancePreference).toBe('light')
+  expect(container.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('light')
+})
