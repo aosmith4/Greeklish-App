@@ -1,0 +1,87 @@
+# Greek Learning App
+
+The vocabulary-review context for a personal, offline-first companion to Greek lessons, a textbook, and a workbook. It defines the learning content and review concepts independently of the eventual interface and implementation.
+
+## Learning content
+
+**Vocabulary entry**:
+One source CSV row representing an exact Greek form and its expected English form, with its grammatical metadata.
+_Avoid_: word, card
+
+**Lemma**:
+The base Greek word that groups related vocabulary entries; it is not the answer target in Version 1.
+_Avoid_: answer, form
+
+**Exact form**:
+The particular inflected or contextual Greek expression named by a vocabulary entry’s `Greek_Form` and `Form_Label`.
+_Avoid_: lemma, base word
+
+**Answer form**:
+The `Greek_Form` field that is the Version 1 Greek answer target. An associated article or pronoun provides future grammar context but is not part of this answer.
+_Avoid_: complete phrase, lemma
+
+**Form construction exercise**:
+A future CSV-backed grammar exercise that presents a lemma and form label and requires the complete Greek expression assembled from its article or pronoun and `Greek_Form`.
+_Avoid_: vocabulary recall, sentence-completion exercise
+
+**Sentence-completion exercise**:
+A future grammar exercise based on a separately curated dataset of prompts, blanks, accepted answers, explanations, and chapter links.
+_Avoid_: form construction exercise
+
+**Chapter**:
+A source-defined lesson grouping used to filter vocabulary entries for review.
+_Avoid_: category
+
+**Word type**:
+A source-defined lexical label, such as noun, verb, or expression, used to filter vocabulary entries for review.
+_Avoid_: category
+
+## Review
+
+**Exercise selection**:
+The combined set of one or more chapters and word types that determines the eligible vocabulary entries for a review session.
+_Avoid_: deck, course
+
+**Challenge level**:
+The answer format for a review prompt: Multiple Choice, Loose Answer, or Strict Answer.
+_Avoid_: difficulty
+
+**Prompt direction**:
+The language-to-language direction of a review prompt. In Random mode it is selected for each prompt with an approximately even English-to-Greek and Greek-to-English distribution.
+_Avoid_: interface language
+
+**Loose answer**:
+An answer judged with case, accent, formatting, and selected Greek sound-alike spelling differences normalized.
+_Avoid_: strict answer
+
+**Phonetic-equivalent spelling**:
+A Greek spelling difference accepted in a loose answer because it belongs to a configured same-sound vowel group, without changing consonants, word order, or word count.
+_Avoid_: misspelling
+
+**Distractor**:
+A distinct incorrect answer option in a multiple-choice prompt, preferably drawn from the eligible vocabulary entries of the same word type.
+_Avoid_: wrong question
+
+**First-attempt accuracy**:
+The proportion of answered prompts that receive a correct initial response; a prompt answered incorrectly is counted once before its answer is revealed.
+_Avoid_: attempt accuracy
+
+**Review queue**:
+The persisted ordered set of upcoming eligible vocabulary entries, including reintroduced missed entries.
+_Avoid_: session history
+
+**Content refresh**:
+The launch-time update of the locally available vocabulary catalog from a newer deployed CSV. It makes added vocabulary immediately selectable without changing an already restored review queue.
+_Avoid_: account sync
+
+**Saved vocabulary**:
+The most recent successfully loaded vocabulary catalog retained locally for offline review or when an updated CSV cannot be used.
+_Avoid_: backup, cloud copy
+
+**Progress reset**:
+A confirmed deletion of performance history only; it retains the learner’s exercise selection, review queue, challenge level, and appearance settings.
+_Avoid_: factory reset
+
+**Progress record**:
+Device-local performance history associated with a vocabulary entry and retained when an unchanged entry appears in a later CSV update.
+_Avoid_: account, cloud profile

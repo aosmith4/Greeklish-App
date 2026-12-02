@@ -1,0 +1,426 @@
+English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter
+man,άντρας,noun,Noun Case,Nominative Singular,ο,άντρας,,man,1 - Welcome
+man,άντρας,noun,Noun Case,Accusative Singular,τον,άντρα,,man,1 - Welcome
+man,άντρας,noun,Noun Case,Genitive Singular,του,άντρα,,of the man,1 - Welcome
+man,άντρας,noun,Noun Case,Vocative Singular,,άντρα,,man!,1 - Welcome
+man,άντρας,noun,Noun Case,Nominative Plural,οι,άντρες,,men,1 - Welcome
+man,άντρας,noun,Noun Case,Accusative Plural,τους,άντρες,,men,1 - Welcome
+man,άντρας,noun,Noun Case,Genitive Plural,των,αντρών,,of the men,1 - Welcome
+man,άντρας,noun,Noun Case,Vocative Plural,,άντρες,,men!,1 - Welcome
+Mr,κύριος,noun,Noun Case,Nominative Singular,ο,κύριος,,Mr,1 - Welcome
+Mr,κύριος,noun,Noun Case,Accusative Singular,τον,κύριο,,Mr,1 - Welcome
+Mr,κύριος,noun,Noun Case,Genitive Singular,του,κυρίου,,of the Mr,1 - Welcome
+Mr,κύριος,noun,Noun Case,Vocative Singular,,κύριε,,Mr!,1 - Welcome
+Mr,κύριος,noun,Noun Case,Nominative Plural,οι,κύριοι,,Mr,1 - Welcome
+Mr,κύριος,noun,Noun Case,Accusative Plural,τους,κυρίους,,Mr,1 - Welcome
+Mr,κύριος,noun,Noun Case,Genitive Plural,των,κυρίων,,of the Mr,1 - Welcome
+Mr,κύριος,noun,Noun Case,Vocative Plural,,κύριοι,,Mr!,1 - Welcome
+dog,σκύλος,noun,Noun Case,Nominative Singular,ο,σκύλος,,dog,1 - Welcome
+dog,σκύλος,noun,Noun Case,Accusative Singular,τον,σκύλο,,dog,1 - Welcome
+dog,σκύλος,noun,Noun Case,Genitive Singular,του,σκύλου,,of the dog,1 - Welcome
+dog,σκύλος,noun,Noun Case,Vocative Singular,,σκύλε,,dog!,1 - Welcome
+dog,σκύλος,noun,Noun Case,Nominative Plural,οι,σκύλοι,,dogs,1 - Welcome
+dog,σκύλος,noun,Noun Case,Accusative Plural,τους,σκύλους,,dogs,1 - Welcome
+dog,σκύλος,noun,Noun Case,Genitive Plural,των,σκύλων,,of the dogs,1 - Welcome
+dog,σκύλος,noun,Noun Case,Vocative Plural,,σκύλοι,,dogs!,1 - Welcome
+cat,γάτα,noun,Noun Case,Nominative Singular,η,γάτα,,cat,1 - Welcome
+cat,γάτα,noun,Noun Case,Accusative Singular,τη,γάτα,,cat,1 - Welcome
+cat,γάτα,noun,Noun Case,Genitive Singular,της,γάτας,,of the cat,1 - Welcome
+cat,γάτα,noun,Noun Case,Vocative Singular,,γάτα,,cat!,1 - Welcome
+cat,γάτα,noun,Noun Case,Nominative Plural,οι,γάτες,,cats,1 - Welcome
+cat,γάτα,noun,Noun Case,Accusative Plural,τις,γάτες,,cats,1 - Welcome
+cat,γάτα,noun,Noun Case,Genitive Plural,των,γατών,,of the cats,1 - Welcome
+cat,γάτα,noun,Noun Case,Vocative Plural,,γάτες,,cats!,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Nominative Singular,η,γυναίκα,,woman,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Accusative Singular,τη,γυναίκα,,woman,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Genitive Singular,της,γυναίκας,,of the woman,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Vocative Singular,,γυναίκα,,woman!,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Nominative Plural,οι,γυναίκες,,women,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Accusative Plural,τις,γυναίκες,,women,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Genitive Plural,των,γυναικών,,of the women,1 - Welcome
+woman,γυναίκα,noun,Noun Case,Vocative Plural,,γυναίκες,,women!,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Nominative Singular,η,κυρία,,Mrs,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Accusative Singular,τη,κυρία,,Mrs,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Genitive Singular,της,κυρίας,,of the Mrs,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Vocative Singular,,κυρία,,Mrs!,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Nominative Plural,οι,κυρίες,,Mrs,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Accusative Plural,τις,κυρίες,,Mrs,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Genitive Plural,των,κυριών,,of the Mrs,1 - Welcome
+Mrs,κυρία,noun,Noun Case,Vocative Plural,,κυρίες,,Mrs!,1 - Welcome
+family,οικογένεια,noun,Noun Case,Nominative Singular,η,οικογένεια,,family,1 - Welcome
+family,οικογένεια,noun,Noun Case,Accusative Singular,τη,οικογένεια,,family,1 - Welcome
+family,οικογένεια,noun,Noun Case,Genitive Singular,της,οικογένειας,,of the family,1 - Welcome
+family,οικογένεια,noun,Noun Case,Vocative Singular,,οικογένεια,,family!,1 - Welcome
+family,οικογένεια,noun,Noun Case,Nominative Plural,οι,οικογένειες,,families,1 - Welcome
+family,οικογένεια,noun,Noun Case,Accusative Plural,τις,οικογένειες,,families,1 - Welcome
+family,οικογένεια,noun,Noun Case,Genitive Plural,των,οικογενειών,,of the families,1 - Welcome
+family,οικογένεια,noun,Noun Case,Vocative Plural,,οικογένειες,,families!,1 - Welcome
+port,λιμάνι,noun,Noun Case,Nominative Singular,το,λιμάνι,,port,1 - Welcome
+port,λιμάνι,noun,Noun Case,Accusative Singular,το,λιμάνι,,port,1 - Welcome
+port,λιμάνι,noun,Noun Case,Genitive Singular,του,λιμανιού,,of the port,1 - Welcome
+port,λιμάνι,noun,Noun Case,Vocative Singular,,λιμάνι,,port!,1 - Welcome
+port,λιμάνι,noun,Noun Case,Nominative Plural,τα,λιμάνια,,ports,1 - Welcome
+port,λιμάνι,noun,Noun Case,Accusative Plural,τα,λιμάνια,,ports,1 - Welcome
+port,λιμάνι,noun,Noun Case,Genitive Plural,των,λιμανιών,,of the ports,1 - Welcome
+port,λιμάνι,noun,Noun Case,Vocative Plural,,λιμάνια,,ports!,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Nominative Singular,το,ξενοδοχείο,,hotel,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Accusative Singular,το,ξενοδοχείο,,hotel,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Genitive Singular,του,ξενοδοχείου,,of the hotel,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Vocative Singular,,ξενοδοχείο,,hotel!,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Nominative Plural,τα,ξενοδοχεία,,hotels,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Accusative Plural,τα,ξενοδοχεία,,hotels,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Genitive Plural,των,ξενοδοχείων,,of the hotels,1 - Welcome
+hotel,ξενοδοχείο,noun,Noun Case,Vocative Plural,,ξενοδοχεία,,hotels!,1 - Welcome
+child,παιδί,noun,Noun Case,Nominative Singular,το,παιδί,,child,1 - Welcome
+child,παιδί,noun,Noun Case,Genitive Singular,του,παιδιού,,of the child,1 - Welcome
+child,παιδί,noun,Noun Case,Accusative Singular,το,παιδί,,child,1 - Welcome
+child,παιδί,noun,Noun Case,Vocative Singular,,παιδί,,child!,1 - Welcome
+child,παιδί,noun,Noun Case,Nominative Plural,τα,παιδιά,,children,1 - Welcome
+child,παιδί,noun,Noun Case,Genitive Plural,των,παιδιών,,of the children,1 - Welcome
+child,παιδί,noun,Noun Case,Accusative Plural,τα,παιδιά,,children,1 - Welcome
+child,παιδί,noun,Noun Case,Vocative Plural,,παιδιά,,children!,1 - Welcome
+house,σπίτι,noun,Noun Case,Nominative Singular,το,σπίτι,,house,1 - Welcome
+house,σπίτι,noun,Noun Case,Genitive Singular,του,σπιτιού,,of the house,1 - Welcome
+house,σπίτι,noun,Noun Case,Accusative Singular,το,σπίτι,,house,1 - Welcome
+house,σπίτι,noun,Noun Case,Vocative Singular,,σπίτι,,house!,1 - Welcome
+house,σπίτι,noun,Noun Case,Nominative Plural,τα,σπίτια,,houses,1 - Welcome
+house,σπίτι,noun,Noun Case,Genitive Plural,των,σπιτιών,,of the houses,1 - Welcome
+house,σπίτι,noun,Noun Case,Accusative Plural,τα,σπίτια,,houses,1 - Welcome
+house,σπίτι,noun,Noun Case,Vocative Plural,,σπίτια,,houses!,1 - Welcome
+village,χωριό,noun,Noun Case,Nominative Singular,το,χωριό,,village,1 - Welcome
+village,χωριό,noun,Noun Case,Genitive Singular,του,χωριού,,of the village,1 - Welcome
+village,χωριό,noun,Noun Case,Accusative Singular,το,χωριό,,village,1 - Welcome
+village,χωριό,noun,Noun Case,Vocative Singular,,χωριό,,village!,1 - Welcome
+village,χωριό,noun,Noun Case,Nominative Plural,τα,χωριά,,villages,1 - Welcome
+village,χωριό,noun,Noun Case,Genitive Plural,των,χωριών,,of the villages,1 - Welcome
+village,χωριό,noun,Noun Case,Accusative Plural,τα,χωριά,,villages,1 - Welcome
+village,χωριό,noun,Noun Case,Vocative Plural,,χωριά,,villages!,1 - Welcome
+my,μου,pronoun,Indeclinable,Base,,μου,,my,1 - Welcome
+I,εγώ,pronoun,Indeclinable,Base,,εγώ,,I,1 - Welcome
+at,σε,preposition,Preposition Fusion,Accusative Singular Masculine,στον,στον,,at the,1 - Welcome
+at,σε,preposition,Preposition Fusion,Accusative Singular Feminine,στην,στην,,at the,1 - Welcome
+at,σε,preposition,Preposition Fusion,Accusative Singular Neuter,στο,στο,,at the,1 - Welcome
+at,σε,preposition,Preposition Fusion,Accusative Plural Masculine,στους,στους,,at the,1 - Welcome
+at,σε,preposition,Preposition Fusion,Accusative Plural Feminine,στις,στις,,at the,1 - Welcome
+at,σε,preposition,Preposition Fusion,Accusative Plural Neuter,στα,στα,,at the,1 - Welcome
+from,από,preposition,Preposition Fusion,Preposition with definite article (Masculine Singular Accusative),τον,από τον,,from the,1 - Welcome
+from,από,preposition,Preposition Fusion,Preposition with definite article (Feminine Singular Accusative),την,από την,,from the,1 - Welcome
+from,από,preposition,Preposition Fusion,Preposition with definite article (Neuter Singular Accusative),το,από το,,from the,1 - Welcome
+from,από,preposition,Preposition Fusion,Preposition with definite article (Masculine Plural Accusative),τους,από τους,,from the,1 - Welcome
+from,από,preposition,Preposition Fusion,Preposition with definite article (Feminine Plural Accusative),τις,από τις,,from the,1 - Welcome
+from,από,preposition,Preposition Fusion,Preposition with definite article (Neuter Plural Accusative),τα,από τα,,from the,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Present 1S,,είμαι,εγώ,I am,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Present 2S,,είσαι,εσύ,you are,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Present 3S,,είναι,αυτός/αυτή/αυτό,he/she/it is,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Present 1P,,είμαστε,εμείς,we are,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Present 2P,,είσαστε,εσείς,you are,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Present 3P,,είναι,αυτοί/αυτές/αυτά,they are,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Past 1S,,ήμουν,εγώ,I was,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Past 2S,,ήσουν,εσύ,you were,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Past 3S,,ήταν,αυτός/αυτή/αυτό,he/she/it was,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Past 1P,,ήμαστε,εμείς,we were,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Past 2P,,ήσαστε,εσείς,you were,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Past 3P,,ήταν,αυτοί/αυτές/αυτά,they were,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Future 1S,,θα είμαι,εγώ,I will be,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Future 2S,,θα είσαι,εσύ,you will be,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Future 3S,,θα είναι,αυτός/αυτή/αυτό,he/she/it will be,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Future 1P,,θα είμαστε,εμείς,we will be,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Future 2P,,θα είσαστε,εσείς,you will be,1 - Welcome
+I am,είμαι,verb,Verb Tense/Person,Simple Future 3P,,θα είναι,αυτοί/αυτές/αυτά,they will be,1 - Welcome
+yes,Ναί,adverb,Indeclinable,Base,,Ναί,,yes,1 - Welcome
+no,Όχι,adverb,Indeclinable,Base,,όχι,,no,1 - Welcome
+don't / doesn't,δεν,adverb,Indeclinable,Base,,δεν,,don't / doesn't,1 - Welcome
+one,ένα,numbers,Number Inflection,Masculine Nominative,ο,ένας,,one,Numbers
+one,ένα,numbers,Number Inflection,Masculine Accusative,τον,έναν,,one,Numbers
+one,ένα,numbers,Number Inflection,Masculine Genitive,του,ενός,,one's,Numbers
+one,ένα,numbers,Number Inflection,Feminine Nominative,η,μία,,one,Numbers
+one,ένα,numbers,Number Inflection,Feminine Accusative,την,μία,,one,Numbers
+one,ένα,numbers,Number Inflection,Feminine Genitive,της,μιας,,one's,Numbers
+one,ένα,numbers,Number Inflection,Neuter Nominative,το,ένα,,one,Numbers
+one,ένα,numbers,Number Inflection,Neuter Accusative,το,ένα,,one,Numbers
+one,ένα,numbers,Number Inflection,Neuter Genitive,του,ενός,,one's,Numbers
+two,δύο,numbers,Indeclinable Number,Base,,δύο,,two,Numbers
+three,τρία,numbers,Number Inflection,Masculine/Feminine Nominative,οι,τρεις,,three,Numbers
+three,τρία,numbers,Number Inflection,Masculine/Feminine Accusative,τους,τρεις,,three,Numbers
+three,τρία,numbers,Number Inflection,Neuter Nominative,τα,τρία,,three,Numbers
+three,τρία,numbers,Number Inflection,Neuter Accusative,τα,τρία,,three,Numbers
+three,τρία,numbers,Number Inflection,Genitive (All Genders),των,τριών,,three's,Numbers
+four,τέσσερα,numbers,Number Inflection,Masculine Nominative,,τέσσερις,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Masculine Accusative,,τέσσερις,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Masculine Genitive,,τέσσερων,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Feminine Nominative,,τέσσερις,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Feminine Accusative,,τέσσερις,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Feminine Genitive,,τέσσερων,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Neuter Nominative,,τέσσερα,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Neuter Accusative,,τέσσερα,,four,Numbers
+four,τέσσερα,numbers,Number Inflection,Neuter Genitive,,τέσσερων,,four,Numbers
+five,πέντε,numbers,Indeclinable Number,Base,,πέντε,,five,Numbers
+six,έξι,numbers,Indeclinable Number,Base,,έξι,,six,Numbers
+seven,επτά,numbers,Indeclinable Number,Base,,επτά,,seven,Numbers
+eight,οκτώ,numbers,Indeclinable Number,Base,,οκτώ,,eight,Numbers
+nine,εννέα,numbers,Indeclinable Number,Base,,εννέα,,nine,Numbers
+ten,δέκα,numbers,Indeclinable Number,Base,,δέκα,,ten,Numbers
+eleven,έντεκα,numbers,Indeclinable Number,Base,,έντεκα,,eleven,Numbers
+twelve,δώδεκα,numbers,Indeclinable Number,Base,,δώδεκα,,twelve,Numbers
+thirteen,δεκατρία,numbers,Indeclinable Number,Base,,δεκατρία,,thirteen,Numbers
+fourteen,δεκατέσσερα,numbers,Indeclinable Number,Base,,δεκατέσσερα,,fourteen,Numbers
+fifteen,δεκαπέντε,numbers,Indeclinable Number,Base,,δεκαπέντε,,fifteen,Numbers
+sixteen,δεκαέξι,numbers,Indeclinable Number,Base,,δεκαέξι,,sixteen,Numbers
+seventeen,δεκαεπτά,numbers,Indeclinable Number,Base,,δεκαεπτά,,seventeen,Numbers
+eighteen,δεκαοκτώ,numbers,Indeclinable Number,Base,,δεκαοκτώ,,eighteen,Numbers
+nineteen,δεκαεννέα,numbers,Indeclinable Number,Base,,δεκαεννέα,,nineteen,Numbers
+twenty,είκοσι,numbers,Indeclinable Number,Base,,είκοσι,,twenty,Numbers
+thirty,τριάντα,numbers,Indeclinable Number,Base,,τριάντα,,thirty,Numbers
+fourty,σαράντα,numbers,Indeclinable Number,Base,,σαράντα,,forty,Numbers
+fifty,πενήντα,numbers,Indeclinable Number,Base,,πενήντα,,fifty,Numbers
+sixty,εξήντα,numbers,Indeclinable Number,Base,,εξήντα,,sixty,Numbers
+seventy,εβδομήντα,numbers,Indeclinable Number,Base,,εβδομήντα,,seventy,Numbers
+eighty,ογδόντα,numbers,Indeclinable Number,Base,,ογδόντα,,eighty,Numbers
+ninety,ενενήντα,numbers,Indeclinable Number,Base,,ενενήντα,,ninety,Numbers
+one hundred,εκατό,numbers,Indeclinable Number,Base,,εκατό,,one hundred,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Masculine Nominative,ο,εκατόν ένας,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Masculine Accusative,τον,εκατόν έναν,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Masculine Genitive,του,εκατόν ενός,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Feminine Nominative,η,εκατόν μία,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Feminine Accusative,την,εκατόν μία,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Feminine Genitive,της,εκατόν μιας,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Neuter Nominative,το,εκατόν ένα,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Neuter Accusative,το,εκατόν ένα,,one hundred and one,Numbers
+one hundred and one,εκατόν ένα,numbers,Number Inflection,Neuter Genitive,του,εκατόν ενός,,one hundred and one,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Masculine Nominative,οι,διακόσιοι,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Masculine Accusative,τους,διακόσιους,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Masculine Genitive,των,διακοσίων,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Feminine Nominative,οι,διακόσιες,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Feminine Accusative,τις,διακόσιες,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Feminine Genitive,των,διακοσίων,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Neuter Nominative,τα,διακόσια,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Neuter Accusative,τα,διακόσια,,two hundred,Numbers
+two hundred,διακόσια,numbers,Number Inflection,Neuter Genitive,των,διακοσίων,,two hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Masculine Nominative,οι,τριακόσιοι,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Masculine Accusative,τους,τριακόσιους,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Masculine Genitive,των,τριακοσίων,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Feminine Nominative,οι,τριακόσιες,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Feminine Accusative,τις,τριακόσιες,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Feminine Genitive,των,τριακοσίων,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Neuter Nominative,τα,τριακόσια,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Neuter Accusative,τα,τριακόσια,,three hundred,Numbers
+three hundred,τριακόσια,numbers,Number Inflection,Neuter Genitive,των,τριακοσίων,,three hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Masculine Nominative,οι,τετρακόσιοι,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Masculine Accusative,τους,τετρακόσιους,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Masculine Genitive,των,τετρακοσίων,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Feminine Nominative,οι,τετρακόσιες,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Feminine Accusative,τις,τετρακόσιες,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Feminine Genitive,των,τετρακοσίων,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Neuter Nominative,τα,τετρακόσια,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Neuter Accusative,τα,τετρακόσια,,four hundred,Numbers
+four hundred,τετρακόσια,numbers,Number Inflection,Neuter Genitive,των,τετρακοσίων,,four hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Masculine Nominative,οι,πεντακόσιοι,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Masculine Accusative,τους,πεντακόσιους,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Masculine Genitive,των,πεντακοσίων,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Feminine Nominative,οι,πεντακόσιες,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Feminine Accusative,τις,πεντακόσιες,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Feminine Genitive,των,πεντακοσίων,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Neuter Nominative,τα,πεντακόσια,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Neuter Accusative,τα,πεντακόσια,,five hundred,Numbers
+five hundred,πεντακόσια,numbers,Number Inflection,Neuter Genitive,των,πεντακοσίων,,five hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Masculine Nominative,οι,εξακόσιοι,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Masculine Accusative,τους,εξακόσιους,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Masculine Genitive,των,εξακοσίων,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Feminine Nominative,οι,εξακόσιες,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Feminine Accusative,τις,εξακόσιες,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Feminine Genitive,των,εξακοσίων,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Neuter Nominative,τα,εξακόσια,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Neuter Accusative,τα,εξακόσια,,six hundred,Numbers
+six hundred,εξακόσια,numbers,Number Inflection,Neuter Genitive,των,εξακοσίων,,six hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Masculine Nominative,οι,επτακόσιοι,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Masculine Accusative,τους,επτακόσιους,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Masculine Genitive,των,επτακοσίων,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Feminine Nominative,οι,επτακόσιες,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Feminine Accusative,τις,επτακόσιες,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Feminine Genitive,των,επτακοσίων,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Neuter Nominative,τα,επτακόσια,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Neuter Accusative,τα,επτακόσια,,seven hundred,Numbers
+seven hundred,επτακόσια,numbers,Number Inflection,Neuter Genitive,των,επτακοσίων,,seven hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Masculine Nominative,οι,οκτακόσιοι,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Masculine Accusative,τους,οκτακόσιους,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Masculine Genitive,των,οκτακοσίων,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Feminine Nominative,οι,οκτακόσιες,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Feminine Accusative,τις,οκτακόσιες,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Feminine Genitive,των,οκτακοσίων,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Neuter Nominative,τα,οκτακόσια,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Neuter Accusative,τα,οκτακόσια,,eight hundred,Numbers
+eight hundred,οκτακόσια,numbers,Number Inflection,Neuter Genitive,των,οκτακοσίων,,eight hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Masculine Nominative,οι,εννιακόσιοι,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Masculine Accusative,τους,εννιακόσιους,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Masculine Genitive,των,εννιακοσίων,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Feminine Nominative,οι,εννιακόσιες,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Feminine Accusative,τις,εννιακόσιες,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Feminine Genitive,των,εννιακοσίων,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Neuter Nominative,τα,εννιακόσια,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Neuter Accusative,τα,εννιακόσια,,nine hundred,Numbers
+nine hundred,εννιακόσια,numbers,Number Inflection,Neuter Genitive,των,εννιακοσίων,,nine hundred,Numbers
+one thousand,χίλια,numbers,Number Inflection,Masculine Nominative,οι,χίλιοι,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Masculine Accusative,τους,χιλίους,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Masculine Genitive,των,χιλίων,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Feminine Nominative,οι,χίλιες,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Feminine Accusative,τις,χίλιες,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Feminine Genitive,των,χιλίων,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Neuter Nominative,τα,χίλια,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Neuter Accusative,τα,χίλια,,one thousand,Numbers
+one thousand,χίλια,numbers,Number Inflection,Neuter Genitive,των,χιλίων,,one thousand,Numbers
+two thousand,δύο χιλιάδες,numbers,Noun Case,Nominative Plural,οι,δύο χιλιάδες,,two thousand,Numbers
+two thousand,δύο χιλιάδες,numbers,Noun Case,Accusative Plural,τις,δύο χιλιάδες,,two thousand,Numbers
+two thousand,δύο χιλιάδες,numbers,Noun Case,Genitive Plural,των,δύο χιλιάδων,,two thousand,Numbers
+two thousand,δύο χιλιάδες,numbers,Noun Case,Vocative Plural,,δύο χιλιάδες,,two thousand,Numbers
+three thousand,τρεις χιλιάδες,numbers,Number Inflection,Masculine/Feminine Nominative,οι,τρεις χιλιάδες,,three thousand,Numbers
+three thousand,τρεις χιλιάδες,numbers,Number Inflection,Masculine/Feminine Accusative,τις,τρεις χιλιάδες,,three thousand,Numbers
+three thousand,τρεις χιλιάδες,numbers,Number Inflection,Masculine/Feminine Genitive,των,τριών χιλιάδων,,of three thousand,Numbers
+three thousand,τρεις χιλιάδες,numbers,Number Inflection,Neuter Nominative/Accusative,τα,τρία χιλιάδες,,three thousand,Numbers
+three thousand,τρεις χιλιάδες,numbers,Number Inflection,Neuter Genitive,των,τριών χιλιάδων,,of three thousand,Numbers
+four thousand,τέσσερις χιλιάδες,numbers,Number Inflection,Masculine/Feminine Nominative,οι,τέσσερις χιλιάδες,,four thousand,Numbers
+four thousand,τέσσερις χιλιάδες,numbers,Number Inflection,Masculine/Feminine Accusative,τις,τέσσερις χιλιάδες,,four thousand,Numbers
+four thousand,τέσσερις χιλιάδες,numbers,Number Inflection,Masculine/Feminine Genitive,των,τεσσάρων χιλιάδων,,of four thousand,Numbers
+four thousand,τέσσερις χιλιάδες,numbers,Number Inflection,Neuter Nominative/Accusative,τα,τέσσερα χιλιάδες,,four thousand,Numbers
+four thousand,τέσσερις χιλιάδες,numbers,Number Inflection,Neuter Genitive,των,τεσσάρων χιλιάδων,,of four thousand,Numbers
+five thousand,πέντε χιλιάδες,numbers,Indeclinable Number,Base,,πέντε χιλιάδες,,five thousand,Numbers
+six thousand,έξι χιλιάδες,numbers,Indeclinable Number,Base,,έξι χιλιάδες,,six thousand,Numbers
+seven thousand,επτά χιλιάδες,numbers,Indeclinable Number,Base,,επτά χιλιάδες,,seven thousand,Numbers
+eight thousand,οκτώ χιλιάδες,numbers,Indeclinable Number,Base,,οκτώ χιλιάδες,,eight thousand,Numbers
+nine thousand,εννέα χιλιάδες,numbers,Number Inflection,Feminine Nominative,οι,εννέα χιλιάδες,,nine thousand,Numbers
+nine thousand,εννέα χιλιάδες,numbers,Number Inflection,Feminine Accusative,τις,εννέα χιλιάδες,,nine thousand,Numbers
+nine thousand,εννέα χιλιάδες,numbers,Number Inflection,Feminine Genitive,των,εννέα χιλιάδων,,nine thousand,Numbers
+ten thousand,δέκα χιλιάδες,numbers,Number Inflection,Feminine Nominative,οι,δέκα χιλιάδες,,ten thousand,Numbers
+ten thousand,δέκα χιλιάδες,numbers,Number Inflection,Feminine Accusative,τις,δέκα χιλιάδες,,ten thousand,Numbers
+ten thousand,δέκα χιλιάδες,numbers,Number Inflection,Feminine Genitive,των,δέκα χιλιάδων,,ten thousand,Numbers
+eleven thousand,έντεκα χιλιάδες,numbers,Number Inflection,Feminine Nominative,οι,έντεκα χιλιάδες,,eleven thousand,Numbers
+eleven thousand,έντεκα χιλιάδες,numbers,Number Inflection,Feminine Accusative,τις,έντεκα χιλιάδες,,eleven thousand,Numbers
+eleven thousand,έντεκα χιλιάδες,numbers,Number Inflection,Feminine Genitive,των,έντεκα χιλιάδων,,eleven thousand,Numbers
+twelve thousand,δώδεκα χιλιάδες,numbers,Indeclinable Number,Base,,δώδεκα χιλιάδες,,twelve thousand,Numbers
+thirteen thousand,δεκατρείς χιλιάδες,numbers,Indeclinable Number,Base,,δεκατρείς χιλιάδες,,thirteen thousand,Numbers
+fourteen thousand,δεκατέσσερις χιλιάδες,numbers,Indeclinable Number,Base,,δεκατέσσερις χιλιάδες,,fourteen thousand,Numbers
+fifteen thousand,δεκαπέντε χιλιάδες,numbers,Indeclinable Number,Base,,δεκαπέντε χιλιάδες,,fifteen thousand,Numbers
+sixteen thousand,δεκαέξι χιλιάδες,numbers,Indeclinable Number,Base,,δεκαέξι χιλιάδες,,sixteen thousand,Numbers
+seventeen thousand,δεκαεπτά χιλιάδες,numbers,Indeclinable Number,Base,,δεκαεπτά χιλιάδες,,seventeen thousand,Numbers
+eighteen thousand,δεκαοκτώ χιλιάδες,numbers,Indeclinable Number,Base,,δεκαοκτώ χιλιάδες,,eighteen thousand,Numbers
+nineteen thousand,δεκαεννέα χιλιάδες,numbers,Indeclinable Number,Base,,δεκαεννέα χιλιάδες,,nineteen thousand,Numbers
+twenty thousand,είκοσι χιλιάδες,numbers,Indeclinable Number,Base,,είκοσι χιλιάδες,,twenty thousand,Numbers
+pupil (masc.),μαθητής,noun,Noun Case,Nominative Singular Masculine,ο,μαθητής,,the pupil,2 - Communicate
+pupil (masc.),μαθητής,noun,Noun Case,Accusative Singular Masculine,τον,μαθητή,,the pupil,2 - Communicate
+pupil (masc.),μαθητής,noun,Noun Case,Genitive Singular Masculine,του,μαθητή,,of the pupil,2 - Communicate
+pupil (masc.),μαθητής,noun,Noun Case,Vocative Singular Masculine,,μαθητή,,pupil,2 - Communicate
+pupil (masc.),μαθητής,noun,Noun Case,Nominative Plural Masculine,οι,μαθητές,,the pupils,2 - Communicate
+pupil (masc.),μαθητής,noun,Noun Case,Accusative Plural Masculine,τους,μαθητές,,the pupils,2 - Communicate
+pupil (masc.),μαθητής,noun,Noun Case,Genitive Plural Masculine,των,μαθητών,,of the pupils,2 - Communicate
+pupil (masc.),μαθητής,noun,Noun Case,Vocative Plural Masculine,,μαθητές,,pupils,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Nominative Singular Masculine,ο,φίλος,,the friend,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Accusative Singular Masculine,τον,φίλο,,the friend,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Genitive Singular Masculine,του,φίλου,,of the friend,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Vocative Singular Masculine,,φίλε,,friend,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Nominative Plural Masculine,οι,φίλοι,,the friends,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Accusative Plural Masculine,τους,φίλους,,the friends,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Genitive Plural Masculine,των,φίλων,,of the friends,2 - Communicate
+friend (masc.),φίλος,noun,Noun Case,Vocative Plural Masculine,,φίλοι,,friends,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Nominative Singular Masculine,ο,γραμματέας,,the secretary,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Accusative Singular Masculine,τον,γραμματέα,,the secretary,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Genitive Singular Masculine,του,γραμματέα,,of the secretary,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Vocative Singular Masculine,,γραμματέα,,secretary,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Nominative Plural Masculine,οι,γραμματείς,,the secretaries,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Accusative Plural Masculine,τους,γραμματείς,,the secretaries,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Genitive Plural Masculine,των,γραμματέων,,of the secretaries,2 - Communicate
+secretary,γραμματέας,noun,Noun Case,Vocative Plural Masculine,,γραμματείς,,secretaries,2 - Communicate
+resident,κάτοικος,noun,Noun Case,Nominative Singular,ο,κάτοικος,,resident,2 - Communicate
+resident,κάτοικος,noun,Noun Case,Accusative Singular,τον,κάτοικο,,resident,2 - Communicate
+resident,κάτοικος,noun,Noun Case,Genitive Singular,του,κατοίκου,,resident's,2 - Communicate
+resident,κάτοικος,noun,Noun Case,Vocative Singular,,κάτοικε,,resident,2 - Communicate
+resident,κάτοικος,noun,Noun Case,Nominative Plural,οι,κάτοικοι,,residents,2 - Communicate
+resident,κάτοικος,noun,Noun Case,Accusative Plural,τους,κατοίκους,,residents,2 - Communicate
+resident,κάτοικος,noun,Noun Case,Genitive Plural,των,κατοίκων,,residents',2 - Communicate
+resident,κάτοικος,noun,Noun Case,Vocative Plural,,κάτοικοι,,residents,2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Nominative Singular,η,γραμματεία,,administration office,2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Accusative Singular,την,γραμματεία,,administration office,2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Genitive Singular,της,γραμματείας,,administration office's,2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Vocative Singular,,γραμματεία,,administration office,2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Nominative Plural,οι,γραμματείες,,administration offices,2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Accusative Plural,τις,γραμματείες,,administration offices,2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Genitive Plural,των,γραμματειών,,administration offices',2 - Communicate
+administration office,γραμματεία,noun,Noun Case,Vocative Plural,,γραμματείες,,administration offices,2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Nominative Singular,η,εθνικότητα,,nationality,2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Accusative Singular,την,εθνικότητα,,nationality,2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Genitive Singular,της,εθνικότητας,,nationality's,2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Vocative Singular,,εθνικότητα,,nationality,2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Nominative Plural,οι,εθνικότητες,,nationalities,2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Accusative Plural,τις,εθνικότητες,,nationalities,2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Genitive Plural,των,εθνικοτήτων,,nationalities',2 - Communicate
+nationality,εθνικότητα,noun,Noun Case,Vocative Plural,,εθνικότητες,,nationalities,2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Nominative Singular,η,φίλη,,friend,2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Accusative Singular,τήν,φίλη,,friend,2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Genitive Singular,τής,φίλης,,friend's,2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Vocative Singular,,φίλη,,friend,2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Nominative Plural,οι,φίλες,,friends,2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Accusative Plural,τις,φίλες,,friends,2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Genitive Plural,των,φίλων,,friends',2 - Communicate
+friend (fem.),φίλη,noun,Noun Case,Vocative Plural,,φίλες,,friends,2 - Communicate
+country,χώρα,noun,Noun Case,Nominative Singular,η,χώρα,,country,2 - Communicate
+country,χώρα,noun,Noun Case,Accusative Singular,τη,χώρα,,country,2 - Communicate
+country,χώρα,noun,Noun Case,Genitive Singular,της,χώρας,,country's,2 - Communicate
+country,χώρα,noun,Noun Case,Vocative Singular,,χώρα,,country,2 - Communicate
+country,χώρα,noun,Noun Case,Nominative Plural,οι,χώρες,,countries,2 - Communicate
+country,χώρα,noun,Noun Case,Accusative Plural,τις,χώρες,,countries,2 - Communicate
+country,χώρα,noun,Noun Case,Genitive Plural,των,χωρών,,countries',2 - Communicate
+country,χώρα,noun,Noun Case,Vocative Plural,,χώρες,,countries,2 - Communicate
+boy,αγόρι,noun,Noun Case,Nominative Singular,το,αγόρι,,boy,2 - Communicate
+boy,αγόρι,noun,Noun Case,Accusative Singular,το,αγόρι,,boy,2 - Communicate
+boy,αγόρι,noun,Noun Case,Genitive Singular,του,αγοριού,,boy's,2 - Communicate
+boy,αγόρι,noun,Noun Case,Vocative Singular,,αγόρι,,boy,2 - Communicate
+boy,αγόρι,noun,Noun Case,Nominative Plural,τα,αγόρια,,boys,2 - Communicate
+boy,αγόρι,noun,Noun Case,Accusative Plural,τα,αγόρια,,boys,2 - Communicate
+boy,αγόρι,noun,Noun Case,Genitive Plural,των,αγοριών,,boys',2 - Communicate
+boy,αγόρι,noun,Noun Case,Vocative Plural,,αγόρια,,boys,2 - Communicate
+girl,κορίτσι,noun,Noun Case,Nominative Singular,το,κορίτσι,,girl,2 - Communicate
+girl,κορίτσι,noun,Noun Case,Accusative Singular,το,κορίτσι,,girl,2 - Communicate
+girl,κορίτσι,noun,Noun Case,Genitive Singular,του,κοριτσιού,,girl's,2 - Communicate
+girl,κορίτσι,noun,Noun Case,Vocative Singular,,κορίτσι,,girl,2 - Communicate
+girl,κορίτσι,noun,Noun Case,Nominative Plural,τα,κορίτσια,,girls,2 - Communicate
+girl,κορίτσι,noun,Noun Case,Accusative Plural,τα,κορίτσια,,girls,2 - Communicate
+girl,κορίτσι,noun,Noun Case,Genitive Plural,των,κοριτσιών,,girls',2 - Communicate
+girl,κορίτσι,noun,Noun Case,Vocative Plural,,κορίτσια,,girls,2 - Communicate
+museum,μουσείο,noun,Noun Case,Nominative Singular,το,μουσείο,,museum,2 - Communicate
+museum,μουσείο,noun,Noun Case,Accusative Singular,το,μουσείο,,museum,2 - Communicate
+museum,μουσείο,noun,Noun Case,Genitive Singular,του,μουσείου,,museum's,2 - Communicate
+museum,μουσείο,noun,Noun Case,Vocative Singular,,μουσείο,,museum,2 - Communicate
+museum,μουσείο,noun,Noun Case,Nominative Plural,τα,μουσεία,,museums,2 - Communicate
+museum,μουσείο,noun,Noun Case,Accusative Plural,τα,μουσεία,,museums,2 - Communicate
+museum,μουσείο,noun,Noun Case,Genitive Plural,των,μουσείων,,museums',2 - Communicate
+museum,μουσείο,noun,Noun Case,Vocative Plural,,μουσεία,,museums,2 - Communicate
+name,όνομα,noun,Noun Case,Nominative Singular,το,όνομα,,name,2 - Communicate
+name,όνομα,noun,Noun Case,Accusative Singular,το,όνομα,,name,2 - Communicate
+name,όνομα,noun,Noun Case,Genitive Singular,του,ονόματος,,name's,2 - Communicate
+name,όνομα,noun,Noun Case,Vocative Singular,,όνομα,,name,2 - Communicate
+name,όνομα,noun,Noun Case,Nominative Plural,τα,ονόματα,,names,2 - Communicate
+name,όνομα,noun,Noun Case,Accusative Plural,τα,ονόματα,,names,2 - Communicate
+name,όνομα,noun,Noun Case,Genitive Plural,των,ονομάτων,,names',2 - Communicate
+name,όνομα,noun,Noun Case,Vocative Plural,,ονόματα,,names,2 - Communicate
+school,σχολείο,noun,Noun Case,Nominative Singular,το,σχολείο,,school,2 - Communicate
+school,σχολείο,noun,Noun Case,Accusative Singular,το,σχολείο,,school,2 - Communicate
+school,σχολείο,noun,Noun Case,Genitive Singular,του,σχολείου,,of the school,2 - Communicate
+school,σχολείο,noun,Noun Case,Vocative Singular,,σχολείο,,school,2 - Communicate
+school,σχολείο,noun,Noun Case,Nominative Plural,τα,σχολεία,,schools,2 - Communicate
+school,σχολείο,noun,Noun Case,Accusative Plural,τα,σχολεία,,schools,2 - Communicate
+school,σχολείο,noun,Noun Case,Genitive Plural,των,σχολείων,,of the schools,2 - Communicate
+school,σχολείο,noun,Noun Case,Vocative Plural,,σχολεία,,schools,2 - Communicate
+this,αυτός,pronoun,Indeclinable,Base,,αυτός,,this,2 - Communicate
+who?,ποιος,pronoun,Indeclinable,Base,,ποιος,,who?,2 - Communicate
+tomorrow,αύριο,adverb,Indeclinable,Base,,αύριο,,tomorrow,2 - Communicate
+sure,μάλιστα,adverb,Indeclinable,Base,,μάλιστα,,sure,2 - Communicate
+again,πάλι,adverb,Indeclinable,Base,,πάλι,,again,2 - Communicate
+very,πολύ,adverb,Indeclinable,Base,,πολύ,,very,2 - Communicate
+this year,φέτος,adverb,Indeclinable,Base,,φέτος,,this year,2 - Communicate
+"well, nice",ωραία,adverb,Indeclinable,Base,,ωραία,,"well, nice",2 - Communicate
+or,ή,conjunction,Indeclinable,Base,,ή,,or,2 - Communicate
+and,και,conjunction,Indeclinable,Base,,και,,and,2 - Communicate
+so,λοιπόν,conjunction,Indeclinable,Base,,λοιπόν,,so,2 - Communicate
+ah!,α!,interjection,Indeclinable,Base,,α!,,ah!,2 - Communicate
+good morning!,καλημέρα!,expression,Indeclinable,Base,,καλημέρα!,,good morning!,2 - Communicate
+good night!,καληνύχτα!,expression,Indeclinable,Base,,καληνύχτα!,,good night!,2 - Communicate
+good evening!,καλησπέρα!,expression,Indeclinable,Base,,καλησπέρα!,,good evening!,2 - Communicate
+here it is / you are,ορίστε,expression,Indeclinable,Base,,ορίστε,,here it is / you are,2 - Communicate
