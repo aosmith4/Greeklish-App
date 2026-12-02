@@ -1,0 +1,3 @@
+/* Dynamic prompt and feedback text must stay inside narrow portrait cards. */
+.site-header > * { min-width: 0; }
+h1, .empty-state, .keyboard-hint, .feedback, .answer-language { overflow-wrap: anywhere; }

@@ -95,11 +95,15 @@ test('continues rendering with broken local storage', async () => {
 
 test('starts a strict Greek typed review and exposes the language hint and accessible feedback', async () => {
   const { container } = await renderApp(new MemoryStorage())
-  const level = container.querySelectorAll('select')[0] as HTMLSelectElement
-  await act(async () => { level.value = 'strict-answer'; level.dispatchEvent(new Event('change', { bubbles: true })) })
+  const [level, direction] = Array.from(container.querySelectorAll('select')) as HTMLSelectElement[]
+  await act(async () => {
+    level.value = 'strict-answer'; level.dispatchEvent(new Event('change', { bubbles: true }))
+    direction.value = 'english-to-greek'; direction.dispatchEvent(new Event('change', { bubbles: true }))
+  })
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Begin review') as HTMLButtonElement).click() })
   const input = container.querySelector('#typed-answer') as HTMLInputElement
   expect(input.lang).toBe('el')
+  expect(input.inputMode).toBe('text')
   expect(container.textContent).toContain('Switch to your Greek keyboard')
   await act(async () => { input.value = 'wrong'; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })) })
   await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })

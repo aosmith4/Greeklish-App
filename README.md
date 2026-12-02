@@ -1,6 +1,6 @@
 # Greek Learning App
 
-Phase 2.3 provides a mobile-first, session-only Greek vocabulary review wireframe for GitHub Pages.
+Phase 2.4 verifies and hardens the mobile-first, session-only Greek vocabulary review wireframe for GitHub Pages.
 
 ## Current scope
 
@@ -13,7 +13,7 @@ Phase 2.3 provides a mobile-first, session-only Greek vocabulary review wirefram
 - PWA manifest, temporary app icons, and a precaching service worker.
 - GitHub Pages deployment from `main` at `https://aosmith4.github.io/Greeklish-App/`.
 
-Vocabulary loading, exercise selection, review prompts, statistics, and local learning progress are intentionally not implemented yet.
+Phase 3 persistence, adaptive scheduling, statistics, and reset functionality are intentionally not implemented yet. Review state remains in memory for the current session only.
 
 ## Prerequisites
 
@@ -38,6 +38,8 @@ npm run preview
 ```
 
 ## Manual verification
+
+The concise release checklist, browser/device matrix, and Phase 3 deferrals are maintained in [PHASE-2.4-QA.md](PHASE-2.4-QA.md).
 
 1. Run `npm run dev`, open the reported local URL, and set a narrow portrait viewport (for example, 320 × 640). Confirm the top bar, filter checkboxes, selects, and primary button are readable, tappable, and do not cause horizontal scrolling.
 2. Select chapters and word types and confirm the eligible count reflects their intersection; clear either selection group to include all values in that dimension. Confirm review is unavailable when no entries match.
