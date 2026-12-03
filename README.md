@@ -11,7 +11,7 @@ Mobile-first Greek vocabulary review for GitHub Pages. Review state and progress
 - Progress: one device-local record for each answered prompt (entry, time, correctness, challenge level, direction, source). Each prompt is recorded once. After a vocabulary refresh, records for deleted entries are removed. Invalid or obsolete saved sessions (a missing entry ID, a bad snapshot) are discarded and Exercises is shown.
 - Multiple-choice, loose-answer, and strict-answer interactions using the evaluator for typed answers.
 - Greek typed fields provide a `lang="el"` hint and an initial keyboard-switch reminder; feedback is announced with a status role.
-- PWA manifest, temporary app icons, and a precaching service worker.
+- Installable PWA: manifest with `id`/`scope`/`start_url` under `/Greeklish-App/`, PNG icons (192, 512, maskable 512, 180 apple-touch), iOS meta tags, a precaching service worker, and a dismissible install tip in Settings (see Offline behavior).
 - GitHub Pages deployment from `main` at `https://aosmith4.github.io/Greeklish-App/`.
 
 - **Resumable review:** opening Settings or Statistics, or pressing "← Exercises", never ends a review or removes its saved session. Exercises shows "Resume review" (the exact saved prompt, feedback and queue) beside "Begin review". "Begin review" starts a new session and replaces the saved one. The saved session is removed only when a new session replaces it, the queue has no available prompt, or restore validation fails. A refresh keeps it and, as before, reopens the review on launch. The saved session carries its own selection and challenge level, so on launch and on Resume it is judged only by whether the session and its entry IDs are valid against the current vocabulary. Leave a review, change a filter or level, and a reload still opens the review and Exercises still shows Resume.
@@ -25,7 +25,17 @@ Mobile-first Greek vocabulary review for GitHub Pages. Review state and progress
 
 Phase 3 is complete: device-local settings, progress, resumable sessions, statistics, confirmed progress reset, and a refresh that cannot erase usable local data (bad CSV keeps the cache, progress and session). Regression checklist: [PHASE-3-QA.md](PHASE-3-QA.md).
 
-Deferred to Phase 4 (PWA update handling): the update-ready prompt and the service-worker update flow. The service worker currently uses `registerType: 'autoUpdate'` and precaches the CSV, so a deployed CSV can reach the app through the precache; real-device offline, installed-PWA and Greek-keyboard checks also remain.
+Deferred to Phase 4.2 (PWA update handling): the update-ready prompt and the service-worker update flow (the service worker still uses `registerType: 'autoUpdate'`). Real-device offline, installed-PWA and Greek-keyboard checks are deferred to 4.3; see [PHASE-4-QA.md](PHASE-4-QA.md).
+
+## Offline behavior
+
+- **Authority:** the validated vocabulary cache in `localStorage` is authoritative. The service-worker-precached CSV is only a fallback for an offline first launch with no saved catalog.
+- **Decision: precache the CSV, but never read it while the network works.** Each launch fetches `Greek Vocab.csv?network=1`. That URL is not a precache key, so it always reaches the network (with `cache: 'no-cache'`): a deployed CSV edit reaches an online user on the next launch without a service worker update. A valid response replaces the cache; an invalid one, an HTTP error or a network failure never does.
+- The plain precached URL is requested only after a network *failure* (not an HTTP error or invalid file) and only when there is no valid saved catalog. It is saved only if the cache is still empty, so it can never overwrite a newer cached catalog. Runtime network-first caching was rejected because it would add a second, untracked copy that could be served stale and cannot be told apart from fresh data.
+- **Shell:** all built assets, icons and the CSV are precached; navigations anywhere under `/Greeklish-App/` fall back to the cached `index.html`. After one online load, an offline reload shows the shell and vocabulary and allows study.
+- **Install help:** Settings shows a dismissible tip (not a launch popup): an "Install app" button when the browser fired `beforeinstallprompt`, or "Share, then Add to Home Screen" steps on iOS. It is hidden when running standalone. Dismissal is session-only (settings storage is unchanged).
+
+Regenerate icons with `npm run icons` (renders `public/icon.svg` and `icon-maskable.svg` through the preinstalled Chromium/Playwright; no dependency is added). Run the emulated PWA checks with `npm run build && npm run e2e:offline`.
 
 ## Prerequisites
 
@@ -47,6 +57,8 @@ npm run lint
 npm test
 npm run build
 npm run preview
+npm run icons        # regenerate PNG icons
+npm run e2e:offline  # Playwright PWA checks against a built preview (run build first)
 ```
 
 ## Manual verification

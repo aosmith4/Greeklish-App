@@ -82,6 +82,16 @@ export function vocabularyCsvUrl(basePath = import.meta.env.BASE_URL): string {
   return `${normalizedBasePath}Greek%20Vocab.csv`
 }
 
+/**
+ * Cache authority: the validated localStorage catalog is authoritative. The launch fetch uses this URL, which the
+ * service worker does not precache (the precache key is the plain CSV URL), so it always reaches the network and a
+ * deployed CSV edit arrives on the next launch without a service-worker update. The plain, precached CSV URL is read
+ * only when the network is unreachable and there is no valid saved catalog.
+ */
+export function vocabularyNetworkUrl(csvUrl: string): string {
+  return `${csvUrl}${csvUrl.includes('?') ? '&' : '?'}network=1`
+}
+
 export function stableVocabularyEntryId(values: Readonly<Record<VocabularyField, string>>): string {
   // Length-prefixing makes every field boundary explicit, including commas and newlines.
   return `v1:${VOCABULARY_FIELDS.map((field) => `${values[field].length}:${values[field]}`).join('')}`
@@ -142,10 +152,10 @@ export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promi
   const csvUrl = options.csvUrl ?? vocabularyCsvUrl()
   const now = options.now ?? (() => new Date())
   const diagnostics: ContentDiagnostic[] = []
+  const fetcher = options.fetcher ?? ((url: string) => fetch(url, { cache: 'no-cache' }))
 
   try {
-    const fetcher = options.fetcher ?? ((url: string) => fetch(url))
-    const response = await fetcher(csvUrl)
+    const response = await fetcher(vocabularyNetworkUrl(csvUrl))
     if (!response.ok) throw { kind: 'http', status: response.status }
     const parsed = parseVocabularyCsv(await response.text())
     if (parsed.diagnostics.length > 0) {
@@ -168,7 +178,29 @@ export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promi
     }
     const cached = readVocabularyCache(storage)
     if (cached) return { status: 'cached-fallback', dataset: cached, diagnostics: [...diagnostics, { code: 'cache-fallback', message: 'Using the last valid saved vocabulary.' }] }
+    // Offline with no saved catalog: the vocabulary precached with the app is the only fallback.
+    if (diagnostics[0]?.code === 'network') {
+      const bundled = await loadBundledVocabulary(fetcher, csvUrl, storage, now)
+      if (bundled) return { status: 'cached-fallback', dataset: bundled, diagnostics: [...diagnostics, { code: 'cache-fallback', message: 'Using the vocabulary bundled with the app.' }] }
+    }
     return { status: 'first-load-failure', diagnostics }
+  }
+}
+
+async function loadBundledVocabulary(fetcher: NonNullable<LoadVocabularyOptions['fetcher']>, csvUrl: string, storage: StorageLike | undefined, now: () => Date): Promise<VocabularyDataset | undefined> {
+  try {
+    const response = await fetcher(csvUrl)
+    if (!response.ok) return undefined
+    const parsed = parseVocabularyCsv(await response.text())
+    if (parsed.diagnostics.length > 0) return undefined
+    const dataset: VocabularyDataset = { entries: parsed.entries, loadedAt: now().toISOString(), sourceUrl: csvUrl }
+    // Never overwrite: save only when there is still no valid catalog.
+    if (!readVocabularyCache(storage)) {
+      try { storage?.setItem(CACHE_KEY, JSON.stringify({ version: CACHE_VERSION, cachedAt: dataset.loadedAt, sourceUrl: csvUrl, entries: dataset.entries } satisfies VocabularyCacheRecord)) } catch { /* in-memory use still works */ }
+    }
+    return dataset
+  } catch {
+    return undefined
   }
 }
 
