@@ -1,38 +1,123 @@
 import { useEffect, useState } from 'react'
 import { evaluateAnswer } from './answerMatching'
-import { defaultLearnerSettings, loadSettings, saveSettings, type AppearancePreference, type ChallengeLevel, type LearnerSettings, type PromptDirectionPreference, type StorageLike } from './localState'
+import { Exercises } from './components/Exercises'
+import { Review } from './components/Review'
+import { Settings } from './components/Settings'
+import { Shell } from './components/Shell'
+import { Status } from './components/Status'
+import type { Feedback, View } from './components/types'
+import { defaultLearnerSettings, loadSettings, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import { createReviewSession, type ReviewPrompt, type ReviewSession } from './reviewEngine'
 import { deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings } from './selection'
 import { initialVocabularyLoadState, loadVocabulary, type LoadVocabularyOptions, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps { readonly storage?: StorageLike; readonly loadOptions?: LoadVocabularyOptions }
-type View = 'exercises' | 'settings' | 'review'
-type Feedback = { correct: boolean; selected?: string }
-const levels: readonly { value: ChallengeLevel; label: string }[] = [{ value: 'multiple-choice', label: 'Multiple Choice' }, { value: 'loose-answer', label: 'Loose Answer' }, { value: 'strict-answer', label: 'Strict Answer' }]
-const directions: readonly { value: PromptDirectionPreference; label: string }[] = [{ value: 'english-to-greek', label: 'English to Greek' }, { value: 'greek-to-english', label: 'Greek to English' }, { value: 'random', label: 'Random' }]
 
 export function App({ storage, loadOptions }: AppProps) {
   const [content, setContent] = useState<VocabularyLoadState>(initialVocabularyLoadState)
   const [settings, setSettings] = useState<LearnerSettings>(() => loadSettings(storage))
   const [view, setView] = useState<View>('exercises')
-  const [session, setSession] = useState<ReviewSession>(); const [prompt, setPrompt] = useState<ReviewPrompt>(); const [feedback, setFeedback] = useState<Feedback>(); const [answer, setAnswer] = useState(''); const [hintSeen, setHintSeen] = useState(false)
-  useEffect(() => { let active = true; void loadVocabulary({ ...loadOptions, storage: loadOptions?.storage ?? storage }).then(next => { if (!active) return; setContent(next); if (next.status === 'network-data' || next.status === 'cached-fallback') { const saved = loadSettings(storage); const reconciled = reconcileLearnerSettings(saved, deriveVocabularyFilterOptions(next.dataset.entries)); setSettings(reconciled); if (!sameSettings(saved, reconciled)) saveSettings(reconciled, storage) } }); return () => { active = false } }, [loadOptions, storage])
-  const update = (fn: (current: LearnerSettings) => LearnerSettings) => setSettings(current => { const next = fn(current); saveSettings(next, storage); return next })
-  const resetReview = () => { setView('exercises'); setSession(undefined); setPrompt(undefined); setFeedback(undefined); setAnswer('') }
-  const navigate = (nextView: Exclude<View, 'review'>) => { setSession(undefined); setPrompt(undefined); setFeedback(undefined); setAnswer(''); setView(nextView) }
-  if (content.status === 'loading' || content.status === 'first-load-failure') return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}><Status title={content.status === 'loading' ? 'Loading vocabulary' : 'Vocabulary unavailable'} detail={content.status === 'loading' ? 'Preparing your available exercise selection.' : 'Vocabulary could not be loaded and no saved vocabulary is available. Please reconnect and try again.'} /></Shell>
-  const eligible = filterEligibleEntries(content.dataset.entries, settings); const options = deriveVocabularyFilterOptions(content.dataset.entries)
-  const start = () => { if (!eligible.length) return; const fresh = createReviewSession({ eligibleEntries: eligible, challengeLevel: settings.challengeLevel, promptDirectionPreference: settings.promptDirectionPreference }); const next = fresh.nextPrompt(); setSession(undefined); setPrompt(undefined); setFeedback(undefined); setAnswer(''); if (next.status === 'ready') { setSession(fresh); setPrompt(next.prompt); setView('review') } }
-  const next = () => { const item = session?.nextPrompt(); setFeedback(undefined); setAnswer(''); if (item?.status === 'ready') setPrompt(item.prompt); else resetReview() }
-  return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>{content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary while the latest update is unavailable.</p>}{view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} />}{view === 'settings' && <Settings appearance={settings.appearancePreference} status={content.status} update={(appearancePreference) => update(s => ({ ...s, appearancePreference }))} />}{view === 'review' && prompt && <Review prompt={prompt} feedback={feedback} answer={answer} hintSeen={hintSeen} setAnswer={setAnswer} onHint={() => setHintSeen(true)} submit={() => { if (prompt.challengeLevel === 'multiple-choice') return; const result = evaluateAnswer({ challengeLevel: prompt.challengeLevel, expectedAnswer: prompt.expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage }); if (prompt.requiredAnswerLanguage === 'Greek') setHintSeen(true); setFeedback({ correct: result.correct }) }} choose={choice => setFeedback({ correct: choice.isCorrect, selected: choice.text })} next={next} exercises={resetReview} />}</Shell>
+  const [session, setSession] = useState<ReviewSession>()
+  const [prompt, setPrompt] = useState<ReviewPrompt>()
+  const [feedback, setFeedback] = useState<Feedback>()
+  const [answer, setAnswer] = useState('')
+  const [hintSeen, setHintSeen] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    void loadVocabulary({ ...loadOptions, storage: loadOptions?.storage ?? storage }).then(next => {
+      if (!active) return
+      setContent(next)
+      if (next.status === 'network-data' || next.status === 'cached-fallback') {
+        const saved = loadSettings(storage)
+        const reconciled = reconcileLearnerSettings(saved, deriveVocabularyFilterOptions(next.dataset.entries))
+        setSettings(reconciled)
+        if (!sameSettings(saved, reconciled)) saveSettings(reconciled, storage)
+      }
+    })
+    return () => { active = false }
+  }, [loadOptions, storage])
+
+  const update = (fn: (current: LearnerSettings) => LearnerSettings) =>
+    setSettings(current => {
+      const next = fn(current)
+      saveSettings(next, storage)
+      return next
+    })
+
+  const clearReview = () => {
+    setSession(undefined)
+    setPrompt(undefined)
+    setFeedback(undefined)
+    setAnswer('')
+  }
+  const resetReview = () => { clearReview(); setView('exercises') }
+  const navigate = (nextView: Exclude<View, 'review'>) => { clearReview(); setView(nextView) }
+
+  if (content.status === 'loading' || content.status === 'first-load-failure') {
+    const loading = content.status === 'loading'
+    return (
+      <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>
+        <Status
+          title={loading ? 'Loading vocabulary' : 'Vocabulary unavailable'}
+          detail={loading ? 'Preparing your available exercise selection.' : 'Vocabulary could not be loaded and no saved vocabulary is available. Please reconnect and try again.'}
+        />
+      </Shell>
+    )
+  }
+
+  const eligible = filterEligibleEntries(content.dataset.entries, settings)
+  const options = deriveVocabularyFilterOptions(content.dataset.entries)
+
+  const start = () => {
+    if (!eligible.length) return
+    const fresh = createReviewSession({ eligibleEntries: eligible, challengeLevel: settings.challengeLevel, promptDirectionPreference: settings.promptDirectionPreference })
+    const first = fresh.nextPrompt()
+    clearReview()
+    if (first.status === 'ready') {
+      setSession(fresh)
+      setPrompt(first.prompt)
+      setView('review')
+    }
+  }
+
+  const next = () => {
+    const item = session?.nextPrompt()
+    setFeedback(undefined)
+    setAnswer('')
+    if (item?.status === 'ready') setPrompt(item.prompt)
+    else resetReview()
+  }
+
+  const submit = () => {
+    if (!prompt || prompt.challengeLevel === 'multiple-choice') return
+    const result = evaluateAnswer({ challengeLevel: prompt.challengeLevel, expectedAnswer: prompt.expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage })
+    if (prompt.requiredAnswerLanguage === 'Greek') setHintSeen(true)
+    setFeedback({ correct: result.correct })
+  }
+
+  return (
+    <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>
+      {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary while the latest update is unavailable.</p>}
+      {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} />}
+      {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content.status} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
+      {view === 'review' && prompt && (
+        <Review
+          prompt={prompt}
+          feedback={feedback}
+          answer={answer}
+          hintSeen={hintSeen}
+          setAnswer={setAnswer}
+          onHint={() => setHintSeen(true)}
+          submit={submit}
+          choose={choice => setFeedback({ correct: choice.isCorrect, selected: choice.text })}
+          next={next}
+          exercises={resetReview}
+        />
+      )}
+    </Shell>
+  )
 }
-function Shell({ children, view, navigate, appearance }: { children: React.ReactNode; view: View; navigate: (v: Exclude<View, 'review'>) => void; appearance: AppearancePreference }) { return <div className="app-shell" data-theme={appearance}><header className="site-header"><div><p className="eyebrow">Offline-first companion</p><h1>Greek Learning App</h1></div><nav aria-label="Primary"><button className={view === 'exercises' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('exercises')} aria-current={view === 'exercises' ? 'page' : undefined}>Exercises</button><button className={view === 'settings' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('settings')} aria-current={view === 'settings' ? 'page' : undefined}>Settings</button></nav></header><main>{children}</main></div> }
-function Exercises({ settings, options, count, update, start }: { settings: LearnerSettings; options: ReturnType<typeof deriveVocabularyFilterOptions>; count: number; update: (fn: (s: LearnerSettings) => LearnerSettings) => void; start: () => void }) { return <section className="card" aria-labelledby="selection-title"><p className="eyebrow">Exercise selection</p><h2 id="selection-title">Choose what to practise</h2><p className="intro">Leave either list empty to include every value in that dimension.</p><Group title="Chapters" options={options.chapters} selected={settings.selectedChapters} toggle={v => update(s => ({ ...s, selectedChapters: toggle(s.selectedChapters, v) }))} /><Group title="Word types" options={options.wordTypes} selected={settings.selectedWordTypes} toggle={v => update(s => ({ ...s, selectedWordTypes: toggle(s.selectedWordTypes, v) }))} /><Select label="Challenge level" value={settings.challengeLevel} options={levels} change={v => update(s => ({ ...s, challengeLevel: v as ChallengeLevel }))} /><Select label="Prompt direction" value={settings.promptDirectionPreference} options={directions} change={v => update(s => ({ ...s, promptDirectionPreference: v as PromptDirectionPreference }))} /><p className="eligible-count" aria-live="polite"><strong>{count}</strong> eligible {count === 1 ? 'entry' : 'entries'}</p>{count === 0 && <p className="empty-state" role="status">No entries match this combination yet. Adjust either filter to continue.</p>}<button className="primary-action" disabled={!count} onClick={start}>{count ? 'Begin review' : 'Review unavailable'}</button></section> }
-function Settings({ appearance, status, update }: { appearance: AppearancePreference; status: VocabularyLoadState['status']; update: (a: AppearancePreference) => void }) { return <section className="card" aria-labelledby="settings-title"><p className="eyebrow">Preferences</p><h2 id="settings-title">Settings</h2><fieldset className="option-group"><legend>Appearance</legend>{(['system', 'light', 'dark'] as const).map(a => <label className="radio-option" key={a}><input type="radio" name="appearance" checked={appearance === a} onChange={() => update(a)} />{a[0].toUpperCase() + a.slice(1)}</label>)}</fieldset><h3>Vocabulary status</h3><p className="intro" role="status">{status === 'network-data' ? 'Current vocabulary loaded.' : 'Saved vocabulary loaded (cached fallback).'}</p></section> }
-function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, submit, choose, next, exercises }: { prompt: ReviewPrompt; feedback?: Feedback; answer: string; hintSeen: boolean; setAnswer: (a: string) => void; onHint: () => void; submit: () => void; choose: (c: { text: string; isCorrect: boolean }) => void; next: () => void; exercises: () => void }) { const choice = prompt.challengeLevel === 'multiple-choice'; const unavailable = choice && prompt.multipleChoice?.status === 'unavailable'; const greek = !choice && prompt.requiredAnswerLanguage === 'Greek'; return <section className="card review-card" aria-labelledby="review-title"><button className="back-button" onClick={exercises}>← Exercises</button><p className="eyebrow">{prompt.challengeLevel.replace('-', ' ')}</p><h2 id="review-title">{prompt.promptText}</h2><p className="answer-language">Answer in: <strong>{prompt.requiredAnswerLanguage}</strong></p>{unavailable ? <><p className="empty-state" role="status">Multiple choice is not available for this prompt because there are not enough distinct options in this selection.</p><button className="primary-action" onClick={exercises}>Change challenge level</button></> : choice && prompt.multipleChoice?.status === 'available' ? <div className="choices">{prompt.multipleChoice.choices.map(c => <button key={c.text} className={`choice ${feedback && c.isCorrect ? 'correct' : ''} ${feedback?.selected === c.text && !c.isCorrect ? 'incorrect' : ''}`} disabled={Boolean(feedback)} onClick={() => choose(c)}>{c.text}</button>)}</div> : <form onSubmit={e => { e.preventDefault(); if (!feedback) submit() }}><label className="field-label" htmlFor="typed-answer">Your answer<input id="typed-answer" value={answer} disabled={Boolean(feedback)} lang={greek ? 'el' : undefined} inputMode="text" onFocus={greek ? onHint : undefined} onChange={e => setAnswer(e.target.value)} autoComplete="off" /></label>{greek && !hintSeen && <p className="keyboard-hint">Switch to your Greek keyboard to enter Greek letters.</p>}<button className="primary-action" type="submit" disabled={Boolean(feedback) || !answer.trim()}>Submit answer</button></form>}{feedback && <div className={feedback.correct ? 'feedback correct-feedback' : 'feedback incorrect-feedback'} role="status"><strong>{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>{!feedback.correct && <span> Expected answer: {prompt.expectedAnswer}</span>}<button className="primary-action" onClick={next}>Next</button></div>}</section> }
-function Group({ title, options, selected, toggle: onToggle }: { title: string; options: readonly string[]; selected: readonly string[]; toggle: (v: string) => void }) { return <fieldset className="option-group"><legend>{title}</legend><div className="option-list">{options.map(o => <label className="check-option" key={o}><input type="checkbox" checked={selected.includes(o)} onChange={() => onToggle(o)} />{o}</label>)}</div></fieldset> }
-function Select({ label, value, options, change }: { label: string; value: string; options: readonly { value: string; label: string }[]; change: (v: string) => void }) { return <label className="field-label">{label}<select aria-label={label} value={value} onChange={e => change(e.target.value)}>{options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label> }
-function Status({ title, detail }: { title: string; detail: string }) { return <section className="card" aria-live="polite"><h2>{title}</h2><p className="intro">{detail}</p></section> }
-function toggle(values: readonly string[], value: string) { return values.includes(value) ? values.filter(v => v !== value) : [...values, value] }
+
 function sameSettings(a: LearnerSettings, b: LearnerSettings) { return a.challengeLevel === b.challengeLevel && a.promptDirectionPreference === b.promptDirectionPreference && a.appearancePreference === b.appearancePreference && a.selectedChapters.join('\0') === b.selectedChapters.join('\0') && a.selectedWordTypes.join('\0') === b.selectedWordTypes.join('\0') }
 export { defaultLearnerSettings }
