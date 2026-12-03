@@ -1,0 +1,265 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
+import { describe, expect, test } from 'vitest'
+import { advanceActiveReview, restoreActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import type { VocabularyEntry } from './vocabulary'
+
+class MemoryStorage implements StorageLike {
+  readonly values = new Map<string, string>()
+  getItem(key: string) { return this.values.get(key) ?? null }
+  setItem(key: string, value: string) { this.values.set(key, value) }
+  removeItem(key: string) { this.values.delete(key) }
+}
+
+const entry = (id: string, Type = 'noun'): VocabularyEntry => ({
+  id, Type, English_Form: `English ${id}`, Greek_Form: `Ελληνικά ${id}`,
+  English_Lemma: `English ${id}`, Greek_Lemma: `Ελληνικά ${id}`, Category: '', Form_Label: '', Article: '', Pronoun: '', Chapter: 'One',
+})
+const entries = ['a', 'b', 'c', 'd', 'e'].map((id, index) => entry(id, index % 2 ? 'verb' : 'noun'))
+const settings = (overrides: Partial<LearnerSettings> = {}): LearnerSettings => ({ ...defaultLearnerSettings, challengeLevel: 'strict-answer', promptDirectionPreference: 'random', ...overrides })
+
+function setup(overrides: Partial<ReviewContext> = {}) {
+  let draws = 0
+  let tick = 0
+  const storage = new MemoryStorage()
+  const context: ReviewContext = {
+    storage,
+    random: () => { draws += 1; return (draws * 0.6180339887) % 1 },
+    now: () => new Date(Date.UTC(2026, 0, 1, 0, 0, tick++)),
+    createSessionId: (() => { let n = 0; return () => `session-${++n}` })(),
+    ...overrides,
+  }
+  return { storage, context, draws: () => draws }
+}
+const start = (context: ReviewContext, level: LearnerSettings = settings()) => {
+  const active = startActiveReview(entries, level, context)
+  if (!active) throw new Error('Expected a session')
+  return active
+}
+const restore = (context: ReviewContext, level: LearnerSettings = settings(), pool = entries) => restoreActiveReview(pool, level, { ...context, random: () => { throw new Error('restore must not use random') } })
+const answer = (active: ActiveReview, correct: boolean, context: ReviewContext) => submitActiveReview(active, { correct }, context)
+
+describe('active review persistence', () => {
+  test('restores an unanswered typed prompt with the same entry, direction, answer, attempt, and queue state', () => {
+    const { context } = setup()
+    let active = start(context)
+    active = advanceActiveReview(answer(active, false, context), context)!
+    const restored = restore(context)!
+
+    expect(restored.prompt).toEqual(active.prompt)
+    expect(restored.prompt.attempt).toBe(2)
+    expect(restored.sessionId).toBe(active.sessionId)
+    expect(restored.feedback).toBeUndefined()
+    expect(restored.session.snapshot()).toEqual(active.session.snapshot())
+    expect(restored.session.getQueueState()).toEqual(active.session.getQueueState())
+  })
+
+  test('restores multiple choice with the same choices in the same order, without reshuffling', () => {
+    const { context } = setup()
+    const active = start(context, settings({ challengeLevel: 'multiple-choice' }))
+    const choices = active.prompt.multipleChoice
+    expect(choices?.status).toBe('available')
+    const restored = restore(context, settings({ challengeLevel: 'multiple-choice' }))!
+    expect(restored.prompt.multipleChoice).toEqual(choices)
+    expect(restored.prompt).toEqual(active.prompt)
+  })
+
+  test('restores an answered prompt with its feedback and does not create a second record', () => {
+    const { context, storage } = setup()
+    const level = settings({ challengeLevel: 'multiple-choice' })
+    const first = start(context, level)
+    if (first.prompt.multipleChoice?.status !== 'available') throw new Error('Expected choices')
+    const wrong = first.prompt.multipleChoice.choices.find((item) => !item.isCorrect)!
+    const answered = submitActiveReview(first, { correct: false, selected: wrong.text }, context)
+
+    const restored = restore(context, level)!
+    expect(restored.prompt).toEqual(first.prompt)
+    expect(restored.feedback).toEqual({ correct: false, selected: wrong.text })
+    // A later click on the restored prompt changes nothing.
+    expect(submitActiveReview(restored, { correct: true }, context)).toBe(restored)
+    expect(restored.session.recordAnswer(restored.prompt, 'correct')).toEqual({ status: 'ignored', reason: 'already-recorded' })
+    expect(loadProgress(storage)).toHaveLength(1)
+    expect(answered.session.getQueueState().pendingReintroductions).toHaveLength(1)
+  })
+
+  test('records exactly one progress record per displayed prompt, whatever happens afterwards', () => {
+    const { context, storage } = setup()
+    const first = start(context)
+    const answered = answer(first, false, context)
+    answer(answered, true, context)
+    answer(first, true, context) // a stale click on the same prompt
+    restore(context)
+    const remounted = restore(context)!
+    answer(remounted, true, context)
+
+    const records = loadProgress(storage)
+    expect(records).toEqual([{
+      attemptId: 'session-1:1', sessionId: 'session-1', entryId: first.prompt.entry.id, recordedAt: '2026-01-01T00:00:00.000Z',
+      correct: false, challengeLevel: 'strict-answer', direction: first.prompt.direction, source: 'normal-cycle',
+    }])
+  })
+
+  test('does not record an answer for a prompt that the queue already recorded', () => {
+    const { context, storage } = setup()
+    const first = start(context)
+    first.session.recordAnswer(first.prompt, 'correct') // the engine has the answer; progress does not
+    answer(first, false, context)
+    // Progress still has one record, and the queue is not scheduled twice.
+    expect(loadProgress(storage)).toHaveLength(1)
+    expect(first.session.getQueueState().pendingReintroductions).toHaveLength(0)
+  })
+
+  test('creates distinct attempts and records for reintroduced prompts', () => {
+    const { context, storage } = setup()
+    let active = start(context)
+    const missed = active.prompt.entry.id
+    active = answer(active, false, context)
+    const seen: string[] = []
+    for (let step = 0; step < 12 && !(active.prompt.source === 'reintroduced'); step += 1) {
+      active = advanceActiveReview(active, context)!
+      seen.push(active.prompt.attempt.toString())
+      active = answer(active, true, context)
+    }
+    const reintroduced = loadProgress(storage).filter((record) => record.source === 'reintroduced')
+    expect(reintroduced.length).toBeGreaterThan(0)
+    expect(reintroduced[0].entryId).toBe(missed)
+    const ids = loadProgress(storage).map((record) => record.attemptId)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(reintroduced[0].attemptId).not.toBe('session-1:1')
+  })
+
+  test('an incorrect answer updates both progress and queue scheduling; a correct one does not schedule', () => {
+    const { context, storage } = setup()
+    const wrong = answer(start(context), false, context)
+    expect(loadProgress(storage)[0].correct).toBe(false)
+    expect(wrong.session.getQueueState().pendingReintroductions).toEqual([{ entryId: wrong.prompt.entry.id, dueAttempt: expect.any(Number), missStreak: 1 }])
+    expect(loadSavedSession({}, storage)?.feedback).toEqual({ correct: false })
+
+    const second = setup()
+    const right = answer(start(second.context), true, second.context)
+    expect(loadProgress(second.storage)[0].correct).toBe(true)
+    expect(right.session.getQueueState().pendingReintroductions).toEqual([])
+  })
+
+  test('persists after start, after submit, and after advancing', () => {
+    const { context, storage } = setup()
+    const first = start(context)
+    expect(loadSavedSession({}, storage)?.feedback).toBeUndefined()
+    const answered = answer(first, true, context)
+    expect(loadSavedSession({}, storage)?.feedback).toEqual({ correct: true })
+    advanceActiveReview(answered, context)
+    expect(loadSavedSession({}, storage)?.feedback).toBeUndefined()
+    expect(restore(context)?.prompt.attempt).toBe(2)
+  })
+
+  test('starting a new session replaces only the saved session', () => {
+    const { context, storage } = setup()
+    saveSettings(settings({ appearancePreference: 'dark' }), storage)
+    answer(start(context), false, context)
+    const progressBefore = loadProgress(storage)
+    const second = start(context)
+    expect(second.sessionId).toBe('session-2')
+    expect(loadSavedSession({}, storage)?.sessionId).toBe('session-2')
+    expect(loadProgress(storage)).toEqual(progressBefore)
+    expect(loadSettings(storage).appearancePreference).toBe('dark')
+  })
+
+  describe('discards saved state that is not valid', () => {
+    const savedValue = (storage: MemoryStorage) => JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!) as { version: number; value: Record<string, any> }
+    const write = (storage: MemoryStorage, record: unknown) => storage.setItem(LOCAL_STATE_KEYS.savedSession, JSON.stringify(record))
+
+    test('restores a compatible session', () => {
+      const { context } = setup()
+      start(context)
+      expect(restore(context)).toBeDefined()
+    })
+
+    test('keeps restoring when the CSV only gains rows', () => {
+      const { context } = setup()
+      const active = start(context)
+      const restored = restore(context, settings(), [...entries, entry('new')])!
+      expect(restored.eligibleEntryIds).toEqual(active.eligibleEntryIds)
+      expect(restored.prompt).toEqual(active.prompt)
+    })
+
+    const cases: Record<string, (storage: MemoryStorage) => void> = {
+      'corrupt JSON': (storage) => storage.setItem(LOCAL_STATE_KEYS.savedSession, '{nope'),
+      'an obsolete schema version': (storage) => write(storage, { ...savedValue(storage), version: 1 }),
+      'an unknown schema version': (storage) => write(storage, { ...savedValue(storage), version: 99 }),
+      'a changed fingerprint': (storage) => { const record = savedValue(storage); record.value.compatibilityFingerprint = 'v1-bad'; write(storage, record) },
+      'a corrupt queue': (storage) => { const record = savedValue(storage); record.value.queue = { version: 1 }; write(storage, record) },
+      'a queue with a wrong attempt': (storage) => { const record = savedValue(storage); record.value.queue.currentPrompt.attempt = 9; write(storage, record) },
+      'feedback without a recorded answer': (storage) => { const record = savedValue(storage); record.value.feedback = { correct: true }; write(storage, record) },
+    }
+    for (const [name, corrupt] of Object.entries(cases)) {
+      test(`discards ${name}`, () => {
+        const { context, storage } = setup()
+        start(context)
+        corrupt(storage)
+        expect(restore(context)).toBeUndefined()
+        expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+      })
+    }
+
+    test('discards answered feedback that does not match the choices', () => {
+      const { context, storage } = setup()
+      const level = settings({ challengeLevel: 'multiple-choice' })
+      const active = start(context, level)
+      answer(active, false, context)
+      const record = savedValue(storage)
+      record.value.feedback = { correct: false, selected: 'not a choice' }
+      write(storage, record)
+      expect(restore(context, level)).toBeUndefined()
+    })
+
+    test('discards a session when a required entry is missing from the vocabulary', () => {
+      const { context, storage } = setup()
+      start(context)
+      expect(restore(context, settings(), entries.slice(1))).toBeUndefined()
+      expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+    })
+
+    test('discards a session when the selection or challenge level changed', () => {
+      const { context } = setup()
+      start(context)
+      expect(restore(context, settings({ challengeLevel: 'loose-answer' }))).toBeUndefined()
+      start(context)
+      expect(restore(context, settings({ selectedChapters: ['One'] }))).toBeUndefined()
+    })
+
+    test('returns nothing and does not fail when there is no saved session', () => {
+      const { context } = setup()
+      expect(restore(context)).toBeUndefined()
+    })
+  })
+
+  describe('storage failures', () => {
+    const broken: StorageLike = { getItem: () => { throw new Error('read') }, setItem: () => { throw new Error('write') }, removeItem: () => { throw new Error('remove') } }
+
+    test('leaves review usable when every read and write fails', () => {
+      const { context } = setup({ storage: broken })
+      const first = start(context)
+      const answered = answer(first, false, context)
+      expect(answered.feedback).toEqual({ correct: false })
+      const second = advanceActiveReview(answered, context)
+      expect(second?.prompt.attempt).toBe(2)
+      expect(restore(context)).toBeUndefined()
+    })
+
+    test('works with no storage at all', () => {
+      const { context } = setup({ storage: undefined })
+      const first = startActiveReview(entries, settings(), { ...context, storage: undefined })
+      expect(first).toBeDefined()
+    })
+
+    test('keeps earlier progress when only the session write fails', () => {
+      const { context, storage } = setup()
+      saveProgress([], storage)
+      const failing: StorageLike = { getItem: (key) => storage.getItem(key), removeItem: (key) => storage.removeItem(key), setItem: (key, value) => { if (key === LOCAL_STATE_KEYS.savedSession) throw new Error('quota'); storage.setItem(key, value) } }
+      const failingContext = { ...context, storage: failing }
+      const active = startActiveReview(entries, settings(), failingContext)!
+      answer(active, true, failingContext)
+      expect(loadProgress(storage)).toHaveLength(1)
+    })
+  })
+})

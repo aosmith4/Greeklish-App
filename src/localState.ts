@@ -8,7 +8,12 @@ export const LOCAL_STATE_KEYS = {
   savedSession: 'greek-learning-app.local-state.saved-session.v1',
 } as const
 
-const SCHEMA_VERSION = 1
+/**
+ * Each stored record has its own schema version. Version 2 of progress and saved sessions
+ * replaced the earlier per-entry totals and index-based queue. The app never wrote those
+ * shapes, so a record with any other version is ignored and later overwritten.
+ */
+const SCHEMA_VERSIONS = { settings: 1, progress: 2, savedSession: 2 } as const
 
 export type ChallengeLevel = 'multiple-choice' | 'loose-answer' | 'strict-answer'
 export type PromptDirectionPreference = 'english-to-greek' | 'greek-to-english' | 'random'
@@ -30,20 +35,24 @@ export const defaultLearnerSettings: LearnerSettings = {
   appearancePreference: 'system',
 }
 
-export interface LastReviewedMetadata {
-  /** ISO-8601 UTC timestamp of the most recent first attempt. */
-  readonly reviewedAt: string
-}
+export type AttemptSource = 'normal-cycle' | 'reintroduced'
+export type AttemptDirection = 'english-to-greek' | 'greek-to-english'
 
-export interface EntryProgress {
+/** One first attempt at one displayed prompt. The attempt ID makes writes idempotent. */
+export interface AttemptRecord {
+  /** Unique across sessions: `<sessionId>:<attempt number>`. */
+  readonly attemptId: string
+  readonly sessionId: string
   readonly entryId: string
-  readonly attempts: number
-  readonly correctFirstAttempts: number
-  readonly incorrectFirstAttempts: number
-  readonly lastReviewed?: LastReviewedMetadata
+  /** ISO-8601 UTC timestamp of the submission. */
+  readonly recordedAt: string
+  readonly correct: boolean
+  readonly challengeLevel: ChallengeLevel
+  readonly direction: AttemptDirection
+  readonly source: AttemptSource
 }
 
-export type ProgressByEntryId = Readonly<Record<string, EntryProgress>>
+export type ProgressRecords = readonly AttemptRecord[]
 
 export interface SavedSessionSelection {
   readonly selectedChapters: readonly string[]
@@ -52,14 +61,27 @@ export interface SavedSessionSelection {
   readonly promptDirectionPreference: PromptDirectionPreference
 }
 
+/** What the learner saw after an answer. It never holds typed text. */
+export interface SavedFeedback {
+  readonly correct: boolean
+  /** The multiple-choice text that was selected, when the prompt was multiple choice. */
+  readonly selected?: string
+}
+
 export interface SavedSession {
-  readonly eligibleEntryIds: readonly string[]
-  /** May contain repeated IDs once a future review algorithm reintroduces entries. */
-  readonly queueOrder: readonly string[]
-  readonly currentPosition: number
+  readonly sessionId: string
   readonly selection: SavedSessionSelection
+  /** Every entry that the saved queue can use, so a refreshed vocabulary can be checked. */
+  readonly eligibleEntryIds: readonly string[]
   /** Deterministic marker for the eligible entries and selection used to create this snapshot. */
   readonly compatibilityFingerprint: string
+  /**
+   * The review engine's snapshot. This module keeps it opaque on purpose: the engine
+   * validates it when it restores it. This keeps storage independent of the algorithm.
+   */
+  readonly queue: unknown
+  /** Present only when the displayed prompt has been answered and awaits "Next". */
+  readonly feedback?: SavedFeedback
 }
 
 export interface StorageLike {
@@ -79,46 +101,59 @@ export interface SessionCompatibility {
 }
 
 export function saveSettings(settings: LearnerSettings, storage = getBrowserStorage()): boolean {
-  return isSettings(settings) && writeRecord(LOCAL_STATE_KEYS.settings, settings, storage)
+  return isSettings(settings) && writeRecord(LOCAL_STATE_KEYS.settings, SCHEMA_VERSIONS.settings, settings, storage)
 }
 
 export function loadSettings(storage = getBrowserStorage()): LearnerSettings {
-  const value = readRecord(LOCAL_STATE_KEYS.settings, isSettings, storage)
+  const value = readRecord(LOCAL_STATE_KEYS.settings, SCHEMA_VERSIONS.settings, isSettings, storage)
   return value ?? defaultLearnerSettings
 }
 
-export function saveProgress(progress: ProgressByEntryId, storage = getBrowserStorage()): boolean {
-  return isProgress(progress) && writeRecord(LOCAL_STATE_KEYS.progress, progress, storage)
+export function saveProgress(progress: ProgressRecords, storage = getBrowserStorage()): boolean {
+  return writeRecord(LOCAL_STATE_KEYS.progress, SCHEMA_VERSIONS.progress, progress.filter(isAttemptRecord), storage)
 }
 
-export function loadProgress(storage = getBrowserStorage()): ProgressByEntryId {
-  return readRecord(LOCAL_STATE_KEYS.progress, isProgress, storage) ?? {}
+/** Keeps valid records and drops the rest, so one bad record never hides the others. */
+export function loadProgress(storage = getBrowserStorage()): ProgressRecords {
+  const value = readRecord(LOCAL_STATE_KEYS.progress, SCHEMA_VERSIONS.progress, Array.isArray, storage)
+  return value ? uniqueByAttemptId(value.filter(isAttemptRecord)) : []
+}
+
+/**
+ * Adds one record unless a record with the same attempt ID exists. This is the only
+ * write path that review uses, so a repeated submit can never count twice.
+ * Returns `recorded`, `duplicate`, or `failed` when storage cannot be written.
+ */
+export function appendAttemptRecord(record: AttemptRecord, storage = getBrowserStorage()): 'recorded' | 'duplicate' | 'failed' {
+  if (!isAttemptRecord(record)) return 'failed'
+  const existing = loadProgress(storage)
+  if (existing.some((item) => item.attemptId === record.attemptId)) return 'duplicate'
+  return saveProgress([...existing, record], storage) ? 'recorded' : 'failed'
 }
 
 /** Returns only records that correspond to entries in the current vocabulary dataset. */
-export function reconcileProgress(progress: ProgressByEntryId, validEntryIds: ReadonlySet<string>): ProgressByEntryId {
-  return Object.fromEntries(Object.entries(progress).filter(([entryId]) => validEntryIds.has(entryId)))
+export function reconcileProgress(progress: ProgressRecords, validEntryIds: ReadonlySet<string>): ProgressRecords {
+  return progress.filter((record) => validEntryIds.has(record.entryId))
 }
 
 /** Removes performance history only; settings, snapshots, and vocabulary cache are untouched. */
 export function resetProgress(storage = getBrowserStorage()): boolean {
-  if (!storage) return false
-  try {
-    storage.removeItem(LOCAL_STATE_KEYS.progress)
-    return true
-  } catch {
-    return false
-  }
+  return removeRecord(LOCAL_STATE_KEYS.progress, storage)
 }
 
 export function saveSavedSession(session: SavedSession, storage = getBrowserStorage()): boolean {
-  return isSavedSession(session) && writeRecord(LOCAL_STATE_KEYS.savedSession, session, storage)
+  return isSavedSession(session) && writeRecord(LOCAL_STATE_KEYS.savedSession, SCHEMA_VERSIONS.savedSession, session, storage)
 }
 
 export function loadSavedSession(compatibility: SessionCompatibility = {}, storage = getBrowserStorage()): SavedSession | undefined {
-  const session = readRecord(LOCAL_STATE_KEYS.savedSession, isSavedSession, storage)
+  const session = readRecord(LOCAL_STATE_KEYS.savedSession, SCHEMA_VERSIONS.savedSession, isSavedSession, storage)
   if (!session || !isCompatibleSession(session, compatibility)) return undefined
   return session
+}
+
+/** Removes only the saved active session. Settings and progress are untouched. */
+export function clearSavedSession(storage = getBrowserStorage()): boolean {
+  return removeRecord(LOCAL_STATE_KEYS.savedSession, storage)
 }
 
 /** Produces a stable, non-cryptographic compatibility marker for local session restoration. */
@@ -138,28 +173,38 @@ export function sessionCompatibilityFingerprint(entryIds: readonly string[], sel
   return `v1-${(hash >>> 0).toString(16)}`
 }
 
-function writeRecord<T>(key: string, value: T, storage: StorageLike | undefined): boolean {
+function writeRecord<T>(key: string, version: number, value: T, storage: StorageLike | undefined): boolean {
   if (!storage) return false
   try {
-    storage.setItem(key, JSON.stringify({ version: SCHEMA_VERSION, value } satisfies VersionedRecord<T>))
+    storage.setItem(key, JSON.stringify({ version, value } satisfies VersionedRecord<T>))
     return true
   } catch {
     return false
   }
 }
 
-function readRecord<T>(key: string, validate: (value: unknown) => value is T, storage: StorageLike | undefined): T | undefined {
+function removeRecord(key: string, storage: StorageLike | undefined): boolean {
+  if (!storage) return false
+  try {
+    storage.removeItem(key)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function readRecord<T>(key: string, version: number, validate: (value: unknown) => value is T, storage: StorageLike | undefined): T | undefined {
   if (!storage) return undefined
   try {
     const serialized = storage.getItem(key)
     if (!serialized) return undefined
     const record: unknown = JSON.parse(serialized)
     if (!record || typeof record !== 'object') return undefined
-    const { version, value } = record as Partial<VersionedRecord<unknown>>
+    const stored = record as Partial<VersionedRecord<unknown>>
     // Version 0 was never written by this app, but treating it as a validated payload
     // makes future migrations explicit and avoids accepting unknown schema versions.
-    if (version === 0) return validate(value) ? value : undefined
-    return version === SCHEMA_VERSION && validate(value) ? value : undefined
+    if (stored.version === 0) return validate(stored.value) ? stored.value : undefined
+    return stored.version === version && validate(stored.value) ? stored.value : undefined
   } catch {
     return undefined
   }
@@ -174,23 +219,34 @@ function isSettings(value: unknown): value is LearnerSettings {
     && isOneOf(value.appearancePreference, ['system', 'light', 'dark'])
 }
 
-function isProgress(value: unknown): value is ProgressByEntryId {
-  return isRecord(value) && Object.entries(value).every(([entryId, record]) => isEntryProgress(record, entryId))
+function isAttemptRecord(value: unknown): value is AttemptRecord {
+  return isRecord(value)
+    && isNonEmptyString(value.attemptId)
+    && isNonEmptyString(value.sessionId)
+    && isNonEmptyString(value.entryId)
+    && value.attemptId.startsWith(`${value.sessionId}:`)
+    && isUtcTimestamp(value.recordedAt)
+    && typeof value.correct === 'boolean'
+    && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
+    && isOneOf(value.direction, ['english-to-greek', 'greek-to-english'])
+    && isOneOf(value.source, ['normal-cycle', 'reintroduced'])
 }
 
-function isEntryProgress(value: unknown, entryId: string): value is EntryProgress {
-  if (!isRecord(value) || value.entryId !== entryId || !isNonEmptyString(entryId)) return false
-  if (!isSafeCounter(value.attempts) || !isSafeCounter(value.correctFirstAttempts) || !isSafeCounter(value.incorrectFirstAttempts)) return false
-  if (value.attempts !== value.correctFirstAttempts + value.incorrectFirstAttempts) return false
-  return value.lastReviewed === undefined || (isRecord(value.lastReviewed) && isUtcTimestamp(value.lastReviewed.reviewedAt))
+function uniqueByAttemptId(records: readonly AttemptRecord[]): readonly AttemptRecord[] {
+  const seen = new Set<string>()
+  return records.filter((record) => !seen.has(record.attemptId) && Boolean(seen.add(record.attemptId)))
 }
 
 function isSavedSession(value: unknown): value is SavedSession {
-  if (!isRecord(value) || !isStringArray(value.eligibleEntryIds) || !isStringArray(value.queueOrder) || !isSafeCounter(value.currentPosition) || !isSessionSelection(value.selection) || typeof value.compatibilityFingerprint !== 'string') return false
-  if (new Set(value.eligibleEntryIds).size !== value.eligibleEntryIds.length || value.currentPosition > value.queueOrder.length) return false
-  const eligible = new Set(value.eligibleEntryIds)
-  if (!value.queueOrder.every((entryId) => eligible.has(entryId))) return false
+  if (!isRecord(value) || !isNonEmptyString(value.sessionId) || !isSessionSelection(value.selection) || !isStringArray(value.eligibleEntryIds) || typeof value.compatibilityFingerprint !== 'string') return false
+  if (value.queue === undefined || value.queue === null) return false
+  if (new Set(value.eligibleEntryIds).size !== value.eligibleEntryIds.length) return false
+  if (value.feedback !== undefined && !isSavedFeedback(value.feedback)) return false
   return value.compatibilityFingerprint === sessionCompatibilityFingerprint(value.eligibleEntryIds, value.selection)
+}
+
+function isSavedFeedback(value: unknown): value is SavedFeedback {
+  return isRecord(value) && typeof value.correct === 'boolean' && (value.selected === undefined || typeof value.selected === 'string')
 }
 
 function isCompatibleSession(session: SavedSession, compatibility: SessionCompatibility): boolean {
@@ -224,10 +280,6 @@ function isStringArray(value: unknown): value is readonly string[] {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0
-}
-
-function isSafeCounter(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
 }
 
 function isUtcTimestamp(value: unknown): value is string {

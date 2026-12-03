@@ -81,6 +81,54 @@ export interface ReviewSession {
   nextPrompt(): NextReviewPrompt
   recordAnswer(prompt: ReviewPrompt, outcome: AnswerOutcome): AnswerRecordResult
   getQueueState(): ReviewQueueState
+  /** Returns plain JSON-safe data that `hydrateReviewSession` can restore exactly. */
+  snapshot(): ReviewSessionSnapshot
+}
+
+export const REVIEW_SNAPSHOT_VERSION = 1
+
+/** Compact record of past directions. It holds all the data that direction balancing uses. */
+export interface DirectionSummary {
+  /** The last two directions, oldest first. */
+  readonly recent: readonly ReviewDirection[]
+  readonly englishToGreek: number
+  readonly greekToEnglish: number
+}
+
+/** A displayed prompt stored as an entry ID plus every value that the learner saw. */
+export interface SerializedReviewPrompt {
+  readonly entryId: string
+  readonly attempt: number
+  readonly cycle: number
+  readonly source: ReviewPrompt['source']
+  readonly direction: ReviewDirection
+  readonly promptText: string
+  readonly requiredAnswerLanguage: AnswerLanguage
+  readonly expectedAnswer: string
+  readonly challengeLevel: ChallengeLevel
+  readonly multipleChoice?: MultipleChoiceResult
+}
+
+export interface ReviewSessionSnapshot {
+  readonly version: typeof REVIEW_SNAPSHOT_VERSION
+  readonly cycle: number
+  readonly attempts: number
+  readonly normalSinceRepeat: number
+  readonly normalPosition: number
+  readonly normalCycleIds: readonly string[]
+  readonly directions: DirectionSummary
+  readonly pending: readonly ScheduledReintroduction[]
+  readonly missStreaks: readonly { readonly entryId: string; readonly streak: number }[]
+  /** The most recently displayed prompt. Absent before the first prompt. */
+  readonly currentPrompt?: SerializedReviewPrompt
+  /** True when an answer was already recorded for `currentPrompt`. */
+  readonly currentPromptRecorded: boolean
+}
+
+export interface HydratedReviewSession {
+  readonly session: ReviewSession
+  readonly currentPrompt?: ReviewPrompt
+  readonly currentPromptRecorded: boolean
 }
 
 /**
@@ -109,61 +157,83 @@ const MAX_INITIAL_REPEAT_DELAY = 6
 /** Creates an unbounded, in-memory review queue with no browser or UI dependencies. */
 export function createReviewSession(options: ReviewSessionOptions): ReviewSession {
   const random = options.random ?? Math.random
-  let normalCycle = createReviewRotation(options.eligibleEntries, random)
-  const rotation = normalCycle
-  const directions: ReviewDirection[] = []
-  let normalPosition = 0
-  let cycle = normalCycle.length > 0 ? 1 : 0
-  let attempts = 0
-  let normalSinceRepeat = 1
-  const pending: Array<ScheduledReintroduction & { readonly entry: VocabularyEntry }> = []
-  const missStreaks = new Map<string, number>()
-  const recordedAttempts = new Set<number>()
-  const displayedEntries = new Map<number, VocabularyEntry>()
+  const normalCycle = createReviewRotation(options.eligibleEntries, random)
+  return buildSession(options, {
+    normalCycle,
+    rotation: normalCycle,
+    normalPosition: 0,
+    cycle: normalCycle.length > 0 ? 1 : 0,
+    attempts: 0,
+    normalSinceRepeat: 1,
+    directions: { recent: [], englishToGreek: 0, greekToEnglish: 0 },
+    pending: [],
+    missStreaks: new Map(),
+    recordedAttempts: new Set(),
+    displayedEntries: new Map(),
+  })
+}
+
+interface SessionState {
+  normalCycle: readonly VocabularyEntry[]
+  readonly rotation: readonly VocabularyEntry[]
+  normalPosition: number
+  cycle: number
+  attempts: number
+  normalSinceRepeat: number
+  directions: DirectionSummary
+  pending: Array<ScheduledReintroduction & { readonly entry: VocabularyEntry }>
+  missStreaks: Map<string, number>
+  recordedAttempts: Set<number>
+  displayedEntries: Map<number, VocabularyEntry>
+  currentPrompt?: ReviewPrompt
+}
+
+function buildSession(options: ReviewSessionOptions, state: SessionState): ReviewSession {
+  const random = options.random ?? Math.random
+  const { pending, missStreaks, recordedAttempts, displayedEntries } = state
 
   const startNextCycle = () => {
-    normalCycle = createReviewRotation(options.eligibleEntries, random)
-    normalPosition = 0
-    cycle += 1
+    state.normalCycle = createReviewRotation(options.eligibleEntries, random)
+    state.normalPosition = 0
+    state.cycle += 1
   }
 
-  const nextPendingIndex = () => pending.findIndex((repeat) => repeat.dueAttempt <= attempts + 1)
+  const nextPendingIndex = () => pending.findIndex((repeat) => repeat.dueAttempt <= state.attempts + 1)
   const takePending = (index: number): VocabularyEntry => pending.splice(index, 1)[0].entry
 
   const getNextEntry = (): { readonly entry: VocabularyEntry; readonly source: ReviewPrompt['source'] } | undefined => {
-    if (normalCycle.length === 0) return undefined
+    if (state.normalCycle.length === 0) return undefined
 
     const dueIndex = nextPendingIndex()
-    if (dueIndex >= 0 && normalSinceRepeat > 0) return { entry: takePending(dueIndex), source: 'reintroduced' }
-    if (normalPosition < normalCycle.length) return { entry: normalCycle[normalPosition++], source: 'normal-cycle' }
+    if (dueIndex >= 0 && state.normalSinceRepeat > 0) return { entry: takePending(dueIndex), source: 'reintroduced' }
+    if (state.normalPosition < state.normalCycle.length) return { entry: state.normalCycle[state.normalPosition++], source: 'normal-cycle' }
 
     // A short selection cannot provide the requested 4–6 intervening prompts.
     if (pending.length > 0) return { entry: takePending(0), source: 'reintroduced' }
 
     startNextCycle()
-    return { entry: normalCycle[normalPosition++], source: 'normal-cycle' }
+    return { entry: state.normalCycle[state.normalPosition++], source: 'normal-cycle' }
   }
 
   return {
-    rotation,
+    rotation: state.rotation,
     nextPrompt: () => {
       const queued = getNextEntry()
       if (!queued) return { status: 'unavailable', reason: 'no-eligible-entries' }
-      attempts += 1
-      const direction = chooseDirection(options.promptDirectionPreference, directions, random)
-      directions.push(direction)
-      if (queued.source === 'normal-cycle') normalSinceRepeat += 1
-      else normalSinceRepeat = 0
-      displayedEntries.set(attempts, queued.entry)
-      return {
-        status: 'ready',
-        prompt: {
-          ...createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random),
-          attempt: attempts,
-          cycle,
-          source: queued.source,
-        },
+      state.attempts += 1
+      const direction = chooseDirection(options.promptDirectionPreference, state.directions, random)
+      state.directions = addDirection(state.directions, direction)
+      if (queued.source === 'normal-cycle') state.normalSinceRepeat += 1
+      else state.normalSinceRepeat = 0
+      displayedEntries.set(state.attempts, queued.entry)
+      const prompt: ReviewPrompt = {
+        ...createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random),
+        attempt: state.attempts,
+        cycle: state.cycle,
+        source: queued.source,
       }
+      state.currentPrompt = prompt
+      return { status: 'ready', prompt }
     },
     recordAnswer: (prompt, outcome) => {
       const displayedEntry = displayedEntries.get(prompt.attempt)
@@ -189,14 +259,179 @@ export function createReviewSession(options: ReviewSessionOptions): ReviewSessio
       return { status: 'recorded' }
     },
     getQueueState: () => ({
-      cycle,
-      attempts,
-      normalCycle: [...normalCycle],
-      normalRemaining: normalCycle.slice(normalPosition),
+      cycle: state.cycle,
+      attempts: state.attempts,
+      normalCycle: [...state.normalCycle],
+      normalRemaining: state.normalCycle.slice(state.normalPosition),
       pendingReintroductions: pending.map(({ entryId, dueAttempt, missStreak }) => ({ entryId, dueAttempt, missStreak })),
+    }),
+    snapshot: () => ({
+      version: REVIEW_SNAPSHOT_VERSION,
+      cycle: state.cycle,
+      attempts: state.attempts,
+      normalSinceRepeat: state.normalSinceRepeat,
+      normalPosition: state.normalPosition,
+      normalCycleIds: state.normalCycle.map((entry) => entry.id),
+      directions: { ...state.directions, recent: [...state.directions.recent] },
+      pending: pending.map(({ entryId, dueAttempt, missStreak }) => ({ entryId, dueAttempt, missStreak })),
+      missStreaks: [...missStreaks].map(([entryId, streak]) => ({ entryId, streak })),
+      ...(state.currentPrompt ? { currentPrompt: serializePrompt(state.currentPrompt) } : {}),
+      currentPromptRecorded: state.currentPrompt ? recordedAttempts.has(state.currentPrompt.attempt) : false,
     }),
   }
 }
+
+function serializePrompt(prompt: ReviewPrompt): SerializedReviewPrompt {
+  return {
+    entryId: prompt.entry.id,
+    attempt: prompt.attempt,
+    cycle: prompt.cycle,
+    source: prompt.source,
+    direction: prompt.direction,
+    promptText: prompt.promptText,
+    requiredAnswerLanguage: prompt.requiredAnswerLanguage,
+    expectedAnswer: prompt.expectedAnswer,
+    challengeLevel: prompt.challengeLevel,
+    ...(prompt.multipleChoice ? { multipleChoice: JSON.parse(JSON.stringify(prompt.multipleChoice)) as MultipleChoiceResult } : {}),
+  }
+}
+
+/**
+ * Restores a session from untrusted data. It returns `undefined` for any value that is
+ * malformed, obsolete, or inconsistent with the eligible entries and options. It never
+ * throws, rolls the random source, or rebuilds the saved prompt.
+ */
+export function hydrateReviewSession(options: ReviewSessionOptions, value: unknown): HydratedReviewSession | undefined {
+  try {
+    return hydrate(options, value)
+  } catch {
+    return undefined
+  }
+}
+
+function hydrate(options: ReviewSessionOptions, value: unknown): HydratedReviewSession | undefined {
+  if (!isRecord(value) || value.version !== REVIEW_SNAPSHOT_VERSION) return undefined
+  const byId = new Map(options.eligibleEntries.map((entry) => [entry.id, entry]))
+  if (byId.size !== options.eligibleEntries.length) return undefined
+
+  const { cycle, attempts, normalSinceRepeat, normalPosition } = value
+  if (![cycle, attempts, normalSinceRepeat, normalPosition].every(isCount)) return undefined
+  if (typeof value.currentPromptRecorded !== 'boolean') return undefined
+
+  const cycleIds = value.normalCycleIds
+  if (!Array.isArray(cycleIds) || !cycleIds.every((id) => typeof id === 'string')) return undefined
+  // The saved normal cycle must be a permutation of exactly the eligible entries.
+  if (cycleIds.length !== byId.size || new Set(cycleIds).size !== byId.size || !cycleIds.every((id) => byId.has(id))) return undefined
+  if ((normalPosition as number) > cycleIds.length) return undefined
+  if (cycleIds.length > 0 ? (cycle as number) < 1 : cycle !== 0) return undefined
+
+  const directions = readDirectionSummary(value.directions, attempts as number)
+  if (!directions) return undefined
+
+  if (!Array.isArray(value.pending)) return undefined
+  const pending: SessionState['pending'] = []
+  for (const item of value.pending) {
+    if (!isRecord(item) || typeof item.entryId !== 'string' || !isCount(item.dueAttempt) || !isCount(item.missStreak) || item.missStreak < 1) return undefined
+    const entry = byId.get(item.entryId)
+    if (!entry) return undefined
+    pending.push({ entry, entryId: item.entryId, dueAttempt: item.dueAttempt, missStreak: item.missStreak })
+  }
+
+  if (!Array.isArray(value.missStreaks)) return undefined
+  const missStreaks = new Map<string, number>()
+  for (const item of value.missStreaks) {
+    if (!isRecord(item) || typeof item.entryId !== 'string' || !byId.has(item.entryId) || !isCount(item.streak) || item.streak < 1 || missStreaks.has(item.entryId)) return undefined
+    missStreaks.set(item.entryId, item.streak)
+  }
+
+  let currentPrompt: ReviewPrompt | undefined
+  if (value.currentPrompt === undefined) {
+    if (attempts !== 0 || value.currentPromptRecorded) return undefined
+  } else {
+    if (attempts === 0) return undefined
+    currentPrompt = readPrompt(options, byId, value.currentPrompt, attempts as number)
+    if (!currentPrompt) return undefined
+  }
+
+  const state: SessionState = {
+    normalCycle: cycleIds.map((id) => byId.get(id) as VocabularyEntry),
+    rotation: [],
+    normalPosition: normalPosition as number,
+    cycle: cycle as number,
+    attempts: attempts as number,
+    normalSinceRepeat: normalSinceRepeat as number,
+    directions,
+    pending,
+    missStreaks,
+    recordedAttempts: new Set(currentPrompt && value.currentPromptRecorded ? [currentPrompt.attempt] : []),
+    displayedEntries: new Map(currentPrompt ? [[currentPrompt.attempt, currentPrompt.entry]] : []),
+    ...(currentPrompt ? { currentPrompt } : {}),
+  }
+  return { session: buildSession(options, state), currentPrompt, currentPromptRecorded: value.currentPromptRecorded }
+}
+
+function readDirectionSummary(value: unknown, attempts: number): DirectionSummary | undefined {
+  if (!isRecord(value) || !Array.isArray(value.recent) || !value.recent.every(isDirection)) return undefined
+  const { englishToGreek, greekToEnglish } = value
+  if (!isCount(englishToGreek) || !isCount(greekToEnglish)) return undefined
+  const total = englishToGreek + greekToEnglish
+  if (total !== attempts || value.recent.length !== Math.min(2, total)) return undefined
+  return { recent: [...value.recent] as ReviewDirection[], englishToGreek, greekToEnglish }
+}
+
+function readPrompt(
+  options: ReviewSessionOptions,
+  byId: ReadonlyMap<string, VocabularyEntry>,
+  value: unknown,
+  attempts: number,
+): ReviewPrompt | undefined {
+  if (!isRecord(value) || typeof value.entryId !== 'string') return undefined
+  const entry = byId.get(value.entryId)
+  if (!entry || value.attempt !== attempts || !isCount(value.cycle) || value.cycle < 1) return undefined
+  if (value.source !== 'normal-cycle' && value.source !== 'reintroduced') return undefined
+  if (!isDirection(value.direction)) return undefined
+  if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
+  if (value.challengeLevel !== options.challengeLevel) return undefined
+
+  // Derive the fixed text from the entry. A saved prompt that disagrees is corrupt.
+  const expected = createReviewPrompt(entry, [entry], options.challengeLevel, value.direction)
+  if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
+
+  const multipleChoice = readMultipleChoice(value.multipleChoice, options.challengeLevel, expected.expectedAnswer)
+  if (multipleChoice === null) return undefined
+  return {
+    entry,
+    attempt: attempts,
+    cycle: value.cycle,
+    source: value.source,
+    direction: value.direction,
+    promptText: expected.promptText,
+    requiredAnswerLanguage: expected.requiredAnswerLanguage,
+    expectedAnswer: expected.expectedAnswer,
+    challengeLevel: options.challengeLevel,
+    ...(multipleChoice ? { multipleChoice } : {}),
+  }
+}
+
+/** Returns `undefined` when no choices are expected and `null` when the data is invalid. */
+function readMultipleChoice(value: unknown, level: ChallengeLevel, expectedAnswer: string): MultipleChoiceResult | undefined | null {
+  if (level !== 'multiple-choice') return value === undefined ? undefined : null
+  if (!isRecord(value)) return null
+  if (value.status === 'unavailable') return value.reason === 'insufficient-distinct-options' ? { status: 'unavailable', reason: 'insufficient-distinct-options' } : null
+  if (value.status !== 'available' || !Array.isArray(value.choices) || value.choices.length !== 3) return null
+  const choices: ReviewChoice[] = []
+  for (const choice of value.choices) {
+    if (!isRecord(choice) || typeof choice.text !== 'string' || typeof choice.isCorrect !== 'boolean') return null
+    choices.push({ text: choice.text, isCorrect: choice.isCorrect })
+  }
+  const correct = choices.filter((choice) => choice.isCorrect)
+  if (new Set(choices.map((choice) => choice.text)).size !== 3 || correct.length !== 1 || correct[0].text !== expectedAnswer) return null
+  return { status: 'available', choices }
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
+const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+const isDirection = (value: unknown): value is ReviewDirection => value === 'english-to-greek' || value === 'greek-to-english'
 
 /** Builds one prompt when the caller already knows the concrete direction. */
 export function createReviewPrompt(
@@ -255,23 +490,29 @@ export function createMultipleChoiceOptions(
   }
 }
 
+function addDirection(summary: DirectionSummary, direction: ReviewDirection): DirectionSummary {
+  return {
+    recent: [...summary.recent, direction].slice(-2),
+    englishToGreek: summary.englishToGreek + (direction === 'english-to-greek' ? 1 : 0),
+    greekToEnglish: summary.greekToEnglish + (direction === 'greek-to-english' ? 1 : 0),
+  }
+}
+
 function chooseDirection(
   preference: PromptDirectionPreference,
-  history: readonly ReviewDirection[],
+  history: DirectionSummary,
   random: RandomSource,
 ): ReviewDirection {
   if (preference !== 'random') return preference
 
-  const previous = history.at(-1)
-  const beforePrevious = history.at(-2)
+  const previous = history.recent.at(-1)
+  const beforePrevious = history.recent.at(-2)
   // Random picks are allowed, but a third matching direction is never allowed.
   if (previous && previous === beforePrevious) return oppositeDirection(previous)
 
-  const englishToGreekCount = history.filter((direction) => direction === 'english-to-greek').length
-  const greekToEnglishCount = history.length - englishToGreekCount
   // Keep the running difference small so a session stays approximately balanced.
-  if (englishToGreekCount - greekToEnglishCount >= 2) return 'greek-to-english'
-  if (greekToEnglishCount - englishToGreekCount >= 2) return 'english-to-greek'
+  if (history.englishToGreek - history.greekToEnglish >= 2) return 'greek-to-english'
+  if (history.greekToEnglish - history.englishToGreek >= 2) return 'english-to-greek'
   return random() < 0.5 ? 'english-to-greek' : 'greek-to-english'
 }
 
