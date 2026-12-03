@@ -33,10 +33,22 @@ The behavioural suite covers vocabulary loading and cached fallback, independent
 - [ ] Load vocabulary once, disconnect, then verify cached fallback permits entering, answering, and completing a review.
 - [ ] Begin a review, return to Exercises, and begin again. Confirm the rotation is new, the prior prompt/input/feedback is gone, and filters, challenge level, direction, and appearance preference are retained.
 
-## Intentional Phase 3 limitations
+## Phase 3.3 additions: statistics, reset, resume
 
-- No saved review queues or active-review restoration.
-- No persisted attempts, answers, feedback, or review position.
-- No repeated missed-item flow or adaptive scheduling.
-- No learner progress records, accuracy statistics, or reporting.
-- No progress reset flow.
+Automated coverage: `src/statistics.test.ts` (aggregation, thresholds, rounding, exclusion), `src/App.statistics.test.tsx` (empty/unavailable states, reading storage on open, confirmed/cancelled/failed reset, saved session and cache survival, Resume and Begin review) and `src/activeReview.test.ts` (resume validation).
+
+Manual checks:
+
+- [ ] At 360 px portrait width, the three top-bar items (Exercises, Statistics, Settings) fit on one row with no horizontal scrolling. (Checked once in headless Chromium at 360 x 740: items 40 px tall, page width 360.)
+- [ ] Start a review, open Settings, then Statistics, then Exercises: "Resume review" appears next to "Begin review" and restores the same prompt and feedback.
+- [ ] Refresh on Statistics or Settings with a review in progress: the review reopens as before.
+- [ ] "Begin review" with a saved session starts a new session; "Resume review" is then for the new one.
+- [ ] With 9 answers a group shows "Insufficient data (9 answered)"; at 10 it shows a percentage and counts, e.g. `70% (7 of 10)`.
+- [ ] Tap "Reset progress" once: nothing is deleted, focus is on Cancel, and the destructive "Delete progress" button is separate. Cancel and Escape close the panel with numbers unchanged.
+- [ ] Confirm "Delete progress": the empty state appears at once and is announced; settings, appearance, exercise selection, the resumable review and the offline vocabulary remain.
+- [ ] Light, dark and system modes: statistics rows and the confirmation panel are legible; touch targets are comfortable.
+
+## Remaining limitations
+
+- Statistics and the reset are device-local; there is no export or sync.
+- No update-ready prompt yet (Phase 4).

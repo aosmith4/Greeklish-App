@@ -1,6 +1,6 @@
 import type { ChallengeLevel, PromptDirectionPreference } from '../localState'
 
-export type View = 'exercises' | 'settings' | 'review'
+export type View = 'exercises' | 'statistics' | 'settings' | 'review'
 export type Feedback = { correct: boolean; selected?: string }
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [

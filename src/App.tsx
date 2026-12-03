@@ -4,9 +4,10 @@ import { Exercises } from './components/Exercises'
 import { Review } from './components/Review'
 import { Settings } from './components/Settings'
 import { Shell } from './components/Shell'
+import { Statistics } from './components/Statistics'
 import { Status } from './components/Status'
 import type { View } from './components/types'
-import { advanceActiveReview, endActiveReview, restoreActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { advanceActiveReview, hasResumableReview, restoreActiveReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
 import { deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings } from './selection'
@@ -60,17 +61,19 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
       return next
     })
 
-  const clearReview = () => {
-    // Leaving a review ends it, so its saved queue is removed. Progress stays.
-    if (active) endActiveReview(context)
+  // Leaving a review never ends it: the saved session stays in storage so it can be resumed.
+  const leaveReview = () => {
     setActive(undefined)
     setAnswer('')
   }
-  const resetReview = () => { clearReview(); setView('exercises') }
-  const navigate = (nextView: Exclude<View, 'review'>) => { clearReview(); setView(nextView) }
+  const resetReview = () => { leaveReview(); setView('exercises') }
+  const navigate = (nextView: Exclude<View, 'review'>) => { leaveReview(); setView(nextView) }
 
   if (content.status === 'loading' || content.status === 'first-load-failure') {
     const loading = content.status === 'loading'
+    if (!loading && view === 'statistics') {
+      return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}><Statistics entries={undefined} storage={storage} exercises={() => navigate('exercises')} /></Shell>
+    }
     return (
       <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>
         <Status
@@ -90,6 +93,13 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
     setAnswer('')
     setActive(fresh)
     if (fresh) setView('review')
+  }
+
+  const resume = () => {
+    const restored = resumeActiveReview(content.dataset.entries, context)
+    setAnswer('')
+    setActive(restored)
+    if (restored) setView('review')
   }
 
   const next = () => {
@@ -115,7 +125,8 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
   return (
     <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary while the latest update is unavailable.</p>}
-      {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} />}
+      {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} canResume={view === 'exercises' && hasResumableReview(content.dataset.entries, context)} resume={resume} />}
+      {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('exercises')} />}
       {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content.status} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
       {view === 'review' && active && (
         <Review

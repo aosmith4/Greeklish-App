@@ -127,18 +127,19 @@ test('a missed prompt reappears as a new attempt with its own record', async () 
   expect(records.map((record) => record.source)).toEqual(['normal-cycle', 'reintroduced'])
 })
 
-test('leaving the review removes the saved session but keeps progress and settings', async () => {
+test('leaving the review keeps the saved session, progress and settings', async () => {
   const storage = new MemoryStorage()
   const first = await mount(storage)
   await startStrict(first.container)
   await type(first.container, 'wrong'); await submit(first.container)
   await act(async () => { button(first.container, '← Exercises').click() })
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   expect(loadProgress(storage)).toHaveLength(1)
   expect(loadSettings(storage)).toMatchObject({ challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
   await unmount(first)
+  // Launch restores the kept session, as in Phase 3.2.
   const second = await mount(storage)
-  expect(second.container.textContent).toContain('Choose what to practise')
+  expect(second.container.querySelector('#review-title')).not.toBeNull()
 })
 
 test('starting a new session replaces the saved session and keeps progress', async () => {
@@ -151,7 +152,7 @@ test('starting a new session replaces the saved session and keeps progress', asy
 
   const second = await mount(storage) // restores the first session
   await act(async () => { button(second.container, '← Exercises').click() })
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   await act(async () => { button(second.container, 'Begin review').click() })
   const saved = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value
   expect(saved.sessionId).not.toBe(firstSession)
