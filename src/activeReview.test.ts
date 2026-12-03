@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
 import { describe, expect, test } from 'vitest'
-import { advanceActiveReview, hasResumableReview, restoreActiveReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { VocabularyEntry } from './vocabulary'
 
@@ -36,7 +36,7 @@ const start = (context: ReviewContext, level: LearnerSettings = settings()) => {
   if (!active) throw new Error('Expected a session')
   return active
 }
-const restore = (context: ReviewContext, level: LearnerSettings = settings(), pool = entries) => restoreActiveReview(pool, level, { ...context, random: () => { throw new Error('restore must not use random') } })
+const restore = (context: ReviewContext, pool = entries) => resumeActiveReview(pool, { ...context, random: () => { throw new Error('restore must not use random') } })
 const answer = (active: ActiveReview, correct: boolean, context: ReviewContext) => submitActiveReview(active, { correct }, context)
 
 describe('active review persistence', () => {
@@ -59,7 +59,7 @@ describe('active review persistence', () => {
     const active = start(context, settings({ challengeLevel: 'multiple-choice' }))
     const choices = active.prompt.multipleChoice
     expect(choices?.status).toBe('available')
-    const restored = restore(context, settings({ challengeLevel: 'multiple-choice' }))!
+    const restored = restore(context)!
     expect(restored.prompt.multipleChoice).toEqual(choices)
     expect(restored.prompt).toEqual(active.prompt)
   })
@@ -72,7 +72,7 @@ describe('active review persistence', () => {
     const wrong = first.prompt.multipleChoice.choices.find((item) => !item.isCorrect)!
     const answered = submitActiveReview(first, { correct: false, selected: wrong.text }, context)
 
-    const restored = restore(context, level)!
+    const restored = restore(context)!
     expect(restored.prompt).toEqual(first.prompt)
     expect(restored.feedback).toEqual({ correct: false, selected: wrong.text })
     // A later click on the restored prompt changes nothing.
@@ -177,7 +177,7 @@ describe('active review persistence', () => {
     test('keeps restoring when the CSV only gains rows', () => {
       const { context } = setup()
       const active = start(context)
-      const restored = restore(context, settings(), [...entries, entry('new')])!
+      const restored = restore(context, [...entries, entry('new')])!
       expect(restored.eligibleEntryIds).toEqual(active.eligibleEntryIds)
       expect(restored.prompt).toEqual(active.prompt)
     })
@@ -209,22 +209,24 @@ describe('active review persistence', () => {
       const record = savedValue(storage)
       record.value.feedback = { correct: false, selected: 'not a choice' }
       write(storage, record)
-      expect(restore(context, level)).toBeUndefined()
+      expect(restore(context)).toBeUndefined()
     })
 
     test('discards a session when a required entry is missing from the vocabulary', () => {
       const { context, storage } = setup()
       start(context)
-      expect(restore(context, settings(), entries.slice(1))).toBeUndefined()
+      expect(restore(context, entries.slice(1))).toBeUndefined()
       expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
     })
 
-    test('discards a session when the selection or challenge level changed', () => {
-      const { context } = setup()
-      start(context)
-      expect(restore(context, settings({ challengeLevel: 'loose-answer' }))).toBeUndefined()
-      start(context)
-      expect(restore(context, settings({ selectedChapters: ['One'] }))).toBeUndefined()
+    test('keeps a session when the current settings differ, because it carries its own selection', () => {
+      const { context, storage } = setup()
+      const active = start(context)
+      saveSettings(settings({ challengeLevel: 'loose-answer', selectedChapters: ['One'] }), storage)
+      const restored = restore(context)!
+      expect(restored.prompt).toEqual(active.prompt)
+      expect(restored.selection.challengeLevel).toBe('strict-answer')
+      expect(loadSavedSession({}, storage)).toBeDefined()
     })
 
     test('resume uses the saved selection, and checking for a resumable session never changes storage', () => {

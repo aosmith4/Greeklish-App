@@ -18,3 +18,15 @@ h1, .empty-state, .keyboard-hint, .feedback, .answer-language { overflow-wrap: a
 [data-theme="dark"] .stat-list li, [data-theme="dark"] .secondary-action { border-color: #354256; }
 @media (prefers-color-scheme: dark) { .app-shell[data-theme="system"] .stat-list li, .app-shell[data-theme="system"] .secondary-action { border-color: #354256; } }
 @media (max-width: 380px) { .nav-button { font-size: .92rem; padding: .4rem .3rem; } nav { gap: .3rem; } }
+
+/* Phase 3.4: the header's title and three nav buttons do not fit side by side below ~520px
+   (found in emulation at 393 and 412 wide: "Settings" was clipped), so stack them. */
+@media (max-width: 520px) { .site-header { align-items: stretch; flex-direction: column; } nav { width: 100%; } .nav-button { flex: 1; } }
+
+/* Phase 3.4: found in dark-mode emulation. The info banner and answer-language note kept their
+   light backgrounds with light text (the note was unreadable), and the Resume/Begin row sat
+   directly under the eligible count. */
+.action-row { margin-top: 1rem; }
+[data-theme="dark"] .content-status, [data-theme="dark"] .answer-language { background: #243b63; color: #e6eefc; }
+@media (prefers-color-scheme: dark) { .app-shell[data-theme="system"] .content-status, .app-shell[data-theme="system"] .answer-language { background: #243b63; color: #e6eefc; } }
+.action-row + .intro { margin-top: .9rem; }

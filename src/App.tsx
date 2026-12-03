@@ -7,11 +7,11 @@ import { Shell } from './components/Shell'
 import { Statistics } from './components/Statistics'
 import { Status } from './components/Status'
 import type { View } from './components/types'
-import { advanceActiveReview, hasResumableReview, restoreActiveReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
 import { deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings } from './selection'
-import { initialVocabularyLoadState, loadVocabulary, type LoadVocabularyOptions, type VocabularyLoadState } from './vocabulary'
+import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps {
   readonly storage?: StorageLike
@@ -46,8 +46,8 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
         const progress = loadProgress(storage)
         const retained = reconcileProgress(progress, entryIds)
         if (retained.length !== progress.length) saveProgress(retained, storage)
-        // An invalid or incompatible saved session is discarded, and Exercises stays visible.
-        const restored = restoreActiveReview(next.dataset.entries, reconciled, context)
+        // A saved session is judged only by its own validity against this vocabulary; it carries its own selection.
+        const restored = resumeActiveReview(next.dataset.entries, context)
         if (restored) { setActive(restored); setView('review') }
       }
     })
@@ -124,10 +124,10 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
 
   return (
     <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>
-      {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary while the latest update is unavailable.</p>}
+      {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} canResume={view === 'exercises' && hasResumableReview(content.dataset.entries, context)} resume={resume} />}
       {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('exercises')} />}
-      {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content.status} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
+      {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
       {view === 'review' && active && (
         <Review
           prompt={active.prompt}

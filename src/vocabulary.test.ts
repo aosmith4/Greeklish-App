@@ -5,6 +5,7 @@ import {
   parseVocabularyCsv,
   readVocabularyCache,
   stableVocabularyEntryId,
+  summarizeContentStatus,
   vocabularyCsvUrl,
   type VocabularyField,
 } from './vocabulary'
@@ -48,6 +49,12 @@ describe('vocabulary CSV validation', () => {
     expect(parseVocabularyCsv(`${headers}\nman,άντρας,noun,Noun Case,Nominative Singular,ο,,,man,1 - Welcome`).diagnostics.some((item) => item.code === 'required-value')).toBe(true)
     expect(parseVocabularyCsv(`${validCsv}\n${validRow}`).diagnostics.some((item) => item.code === 'duplicate-id')).toBe(true)
     expect(parseVocabularyCsv(`${headers}\n"unclosed,field`).diagnostics).toMatchObject([{ code: 'csv-syntax' }])
+  })
+
+  test('treats a header-only CSV (with or without trailing blank lines) as invalid', () => {
+    for (const csv of [headers, `${headers}\n`, `${headers}\n\n\n`]) {
+      expect(parseVocabularyCsv(csv)).toMatchObject({ entries: [], diagnostics: [{ code: 'no-entries' }] })
+    }
   })
 
   test('supports commas, escaped quotes, and embedded newlines in quoted values', () => {
@@ -94,6 +101,52 @@ describe('vocabulary cache and fallback', () => {
     expect(offlineState.status).toBe('cached-fallback')
     expect(invalidUpdateState.status).toBe('cached-fallback')
     if (invalidUpdateState.status === 'cached-fallback') expect(invalidUpdateState.dataset.entries).toHaveLength(1)
+  })
+})
+
+describe('bad refreshes never replace the cache', () => {
+  const cachedAt = new Date('2026-01-01T00:00:00.000Z')
+  const badResponses: Record<string, () => Promise<Response>> = {
+    offline,
+    'HTTP error': async () => new Response('nope', { status: 503 }),
+    'malformed CSV': networkCsv(`${headers}\n"bad`),
+    'invalid header': networkCsv(`${headers.replace('Chapter', 'Unit')}\n${validRow}`),
+    'duplicate ID': networkCsv(`${validCsv}\n${validRow}`),
+    'invalid row': networkCsv(`${headers}\nman,άντρας,noun`),
+    'header-only CSV': networkCsv(`${headers}\n`),
+  } as never
+
+  for (const [name, fetcher] of Object.entries(badResponses)) {
+    test(`${name}: uses the valid cache, byte-identical`, async () => {
+      const storage = new MemoryStorage()
+      await loadVocabulary({ fetcher: networkCsv(validCsv), storage, now: () => cachedAt })
+      const before = storage.getItem('greek-learning-app.vocabulary-cache.v1')
+      const state = await loadVocabulary({ fetcher, storage, now: () => new Date('2027-01-01T00:00:00.000Z') })
+      expect(state.status).toBe('cached-fallback')
+      if (state.status === 'cached-fallback') expect(state.dataset.entries).toHaveLength(1)
+      expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBe(before)
+    })
+
+    test(`${name}: with no cache reports first-load failure and writes nothing`, async () => {
+      const storage = new MemoryStorage()
+      expect((await loadVocabulary({ fetcher, storage })).status).toBe('first-load-failure')
+      expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBeNull()
+    })
+  }
+
+  test('summarizes status with a plain reason and the cache time', async () => {
+    const storage = new MemoryStorage()
+    await loadVocabulary({ fetcher: networkCsv(validCsv), storage, now: () => cachedAt })
+    expect(summarizeContentStatus(await loadVocabulary({ fetcher: offline, storage }))).toMatchObject({ source: 'cached', cachedAt: cachedAt.toISOString(), reason: expect.stringContaining('offline') })
+    expect(summarizeContentStatus(await loadVocabulary({ fetcher: async () => new Response('', { status: 404 }), storage })).reason).toContain('404')
+    expect(summarizeContentStatus(await loadVocabulary({ fetcher: networkCsv(headers), storage })).reason).toContain('invalid')
+    expect(summarizeContentStatus(await loadVocabulary({ fetcher: networkCsv(validCsv), storage }))).toMatchObject({ source: 'current' })
+  })
+
+  test('editing any field of a row gives it a new ID, so its progress is removed on reconcile', () => {
+    const original = parseVocabularyCsv(validCsv).entries[0]
+    const edited = parseVocabularyCsv(validCsv.replace(',man,1 - Welcome', ',gentleman,1 - Welcome')).entries[0]
+    expect(edited.id).not.toBe(original.id)
   })
 })
 

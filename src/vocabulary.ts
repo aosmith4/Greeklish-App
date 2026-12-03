@@ -29,6 +29,7 @@ export type ContentDiagnosticCode =
   | 'row-columns'
   | 'required-value'
   | 'duplicate-id'
+  | 'no-entries'
   | 'cache-read'
   | 'cache-write'
   | 'cache-fallback'
@@ -118,6 +119,8 @@ export function parseVocabularyCsv(csv: string): { readonly entries: readonly Vo
     entries.push({ ...source, id })
   })
 
+  // A header-only file is never usable: accepting it would replace the cache with nothing.
+  if (diagnostics.length === 0 && entries.length === 0) diagnostics.push({ code: 'no-entries', message: 'The vocabulary CSV has a header row but no vocabulary entries.' })
   return diagnostics.length > 0 ? { entries: [], diagnostics } : { entries, diagnostics: [] }
 }
 
@@ -167,6 +170,31 @@ export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promi
     if (cached) return { status: 'cached-fallback', dataset: cached, diagnostics: [...diagnostics, { code: 'cache-fallback', message: 'Using the last valid saved vocabulary.' }] }
     return { status: 'first-load-failure', diagnostics }
   }
+}
+
+export interface ContentStatusSummary {
+  readonly source: 'current' | 'cached' | 'unavailable' | 'loading'
+  /** Plain-language reason the latest vocabulary could not be used. Empty when current. */
+  readonly reason: string
+  /** ISO timestamp of the cached vocabulary, when the cache is in use. */
+  readonly cachedAt?: string
+}
+
+const INVALID_CODES: readonly ContentDiagnosticCode[] = ['csv-syntax', 'headers', 'row-columns', 'required-value', 'duplicate-id', 'no-entries']
+
+/** Turns a load state into a short, non-technical status for Settings and the fallback banner. */
+export function summarizeContentStatus(state: VocabularyLoadState): ContentStatusSummary {
+  if (state.status === 'loading') return { source: 'loading', reason: '' }
+  if (state.status === 'network-data') return { source: 'current', reason: '' }
+  const http = state.diagnostics.find((item) => item.code === 'http')
+  const invalid = state.diagnostics.some((item) => INVALID_CODES.includes(item.code))
+  const reason = http
+    ? `the server answered with an error (${http.message.match(/HTTP (\d+)/)?.[1] ?? 'HTTP error'})`
+    : invalid ? 'the latest vocabulary file is invalid'
+      : 'the device appears to be offline or the server could not be reached'
+  return state.status === 'cached-fallback'
+    ? { source: 'cached', reason, cachedAt: state.dataset.loadedAt }
+    : { source: 'unavailable', reason }
 }
 
 function validateHeaders(headers: readonly string[]): ContentDiagnostic[] {

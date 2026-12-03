@@ -1,9 +1,9 @@
 import type { AppearancePreference } from '../localState'
-import type { VocabularyLoadState } from '../vocabulary'
+import { summarizeContentStatus, type VocabularyLoadState } from '../vocabulary'
 
 interface SettingsProps {
   appearance: AppearancePreference
-  status: VocabularyLoadState['status']
+  status: VocabularyLoadState
   update: (appearance: AppearancePreference) => void
 }
 
@@ -22,7 +22,19 @@ export function Settings({ appearance, status, update }: SettingsProps) {
         ))}
       </fieldset>
       <h3>Vocabulary status</h3>
-      <p className="intro" role="status">{status === 'network-data' ? 'Current vocabulary loaded.' : 'Saved vocabulary loaded (cached fallback).'}</p>
+      <p className="intro" role="status">{describe(status)}</p>
     </section>
   )
+}
+
+const formatWhen = (iso: string) => {
+  const date = new Date(iso)
+  return Number.isNaN(date.getTime()) ? iso : date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+}
+
+function describe(state: VocabularyLoadState): string {
+  const summary = summarizeContentStatus(state)
+  if (summary.source === 'current') return 'Vocabulary is current.'
+  if (summary.source === 'cached') return `Using saved vocabulary because ${summary.reason}. Saved copy last updated ${formatWhen(summary.cachedAt ?? '')}.`
+  return 'Vocabulary is not available.'
 }
