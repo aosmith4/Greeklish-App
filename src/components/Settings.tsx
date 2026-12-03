@@ -1,13 +1,15 @@
 import type { AppearancePreference } from '../localState'
+import { InstallHelp, type BeforeInstallPromptEvent, type InstallEnvironment } from './InstallHelp'
 import { summarizeContentStatus, type VocabularyLoadState } from '../vocabulary'
 
 interface SettingsProps {
   appearance: AppearancePreference
   status: VocabularyLoadState
   update: (appearance: AppearancePreference) => void
+  install?: { environment: InstallEnvironment; promptEvent?: BeforeInstallPromptEvent; onPromptUsed: () => void }
 }
 
-export function Settings({ appearance, status, update }: SettingsProps) {
+export function Settings({ appearance, status, update, install }: SettingsProps) {
   return (
     <section className="card" aria-labelledby="settings-title">
       <p className="eyebrow">Preferences</p>
@@ -23,6 +25,7 @@ export function Settings({ appearance, status, update }: SettingsProps) {
       </fieldset>
       <h3>Vocabulary status</h3>
       <p className="intro" role="status">{describe(status)}</p>
+      {install && <InstallHelp {...install} />}
     </section>
   )
 }

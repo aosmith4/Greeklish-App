@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { evaluateAnswer } from './answerMatching'
 import { Exercises } from './components/Exercises'
 import { Review } from './components/Review'
+import { detectInstallEnvironment, useInstallPrompt } from './components/InstallHelp'
 import { Settings } from './components/Settings'
 import { Shell } from './components/Shell'
 import { Statistics } from './components/Statistics'
@@ -30,6 +31,8 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
   const [active, setActive] = useState<ActiveReview>()
   const [answer, setAnswer] = useState('')
   const [hintSeen, setHintSeen] = useState(false)
+  const installPrompt = useInstallPrompt()
+  const installEnvironment = useMemo(detectInstallEnvironment, [])
 
   useEffect(() => {
     let mounted = true
@@ -127,7 +130,7 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} canResume={view === 'exercises' && hasResumableReview(content.dataset.entries, context)} resume={resume} />}
       {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('exercises')} />}
-      {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
+      {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
       {view === 'review' && active && (
         <Review
           prompt={active.prompt}
