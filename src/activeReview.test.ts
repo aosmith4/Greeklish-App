@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
 import { describe, expect, test } from 'vitest'
-import { advanceActiveReview, restoreActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { advanceActiveReview, hasResumableReview, restoreActiveReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { VocabularyEntry } from './vocabulary'
 
@@ -225,6 +225,18 @@ describe('active review persistence', () => {
       expect(restore(context, settings({ challengeLevel: 'loose-answer' }))).toBeUndefined()
       start(context)
       expect(restore(context, settings({ selectedChapters: ['One'] }))).toBeUndefined()
+    })
+
+    test('resume uses the saved selection, and checking for a resumable session never changes storage', () => {
+      const { context, storage } = setup()
+      const active = start(context)
+      const before = storage.getItem(LOCAL_STATE_KEYS.savedSession)
+      expect(hasResumableReview(entries, context)).toBe(true)
+      expect(hasResumableReview(entries.slice(1), context)).toBe(false)
+      expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(before)
+      expect(resumeActiveReview(entries, context)!.prompt).toEqual(active.prompt)
+      expect(resumeActiveReview(entries.slice(1), context)).toBeUndefined()
+      expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
     })
 
     test('returns nothing and does not fail when there is no saved session', () => {

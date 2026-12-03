@@ -1,0 +1,216 @@
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, expect, test } from 'vitest'
+import { App } from './App'
+import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type StorageLike } from './localState'
+
+;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+class MemoryStorage implements StorageLike {
+  readonly values = new Map<string, string>()
+  failRemove = false
+  getItem(key: string) { return this.values.get(key) ?? null }
+  setItem(key: string, value: string) { this.values.set(key, value) }
+  removeItem(key: string) { if (this.failRemove) throw new Error('remove'); this.values.delete(key) }
+}
+
+const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
+const rows = [
+  'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One',
+  'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two',
+  'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three',
+]
+const fetcher = async () => new Response(`${headers}\n${rows.join('\n')}`, { status: 200 })
+const failingFetcher = async () => { throw new Error('offline') }
+let sequence = 0
+const makeRandom = () => { let n = 0; return () => { n += 1; return (n * 0.6180339887) % 1 } }
+const base = { now: () => new Date('2026-02-03T04:05:06.000Z'), createSessionId: () => `stat-session-${++sequence}` }
+
+async function mount(storage: StorageLike, fetch: () => Promise<Response> = fetcher): Promise<{ root: Root; container: HTMLElement }> {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: fetch }} random={makeRandom()} {...base} />) })
+  return { root, container }
+}
+const button = (container: HTMLElement, text: string) => Array.from(container.querySelectorAll('button')).find(item => item.textContent === text) as HTMLButtonElement | undefined
+const click = async (container: HTMLElement, text: string) => { const b = button(container, text); if (!b) throw new Error(`no button ${text}`); await act(async () => { b.click() }) }
+const escape = async () => { await act(async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) }) }
+const choose = async (container: HTMLElement, label: string, value: string) => {
+  const select = container.querySelector(`select[aria-label="${label}"]`) as HTMLSelectElement
+  await act(async () => { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })) })
+}
+const type = async (container: HTMLElement, text: string) => {
+  const input = container.querySelector('#typed-answer') as HTMLInputElement
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, text)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+}
+const submit = async (container: HTMLElement) => { await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) }) }
+const startStrict = async (container: HTMLElement) => {
+  await choose(container, 'Challenge level', 'strict-answer')
+  await choose(container, 'Prompt direction', 'english-to-greek')
+  await click(container, 'Begin review')
+}
+
+/** Entry IDs come from the cached vocabulary the app wrote on first load. */
+const entryIds = (storage: MemoryStorage): string[] => JSON.parse(storage.getItem('greek-learning-app.vocabulary-cache.v1')!).entries.map((entry: { id: string }) => entry.id)
+const record = (n: number, entryId: string, correct: boolean, challengeLevel: AttemptRecord['challengeLevel'] = 'multiple-choice'): AttemptRecord =>
+  ({ attemptId: `old:${n}`, sessionId: 'old', entryId, recordedAt: '2026-01-01T00:00:00.000Z', correct, challengeLevel, direction: 'greek-to-english', source: 'normal-cycle' })
+async function seeded(correct = 7, wrong = 3) {
+  const storage = new MemoryStorage()
+  await unmount(await mount(storage)) // writes the vocabulary cache
+  const ids = entryIds(storage)
+  const records = [...Array(correct).fill(true), ...Array(wrong).fill(false)].map((c, i) => record(i + 1, ids[i % 2], c))
+  saveProgress(records, storage)
+  return { storage, ids }
+}
+const unmount = async ({ root }: { root: Root }) => { await act(async () => { root.unmount() }) }
+
+afterEach(() => document.body.replaceChildren())
+
+test('with no progress, Statistics shows friendly copy and a route to Exercises', async () => {
+  const { container } = await mount(new MemoryStorage())
+  await click(container, 'Statistics')
+  expect(container.textContent).toContain('No answers yet. Complete a review to see your accuracy here.')
+  expect(button(container, 'Reset progress')).toBeUndefined()
+  await click(container, 'Go to Exercises')
+  expect(container.textContent).toContain('Choose what to practise')
+})
+
+test('shows an unavailable state when the vocabulary cannot be loaded', async () => {
+  const { container } = await mount(new MemoryStorage(), failingFetcher)
+  await click(container, 'Statistics')
+  expect(container.textContent).toContain('Statistics are unavailable')
+  expect(container.textContent).not.toContain('%')
+})
+
+test('shows overall, chapter, word type and level numbers from saved progress', async () => {
+  const { storage } = await seeded(7, 3)
+  const { container } = await mount(storage)
+  await click(container, 'Statistics')
+  expect(container.textContent).toContain('70% (7 of 10)')
+  expect(container.querySelector('[aria-label="By challenge level"]')!.textContent).toContain('Loose AnswerNo answers yet')
+  expect(container.querySelector('[aria-label="By chapter"]')!.textContent).toContain('Insufficient data')
+})
+
+test('Statistics read saved progress each time they open', async () => {
+  const { storage, ids } = await seeded(0, 0)
+  const { container } = await mount(storage)
+  await click(container, 'Statistics')
+  expect(container.textContent).toContain('No answers yet')
+  await click(container, 'Exercises')
+  saveProgress([record(1, ids[0], true)], storage) // an answer recorded elsewhere
+  await click(container, 'Statistics')
+  expect(container.textContent).toContain('Insufficient data (1 answered)')
+})
+
+test('reset does nothing until confirmed; Cancel and Escape close the panel without deleting', async () => {
+  const { storage } = await seeded()
+  const { container } = await mount(storage)
+  await click(container, 'Statistics')
+  await click(container, 'Reset progress')
+  expect(loadProgress(storage)).toHaveLength(10)
+  const panel = container.querySelector('[role="alertdialog"]')!
+  expect(panel.textContent).toContain('keeps your settings')
+  expect(document.activeElement).toBe(button(container, 'Cancel'))
+  await click(container, 'Cancel')
+  expect(container.querySelector('[role="alertdialog"]')).toBeNull()
+  expect(loadProgress(storage)).toHaveLength(10)
+  await click(container, 'Reset progress')
+  await escape()
+  expect(container.querySelector('[role="alertdialog"]')).toBeNull()
+  expect(loadProgress(storage)).toHaveLength(10)
+  await click(container, 'Reset progress')
+  await click(container, 'Settings') // navigating away
+  await click(container, 'Statistics')
+  expect(container.querySelector('[role="alertdialog"]')).toBeNull()
+  expect(loadProgress(storage)).toHaveLength(10)
+})
+
+test('confirmed reset clears progress only and shows the empty state', async () => {
+  const { storage } = await seeded()
+  saveSettings({ ...defaultLearnerSettings, appearancePreference: 'dark' }, storage)
+  const first = await mount(storage)
+  await startStrict(first.container)
+  const sessionBefore = storage.getItem(LOCAL_STATE_KEYS.savedSession)
+  const cacheBefore = storage.getItem('greek-learning-app.vocabulary-cache.v1')
+  const settingsBefore = storage.getItem(LOCAL_STATE_KEYS.settings)
+  await click(first.container, 'Statistics')
+  await click(first.container, 'Reset progress')
+  await click(first.container, 'Delete progress')
+  expect(loadProgress(storage)).toEqual([])
+  expect(first.container.querySelector('[role="status"]')!.textContent).toContain('No answers yet')
+  expect(button(first.container, 'Reset progress')).toBeUndefined()
+  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(sessionBefore)
+  expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBe(cacheBefore)
+  expect(storage.getItem(LOCAL_STATE_KEYS.settings)).toBe(settingsBefore)
+  expect(loadSettings(storage).appearancePreference).toBe('dark')
+})
+
+test('a failed reset shows a message and keeps the numbers', async () => {
+  const { storage } = await seeded()
+  const { container } = await mount(storage)
+  await click(container, 'Statistics')
+  storage.failRemove = true
+  await click(container, 'Reset progress')
+  await click(container, 'Delete progress')
+  expect(container.querySelector('[role="alert"]')!.textContent).toBe('Progress could not be reset')
+  expect(container.textContent).toContain('70% (7 of 10)')
+  expect(loadProgress(storage)).toHaveLength(10)
+})
+
+test('opening Settings or Statistics keeps the saved session, and Resume restores the exact prompt and feedback', async () => {
+  const storage = new MemoryStorage()
+  const { container } = await mount(storage)
+  await startStrict(container)
+  await type(container, 'wrong'); await submit(container)
+  const prompt = container.querySelector('#review-title')!.textContent
+  const feedback = container.querySelector('.feedback')!.textContent
+  const saved = storage.getItem(LOCAL_STATE_KEYS.savedSession)
+  expect(saved).toContain('feedback')
+
+  await click(container, 'Settings')
+  await click(container, 'Statistics')
+  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(saved)
+  await click(container, 'Exercises')
+  expect(button(container, 'Resume review')).toBeDefined()
+  await click(container, 'Resume review')
+  expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
+  expect(container.querySelector('.feedback')!.textContent).toBe(feedback)
+  expect(loadProgress(storage)).toHaveLength(1)
+  await click(container, 'Next')
+  expect(container.querySelector('.feedback')).toBeNull()
+})
+
+test('← Exercises keeps the session; Begin review replaces it; no Resume without a session', async () => {
+  const storage = new MemoryStorage()
+  const { container } = await mount(storage)
+  expect(button(container, 'Resume review')).toBeUndefined()
+  await startStrict(container)
+  const first = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId
+  await click(container, '← Exercises')
+  expect(button(container, 'Resume review')).toBeDefined()
+  await click(container, 'Begin review')
+  expect(JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId).not.toBe(first)
+})
+
+test('a settings change after leaving a review does not stop Resume from working', async () => {
+  const storage = new MemoryStorage()
+  const { container } = await mount(storage)
+  await startStrict(container)
+  const prompt = container.querySelector('#review-title')!.textContent
+  await click(container, '← Exercises')
+  await choose(container, 'Challenge level', 'loose-answer')
+  await click(container, 'Resume review')
+  expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
+})
+
+test('Resume is hidden, and the invalid session removed, when the saved session is invalid', async () => {
+  const storage = new MemoryStorage()
+  storage.setItem(LOCAL_STATE_KEYS.savedSession, '{nope')
+  const { container } = await mount(storage)
+  expect(button(container, 'Resume review')).toBeUndefined()
+  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+})

@@ -1,3 +1,20 @@
 /* Dynamic prompt and feedback text must stay inside narrow portrait cards. */
 .site-header > * { min-width: 0; }
 h1, .empty-state, .keyboard-hint, .feedback, .answer-language { overflow-wrap: anywhere; }
+
+/* Phase 3.3: Statistics, reset confirmation, resume actions. */
+.action-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.action-row > button { flex: 1 1 9rem; width: auto; }
+.secondary-action, .danger-action { background: transparent; border: 1px solid #c7d1e0; border-radius: .65rem; color: inherit; font-weight: 700; margin-top: 1rem; min-height: 2.9rem; padding: .6rem 1rem; width: 100%; }
+.action-row > .secondary-action, .action-row > .danger-action, .action-row > .primary-action { margin-top: 0; }
+.danger-action { background: #a63d33; border-color: #a63d33; color: #fff; }
+.confirm-panel { border: 2px solid #a63d33; border-radius: .75rem; margin-top: 1rem; padding: .9rem; }
+.confirm-panel h3 { margin-top: 0; }
+.confirm-panel p { line-height: 1.5; overflow-wrap: anywhere; }
+.stat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.stat-list li { border: 1px solid #dfe5ef; border-radius: .65rem; display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; min-height: 2.75rem; padding: .55rem .7rem; }
+.stat-label { font-weight: 700; overflow-wrap: anywhere; }
+.stat-value { overflow-wrap: anywhere; }
+[data-theme="dark"] .stat-list li, [data-theme="dark"] .secondary-action { border-color: #354256; }
+@media (prefers-color-scheme: dark) { .app-shell[data-theme="system"] .stat-list li, .app-shell[data-theme="system"] .secondary-action { border-color: #354256; } }
+@media (max-width: 380px) { .nav-button { font-size: .92rem; padding: .4rem .3rem; } nav { gap: .3rem; } }

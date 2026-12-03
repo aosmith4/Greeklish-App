@@ -105,31 +105,49 @@ export function advanceActiveReview(active: ActiveReview, context: ReviewContext
   return advanced
 }
 
-/** Ends the active review. The learner left the review, so the saved queue is removed. */
+/** Removes the saved session. Leaving a review does not call this; the session stays resumable. */
 export function endActiveReview(context: ReviewContext): void {
   clearSavedSession(context.storage)
 }
 
 /**
- * Restores the saved session only if every part is valid and compatible with the current
- * vocabulary and settings. Anything else is discarded, and the caller shows Exercises.
+ * Restores the saved session on launch only if every part is valid and compatible with the
+ * current vocabulary and settings. Anything else is discarded, and the caller shows Exercises.
  */
 export function restoreActiveReview(entries: readonly VocabularyEntry[], settings: LearnerSettings, context: ReviewContext): ActiveReview | undefined {
+  return restoreOrDiscard(entries, selectionOf(settings), context)
+}
+
+/**
+ * Resumes the saved session from Exercises. The saved session carries its own selection, so
+ * settings the learner changed since leaving the review do not matter. Invalid sessions are discarded.
+ */
+export function resumeActiveReview(entries: readonly VocabularyEntry[], context: ReviewContext): ActiveReview | undefined {
+  return restoreOrDiscard(entries, undefined, context)
+}
+
+/** True when a valid saved session exists. It reads storage and never changes it. */
+export function hasResumableReview(entries: readonly VocabularyEntry[], context: ReviewContext): boolean {
+  return tryRestore(entries, undefined, context) !== undefined
+}
+
+function restoreOrDiscard(entries: readonly VocabularyEntry[], selection: SavedSessionSelection | undefined, context: ReviewContext): ActiveReview | undefined {
+  const restored = tryRestore(entries, selection, context)
+  if (!restored && hasSavedRecord(context.storage)) clearSavedSession(context.storage)
+  return restored
+}
+
+/** Validates and rebuilds the saved session without changing storage. */
+function tryRestore(entries: readonly VocabularyEntry[], selection: SavedSessionSelection | undefined, context: ReviewContext): ActiveReview | undefined {
   const byId = new Map(entries.map((entry) => [entry.id, entry]))
-  const saved = loadSavedSession({ validEntryIds: new Set(byId.keys()), selection: selectionOf(settings) }, context.storage)
-  if (!saved) {
-    if (hasSavedRecord(context.storage)) clearSavedSession(context.storage)
-    return undefined
-  }
+  const saved = loadSavedSession({ validEntryIds: new Set(byId.keys()), ...(selection ? { selection } : {}) }, context.storage)
+  if (!saved) return undefined
   // The saved queue is restored for the saved entry IDs. New CSV rows do not change it.
   const eligible = saved.eligibleEntryIds.map((id) => byId.get(id)).filter((entry): entry is VocabularyEntry => entry !== undefined)
   const restored = eligible.length === saved.eligibleEntryIds.length
     ? hydrateReviewSession({ eligibleEntries: eligible, challengeLevel: saved.selection.challengeLevel, promptDirectionPreference: saved.selection.promptDirectionPreference, random: context.random }, saved.queue)
     : undefined
-  if (!restored?.currentPrompt || !feedbackMatches(restored.currentPrompt, restored.currentPromptRecorded, saved.feedback)) {
-    clearSavedSession(context.storage)
-    return undefined
-  }
+  if (!restored?.currentPrompt || !feedbackMatches(restored.currentPrompt, restored.currentPromptRecorded, saved.feedback)) return undefined
   return {
     sessionId: saved.sessionId,
     session: restored.session,

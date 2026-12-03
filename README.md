@@ -4,7 +4,7 @@ Mobile-first Greek vocabulary review for GitHub Pages. Review state and progress
 
 ## Current scope
 
-- Mobile-first Exercises, Settings, and Review views with a slim top bar; only one primary view is shown at a time.
+- Mobile-first Exercises, Statistics, Settings, and Review views with a slim top bar; only one primary view is shown at a time.
 - Persisted chapter/type filters, challenge level, prompt direction, and system/light/dark appearance preference.
 - Vocabulary loading with cached fallback, combined (intersected) filters, eligible-entry count, and unavailable start state.
 - Adaptive review sessions: randomized cycles, and missed entries return after 4–6 other prompts. A refresh or remount restores the exact prompt (including multiple-choice order), the queue, and the answered/feedback state. Typed draft text is never saved. Leaving the review ends it and removes the saved queue.
@@ -14,7 +14,11 @@ Mobile-first Greek vocabulary review for GitHub Pages. Review state and progress
 - PWA manifest, temporary app icons, and a precaching service worker.
 - GitHub Pages deployment from `main` at `https://aosmith4.github.io/Greeklish-App/`.
 
-Statistics, the confirmed progress reset, and the update-ready prompt are not implemented yet (later Phase 3 and Phase 4 work).
+- **Resumable review:** opening Settings or Statistics, or pressing "← Exercises", never ends a review or removes its saved session. Exercises shows "Resume review" (the exact saved prompt, feedback and queue) beside "Begin review". "Begin review" starts a new session and replaces the saved one. The saved session is removed only when a new session replaces it, the queue has no available prompt, or restore validation fails. A refresh keeps it and, as before, reopens the review on launch. Resume uses the saved session's own selection, so filter changes made after leaving the review do not block it; on launch the existing rule still applies and a session whose selection or challenge level no longer matches the saved settings is discarded.
+- **Statistics:** device-local, derived on every open from saved progress records and current vocabulary metadata (nothing is cached). First-attempt accuracy = correct answered prompts ÷ all answered prompts; each displayed prompt, including reintroduced ones, is one attempt. Shown overall, by chapter, by word type and by challenge level, as a whole-number percent (round half up) with raw counts, e.g. `78% (14 of 18)`. A group with fewer than `MIN_ANSWERS_FOR_PERCENT` (10) answers shows "Insufficient data" with its count. Chapters and word types use the Exercises filter order and list only groups with answers; all three challenge levels are always listed ("No answers yet" when empty). Progress for entries missing from the vocabulary is excluded. Challenge-level accuracy uses the level stored on each record. The pure aggregation lives in `src/statistics.ts`.
+- **Reset progress:** in Statistics, behind an inline two-step confirmation (Cancel has initial focus; Escape, Cancel or leaving the view deletes nothing). A confirmed reset calls `resetProgress` only; settings, exercise selection, appearance, the saved session and the vocabulary cache are kept. If storage fails, "Progress could not be reset" is shown and the numbers stay.
+
+The update-ready prompt is not implemented yet (Phase 4 work).
 
 ## Prerequisites
 

@@ -9,9 +9,12 @@ interface ExercisesProps {
   count: number
   update: (fn: (settings: LearnerSettings) => LearnerSettings) => void
   start: () => void
+  /** True when a valid saved session can be resumed. */
+  canResume: boolean
+  resume: () => void
 }
 
-export function Exercises({ settings, options, count, update, start }: ExercisesProps) {
+export function Exercises({ settings, options, count, update, start, canResume, resume }: ExercisesProps) {
   return (
     <section className="card" aria-labelledby="selection-title">
       <p className="eyebrow">Exercise selection</p>
@@ -23,7 +26,11 @@ export function Exercises({ settings, options, count, update, start }: Exercises
       <Select label="Prompt direction" value={settings.promptDirectionPreference} options={directions} change={v => update(s => ({ ...s, promptDirectionPreference: v as PromptDirectionPreference }))} />
       <p className="eligible-count" aria-live="polite"><strong>{count}</strong> eligible {count === 1 ? 'entry' : 'entries'}</p>
       {count === 0 && <p className="empty-state" role="status">No entries match this combination yet. Adjust either filter to continue.</p>}
-      <button className="primary-action" disabled={!count} onClick={start}>{count ? 'Begin review' : 'Review unavailable'}</button>
+      <div className="action-row">
+        {canResume && <button className="primary-action" onClick={resume}>Resume review</button>}
+        <button className={canResume ? 'secondary-action' : 'primary-action'} disabled={!count} onClick={start}>{count ? 'Begin review' : 'Review unavailable'}</button>
+      </div>
+      {canResume && <p className="intro">Resume continues your saved review. Begin review starts a new one and replaces it.</p>}
     </section>
   )
 }

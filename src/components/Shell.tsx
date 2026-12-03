@@ -19,6 +19,7 @@ export function Shell({ children, view, navigate, appearance }: ShellProps) {
         </div>
         <nav aria-label="Primary">
           <button className={view === 'exercises' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('exercises')} aria-current={view === 'exercises' ? 'page' : undefined}>Exercises</button>
+          <button className={view === 'statistics' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('statistics')} aria-current={view === 'statistics' ? 'page' : undefined}>Statistics</button>
           <button className={view === 'settings' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('settings')} aria-current={view === 'settings' ? 'page' : undefined}>Settings</button>
         </nav>
       </header>
