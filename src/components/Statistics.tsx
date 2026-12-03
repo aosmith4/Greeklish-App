@@ -35,6 +35,8 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
     })
   }, [entries, records])
 
+  const cancel = () => { setConfirming(false); resetRef.current?.focus() }
+
   useEffect(() => {
     if (!confirming) return
     cancelRef.current?.focus()
@@ -43,7 +45,6 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
     return () => document.removeEventListener('keydown', onKey)
   }, [confirming])
 
-  const cancel = () => { setConfirming(false); resetRef.current?.focus() }
   const confirmReset = () => {
     setConfirming(false)
     if (resetProgress(storage)) {

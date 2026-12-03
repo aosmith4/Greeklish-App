@@ -1,5 +1,7 @@
 # Phase 2.4 Functional Review QA
 
+> Historical. The current Phase 3 regression checklist is [PHASE-3-QA.md](PHASE-3-QA.md).
+
 ## Automated verification
 
 Run the following before release:
