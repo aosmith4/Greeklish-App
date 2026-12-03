@@ -1,19 +1,20 @@
 # Greek Learning App
 
-Phase 2.4 verifies and hardens the mobile-first, session-only Greek vocabulary review wireframe for GitHub Pages.
+Mobile-first Greek vocabulary review for GitHub Pages. Review state and progress are device-local (`localStorage`); nothing is sent to a server.
 
 ## Current scope
 
 - Mobile-first Exercises, Settings, and Review views with a slim top bar; only one primary view is shown at a time.
 - Persisted chapter/type filters, challenge level, prompt direction, and system/light/dark appearance preference.
 - Vocabulary loading with cached fallback, combined (intersected) filters, eligible-entry count, and unavailable start state.
-- In-memory review sessions using the Phase 2.1 rotation/prompt engine. Starting again creates a fresh session without changing saved settings.
-- Multiple-choice, loose-answer, and strict-answer interactions using the Phase 2.2 evaluator only for typed answers. Review answers, queues, feedback, and position are never saved.
+- Adaptive review sessions: randomized cycles, and missed entries return after 4–6 other prompts. A refresh or remount restores the exact prompt (including multiple-choice order), the queue, and the answered/feedback state. Typed draft text is never saved. Leaving the review ends it and removes the saved queue.
+- Progress: one device-local record for each answered prompt (entry, time, correctness, challenge level, direction, source). Each prompt is recorded once. After a vocabulary refresh, records for deleted entries are removed. Invalid, obsolete, or incompatible saved sessions are discarded and Exercises is shown.
+- Multiple-choice, loose-answer, and strict-answer interactions using the evaluator for typed answers.
 - Greek typed fields provide a `lang="el"` hint and an initial keyboard-switch reminder; feedback is announced with a status role.
 - PWA manifest, temporary app icons, and a precaching service worker.
 - GitHub Pages deployment from `main` at `https://aosmith4.github.io/Greeklish-App/`.
 
-Phase 3 persistence, adaptive scheduling, statistics, and reset functionality are intentionally not implemented yet. Review state remains in memory for the current session only.
+Statistics, the confirmed progress reset, and the update-ready prompt are not implemented yet (later Phase 3 and Phase 4 work).
 
 ## Prerequisites
 

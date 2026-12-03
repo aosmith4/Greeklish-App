@@ -1,42 +1,57 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { evaluateAnswer } from './answerMatching'
 import { Exercises } from './components/Exercises'
 import { Review } from './components/Review'
 import { Settings } from './components/Settings'
 import { Shell } from './components/Shell'
 import { Status } from './components/Status'
-import type { Feedback, View } from './components/types'
-import { defaultLearnerSettings, loadSettings, saveSettings, type LearnerSettings, type StorageLike } from './localState'
-import { createReviewSession, type ReviewPrompt, type ReviewSession } from './reviewEngine'
+import type { View } from './components/types'
+import { advanceActiveReview, endActiveReview, restoreActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import type { RandomSource } from './reviewEngine'
 import { deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings } from './selection'
 import { initialVocabularyLoadState, loadVocabulary, type LoadVocabularyOptions, type VocabularyLoadState } from './vocabulary'
 
-export interface AppProps { readonly storage?: StorageLike; readonly loadOptions?: LoadVocabularyOptions }
+export interface AppProps {
+  readonly storage?: StorageLike
+  readonly loadOptions?: LoadVocabularyOptions
+  /** Injected by tests for fixed timestamps, queues, and session IDs. */
+  readonly now?: () => Date
+  readonly random?: RandomSource
+  readonly createSessionId?: () => string
+}
 
-export function App({ storage, loadOptions }: AppProps) {
+export function App({ storage, loadOptions, now, random, createSessionId }: AppProps) {
+  const context = useMemo<ReviewContext>(() => ({ storage, now, random, createSessionId }), [storage, now, random, createSessionId])
   const [content, setContent] = useState<VocabularyLoadState>(initialVocabularyLoadState)
   const [settings, setSettings] = useState<LearnerSettings>(() => loadSettings(storage))
   const [view, setView] = useState<View>('exercises')
-  const [session, setSession] = useState<ReviewSession>()
-  const [prompt, setPrompt] = useState<ReviewPrompt>()
-  const [feedback, setFeedback] = useState<Feedback>()
+  const [active, setActive] = useState<ActiveReview>()
   const [answer, setAnswer] = useState('')
   const [hintSeen, setHintSeen] = useState(false)
 
   useEffect(() => {
-    let active = true
+    let mounted = true
     void loadVocabulary({ ...loadOptions, storage: loadOptions?.storage ?? storage }).then(next => {
-      if (!active) return
+      if (!mounted) return
       setContent(next)
       if (next.status === 'network-data' || next.status === 'cached-fallback') {
         const saved = loadSettings(storage)
         const reconciled = reconcileLearnerSettings(saved, deriveVocabularyFilterOptions(next.dataset.entries))
         setSettings(reconciled)
         if (!sameSettings(saved, reconciled)) saveSettings(reconciled, storage)
+        // Keep progress only for entries that still exist in the vocabulary.
+        const entryIds = new Set(next.dataset.entries.map(entry => entry.id))
+        const progress = loadProgress(storage)
+        const retained = reconcileProgress(progress, entryIds)
+        if (retained.length !== progress.length) saveProgress(retained, storage)
+        // An invalid or incompatible saved session is discarded, and Exercises stays visible.
+        const restored = restoreActiveReview(next.dataset.entries, reconciled, context)
+        if (restored) { setActive(restored); setView('review') }
       }
     })
-    return () => { active = false }
-  }, [loadOptions, storage])
+    return () => { mounted = false }
+  }, [loadOptions, storage, context])
 
   const update = (fn: (current: LearnerSettings) => LearnerSettings) =>
     setSettings(current => {
@@ -46,9 +61,9 @@ export function App({ storage, loadOptions }: AppProps) {
     })
 
   const clearReview = () => {
-    setSession(undefined)
-    setPrompt(undefined)
-    setFeedback(undefined)
+    // Leaving a review ends it, so its saved queue is removed. Progress stays.
+    if (active) endActiveReview(context)
+    setActive(undefined)
     setAnswer('')
   }
   const resetReview = () => { clearReview(); setView('exercises') }
@@ -71,29 +86,30 @@ export function App({ storage, loadOptions }: AppProps) {
 
   const start = () => {
     if (!eligible.length) return
-    const fresh = createReviewSession({ eligibleEntries: eligible, challengeLevel: settings.challengeLevel, promptDirectionPreference: settings.promptDirectionPreference })
-    const first = fresh.nextPrompt()
-    clearReview()
-    if (first.status === 'ready') {
-      setSession(fresh)
-      setPrompt(first.prompt)
-      setView('review')
-    }
+    const fresh = startActiveReview(eligible, settings, context)
+    setAnswer('')
+    setActive(fresh)
+    if (fresh) setView('review')
   }
 
   const next = () => {
-    const item = session?.nextPrompt()
-    setFeedback(undefined)
+    if (!active?.feedback) return
+    const advanced = advanceActiveReview(active, context)
     setAnswer('')
-    if (item?.status === 'ready') setPrompt(item.prompt)
+    if (advanced) setActive(advanced)
     else resetReview()
   }
 
   const submit = () => {
-    if (!prompt || prompt.challengeLevel === 'multiple-choice') return
+    const prompt = active?.prompt
+    if (!active || !prompt || prompt.challengeLevel === 'multiple-choice') return
     const result = evaluateAnswer({ challengeLevel: prompt.challengeLevel, expectedAnswer: prompt.expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage })
     if (prompt.requiredAnswerLanguage === 'Greek') setHintSeen(true)
-    setFeedback({ correct: result.correct })
+    setActive(submitActiveReview(active, { correct: result.correct }, context))
+  }
+
+  const choose = (choice: { text: string; isCorrect: boolean }) => {
+    if (active) setActive(submitActiveReview(active, { correct: choice.isCorrect, selected: choice.text }, context))
   }
 
   return (
@@ -101,16 +117,16 @@ export function App({ storage, loadOptions }: AppProps) {
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary while the latest update is unavailable.</p>}
       {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} />}
       {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content.status} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
-      {view === 'review' && prompt && (
+      {view === 'review' && active && (
         <Review
-          prompt={prompt}
-          feedback={feedback}
+          prompt={active.prompt}
+          feedback={active.feedback}
           answer={answer}
           hintSeen={hintSeen}
           setAnswer={setAnswer}
           onHint={() => setHintSeen(true)}
           submit={submit}
-          choose={choice => setFeedback({ correct: choice.isCorrect, selected: choice.text })}
+          choose={choose}
           next={next}
           exercises={resetReview}
         />
