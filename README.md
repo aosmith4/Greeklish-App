@@ -68,9 +68,12 @@ npm run preview
 npm run icons        # regenerate PNG icons
 npm run e2e:offline  # Playwright PWA checks against a built preview (run build first)
 npm run e2e:update   # Playwright update-ready checks (builds v1/v2/v3 itself)
+npm run e2e:kit      # dry run of the Phase 4.3 device-test kit (test-origin build, CSV and snippets)
 ```
 
 ## Manual verification
+
+Phase 4.3 real-device checks (iPhone 15 Safari and Home Screen app, Pixel 8 Pro Chrome and installed app): [PHASE-4-DEVICE-TEST.md](PHASE-4-DEVICE-TEST.md), with setup in [docs/phase-4-3-owner-guide.md](docs/phase-4-3-owner-guide.md) and results triaged in [PHASE-4-DEFECTS.md](PHASE-4-DEFECTS.md).
 
 The Phase 3 regression checklist, with what is verified automatically, in emulation, and what still needs a real device, is in [PHASE-3-QA.md](PHASE-3-QA.md). The earlier Phase 2.4 checklist is kept as history in [PHASE-2.4-QA.md](PHASE-2.4-QA.md).
 
