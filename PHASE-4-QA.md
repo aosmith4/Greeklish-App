@@ -52,3 +52,18 @@ Run the E checks with `npm run e2e:update` (builds v1/v2/v3 itself, needs no pri
 - [ ] R (deferred to 4.3) Real GitHub Pages latency: `sw.js` cache headers (Pages serves `max-age=600`) and how long a deployed update takes to be noticed.
 
 Not in 4.2: the interval path is only unit-tested (45 minute timer); a 1.5 s timeout after skip-waiting was already sent can still let the worker activate later in that tab (no reload follows; the next launch uses the new assets).
+
+## Phase 4.3 device test mapping (R items stay open until the owner records a result)
+
+The real-device checklist is [PHASE-4-DEVICE-TEST.md](PHASE-4-DEVICE-TEST.md); defects go to [PHASE-4-DEFECTS.md](PHASE-4-DEFECTS.md); the setup guide is [docs/phase-4-3-owner-guide.md](docs/phase-4-3-owner-guide.md). No R item above is verified until its device items below are recorded `[x]` for the device(s) it requires (an item that needs both devices is not verified by one).
+
+| R item | Device items |
+|---|---|
+| 4.1 Install on Pixel 8 Pro (Chrome) | D-a3, D-a4, D-a5, D-a7, D-a8 (Pixel) |
+| 4.1 Install on iPhone 15 (Safari), icon, title, status bar | D-a3, D-a4, D-a5, D-a7, D-a8, D-a9 (iPhone) |
+| 4.1 Maskable icon crops cleanly | D-a6 |
+| 4.1 Airplane-mode launch of the installed app, both devices | D-b2 to D-b6 |
+| 4.1 Deep-link / reopen stays inside the scope | D-a10 |
+| 4.2 Real iOS Safari (tab and Home Screen app) and Android Chrome update behavior | D-d2, D-d5, D-d6, D-d11 |
+| 4.2 Update while backgrounded, then foregrounded and relaunched | D-d2, D-d7, D-d12 |
+| 4.2 Real GitHub Pages latency | D-d13 |
