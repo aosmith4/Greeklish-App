@@ -25,7 +25,7 @@ Mobile-first Greek vocabulary review for GitHub Pages. Review state and progress
 
 Phase 3 is complete: device-local settings, progress, resumable sessions, statistics, confirmed progress reset, and a refresh that cannot erase usable local data (bad CSV keeps the cache, progress and session). Regression checklist: [PHASE-3-QA.md](PHASE-3-QA.md).
 
-Deferred to Phase 4.2 (PWA update handling): the update-ready prompt and the service-worker update flow (the service worker still uses `registerType: 'autoUpdate'`). Real-device offline, installed-PWA and Greek-keyboard checks are deferred to 4.3; see [PHASE-4-QA.md](PHASE-4-QA.md).
+Phase 4.2 (PWA update handling) replaced silent auto-update with the update-ready flow described under Offline behavior. Real-device offline, installed-PWA, update and Greek-keyboard checks are deferred to 4.3; see [PHASE-4-QA.md](PHASE-4-QA.md).
 
 ## Offline behavior
 
@@ -34,6 +34,14 @@ Deferred to Phase 4.2 (PWA update handling): the update-ready prompt and the ser
 - The plain precached URL is requested only after a network *failure* (not an HTTP error or invalid file) and only when there is no valid saved catalog. It is saved only if the cache is still empty, so it can never overwrite a newer cached catalog. Runtime network-first caching was rejected because it would add a second, untracked copy that could be served stale and cannot be told apart from fresh data.
 - **Shell:** all built assets, icons and the CSV are precached; navigations anywhere under `/Greeklish-App/` fall back to the cached `index.html`. After one online load, an offline reload shows the shell and vocabulary and allows study.
 - **Install help:** Settings shows a dismissible tip (not a launch popup): an "Install app" button when the browser fired `beforeinstallprompt`, or "Share, then Add to Home Screen" steps on iOS. It is hidden when running standalone. Dismissal is session-only (settings storage is unchanged).
+
+- **Updates (prompt mode):** the service worker uses `registerType: 'prompt'`, registered through `virtual:pwa-register` in `src/pwaUpdate.ts` (the only module that touches registration). A new worker installs and then *waits*; the generated `sw.js` calls `skipWaiting()` only inside its `SKIP_WAITING` message handler.
+  - **Detection:** the app calls `registration.update()` at launch, when the page becomes visible and every 45 minutes. One check runs at a time and failures (offline) are ignored.
+  - **Banner:** a waiting worker shows an "Update ready" banner with "Update now" directly under the header, in normal flow (never fixed, sticky or an overlay), `role="status"`, `aria-live="polite"`, button at least 44px. Focus is not moved. Repeated updates (v1, v2, v3) keep one banner. Settings shows the build marker (package version, build time, `VITE_BUILD_LABEL` if set) and "Update ready".
+  - **Tap vs next launch:** tapping Update sends skip-waiting, waits for the new worker to take control, then reloads once, in that tab only; other tabs are not reloaded. Otherwise a waiting worker is applied automatically at the next launch: before the first render, the app sends skip-waiting, waits for `controllerchange` (hard limit 1.5 s), reloads once and only then renders. On timeout or error it renders normally and the banner remains. There is no apply on the very first install (no controller), and a timestamped `sessionStorage` key (30 s) stops an apply-reload, including the one after a tap, from triggering another automatic apply. Tapping while offline works because the new worker is fully precached. If activation fails the banner stays and Update can be retried.
+  - **Never mid-review:** an update is never applied automatically while the app is rendered, and never during a review; only a tap or the next launch applies it. While a review is on screen the banner adds: "Updating reloads the app; an unsent typed answer is not kept." Drafts are never saved, so an update during an unsubmitted draft is allowed but the draft is lost. Settings, progress, the saved session and the vocabulary cache are untouched (no storage format change).
+  - **Not applicable:** unsupported browsers, jsdom and the dev server run normally with no banner. Vocabulary refresh stays launch-only.
+  - **Emulated checks:** `npm run e2e:update` builds v1, v2 and v3 (`VITE_BUILD_LABEL`) into temporary directories, serves them from a small static server under `/Greeklish-App/` and swaps between them to exercise the flow above (tap, launch apply, review open, repeated updates, offline, multi-tab, and banner layout at 360x740, 393x852 and 412x915; screenshots go to `$E2E_SHOTS`, default the OS temp dir).
 
 Regenerate icons with `npm run icons` (renders `public/icon.svg` and `icon-maskable.svg` through the preinstalled Chromium/Playwright; no dependency is added). Run the emulated PWA checks with `npm run build && npm run e2e:offline`.
 
@@ -59,6 +67,7 @@ npm run build
 npm run preview
 npm run icons        # regenerate PNG icons
 npm run e2e:offline  # Playwright PWA checks against a built preview (run build first)
+npm run e2e:update   # Playwright update-ready checks (builds v1/v2/v3 itself)
 ```
 
 ## Manual verification

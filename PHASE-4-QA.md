@@ -21,4 +21,34 @@ Gate: `npm ci && npm test && npm run typecheck && npm run lint && npm run build`
 - [ ] R (deferred to 4.3) Airplane-mode launch of the installed app on both devices, with a cached vocabulary.
 - [ ] R (deferred to 4.3) Deep-link / reopen from the installed app stays inside the scope.
 
-Not in 4.1: update-ready handling (4.2), visual redesign (4.4).
+Not in 4.1: update-ready handling (now 4.2, below), visual redesign (4.4).
+
+## 4.2 Update-ready flow
+
+Run the E checks with `npm run e2e:update` (builds v1/v2/v3 itself, needs no prior build). `npm run e2e:offline` was re-run after 4.2 and still passes (no 4.1 regression).
+
+- [x] A (a) No banner when no update is waiting (`App.update.test.tsx`).
+- [x] A (b) Banner appears, directly under the header, when a waiting worker is reported; focus is not moved.
+- [x] A (c) Tapping Update activates exactly once and reloads exactly once (repeat taps ignored); a failed activation keeps the banner, shows a retry message and does not reload; a retry reloads once (`pwaUpdate.test.ts`, `App.update.test.tsx`).
+- [x] A (d) Launch with a waiting worker: skip-waiting, controllerchange, reload, and no render before or after (`launch.test.ts`); no controller (first install), unsupported browser and the reload-loop guard render at once; timeout (1.5 s), lookup hang, lookup error and an unwritable guard render normally, leaving the banner as the fallback; the guard also covers the reload that follows a tap.
+- [x] A (e) With a review on screen, a waiting worker only produces the banner (10 minutes of fake time): never activates, never reloads.
+- [x] A (f) Repeated waiting reports give one banner (one subscriber notification, stable snapshot).
+- [x] A (g) Settings, progress, saved session and vocabulary cache are byte-identical across an update cycle (fake update + remount); the saved session still resumes. The real-reload proof is E(3).
+- [x] A (h) Banner has `role="status"` and `aria-live="polite"`, a real focusable `<button>`; the review-only note appears only in review. CSS test: no `position: fixed/sticky/absolute`, 44px min size, `:focus-visible` style.
+- [x] A (i) Built `sw.js` (prompt mode): the only `skipWaiting()` call is inside the `SKIP_WAITING` message handler; `clientsClaim()` kept; no `registerSW.js` injected (`swBuild.test.ts`, builds to a temp dir).
+- [x] A Update checks run at launch, on visibilitychange to visible, and on the interval; overlapping checks collapse; failures are ignored (fake timers).
+- [x] A Build marker is shown in Settings with a safe Vitest default; Settings shows "Update ready" only when a worker is waiting.
+- [x] E (1) v1 controlled; v2 deployed; `registration.update()` shows the banner on the v1 page without a reload (the visibility path is used in E(5)).
+- [x] E (2) Tap Update: exactly one reload, Settings shows the v2 marker, no banner left.
+- [x] E (3) Settings, progress and saved session byte-identical after the update, vocabulary entries unchanged, and Resume review shows the same prompt.
+- [x] E (4) v3 waiting while an idle v1 tab stays open: a fresh tab applies it at launch with no tap and no banner, ends on v3, exactly one reload, guard key set, the idle tab is not reloaded.
+- [x] E (5) Review open, v3 waiting: no reload, the worker stays waiting (not activated), the banner shows the review note.
+- [x] E (6) v2 waiting, then v3 deployed: one banner throughout (MutationObserver: never more than one, never removed), Update lands on v3.
+- [x] E (7) Update tapped while offline works (reloads once, onto v2).
+- [x] E Multi-tab: tapping Update in tab A reloads A once and never tab B.
+- [x] E Layout: 360x740, 393x852, 412x915 in light, dark, system (OS light and dark), in Exercises, multiple-choice review, typed review and both feedback states (60 states): banner in normal flow (`position: static`) below the header, no bounding-box overlap with Submit/Next/inputs/choices/options, Update button at least 44x44, no horizontal overflow. Screenshots are written outside the repo (`E2E_SHOTS`).
+- [ ] R (deferred to 4.3) Real iOS Safari (browser tab and Home Screen app) and Android Chrome update behavior: banner appears, Update now reloads once, data intact.
+- [ ] R (deferred to 4.3) Update while the installed app is backgrounded, then foregrounded (visibilitychange check) and relaunched (launch apply).
+- [ ] R (deferred to 4.3) Real GitHub Pages latency: `sw.js` cache headers (Pages serves `max-age=600`) and how long a deployed update takes to be noticed.
+
+Not in 4.2: the interval path is only unit-tested (45 minute timer); a 1.5 s timeout after skip-waiting was already sent can still let the worker activate later in that tab (no reload follows; the next launch uses the new assets).

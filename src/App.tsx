@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { evaluateAnswer } from './answerMatching'
 import { Exercises } from './components/Exercises'
 import { Review } from './components/Review'
@@ -7,6 +7,8 @@ import { Settings } from './components/Settings'
 import { Shell } from './components/Shell'
 import { Statistics } from './components/Statistics'
 import { Status } from './components/Status'
+import { UpdateBanner } from './components/UpdateBanner'
+import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
 import type { View } from './components/types'
 import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
@@ -21,9 +23,13 @@ export interface AppProps {
   readonly now?: () => Date
   readonly random?: RandomSource
   readonly createSessionId?: () => string
+  /** Service-worker update state and actions; defaults to the real implementation. Tests inject a fake driver. */
+  readonly pwaUpdate?: PwaUpdate
 }
 
-export function App({ storage, loadOptions, now, random, createSessionId }: AppProps) {
+export function App({ storage, loadOptions, now, random, createSessionId, pwaUpdate }: AppProps) {
+  const updates = useMemo(() => pwaUpdate ?? getDefaultPwaUpdate(), [pwaUpdate])
+  const updateState = useSyncExternalStore(updates.subscribe, updates.getState)
   const context = useMemo<ReviewContext>(() => ({ storage, now, random, createSessionId }), [storage, now, random, createSessionId])
   const [content, setContent] = useState<VocabularyLoadState>(initialVocabularyLoadState)
   const [settings, setSettings] = useState<LearnerSettings>(() => loadSettings(storage))
@@ -64,6 +70,8 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
       return next
     })
 
+  const banner = <UpdateBanner state={updateState} inReview={view === 'review'} onUpdate={() => { void updates.applyUpdate() }} />
+
   // Leaving a review never ends it: the saved session stays in storage so it can be resumed.
   const leaveReview = () => {
     setActive(undefined)
@@ -75,10 +83,10 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
   if (content.status === 'loading' || content.status === 'first-load-failure') {
     const loading = content.status === 'loading'
     if (!loading && view === 'statistics') {
-      return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}><Statistics entries={undefined} storage={storage} exercises={() => navigate('exercises')} /></Shell>
+      return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} banner={banner}><Statistics entries={undefined} storage={storage} exercises={() => navigate('exercises')} /></Shell>
     }
     return (
-      <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>
+      <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} banner={banner}>
         <Status
           title={loading ? 'Loading vocabulary' : 'Vocabulary unavailable'}
           detail={loading ? 'Preparing your available exercise selection.' : 'Vocabulary could not be loaded and no saved vocabulary is available. Please reconnect and try again.'}
@@ -126,11 +134,11 @@ export function App({ storage, loadOptions, now, random, createSessionId }: AppP
   }
 
   return (
-    <Shell view={view} navigate={navigate} appearance={settings.appearancePreference}>
+    <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} banner={banner}>
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} canResume={view === 'exercises' && hasResumableReview(content.dataset.entries, context)} resume={resume} />}
       {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('exercises')} />}
-      {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
+      {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
       {view === 'review' && active && (
         <Review
           prompt={active.prompt}

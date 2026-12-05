@@ -30,3 +30,17 @@ h1, .empty-state, .keyboard-hint, .feedback, .answer-language { overflow-wrap: a
 [data-theme="dark"] .content-status, [data-theme="dark"] .answer-language { background: #243b63; color: #e6eefc; }
 @media (prefers-color-scheme: dark) { .app-shell[data-theme="system"] .content-status, .app-shell[data-theme="system"] .answer-language { background: #243b63; color: #e6eefc; } }
 .action-row + .intro { margin-top: .9rem; }
+
+/* Phase 4.2: update-ready banner. In normal flow under the header: never fixed/sticky, never an overlay. */
+.update-banner { align-items: center; background: #e8f0ff; border: 1px solid #c7d1e0; border-radius: .75rem; display: flex; flex-wrap: wrap; gap: .5rem .75rem; justify-content: space-between; margin: 0 0 1rem; padding: .6rem .75rem; }
+.update-text { flex: 1 1 12rem; line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
+.update-note { font-size: .9rem; margin: .25rem 0 0; }
+.update-button { background: #244d8d; border: 1px solid #244d8d; border-radius: .6rem; color: #fff; font-weight: 700; min-height: 44px; min-width: 44px; padding: .45rem .9rem; }
+.update-button:disabled { cursor: progress; opacity: .7; }
+.update-button:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+[data-theme="dark"] .update-banner { background: #243b63; border-color: #354256; color: #e6eefc; }
+[data-theme="dark"] .update-button { background: #4f7fd1; border-color: #4f7fd1; color: #0b1220; }
+@media (prefers-color-scheme: dark) {
+  .app-shell[data-theme="system"] .update-banner { background: #243b63; border-color: #354256; color: #e6eefc; }
+  .app-shell[data-theme="system"] .update-button { background: #4f7fd1; border-color: #4f7fd1; color: #0b1220; }
+}
