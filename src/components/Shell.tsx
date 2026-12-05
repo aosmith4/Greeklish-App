@@ -7,9 +7,11 @@ interface ShellProps {
   view: View
   navigate: (view: Exclude<View, 'review'>) => void
   appearance: AppearancePreference
+  /** Rendered in normal flow directly under the header. */
+  banner?: ReactNode
 }
 
-export function Shell({ children, view, navigate, appearance }: ShellProps) {
+export function Shell({ children, view, navigate, appearance, banner }: ShellProps) {
   return (
     <div className="app-shell" data-theme={appearance}>
       <header className="site-header">
@@ -23,6 +25,7 @@ export function Shell({ children, view, navigate, appearance }: ShellProps) {
           <button className={view === 'settings' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('settings')} aria-current={view === 'settings' ? 'page' : undefined}>Settings</button>
         </nav>
       </header>
+      {banner}
       <main>{children}</main>
     </div>
   )
