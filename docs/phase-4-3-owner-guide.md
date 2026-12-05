@@ -6,6 +6,8 @@ Commands are written for a Linux/macOS shell run from the repository root after 
 
 ## 1. The throwaway test origin
 
+> **No terminal?** Use [phase-4-3-upload-guide.md](phase-4-3-upload-guide.md) instead of sections 1.1 to 1.4 below: it uploads pre-built zip folders (`t0` to `t5`, `u1` to `u5`) through the GitHub web page, and the test origin is `https://aosmith4-test.github.io/Greeklish-App/`. Sections 3 onward (remote debugging, snippets, recording results) still apply.
+
 Production (`https://aosmith4.github.io/Greeklish-App/`) must never receive a bad CSV or a fake version bump, so the update and refresh tests use a second site.
 
 - A separate **throwaway GitHub repository also named `Greeklish-App`**, so the `/Greeklish-App/` base path still works. A repository name is unique per account, so it has to live under a **different GitHub account or organization** than production. Its origin is `https://<TEST_OWNER>.github.io`, which is a different origin from production: separate `localStorage`, separate service worker, separate install (both can sit on your Home Screen at once).
