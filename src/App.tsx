@@ -138,7 +138,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} canResume={view === 'exercises' && hasResumableReview(content.dataset.entries, context)} resume={resume} />}
       {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('exercises')} />}
-      {view === 'settings' && <Settings appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
+      {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
       {view === 'review' && active && (
         <Review
           prompt={active.prompt}

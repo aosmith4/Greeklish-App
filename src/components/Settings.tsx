@@ -1,15 +1,20 @@
 import type { AppearancePreference } from '../localState'
 import { InstallHelp, type BeforeInstallPromptEvent, type InstallEnvironment } from './InstallHelp'
+import { buildInfo, formatBuildMarker, type BuildInfo } from '../buildInfo'
+import type { PwaUpdateState } from '../pwaUpdate'
 import { summarizeContentStatus, type VocabularyLoadState } from '../vocabulary'
 
 interface SettingsProps {
   appearance: AppearancePreference
   status: VocabularyLoadState
   update: (appearance: AppearancePreference) => void
+  /** Service-worker update status; omitted in tests that do not care. */
+  updateState?: PwaUpdateState
+  build?: BuildInfo
   install?: { environment: InstallEnvironment; promptEvent?: BeforeInstallPromptEvent; onPromptUsed: () => void }
 }
 
-export function Settings({ appearance, status, update, install }: SettingsProps) {
+export function Settings({ appearance, status, update, install, updateState, build = buildInfo }: SettingsProps) {
   return (
     <section className="card" aria-labelledby="settings-title">
       <p className="eyebrow">Preferences</p>
@@ -26,6 +31,9 @@ export function Settings({ appearance, status, update, install }: SettingsProps)
       <h3>Vocabulary status</h3>
       <p className="intro" role="status">{describe(status)}</p>
       {install && <InstallHelp {...install} />}
+      <h3>App version</h3>
+      <p className="intro build-marker">Version {formatBuildMarker(build)}</p>
+      <p className="intro update-status" role="status">{updateState?.waiting ? 'Update ready. Use "Update now" in the banner, or it applies at the next launch.' : 'No update waiting.'}</p>
     </section>
   )
 }
