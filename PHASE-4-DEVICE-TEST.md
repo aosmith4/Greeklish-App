@@ -67,8 +67,8 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a3 · Install help in the browser tab · [test + prod]
 **Do:** Stay in the browser tab (not installed). Open Settings and look for the "Install this app" tip. On the Pixel, wait up to 1 minute and reload once if it is missing.
 **Pass if:** iPhone: the tip is visible and says "tap **Share**, then **Add to Home Screen**". Pixel: the tip is visible with an **Install app** button (Chrome only offers it after it decides the app is installable; it can need a minute).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Install tip visible in Settings in the Safari tab. Exact wording not quoted by owner. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). "Install app" button visible in Settings in the Chrome tab. Wait time not stated. UI only.
 
 #### D-a4 · Install · [test + prod]
 **Do:** iPhone: Safari Share button > Add to Home Screen; note the default name offered; (on the test origin rename it "GL TEST"); Add. Pixel: tap the **Install app** button in Settings and confirm; if there is no button (D-a3 failed), use Chrome menu (three dots) > Install app instead and note that you had to.
