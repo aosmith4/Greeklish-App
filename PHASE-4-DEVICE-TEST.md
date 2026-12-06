@@ -293,8 +293,8 @@ Needs deploys `t2`, `t3`, `t5` (guide, section 1.4). Wait rule as in group c, bu
 #### D-e3 · Close and reopen the browser tab · [test + prod]
 **Do:** In the phone's browser (not installed app): open the app, repeat D-e1's steps with a few answers (use different values so it is distinguishable), close the tab completely, open the URL again in a new tab. **Storage note:** on iPhone the Safari tab and the Home Screen app have **separate storage**, so the tab is *not* expected to show the Home Screen app's data (and the reverse). On Android the Chrome tab and the installed app may or may not share storage; record what you see.
 **Pass if:** the tab shows its **own** earlier progress, settings and "Resume review" again after being closed and reopened. For the cross-context question, tick `[x]` whatever you see and describe it (iPhone: expected to be separate; Pixel: write "shared" or "separate").
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Safari tab set to Light, chapter "1 - Welcome" (note: this chapter holds the row edited at t3, so tab progress there may be removed by design when t3 arrives), Multiple Choice, Greek to English; answered 3, Statistics showed 3 answered, next prompt "ήμουν". Closed the tab, reopened in a new tab: same settings and next prompt. Cross-context: the Safari tab did NOT show the Home Screen app's stats or settings = SEPARATE storage (expected on iPhone). UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Chrome tab matched the installed app (settings, statistics, next prompt "nationality's"): storage SHARED between tab and installed app. Closed the tab, opened a new tab: same settings, stats and next prompt (same as the app). No new values were used, so distinguishability was not tested. UI only.
 
 #### D-e4 · Phone restart · [test]
 **Do:** Restart the phone, wait for it to boot, open the installed app.
