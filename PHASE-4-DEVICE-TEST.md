@@ -133,8 +133,8 @@ Use the **installed app** and the test origin at deploy `t1`, unless stated. Sta
 #### D-b3 · Settings reports cached / offline · [test + prod]
 **Do:** Still offline in the installed app, open Settings.
 **Pass if:** "Vocabulary status" reads "Using saved vocabulary because the device appears to be offline or the server could not be reached. Saved copy last updated <a date and time>." and "No update waiting." (Exercises also shows a "Using saved vocabulary because ..." line.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Offline: Settings Vocabulary status "Using saved vocabulary because the device appears to be offline or the server could not be reached. Saved copy last updated Dec 6, 2026 at 4:32 PM."; "No update waiting." shown; the same "Using saved vocabulary..." line shown as header on all pages. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Offline: Settings Vocabulary status "Using saved vocabulary because the device appears to be offline or the server could not be reached. Saved copy last updated Dec 6, 2026, 4:35 PM."; "No update waiting." shown; the same "Using saved vocabulary..." line shown as header on all pages. UI only.
 
 #### D-b4 · Start and answer a review offline · [test + prod]
 **Do:** Still offline: Exercises > select a chapter that is not "1 - Welcome" > Begin review (multiple choice is fine). Answer 3 prompts: one right, one deliberately wrong, one right. Tap Next after each. Then open Statistics.
