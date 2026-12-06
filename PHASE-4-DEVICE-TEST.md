@@ -97,8 +97,8 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a8 · Standalone launch, no browser chrome · [test + prod]
 **Do:** With the app open from the icon, look at the whole screen, then open Settings.
 **Pass if:** there is no browser address bar, tab bar, bottom toolbar or "Open in browser" strip; and Settings has **no** "Install this app" tip (it is hidden in standalone).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). No address bar, tab bar, bottom toolbar or "Open in browser" strip; Settings has no "Install this app" tip. See observations (iPhone overscroll shows a white bar that springs back). UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). No address bar, tab bar, bottom toolbar or "Open in browser" strip; Settings has no "Install this app" tip. Two differences noted by owner, see observations (pull-down refresh; extra blank bar when scrolling past the end). UI only.
 
 #### D-a9 · Status bar and theme colour · [test + prod]
 **Do:** In the installed app look at the top of the screen with the phone in light mode, then dark mode. (Page declares iOS status bar style "black" and theme colours `#1f2937` light / `#111827` dark.)
@@ -605,3 +605,6 @@ Run on `https://aosmith4.github.io/Greeklish-App/` after the test-origin items p
 Write anything else you noticed (item ID if any, device, what you saw). Claude transcribes every line below into PHASE-4-DEFECTS.md.
 
 - D-a5, Pixel: the home-screen label "Greek Learning" is truncated to "Greek Learn...". Owner passed the item but wants a shorter default name that does not truncate (Polish, target 4.4).
+- D-a8, Pixel (installed app): pulling down on the screen forces a page refresh and returns to the Exercises view. On the iPhone Home Screen app pulling down does not refresh. (Owner observation; D-g11 tests pull-to-refresh mid-review.)
+- D-a8, Pixel (installed app): on Statistics and Settings, continuing to scroll down (swipe up) past the end shows an extra blank, roughly white bar. Most noticeable with the app in dark mode, where the rest of the screen is dark. Exercises does not do this. Owner observation.
+- D-a8, iPhone (Home Screen app): swiping up past the end also shows a white bar, but it springs back to the normal position. Owner observation, for comparison with the Pixel.
