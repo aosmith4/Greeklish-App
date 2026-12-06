@@ -121,8 +121,8 @@ Use the **installed app** and the test origin at deploy `t1`, unless stated. Sta
 #### D-b1 · Prepare: online, cached, service worker active · [test + prod]
 **Do:** Online, open the installed app at least twice (force-quit between). In Settings confirm the status. Open Statistics and write down the overall answered count. (Inspector, if you have it: run the **snapshot** and **sw-state** snippets and paste both.)
 **Pass if:** Settings says "Vocabulary is current."; with an inspector, the snapshot lists `vocabulary-cache.v1` with 425 items (not MISSING) and sw-state shows `"active":"activated"` and `"controlled":true`.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Settings: "Vocabulary is current." Statistics overall: 100% (11 of 11) = starting count for D-b4 (expect 14 after it). Inspector parts (vocabulary-cache 425 items, sw-state) not run: UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Settings: "Vocabulary is current." Statistics overall: 100% (11 of 11) = starting count for D-b4 (expect 14 after it). Inspector parts (vocabulary-cache 425 items, sw-state) not run: UI only.
 
 #### D-b2 · Airplane-mode launch after force-quit · [test + prod]
 **Do:** Turn on airplane mode (check Wi-Fi and cellular are off). Force-quit the installed app. Tap its icon.
