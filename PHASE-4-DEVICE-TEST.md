@@ -55,8 +55,8 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a1 · Load online in the browser · [test + prod]
 **Do:** On a wiped test origin, open the test URL in the phone's browser (Safari / Chrome), portrait, and wait for it to finish loading.
 **Pass if:** within 10 seconds the header "Greek Learning App" and the "Choose what to practise" card appear, "Begin review" is enabled, the line "eligible entries" reads **425** (the unedited CSV), and no error page or message is shown.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Header and card appeared in about 2 seconds. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Appeared in under 2 seconds. UI only.
 
 #### D-a2 · Settings shows vocabulary status and build marker · [test + prod]
 **Do:** Tap Settings. Read "Vocabulary status" and "App version".
