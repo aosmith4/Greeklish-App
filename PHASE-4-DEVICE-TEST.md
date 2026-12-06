@@ -511,8 +511,8 @@ Groups a to e are run twice: **Fresh** on a wiped test origin (the main pass thr
 #### D-i1 · Fresh run started from a clean state · [test]
 **Do:** Right after wiping the test origin and before D-a1, open the test URL, then Statistics and Exercises.
 **Pass if:** Statistics shows "No answers yet", Exercises shows **no** "Resume review", Appearance is System, and no chapter is pre-selected.
-- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Statistics: "No answers yet". Exercises: all chapter/type choices unchecked, 425 eligible entries, no "Resume review". Settings: "Version 0.1.0 (t1)", no update waiting. Appearance value not separately quoted by owner. Test site never opened before. UI only.
-- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Statistics: "No answers yet". Exercises: all chapter/type choices unchecked, 425 eligible entries, no "Resume review". Settings: "Version 0.1.0 (t1)", no update waiting. Appearance value not separately quoted by owner. Test site never opened before. UI only.
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Statistics: "No answers yet". Exercises: all chapter/type choices unchecked, 425 eligible entries, no "Resume review". Settings: "Version 0.1.0 (t1)", no update waiting. Appearance: System (owner confirmed afterwards). Test site never opened before. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Statistics: "No answers yet". Exercises: all chapter/type choices unchecked, 425 eligible entries, no "Resume review". Settings: "Version 0.1.0 (t1)", no update waiting. Appearance: System (owner confirmed afterwards). Test site never opened before. UI only.
 
 #### D-i2 · Existing run: create data on the 4.1 build · [test]
 **Do:** On the t0 (4.1) install: Settings should show no "App version" section (the 4.1 build has none). Do D-e1's steps (Dark, one chapter, Multiple Choice, English to Greek, 5 answers, leave with a saved session). Force-quit and relaunch once to prove it persisted. Inspector: snapshot **S0-old**.
