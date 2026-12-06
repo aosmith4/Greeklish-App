@@ -6,21 +6,22 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 
 | | iPhone 15 | Pixel 8 Pro |
 |---|---|---|
-| Device model confirmed | | |
-| OS version | iOS | Android |
-| Browser and version | Safari (same as iOS version) | Chrome (Chrome menu > Settings > About Chrome) |
+| Device model confirmed | iPhone 15 (as stated by owner) | Pixel 8 Pro (as stated by owner) |
+| OS version | iOS 27.2.1 | Android 17 |
+| Browser and version | Safari 27.2.1 (same as iOS version) | Chrome 158.0.8127.107 |
 | Installed-app form | Home Screen app (Add to Home Screen) | Installed web app (WebAPK) |
-| Keyboards installed | | Gboard version: |
-| Remote debugging available? (yes/no, how) | | |
-| Date(s) tested | | |
-| Run | Fresh / Existing (circle one per pass through the file) | Fresh / Existing |
+| Keyboards installed | iOS Greek keyboard (owner-reported) | Gboard with Greek (owner-reported; Gboard version not recorded) |
+| Remote debugging available? (yes/no, how) | No (owner skipped; Windows PC cannot inspect iPhone). Record "UI only". | No (owner skipped). Record "UI only". |
+| Date(s) tested | 2026-12-06 (series started) | 2026-12-06 (series started) |
+| Run | Fresh (Existing run is group i, later) | Fresh (Existing run is group i, later) |
 
 | | |
 |---|---|
-| Test origin URL | `https://<TEST_OWNER>.github.io/Greeklish-App/` (fill in) |
+| Test origin URL | `https://aosmith4-test.github.io/Greeklish-App/` (neither phone had opened it before the series) |
 | Production URL | `https://aosmith4.github.io/Greeklish-App/` |
 | **Build marker under test** (Settings > App version, copy exactly; update it at each deploy step you record) | |
-| Git commit the builds came from | |
+| Git commit the builds came from | (not recorded; builds supplied as greeklish-test-sites.zip) |
+| Deploy log (owner-reported) | t1: Actions green check reported "23 minutes ago" on 2026-12-06 when asked (exact clock time not recorded) |
 
 ## How to read this file
 
