@@ -103,8 +103,8 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a9 · Status bar and theme colour · [test + prod]
 **Do:** In the installed app look at the top of the screen with the phone in light mode, then dark mode. (Page declares iOS status bar style "black" and theme colours `#1f2937` light / `#111827` dark.)
 **Pass if:** the clock and battery icons are readable against the bar behind them in both modes, and nothing of the app (header text, Exercises / Statistics / Settings buttons) is covered by or hidden under the status bar, camera cutout or Dynamic Island.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner), both modes. Light: clock and battery black icons on a persistent translucent white bar, visible while scrolling. Dark: still black icons on white bar; owner: workable but looks a little weird with a white header bar in dark mode (see observations). Hidden-content question (header text, nav buttons under status bar/Dynamic Island) not answered explicitly by owner. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner), both modes. Light and dark: white clock and battery icons on a persistent black/dark-blue bar, visible at all times. Hidden-content question not answered explicitly by owner. UI only.
 
 #### D-a10 · Reopen and deep path stay inside the app scope · [test]
 **Do:** (1) Close the installed app, then in the phone browser open `<test URL>deep/check` (the origin, `/Greeklish-App/`, then `deep/check`) while online. (2) Open the installed app from the icon again.
@@ -608,3 +608,4 @@ Write anything else you noticed (item ID if any, device, what you saw). Claude t
 - D-a8, Pixel (installed app): pulling down on the screen forces a page refresh and returns to the Exercises view. On the iPhone Home Screen app pulling down does not refresh. (Owner observation; D-g11 tests pull-to-refresh mid-review.)
 - D-a8, Pixel (installed app): on Statistics and Settings, continuing to scroll down (swipe up) past the end shows an extra blank, roughly white bar. Most noticeable with the app in dark mode, where the rest of the screen is dark. Exercises does not do this. Owner observation.
 - D-a8, iPhone (Home Screen app): swiping up past the end also shows a white bar, but it springs back to the normal position. Owner observation, for comparison with the Pixel.
+- D-a9, iPhone (Home Screen app): in phone dark mode the status bar area is still white with black clock/battery icons. Owner passed it as workable but says it looks a little weird (white header bar in dark mode). Design observation, target 4.4.
