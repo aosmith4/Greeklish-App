@@ -299,8 +299,8 @@ Needs deploys `t2`, `t3`, `t5` (guide, section 1.4). Wait rule as in group c, bu
 #### D-e4 · Phone restart · [test]
 **Do:** Restart the phone, wait for it to boot, open the installed app.
 **Pass if:** Appearance is still Dark, the chapter, challenge level and direction are as set, Statistics shows the same overall count as in D-e1, and "Resume review" opens the same prompt text (with an inspector: the snapshot equals S0 on all four lines).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). After a phone restart everything matches the state before it (owner wrote "prior to the force close", read as before the restart). Baseline: Dark, "2 - Communicate", Multiple Choice, English to Greek, 11 of 11, Resume review "nationality's"; individual values not re-quoted. UI only.
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). After a phone restart everything matches the state before it. Baseline: Dark, "Numbers", Multiple Choice, English to Greek, 11 of 11, Resume review "eighty"; individual values not re-quoted. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). After a phone restart everything matches the state before it (owner confirmed the wording meant "prior to the restart"). Baseline: Dark, "2 - Communicate", Multiple Choice, English to Greek, 11 of 11, Resume review "nationality's"; individual values not re-quoted. UI only.
 
 #### D-e5 · Re-check after 7 or more days of non-use · [test]
 **Do:** After D-e1 do **not** open the installed app or the browser tab for at least **7 full days**. Then open the installed app (online). Immediately, with an inspector, run the **snapshot** and **persisted** snippets and paste both. Without an inspector, compare by eye and write "persisted() not read".
