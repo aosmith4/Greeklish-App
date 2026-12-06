@@ -85,8 +85,8 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a6 · Icon shape and appearance · [test]
 **Do:** iPhone: look at the icon with the Home Screen in light and in dark mode (Settings > Wallpaper, or long-press Home Screen > Edit > Customize > Dark) and, if available, tinted. Pixel: if the launcher offers an icon shape setting (Settings > Wallpaper & style), try a circle and a squircle (rounded square); also try themed icons off and on. Look at the icon in each state.
 **Pass if:** in every state you can try, the artwork is not cropped through its main shape and has no black or transparent corners or a white ring around it. (If a setting is not offered, tick `[x]` and say which states you could not try.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Icon works in default, dark, clear and tinted modes. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Works in launcher Styles default and minimal; in all 5 shapes offered (circle, rounded square, bubble X, rounded 7-sided heptagon, a ghost-like shape); also with Show App Names on and off. Themed icons off/on not mentioned by owner (not recorded as tried). UI only.
 
 #### D-a7 · Splash / launch · [test + prod]
 **Do:** Force-quit the app if it is open. Tap the icon and watch the first seconds, in portrait.
