@@ -79,8 +79,8 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a5 · Icon and name · [test + prod]
 **Do:** Look at the installed icon and its label on the Home Screen / app drawer, next to other apps.
 **Pass if:** the icon shows the app's own artwork (not a generic letter, a blank square or a web page screenshot), nothing recognisable is cut off, and the label reads "Greek Learning" (or "GL TEST" if you renamed it) with no URL and no truncation that makes it unrecognisable.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Icon: dark blue rectangle with a slightly lighter blue circle, white/cream Greek letter alpha centred on the circle. Label "GL TEST" (the name the owner typed at install). UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Icon: dark blue circle with a slightly lighter blue circle on top, white/cream alpha centred. Label "Greek Learning" is truncated on the home screen to "Greek Learn..." (owner judged it still recognisable). OBSERVATION for 4.4 (Polish): find a shorter default name that does not truncate. UI only.
 
 #### D-a6 · Icon shape and appearance · [test]
 **Do:** iPhone: look at the icon with the Home Screen in light and in dark mode (Settings > Wallpaper, or long-press Home Screen > Edit > Customize > Dark) and, if available, tinted. Pixel: if the launcher offers an icon shape setting (Settings > Wallpaper & style), try a circle and a squircle (rounded square); also try themed icons off and on. Look at the icon in each state.
@@ -604,4 +604,4 @@ Run on `https://aosmith4.github.io/Greeklish-App/` after the test-origin items p
 
 Write anything else you noticed (item ID if any, device, what you saw). Claude transcribes every line below into PHASE-4-DEFECTS.md.
 
--
+- D-a5, Pixel: the home-screen label "Greek Learning" is truncated to "Greek Learn...". Owner passed the item but wants a shorter default name that does not truncate (Polish, target 4.4).
