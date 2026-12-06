@@ -19,7 +19,7 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 |---|---|
 | Test origin URL | `https://aosmith4-test.github.io/Greeklish-App/` (neither phone had opened it before the series) |
 | Production URL | `https://aosmith4.github.io/Greeklish-App/` |
-| **Build marker under test** (Settings > App version, copy exactly; update it at each deploy step you record) | |
+| **Build marker under test** (Settings > App version, copy exactly; update it at each deploy step you record) | t1: Version 0.1.0 (t1) built 2026-12-05T05:48:16:870Z (same on both phones, as typed by owner) |
 | Git commit the builds came from | (not recorded; builds supplied as greeklish-test-sites.zip) |
 | Deploy log (owner-reported) | t1: Actions green check reported "23 minutes ago" on 2026-12-06 when asked (exact clock time not recorded) |
 
@@ -61,8 +61,8 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a2 · Settings shows vocabulary status and build marker · [test + prod]
 **Do:** Tap Settings. Read "Vocabulary status" and "App version".
 **Pass if:** it says exactly "Vocabulary is current." and "Version 0.1.0 (t1), built <date>" (the label is the one you deployed; production shows no label in brackets), and "No update waiting.".
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). "Vocabulary is current."; "Version 0.1.0 (t1) built 2026-12-05T05:48:16:870Z" (as typed by owner; the separator before 870Z may be a typo for a dot); "No update waiting." UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). "Vocabulary is current."; "Version 0.1.0 (t1) built 2026-12-05T05:48:16:870Z" (as typed by owner; separator before 870Z may be a typo for a dot); "No update waiting." UI only.
 
 #### D-a3 · Install help in the browser tab · [test + prod]
 **Do:** Stay in the browser tab (not installed). Open Settings and look for the "Install this app" tip. On the Pixel, wait up to 1 minute and reload once if it is missing.
