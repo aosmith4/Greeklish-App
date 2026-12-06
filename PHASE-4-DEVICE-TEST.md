@@ -287,8 +287,8 @@ Needs deploys `t2`, `t3`, `t5` (guide, section 1.4). Wait rule as in group c, bu
 #### D-e2 · Force-quit and reopen the installed app · [test + prod]
 **Do:** Force-quit the installed app, wait 10 seconds, reopen it. Inspect Settings, Exercises, Statistics. Inspector: snapshot **S1**.
 **Pass if:** Appearance is still Dark; the chapter, challenge level and direction are as set; Statistics shows the same overall count; "Resume review" opens the same prompt text; and, with an inspector, S1 equals S0 on all four lines.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). After force-quit, 10 s wait, reopen: everything matches the state before the force-quit (baseline: Dark, "Numbers", Multiple Choice, English to Greek, 11 of 11, Resume review "eighty"). Individual values not re-quoted. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). After force-quit, 10 s wait, reopen: everything matches the state before the force-quit (baseline: Dark, "2 - Communicate", Multiple Choice, English to Greek, 11 of 11, Resume review "nationality's"). Individual values not re-quoted. UI only.
 
 #### D-e3 · Close and reopen the browser tab · [test + prod]
 **Do:** In the phone's browser (not installed app): open the app, repeat D-e1's steps with a few answers (use different values so it is distinguishable), close the tab completely, open the URL again in a new tab. **Storage note:** on iPhone the Safari tab and the Home Screen app have **separate storage**, so the tab is *not* expected to show the Home Screen app's data (and the reverse). On Android the Chrome tab and the installed app may or may not share storage; record what you see.
