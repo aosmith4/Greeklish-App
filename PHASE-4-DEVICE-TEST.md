@@ -74,7 +74,7 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 **Do:** iPhone: Safari Share button > Add to Home Screen; note the default name offered; (on the test origin rename it "GL TEST"); Add. Pixel: tap the **Install app** button in Settings and confirm; if there is no button (D-a3 failed), use Chrome menu (three dots) > Install app instead and note that you had to.
 **Pass if:** the install completes with no error, and the icon is on the Home Screen / in the app drawer within 1 minute.
 - [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Default name offered: "Greek Learning"; renamed "GL TEST"; icon visible on Home Screen. Seconds to appear not stated. UI only.
-- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Installed without error via the Install app button; "Greek Learning" icon visible on the home screen. Seconds to appear not stated. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Installed without error (method not stated by owner); "Greek Learning" icon visible on the home screen. Seconds to appear not stated. UI only.
 
 #### D-a5 · Icon and name · [test + prod]
 **Do:** Look at the installed icon and its label on the Home Screen / app drawer, next to other apps.
