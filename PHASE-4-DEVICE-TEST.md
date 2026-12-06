@@ -103,14 +103,14 @@ Owner: fill this in on the phones. Claude cannot run any of it. Companion docs: 
 #### D-a9 · Status bar and theme colour · [test + prod]
 **Do:** In the installed app look at the top of the screen with the phone in light mode, then dark mode. (Page declares iOS status bar style "black" and theme colours `#1f2937` light / `#111827` dark.)
 **Pass if:** the clock and battery icons are readable against the bar behind them in both modes, and nothing of the app (header text, Exercises / Statistics / Settings buttons) is covered by or hidden under the status bar, camera cutout or Dynamic Island.
-- [x] iPhone — Result / Notes / Screenshot?: Pass (owner), both modes. Light: clock and battery black icons on a persistent translucent white bar, visible while scrolling. Dark: still black icons on white bar; owner: workable but looks a little weird with a white header bar in dark mode (see observations). Hidden-content question (header text, nav buttons under status bar/Dynamic Island) not answered explicitly by owner. UI only.
-- [x] Pixel — Result / Notes / Screenshot?: Pass (owner), both modes. Light and dark: white clock and battery icons on a persistent black/dark-blue bar, visible at all times. Hidden-content question not answered explicitly by owner. UI only.
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner), both modes. Light: clock and battery black icons on a persistent translucent white bar, visible while scrolling. Dark: still black icons on white bar; owner: workable but looks a little weird with a white header bar in dark mode (see observations). Owner confirmed afterwards: nothing hidden under the status bar or cutout. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner), both modes. Light and dark: white clock and battery icons on a persistent black/dark-blue bar, visible at all times. Owner confirmed afterwards: nothing hidden under the status bar or cutout. UI only.
 
 #### D-a10 · Reopen and deep path stay inside the app scope · [test]
 **Do:** (1) Close the installed app, then in the phone browser open `<test URL>deep/check` (the origin, `/Greeklish-App/`, then `deep/check`) while online. (2) Open the installed app from the icon again.
 **Pass if:** (1) the app shell loads (header "Greek Learning App" visible), not a GitHub "404" page (Android may offer to open it in the installed app: either result is fine, as long as the app, not a 404, appears); (2) the installed app opens to the app, not a browser page.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [F] iPhone — Result / Notes / Screenshot?: FAIL (owner). Steps done in order: closed the installed app, opened <test URL>deep/check in the browser while online, reopened the app from its icon. Step 1: the page showed "404 file not found" (not the app shell). Step 2 result not stated. Note: this Safari tab had loaded the site earlier in this session (D-a1, D-a3). UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Opened /deep/check: the website opened fine (app shell). Reopening the installed app: opened normally, not as a browser page. UI only.
 
 ---
 
