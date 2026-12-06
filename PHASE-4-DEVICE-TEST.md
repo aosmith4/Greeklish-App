@@ -127,8 +127,8 @@ Use the **installed app** and the test origin at deploy `t1`, unless stated. Sta
 #### D-b2 · Airplane-mode launch after force-quit · [test + prod]
 **Do:** Turn on airplane mode (check Wi-Fi and cellular are off). Force-quit the installed app. Tap its icon.
 **Pass if:** the shell loads within 5 seconds with the header and the Exercises card, the eligible count reads the same number as before (425), and there is no browser "You are offline" / "No internet" / "Safari cannot open" page.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Airplane mode on, Wi-Fi off, force-quit, relaunch: app loaded in under 2 seconds (iOS showed its own overlay warning that airplane mode is on). Settings match, Statistics 11 of 11, prompt "eighty", eligible entries 174 = same as online before the quit (chapter "Numbers" selected; the unfiltered 425 was not re-checked offline). UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Airplane mode on, Wi-Fi off, force-quit, relaunch: app loaded in under 2 seconds. Settings match, Statistics 11 of 11, prompt "nationality's", eligible entries 120 = same as online before the quit (chapter "2 - Communicate" selected; the unfiltered 425 was not re-checked offline). UI only.
 
 #### D-b3 · Settings reports cached / offline · [test + prod]
 **Do:** Still offline in the installed app, open Settings.
