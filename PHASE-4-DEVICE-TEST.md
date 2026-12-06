@@ -319,8 +319,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-f1 · Enable the Greek keyboard and switch to it · [test + prod]
 **Do:** iPhone: Settings > General > Keyboard > Keyboards > Add New Keyboard > Greek. Pixel (Gboard): Settings > System > Languages > On-screen keyboard > Gboard > Languages > add Greek. Open any text field (the app's answer field, or Notes), and switch with the globe key / spacebar swipe.
 **Pass if:** the keyboard shows Greek letters, typing `α` inserts `α`, and you can switch back to the Latin keyboard.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Switched with the globe icon between English and Greek; typed α and it inserted α. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Switched with the globe icon between English and Greek letters (typing α not separately stated). UI only.
 
 #### D-f2 · Keyboard reminder in the app · [test]
 **Do:** Strict Answer, English to Greek (prompt "man"). Open the review in a fresh app launch.
