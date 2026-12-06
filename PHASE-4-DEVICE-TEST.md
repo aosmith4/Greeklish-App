@@ -281,8 +281,8 @@ Needs deploys `t2`, `t3`, `t5` (guide, section 1.4). Wait rule as in group c, bu
 #### D-e1 · Create progress, settings and a saved session · [test + prod]
 **Do:** Settings > Appearance **Dark**. Exercises: pick one chapter (**not** "1 - Welcome"), challenge level Multiple Choice, direction English to Greek. Begin review, answer **5** prompts, then tap "← Exercises" (leave the review). Open Statistics and write the overall "x of y". Open Exercises and read the prompt behind "Resume review" (open it, write the prompt text, return). Inspector: take snapshot **S0**.
 **Pass if:** Statistics shows 5 answers, "Resume review" is shown, and the saved prompt text is written down. (This is a setup item: `[x]` only if all three are true.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Appearance Dark; chapter "Numbers" (no chapter number); Multiple Choice; English to Greek. Owner answered 5 prompts (Statistics showed "Insufficient data (5 answered)" at that point), then used Resume review and answered more, so the BASELINE FOR D-e2/D-e4 IS 100% (11 of 11), not 5. Saved prompt behind "Resume review": "eighty". No inspector: snapshot S0 not taken (UI only).
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Appearance Dark; chapter "2 - Communicate"; Multiple Choice; English to Greek. Statistics showed "Insufficient data (5 answered)" after the first 5 (word type: 1 adverb, 4 nouns); owner then used Resume review and answered more, so the BASELINE FOR D-e2/D-e4 IS 100% (11 of 11) (Statistics by word type still "Insufficient data" after 10: 1 and 9 answered). Saved prompt behind "Resume review": "nationality's". No inspector: snapshot S0 not taken (UI only).
 
 #### D-e2 · Force-quit and reopen the installed app · [test + prod]
 **Do:** Force-quit the installed app, wait 10 seconds, reopen it. Inspect Settings, Exercises, Statistics. Inspector: snapshot **S1**.
