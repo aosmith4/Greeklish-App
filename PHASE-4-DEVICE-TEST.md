@@ -395,8 +395,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g3 · App System follows the phone, live · [test]
 **Do:** Appearance **System**. With the app open set the phone to light (look), switch the phone to dark in the control center / quick settings and return to the app (look), then back to light.
 **Pass if:** the app matches the phone each time (light with light, dark with dark) without you changing the app setting; Settings still shows System selected.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). With Appearance System, the app switched between light and dark automatically with the phone setting and looked identical to the app's own Light/Dark modes. Whether a relaunch was needed and whether Settings kept System selected were not stated. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). With Appearance System, the app switched between light and dark automatically with the phone setting and looked identical to the app's own Light/Dark modes. Whether a relaunch was needed and whether Settings kept System selected were not stated. UI only.
 
 #### D-g4 · App Light while the phone is dark · [test]
 **Do:** Appearance **Light**, phone in dark mode; same views as D-g1.
