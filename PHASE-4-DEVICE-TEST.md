@@ -157,8 +157,8 @@ Use the **installed app** and the test origin at deploy `t1`, unless stated. Sta
 #### D-b7 · Offline in the browser tab (not installed) · [test]
 **Do:** Open the app in the phone's browser tab online once, then turn on airplane mode and reload the tab.
 **Pass if:** the app shell and vocabulary load from the tab (not the browser's offline page). (On iPhone the Safari tab has its own storage separate from the Home Screen app, so it needs its own online load first.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Safari tab, airplane mode on, reload: app shell and vocabulary loaded; showed "Using saved vocabulary because the device appears to be offline..."; owner reports chapter "2 - Communicate" with 120 eligible entries (as reported; the tab's earlier selection was "1 - Welcome", so possibly swapped with the other phone). No error messages. Update banner in the tab not mentioned. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Chrome tab, airplane mode on, reload: app shell and vocabulary loaded; showed "Using saved vocabulary because the device appears to be offline..."; owner reports chapter "Numbers" with 174 eligible entries (as reported; the Pixel's earlier chapter was "2 - Communicate", so possibly swapped with the other phone). No error messages. UI only.
 
 ---
 
