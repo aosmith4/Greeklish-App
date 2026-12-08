@@ -139,8 +139,8 @@ Use the **installed app** and the test origin at deploy `t1`, unless stated. Sta
 #### D-b4 · Start and answer a review offline · [test + prod]
 **Do:** Still offline: Exercises > select a chapter that is not "1 - Welcome" > Begin review (multiple choice is fine). Answer 3 prompts: one right, one deliberately wrong, one right. Tap Next after each. Then open Statistics.
 **Pass if:** each answer shows "Correct!" or "Not quite." (with "Expected answer: ..." after a wrong one) and Next works; no error appears; Statistics' overall count is exactly 3 higher than in D-b1.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner), with a deviation: owner answered 6 prompts offline (the right/wrong/right pattern twice, to read the feedback correctly), not 3. Statistics went from 11 of 11 to 15 of 17, i.e. +6 answered, matching the 6 answers given, so the literal "exactly 3 higher" was not tested as written. "Correct!" and "Not quite. Expected answer: ..." shown, Next worked, no errors or blank screen. NEW BASELINE for D-b6: 15 of 17. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner), with a deviation: owner answered 6 prompts offline (the right/wrong/right pattern twice), not 3. Statistics went from 11 of 11 to 15 of 17, i.e. +6 answered, matching the 6 answers given, so the literal "exactly 3 higher" was not tested as written. "Correct!" and "Not quite. Expected answer: ..." shown, Next worked, no errors or blank screen. NEW BASELINE for D-b6: 15 of 17. UI only.
 
 #### D-b5 · Relaunch offline again · [test]
 **Do:** Still offline, leave a review on screen, force-quit and relaunch.
