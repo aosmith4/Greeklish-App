@@ -407,8 +407,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g5 · App Dark while the phone is light · [test]
 **Do:** Appearance **Dark**, phone in light mode; same views as D-g1.
 **Pass if:** the app stays dark while the phone is light, and every text and control is readable against its background in every view listed in D-g1 (nothing invisible or unreadable).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Phone light, app Dark: the app stayed dark and everything displayed normally. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Phone light, app Dark: the app stayed dark and everything displayed normally. UI only.
 
 #### D-g6 · Safe areas · [test + prod]
 **Do:** In the installed app, portrait: look at the top (notch / Dynamic Island / camera cutout / status bar) and scroll to the very bottom of Settings and of a review with feedback (home indicator / gesture bar).
