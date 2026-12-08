@@ -383,8 +383,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g1 · App Light, phone light · [test]
 **Do:** Settings > Appearance **Light**, phone in light mode. Look at Exercises, Statistics, Settings, a review prompt, a correct and a wrong feedback, and the update banner if one is showing.
 **Pass if:** every text and control is readable against its background in every view listed (nothing invisible, no light text on a light background or dark on dark); a view that is merely ugly is not a failure (write it down).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). App Light, phone light: everything readable in Exercises, Statistics, Settings, review prompt and both feedback states. No problems noted. Statistics afterwards 16 of 19. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). App Light, phone light: everything readable in all listed views. No problems noted. Statistics afterwards 16 of 19. UI only.
 
 #### D-g2 · App Dark, phone dark · [test]
 **Do:** Appearance **Dark**, phone in dark mode; look at the same views as D-g1 (Exercises, Statistics, Settings, a review prompt, correct and wrong feedback, the update banner if showing).
