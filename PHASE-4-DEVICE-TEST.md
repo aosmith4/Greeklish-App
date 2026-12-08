@@ -169,27 +169,23 @@ Needs deploys `t3`, `t4`, `t5` (guide, section 1.4). **Wait rule:** after each p
 #### D-c1 · Edited row appears · [test]
 **Do:** Deploy t3. Before relaunching note the Chapters list (no "99 - Edited Row"). Relaunch online. Open Exercises.
 **Pass if:** within the wait rule a new chapter checkbox "99 - Edited Row" is listed; tapping only it shows "1 eligible entry"; Settings says "Vocabulary is current.". (By design the old row's progress, if you had answered it, is dropped; that is not a failure.) Untick the chapter again afterwards unless you are about to run group f.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-c2 · Malformed CSV: last valid cache kept, reason shown · [test]
 **Do:** Deploy t4 (the edited CSV with one broken row). Wait per the wait rule. Relaunch online. Open Exercises, then Settings.
 **Pass if:** Settings says "Using saved vocabulary because the latest vocabulary file is invalid. Saved copy last updated <date and time>." and Exercises shows the same "Using saved vocabulary because the latest vocabulary file is invalid" line; the "99 - Edited Row" chapter is **still** listed; the eligible count is not 0 and Begin review is enabled.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-c3 · Study still works with the invalid file served · [test]
 **Do:** Still on t4, Begin review and answer 2 prompts.
 **Pass if:** prompts appear, "Correct!" / "Not quite." feedback shows, Next works, and Statistics counts both answers. No crash or blank screen.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-c4 · Valid CSV restores "current" · [test]
 **Do:** Deploy t5 (valid edited CSV again). Wait per the wait rule. Relaunch online (this deploy is also used by D-d8/D-d9: if you are doing those, run D-c4 after them).
 **Pass if:** Settings says "Vocabulary is current." (not "Using saved vocabulary because ...") and the "Using saved vocabulary" line is gone from Exercises.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Group d: Update-ready (test origin only)
@@ -205,75 +201,63 @@ Needs deploys `t2`, `t3`, `t5` (guide, section 1.4). Wait rule as in group c, bu
 #### D-d2 · Banner appears after foreground (backgrounded app) · [test]
 **Do:** Create progress and leave a saved session (D-e1 does this; do D-e1 first if you have not). Open Exercises. Deploy t2. Press Home to background the installed app (do **not** force-quit). After the md5 matches, wait about 1 minute, then reopen the app from the app switcher (foreground).
 **Pass if:** within 10 minutes of the md5 match, a banner "Update ready — A new version of the app is available." with an **Update now** button appears directly under the header and above the Exercises card, and Settings still shows the **t1** marker with "Update ready. Use "Update now" in the banner, or it applies at the next launch.". Record the minutes from md5 match to banner.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d3 · Banner layout and tap target · [test]
 **Do:** With the banner showing, look at Exercises, then start a typed review (Strict Answer) and a Multiple Choice review, and look at the prompt, a feedback state (answer once) and Settings. Do **not** tap **Update now** in this item; only look at it and rest your thumb above it to judge whether it is easy to hit.
 **Pass if:** in every view the banner sits in the page flow under the header; it never covers or overlaps the answer field, "Submit answer", "Next", a choice button or the nav buttons; no part of any of them is hidden behind it; and the **Update now** button is large enough that you could hit it on the first try with your thumb (about a fingertip or larger, with space around it).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d4 · No focus jump when the banner appears · [test]
 **Do:** Do this together with D-d8 on deploy t5 (same review, same typed `ab`): open a typed review, tap the answer field and type `ab` (do not submit), then switch to another app for 10 seconds and come back so the update check runs. Wait for the banner and watch the field.
 **Pass if:** when the banner appears the page does not scroll by itself, the field still contains `ab`, and the cursor/focus is still in the field or the field can be tapped without first dismissing anything. (If the keyboard closed only because you switched apps, write that down; it is not a failure.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d5 · Tap Update: one reload, new marker, no banner · [test]
 **Do:** On t2 with the banner showing (from D-d2), take a snapshot, note Statistics' overall count, then tap **Update now** once.
 **Pass if:** the app reloads exactly once (the screen refreshes once and does not flash again within 15 seconds), Settings shows the **t2** marker, the banner is gone and Settings says "No update waiting.".
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d6 · Data intact after the update · [test]
 **Do:** Right after D-d5, open Statistics, Exercises (Settings, filters, challenge level, direction) and take a snapshot.
 **Pass if:** Statistics' overall count is the same as before the update; the Appearance, selected chapters, challenge level and direction are unchanged; "Resume review" is shown and opens the **same prompt text** noted before; with an inspector, `settings.v1`, `progress.v1`, `saved-session.v1` and `vocabulary-cache.v1` lines are identical to the snapshot taken before D-d5.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d7 · Relaunch with an update waiting: applied automatically, no banner, no loop · [test]
 **Do:** Deploy t3 (edited CSV). Foreground the installed app until the banner appears (tapping nothing). Take a snapshot. Force-quit and relaunch from the icon. Then watch it for 30 seconds.
 **Pass if:** the app opens on the **t3** marker (Settings), there is no "Update ready" banner and no "Update ready." in Settings, the screen reloads at most once and then stays still for 30 seconds (no repeated flashing or reloads), and the snapshot lines are unchanged from before the relaunch (except vocabulary-cache, which may change because t3 edits a row).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d8 · Review on screen: update never applied by itself, note shown · [test]
 **Do:** Deploy t5. Open a typed review, type `ab` in the field (do not submit), and stay on the review for the entire item; only switch away and back once (10 seconds) to run the update check. Keep the review open for 10 minutes after the md5 matches.
 **Pass if:** the banner appears and contains exactly "Updating reloads the app; an unsent typed answer is not kept."; for the whole 10 minutes the page does not reload by itself (prompt unchanged, `ab` still in the field, Settings still shows the previous marker if you peek and return).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d9 · Update tapped in airplane mode · [test]
 **Do:** With the t5 banner showing (from D-d8), turn on airplane mode, check the indicators, tap **Update now** once.
 **Pass if:** the app reloads once while offline, Settings shows the **t5** marker with no banner, Exercises loads, and a review can still be started and answered offline. (The unsent typed answer from D-d8 is lost by design.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d10 · No banner or reload after the update has been applied · [test]
 **Do:** After D-d5 (and again after D-d9): leave the app for 2 minutes, bring it back, then force-quit and relaunch twice.
 **Pass if:** the banner never reappears, the marker stays the same, and the screen does not reload by itself at any point.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d11 · Banner and Update work in a browser tab · [test]
 **Do:** At the t2 deploy, repeat D-d2 and D-d5 in the phone's browser tab (Safari tab / Chrome tab) instead of the installed app. (On iPhone the tab and the Home Screen app have separate storage, so the tab must have been loaded at t1 first. On the Pixel the tab and installed app can share one service worker, so you may tick this together with D-d5 and say so.)
 **Pass if:** the banner appears in the tab, tapping **Update now** reloads once, and the tab shows the t2 marker with its data intact.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d12 · Update arrives while the installed app was backgrounded for a long time · [test]
 **Do:** Install is at the previous build. Background the app (Home, do not force-quit), deploy the next build, wait for the md5, and wait a further 30 minutes without opening it. Then bring it to the foreground.
 **Pass if:** on foreground the banner appears (or, if the phone closed the app in the background and you relaunch it, the new build opens as in D-d7); there is no crash, no blank screen and no reload loop.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-d13 · Real Pages latency recorded · [test]
 **Do:** For each deploy you observed (t2, t3, t5), write down minutes from "md5 matches" to "banner/new marker seen", and the minutes from "push" to "md5 matches". Run `curl -sI .../sw.js | grep -i cache-control` once and paste the header.
 **Pass if:** every observed update was noticed within 10 minutes of the md5 match, and the cache-control line (expected `max-age=600`) is recorded. A slower one is `[F]`; write the actual minutes.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Group e: Persistence
@@ -305,9 +289,8 @@ Needs deploys `t2`, `t3`, `t5` (guide, section 1.4). Wait rule as in group c, bu
 #### D-e5 · Re-check after 7 or more days of non-use · [test]
 **Do:** After D-e1 do **not** open the installed app or the browser tab for at least **7 full days**. Then open the installed app (online). Immediately, with an inspector, run the **snapshot** and **persisted** snippets and paste both. Without an inspector, compare by eye and write "persisted() not read".
 **Pass if:** Statistics, Settings and "Resume review" are the same as in D-e1 / S0, and the `persisted:` value and the usage figure are recorded in the line (the value itself, true or false, does not decide pass or fail). (iOS may clear website data that was not used for 7 days; Home Screen apps are expected to be exempt. This item measures it.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Group f: Greek keyboard
@@ -325,57 +308,48 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-f2 · Keyboard reminder in the app · [test]
 **Do:** Strict Answer, English to Greek (prompt "man"). Open the review in a fresh app launch.
 **Pass if:** before you tap the field the page shows "Answer in: **Greek**"; after you tap the answer field for the first time that session, the line "Switch to your Greek keyboard to enter Greek letters." appears once.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f3 · Strict: typed Greek with accent is correct · [test]
 **Do:** Strict Answer, English to Greek. Switch to the Greek keyboard, type `άντρας` (accent on the first letter and the final-sigma ending `ς`: use the keyboard's accent key or long-press `α`). Submit answer.
 **Pass if:** the feedback says "Correct!".
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f4 · Strict: missing accent, wrong sigma and capital behave per the rules · [test]
 **Do:** Strict Answer, English to Greek, run three separate prompts (tap Next between): (1) `αντρας` (no accent); (2) `άντρασ` (normal `σ` at the end); (3) `Άντρας` (capital first letter, which many keyboards add by themselves).
 **Pass if:** (1) "Not quite." with "Expected answer: άντρας"; (2) "Not quite."; (3) "Correct!".
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f5 · Loose: accents and final sigma are ignored · [test]
 **Do:** Loose Answer, English to Greek, run three prompts: (1) `αντρας`; (2) `αντρασ`; (3) `ΑΝΤΡΑΣ`.
 **Pass if:** all three show "Correct!".
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f6 · Greek to English typed with the Latin keyboard · [test]
 **Do:** Strict Answer, Greek to English (prompt `άντρας`), switch back to the Latin keyboard. Prompts: (1) `man`; (2) `Man`; (3) `mann`. Then Loose Answer: (4) `mann`.
 **Pass if:** (1) and (2) "Correct!"; (3) "Not quite."; (4) "Not quite." too (the typo allowance needs an expected word of 5 or more letters, and "man" has 3).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f7 · Keyboard suggestions and a trailing space · [test]
 **Do:** English to Greek, Strict Answer. Type `αντρ` and **tap the keyboard's word suggestion** for `άντρας` (this usually adds a space after the word), or type `άντρας ` with a space at the end by hand. Submit. Repeat in Loose Answer.
 **Pass if:** the field contains exactly what you see; Strict with a trailing space shows "Not quite." (the rules count spaces) and Loose shows "Correct!". Write down whether tapping a suggestion added a space, because that makes strict mode unforgiving on phones; this is an observation for 4.4, not a failure by itself.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f8 · Autocorrect does not change what is submitted · [test]
 **Do:** Type `άντρας` and several Latin words in the answer field on each keyboard; before pressing Submit, read the field.
 **Pass if:** the field text never changes by itself between typing and Submit, and the submitted answer is evaluated exactly as shown (Correct/Not quite agrees with the field text under the rules above).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f9 · Switching keyboards mid-review keeps state · [test]
 **Do:** On a typed review prompt, type `ab`, switch to the Greek keyboard, type `γ`, switch back, type `c`. Do not submit; read the field and the prompt.
 **Pass if:** the field reads `abγc`, the prompt is unchanged, and the page did not reload or jump.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-f10 · Keyboard does not cover the input or Submit · [test + prod]
 **Do:** With the Greek keyboard open (the tallest layout, with the suggestion bar) on a typed review prompt in portrait, look at the screen without scrolling. Then type an answer and tap Submit answer.
 **Pass if:** the answer field and the **Submit answer** button are both fully visible above the keyboard without scrolling, and the Submit tap registers. (If you must scroll to reach Submit or the field is hidden, tick `[F]` and describe what is covered.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Group g: Touch and layout
@@ -455,15 +429,13 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g13 · OS text size set to large · [test]
 **Do:** iPhone: Settings > Accessibility > Display & Text Size > Larger Text, drag to the largest (and Settings > Display & Brightness > Text Size to the largest). Pixel: Settings > Display > Font size and display size > Font size to the largest. Reopen the app; look at Exercises, Statistics, Settings, a typed review with feedback, and the update banner if present. Restore your normal size afterwards.
 **Pass if:** every text is still fully readable, no label or button text is cut off or overlapping, "Begin review", "Submit answer", "Next" and "Update now" are fully visible and tappable, and there is no horizontal scroll. (If the web app ignores the OS size on iPhone, tick `[x]` and write "no change".)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-g14 · Controls hit on the first tap · [test]
 **Do:** Tap each of: the three nav buttons, a chapter checkbox, a word-type checkbox, the Challenge level and Prompt direction selects, "← Exercises", and a choice button, three times each, with your normal thumb grip.
 **Pass if:** each control responds to the intended tap 3 out of 3 times and no neighbouring control is hit by mistake.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Group h: Interruptions
@@ -473,33 +445,28 @@ Each item starts with a typed or multiple-choice review prompt on screen after 2
 #### D-h1 · Switch apps and return · [test + prod]
 **Do:** Press Home (or use the app switcher) and use another app for 30 seconds, then return to the app.
 **Pass if:** the same prompt is on screen (or, if the phone had to reload the app, the review reopens at the same prompt), the answered count is unchanged and nothing is reset to Exercises.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-h2 · Lock and unlock · [test]
 **Do:** Lock the phone for 1 minute, unlock, return to the app.
 **Pass if:** the same prompt is on screen (or the review reopens at the same prompt after a reload), the answered count in Statistics is unchanged, and nothing is reset to Exercises.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-h3 · Call or notification · [test]
 **Do:** Receive a phone call (or a video-call ring) and decline it, then also pull down the notification shade / notification center mid-prompt and dismiss it; return to the app.
 **Pass if:** the same prompt is on screen, the answered count in Statistics is unchanged, and there is no crash or repeated reloading.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-h4 · Killed by the system: relaunch restores the saved session · [test]
 **Do:** iPhone: open several memory-heavy apps (camera, video, games) until the app has to reload when you return, or force-quit it as the closest equivalent and say which. Pixel: Settings > Apps > the installed app > Force stop (or open heavy apps), then relaunch.
 **Pass if:** the relaunch shows the review at the same prompt, or Exercises with "Resume review" that opens the same prompt text; Statistics keeps its count. State which method you used (a real memory kill, or force-quit/force stop).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-h5 · Network drops during a review · [test]
 **Do:** With a prompt on screen, switch airplane mode on, answer 2 prompts, switch it off, answer 1 more.
 **Pass if:** no error or blank screen appears at any point, feedback and Next work throughout, and Statistics counts all 3 answers.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Group i: Fresh install versus an install that already has data
@@ -517,45 +484,38 @@ Groups a to e are run twice: **Fresh** on a wiped test origin (the main pass thr
 #### D-i2 · Existing run: create data on the 4.1 build · [test]
 **Do:** On the t0 (4.1) install: Settings should show no "App version" section (the 4.1 build has none). Do D-e1's steps (Dark, one chapter, Multiple Choice, English to Greek, 5 answers, leave with a saved session). Force-quit and relaunch once to prove it persisted. Inspector: snapshot **S0-old**.
 **Pass if:** Settings has no "App version" section; Statistics shows 5 answers; "Resume review" opens a prompt whose text you wrote down.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-i3 · Existing run: upgrade to the current build loses nothing · [test]
 **Do:** Deploy u1 (the current build). Wait per the wait rule, then open the app and relaunch it up to 3 times (the 4.1 build updates itself on its own schedule). Open Settings, Statistics, Exercises. Inspector: snapshot **S1-new**.
 **Pass if:** within 3 relaunches Settings shows "App version" with the u1 marker; Appearance is still Dark; Statistics still shows 5 answers; "Resume review" opens the same prompt text as in D-i2; and with an inspector S1-new equals S0-old on `settings.v1`, `progress.v1` and `saved-session.v1`.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-i4 · Existing run: group a still passes · [test]
 **Do:** On the upgraded install re-check D-a2 (expect the u1 label), D-a5, D-a7, D-a8 and D-a9.
 **Pass if:** every one of those items' Pass if conditions is met (list any that failed).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-i5 · Existing run: group b (offline) still passes · [test]
 **Do:** On the upgraded install run D-b1 to D-b6.
 **Pass if:** every one of D-b1 to D-b6 meets its Pass if (list any that failed).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-i6 · Existing run: group c (vocabulary refresh) still passes · [test]
 **Do:** Continue the sequence on the upgraded install (u3 edited CSV, u4 malformed, u5 valid again) and run D-c1 to D-c4.
 **Pass if:** every one of D-c1 to D-c4 meets its Pass if, and your progress is still there (Statistics' count is unchanged, because you avoided chapter "1 - Welcome", which holds the one edited row).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-i7 · Existing run: group d (update-ready) still passes · [test]
 **Do:** On the upgraded install run D-d1 to D-d10 with the u2, u3 and u5 deploys.
 **Pass if:** every one of D-d1 to D-d10 meets its Pass if (list any that failed).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-i8 · Existing run: group e (persistence) still passes · [test]
 **Do:** On the upgraded install run D-e2 to D-e4 (D-e5 only if its 7 days have passed).
 **Pass if:** every one of those meets its Pass if (list any that failed).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Group p: Production smoke (production origin only)
@@ -565,39 +525,33 @@ Run on `https://aosmith4.github.io/Greeklish-App/` after the test-origin items p
 #### D-p1 · Install smoke on production · [prod]
 **Do:** Repeat D-a1, D-a2, D-a4, D-a5 and D-a8 on production.
 **Pass if:** each of those items' Pass if conditions is met (the version line has no label in brackets).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-p2 · Offline smoke on production · [prod]
 **Do:** Repeat D-b1 to D-b4 and D-b6 on production.
 **Pass if:** each of those items' Pass if conditions is met.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-p3 · Persistence smoke on production · [prod]
 **Do:** Repeat D-e1 and D-e2 on production (skip D-e1's setup if real progress exists; just do D-e2's checks).
 **Pass if:** the D-e2 Pass if conditions are met.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-p4 · Greek keyboard smoke on production · [prod]
 **Do:** Repeat D-f1 and D-f10 on production (any typed prompt; production has no chapter 99, so use any Greek-answer prompt).
 **Pass if:** the D-f1 and D-f10 Pass if conditions are met.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-p5 · Layout smoke on production · [prod]
 **Do:** Repeat D-g6 and D-g7 on production.
 **Pass if:** the D-g6 and D-g7 Pass if conditions are met.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 #### D-p6 · Interruption smoke on production · [prod]
 **Do:** Repeat D-h1 on production.
 **Pass if:** the D-h1 Pass if conditions are met.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
-
+- [-] iPhone — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
+- [-] Pixel — Result / Notes / Screenshot?: Not run: owner ended Phase 4.3 early on 2026-12-08 and accepts this is untested; problems will be reported from daily use.
 ---
 
 ## Observations that are not tied to an item
