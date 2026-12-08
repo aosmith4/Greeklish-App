@@ -142,7 +142,7 @@ test('added rows become selectable after a valid refresh but never join a restor
   expect(title(second.container)).toBe(prompt)
   expect(savedSession(storage).eligibleEntryIds).toEqual(sessionBefore.eligibleEntryIds)
   expect(savedSession(storage).queue).toEqual(sessionBefore.queue)
-  await click(second.container, '← Exercises')
+  await click(second.container, 'Exercises')
   expect(second.container.textContent).toContain('4 eligible entries')
   expect(second.container.textContent).toContain('Four') // new chapter filter
   await toggleFilter(second.container, 'Four')
@@ -195,19 +195,19 @@ test('launch restore keeps a session after the filter or level changed (path B)'
   const first = await mount(storage)
   await startStrict(first.container)
   const prompt = title(first.container)
-  await click(first.container, '← Exercises')
+  await click(first.container, 'Exercises')
   await toggleFilter(first.container, 'One')
   await choose(first.container, 'Challenge level', 'loose-answer')
   // Resume without a reload ignores the changed settings.
   await click(first.container, 'Resume review')
   expect(title(first.container)).toBe(prompt)
-  await click(first.container, '← Exercises')
+  await click(first.container, 'Exercises')
   await unmount(first)
   expect(loadSettings(storage).selectedChapters).toEqual(['One'])
 
   const second = await mount(storage, ok(rows3), 0.3)
   expect(title(second.container)).toBe(prompt) // launch still opens the review view
-  await click(second.container, '← Exercises')
+  await click(second.container, 'Exercises')
   expect(button(second.container, 'Resume review')).toBeDefined()
   await click(second.container, 'Resume review')
   expect(title(second.container)).toBe(prompt)
@@ -225,7 +225,7 @@ test('end-to-end: wrong answer → reload → resume → continue → statistics
   const second = await mount(storage, ok(rows3), 0.77)
   expect(title(second.container)).toBe(prompt)
   expect(second.container.textContent).toContain('Next') // feedback restored
-  await click(second.container, '← Exercises')
+  await click(second.container, 'Exercises')
   await click(second.container, 'Resume review')
   expect(title(second.container)).toBe(prompt)
   await click(second.container, 'Next')

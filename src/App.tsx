@@ -78,7 +78,15 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     setAnswer('')
   }
   const resetReview = () => { leaveReview(); setView('exercises') }
-  const navigate = (nextView: Exclude<View, 'review'>) => { leaveReview(); setView(nextView) }
+  // Pressing the tab you are already on resumes the saved review, if there is one.
+  const navigate = (nextView: Exclude<View, 'review'>) => {
+    if (nextView === view && content.status !== 'loading' && content.status !== 'first-load-failure' && hasResumableReview(content.dataset.entries, context)) {
+      resume()
+      return
+    }
+    leaveReview()
+    setView(nextView)
+  }
 
   if (content.status === 'loading' || content.status === 'first-load-failure') {
     const loading = content.status === 'loading'

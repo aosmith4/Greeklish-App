@@ -184,13 +184,13 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
   expect(container.querySelector('.feedback')).toBeNull()
 })
 
-test('← Exercises keeps the session; Begin review replaces it; no Resume without a session', async () => {
+test('Exercises tab keeps the session; Begin review replaces it; no Resume without a session', async () => {
   const storage = new MemoryStorage()
   const { container } = await mount(storage)
   expect(button(container, 'Resume review')).toBeUndefined()
   await startStrict(container)
   const first = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId
-  await click(container, '← Exercises')
+  await click(container, 'Exercises')
   expect(button(container, 'Resume review')).toBeDefined()
   await click(container, 'Begin review')
   expect(JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId).not.toBe(first)
@@ -201,7 +201,7 @@ test('a settings change after leaving a review does not stop Resume from working
   const { container } = await mount(storage)
   await startStrict(container)
   const prompt = container.querySelector('#review-title')!.textContent
-  await click(container, '← Exercises')
+  await click(container, 'Exercises')
   await choose(container, 'Challenge level', 'loose-answer')
   await click(container, 'Resume review')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
@@ -213,4 +213,17 @@ test('Resume is hidden, and the invalid session removed, when the saved session 
   const { container } = await mount(storage)
   expect(button(container, 'Resume review')).toBeUndefined()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+})
+
+test('pressing the tab you are on resumes the saved review', async () => {
+  const storage = new MemoryStorage()
+  const { container } = await mount(storage)
+  await startStrict(container)
+  const prompt = container.querySelector('#review-title')!.textContent
+  await click(container, 'Exercises')
+  await click(container, 'Exercises')
+  expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
+  await click(container, 'Statistics')
+  await click(container, 'Statistics')
+  expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
 })
