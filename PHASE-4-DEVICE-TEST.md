@@ -419,8 +419,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g7 · No horizontal scroll · [test + prod]
 **Do:** On Exercises, Statistics, Settings, a multiple-choice prompt, a typed prompt and the update banner (if present), drag the page sideways with a finger.
 **Pass if:** the page never moves sideways and no text or button is cut off at the right edge, without pinching or zooming.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). No sideways movement and nothing cut off at the right edge. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). No sideways movement and nothing cut off at the right edge. UI only.
 
 #### D-g8 · Reset progress needs two deliberate taps · [test]
 **Do:** Statistics: tap "Reset progress" once, read the confirmation, tap **Cancel**; then tap Reset progress again and tap anywhere else on the page (not the delete button). Check the count. Do **not** confirm a delete unless you want to (if you do, say so).
