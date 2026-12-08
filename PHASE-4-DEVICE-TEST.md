@@ -401,8 +401,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g4 · App Light while the phone is dark · [test]
 **Do:** Appearance **Light**, phone in dark mode; same views as D-g1.
 **Pass if:** the app stays light while the phone is dark, and every text and control is readable against its background in every view listed in D-g1; the phone's dark mode does not leave a dark patch behind controls (note: system select/radio widgets may look dark; only unreadable text fails).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Phone dark, app Light: the app stayed light and everything displayed normally. Dark patches behind controls not mentioned. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Phone dark, app Light: the app stayed light and everything displayed normally. Dark patches behind controls not mentioned. UI only.
 
 #### D-g5 · App Dark while the phone is light · [test]
 **Do:** Appearance **Dark**, phone in light mode; same views as D-g1.
