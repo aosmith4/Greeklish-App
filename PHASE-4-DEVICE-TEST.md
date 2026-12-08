@@ -145,8 +145,8 @@ Use the **installed app** and the test origin at deploy `t1`, unless stated. Sta
 #### D-b5 · Relaunch offline again · [test]
 **Do:** Still offline, leave a review on screen, force-quit and relaunch.
 **Pass if:** the app shell loads again offline and the review reopens at the same prompt (or Exercises shows "Resume review" and it opens the same prompt text).
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Offline, review on screen: prompt "three hundred" with Greek choices meaning 80, 300, 14000. After force-quit and relaunch (still offline) the app loaded and the prompt and choices were identical. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Offline, review on screen: prompt "six" with Greek choices meaning 500, 6, 400. After force-quit and relaunch (still offline) the app loaded and the prompt and choices were identical. UI only.
 
 #### D-b6 · Reconnect and relaunch: status returns to current · [test + prod]
 **Do:** Turn airplane mode off, wait until the connection returns, force-quit the app, relaunch. Open Settings.
