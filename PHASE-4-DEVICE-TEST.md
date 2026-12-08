@@ -199,8 +199,8 @@ Needs deploys `t2`, `t3`, `t5` (guide, section 1.4). Wait rule as in group c, bu
 #### D-d1 · No banner when nothing is waiting · [test]
 **Do:** On t1 with the installed app: foreground it, wait 1 minute, open Exercises, Statistics and Settings.
 **Pass if:** no "Update ready" banner appears anywhere and Settings says "No update waiting.".
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Online, after relaunch and 1 minute in the foreground: no "Update ready" banner in Exercises, Statistics or Settings; Settings says "No update waiting." (Note: the unexpected banner seen earlier at D-b6 did not recur here.) UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Online, after relaunch and 1 minute in the foreground: no "Update ready" banner anywhere; Settings says "No update waiting." UI only.
 
 #### D-d2 · Banner appears after foreground (backgrounded app) · [test]
 **Do:** Create progress and leave a saved session (D-e1 does this; do D-e1 first if you have not). Open Exercises. Deploy t2. Press Home to background the installed app (do **not** force-quit). After the md5 matches, wait about 1 minute, then reopen the app from the app switcher (foreground).
