@@ -151,8 +151,8 @@ Use the **installed app** and the test origin at deploy `t1`, unless stated. Sta
 #### D-b6 · Reconnect and relaunch: status returns to current · [test + prod]
 **Do:** Turn airplane mode off, wait until the connection returns, force-quit the app, relaunch. Open Settings.
 **Pass if:** Settings says "Vocabulary is current." (no "Using saved vocabulary" text) and Statistics still shows the 3 answers from D-b4. (Inspector: take a snapshot; `progress.v1` item count is unchanged from before the relaunch.)
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). After airplane mode off, force-quit and relaunch: Settings "Vocabulary is current." (no "Using saved vocabulary" text); Statistics 15 of 17 (the D-b4 baseline). NOTE (owner): on this launch the iPhone showed an unexpected "Update ready" banner although nothing newer than t1 was deployed; it was gone after one more relaunch. Treated as an iPhone update-banner bug: see the observation below. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). After airplane mode off, force-quit and relaunch: Settings "Vocabulary is current." (no "Using saved vocabulary" text); Statistics 15 of 17 (the D-b4 baseline). Settings: "No update waiting.", Version 0.1.0 (t1), built 2026-12-05T05:48:16.870Z. UI only.
 
 #### D-b7 · Offline in the browser tab (not installed) · [test]
 **Do:** Open the app in the phone's browser tab online once, then turn on airplane mode and reload the tab.
