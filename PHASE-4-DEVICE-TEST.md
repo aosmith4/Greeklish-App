@@ -431,8 +431,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g9 · Multiple-choice tap registers once · [test]
 **Do:** Note Statistics' overall count. Begin a Multiple Choice review. Tap one choice as fast as you can **twice**. Then open Statistics.
 **Pass if:** the review shows one feedback and locked choices, and the overall count is exactly **1** higher.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Start 19 of 25 (earlier than the 17 of 21 last noted: extra answers were given while checking D-g3 to D-g8). Fast double tap tried 3 times (1 correct, 2 incorrect): 20 of 28, i.e. +3 answered = exactly +1 per attempt. Choices locking was not separately stated. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Start 19 of 25 (extra answers given during D-g3 to D-g8). Fast double tap tried 3 times (1 correct, 2 incorrect): 20 of 28, i.e. +3 answered = exactly +1 per attempt. Choices locking was not separately stated. UI only.
 
 #### D-g10 · Double-tap does not zoom or double-submit · [test]
 **Do:** (1) Double-tap the prompt text, the answer language line and a button label. (2) On a typed prompt, type an answer and double-tap **Submit answer** quickly. (3) After feedback appears double-tap **Next** quickly. Open Statistics.
