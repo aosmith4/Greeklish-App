@@ -132,7 +132,7 @@ test('leaving the review keeps the saved session, progress and settings', async 
   const first = await mount(storage)
   await startStrict(first.container)
   await type(first.container, 'wrong'); await submit(first.container)
-  await act(async () => { button(first.container, '← Exercises').click() })
+  await act(async () => { button(first.container, 'Exercises').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   expect(loadProgress(storage)).toHaveLength(1)
   expect(loadSettings(storage)).toMatchObject({ challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
@@ -151,7 +151,7 @@ test('starting a new session replaces the saved session and keeps progress', asy
   await unmount(first)
 
   const second = await mount(storage) // restores the first session
-  await act(async () => { button(second.container, '← Exercises').click() })
+  await act(async () => { button(second.container, 'Exercises').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   await act(async () => { button(second.container, 'Begin review').click() })
   const saved = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value

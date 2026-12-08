@@ -20,10 +20,9 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
   const greek = !choice && prompt.requiredAnswerLanguage === 'Greek'
   return (
     <section className="card review-card" aria-labelledby="review-title">
-      <button className="back-button" onClick={exercises}>← Exercises</button>
-      <p className="eyebrow">{prompt.challengeLevel.replace('-', ' ')}</p>
+      {!choice && <p className="eyebrow">{prompt.challengeLevel.replace('-', ' ')}</p>}
       <h2 id="review-title">{prompt.promptText}</h2>
-      <p className="answer-language">Answer in: <strong>{prompt.requiredAnswerLanguage}</strong></p>
+      {!choice && <p className="answer-language">Answer in: <strong>{prompt.requiredAnswerLanguage}</strong></p>}
       {unavailable ? (
         <>
           <p className="empty-state" role="status">Multiple choice is not available for this prompt because there are not enough distinct options in this selection.</p>
