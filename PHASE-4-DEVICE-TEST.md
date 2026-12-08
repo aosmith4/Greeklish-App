@@ -413,8 +413,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g6 · Safe areas · [test + prod]
 **Do:** In the installed app, portrait: look at the top (notch / Dynamic Island / camera cutout / status bar) and scroll to the very bottom of Settings and of a review with feedback (home indicator / gesture bar).
 **Pass if:** no header text, nav button or content is covered by the notch, Dynamic Island, camera cutout or status bar; and the lowest control (the last Settings item, "Next", "Submit answer") can be scrolled fully into view and tapped without touching the home indicator or the gesture area.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). Nothing is covered at the top or bottom. (Owner remarked there is no "Next" button on the Settings screen; "Next" belongs to the review view. Whether Next was tapped at the bottom of a review with feedback was not separately stated.) UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). Nothing is covered at the top or bottom. (Same remark as iPhone about "Next" not being on Settings; Next in a review not separately stated.) UI only.
 
 #### D-g7 · No horizontal scroll · [test + prod]
 **Do:** On Exercises, Statistics, Settings, a multiple-choice prompt, a typed prompt and the update banner (if present), drag the page sideways with a finger.
