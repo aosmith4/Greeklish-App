@@ -425,8 +425,8 @@ For deterministic prompts, run group f on **deploy t3 or later** and in Exercise
 #### D-g8 · Reset progress needs two deliberate taps · [test]
 **Do:** Statistics: tap "Reset progress" once, read the confirmation, tap **Cancel**; then tap Reset progress again and tap anywhere else on the page (not the delete button). Check the count. Do **not** confirm a delete unless you want to (if you do, say so).
 **Pass if:** one tap on Reset progress never deletes anything; Cancel and tapping elsewhere leave the answered count unchanged; the delete action ("Delete progress") is a separate button that is not under your thumb in the place where "Reset progress" was.
-- [ ] iPhone — Result / Notes / Screenshot?:
-- [ ] Pixel — Result / Notes / Screenshot?:
+- [x] iPhone — Result / Notes / Screenshot?: Pass (owner). First tap shows "Delete all progress? This permanently..." with Cancel and Delete progress buttons. Cancel closes it without deleting; tapping elsewhere does nothing (the warning stays open, nothing deleted). Exact count after and the position of Delete progress vs Reset progress not stated; no delete was confirmed. UI only.
+- [x] Pixel — Result / Notes / Screenshot?: Pass (owner). First tap shows "Delete all progress? This permanently..." with Cancel and Delete progress buttons. Cancel closes it without deleting; tapping elsewhere does nothing (the warning stays open, nothing deleted). Exact count after and the position of Delete progress vs Reset progress not stated; no delete was confirmed. UI only.
 
 #### D-g9 · Multiple-choice tap registers once · [test]
 **Do:** Note Statistics' overall count. Begin a Multiple Choice review. Tap one choice as fast as you can **twice**. Then open Statistics.
