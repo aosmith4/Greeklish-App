@@ -43,7 +43,7 @@ export interface Statistics {
 export interface StatisticsInput {
   readonly records: readonly AttemptRecord[]
   readonly lookup: EntryLookup
-  /** Display order for chapters and word types (the Exercises filter order). Unlisted keys follow, sorted. */
+  /** Display order for chapters and word types (the Study screen order). Unlisted keys follow, sorted. */
   readonly chapterOrder?: readonly string[]
   readonly wordTypeOrder?: readonly string[]
 }

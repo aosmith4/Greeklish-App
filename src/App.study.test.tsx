@@ -1,0 +1,114 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import { afterEach, expect, test } from 'vitest'
+import { App } from './App'
+import { loadSettings, type StorageLike } from './localState'
+import { chapterTile, chooseOption, toggleChapter } from './test/ui'
+import { vocabFetcher } from './test/vocabFixture'
+import type { VocabularySources } from './vocabulary'
+
+;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+afterEach(() => document.body.replaceChildren())
+
+class MemoryStorage implements StorageLike {
+  readonly values = new Map<string, string>()
+  getItem(key: string) { return this.values.get(key) ?? null }
+  setItem(key: string, value: string) { this.values.set(key, value) }
+  removeItem(key: string) { this.values.delete(key) }
+}
+
+const file = (name: string) => readFileSync(resolve(process.cwd(), 'public/vocab', name), 'utf8')
+const published = (): VocabularySources => ({ 'chapters.csv': file('chapters.csv'), 'words.csv': file('words.csv'), 'forms.csv': file('forms.csv') })
+/** The published vocabulary with the tag "at-home" on σκύλος and γάτα. */
+const tagged = (): VocabularySources => {
+  const sources = published()
+  return { ...sources, 'words.csv': sources['words.csv'].replace('skylos,σκύλος,dog,,noun,m,,1,', 'skylos,σκύλος,dog,,noun,m,,1,at-home').replace('gata,γάτα,cat,,noun,f,,1,', 'gata,γάτα,cat,,noun,f,,1,at-home') }
+}
+
+async function mount(storage: StorageLike = new MemoryStorage(), sources: VocabularySources = published()) {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(sources) }} />) })
+  return { container, root, storage }
+}
+const button = (container: HTMLElement, text: string) => Array.from(container.querySelectorAll('button')).find(b => b.textContent === text)
+const click = async (container: HTMLElement, text: string) => { const b = button(container, text); if (!b) throw new Error(`no button ${text}`); await act(async () => { b.click() }) }
+const summary = (container: HTMLElement) => container.querySelector('.start-summary')!.textContent
+const chip = (container: HTMLElement, group: string, text: string) => Array.from(container.querySelectorAll(`[role="group"][aria-label="${group}"] .chip`)).find(c => c.firstChild?.textContent === text) as HTMLButtonElement
+const prompts = (container: HTMLElement) => Number(/(\d+) prompts?/.exec(summary(container) ?? '')![1])
+
+test('chapter tiles show word counts, and choosing chapters updates the summary', async () => {
+  const { container, storage } = await mount()
+  expect(chapterTile(container, 'Welcome').getAttribute('aria-label')).toBe('Chapter 1, Welcome, 19 words')
+  expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers57 words')
+  expect(summary(container)).toContain('All chapters')
+  expect(summary(container)).toContain('All words, dictionary form, 105 prompts')
+  await toggleChapter(container, 'Welcome')
+  await toggleChapter(container, 'Numbers')
+  expect(summary(container)).toContain('Chapter 1 and Numbers')
+  expect(container.querySelector('.picked')!.textContent).toBe('Welcome · Numbers')
+  expect(loadSettings(storage).selectedChapters).toEqual(['1', 'numbers'])
+  await click(container, 'Clear')
+  expect(summary(container)).toContain('All chapters')
+})
+
+test('word chips count words in the chosen chapters and hide types with none', async () => {
+  const { container } = await mount()
+  await toggleChapter(container, 'Welcome')
+  expect(chip(container, 'Words', 'Nouns').textContent).toBe('Nouns12')
+  expect(chip(container, 'Words', 'Numbers')).toBeUndefined()
+  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  expect(summary(container)).toContain('Nouns, dictionary form, 12 prompts')
+  expect(chip(container, 'Words', 'All').getAttribute('aria-pressed')).toBe('false')
+})
+
+test('Custom shows only the grammar in the chosen words and narrows to it', async () => {
+  const { container, storage } = await mount()
+  await act(async () => { chip(container, 'Words', 'Verbs').click() })
+  await chooseOption(container, 'Forms', 'custom')
+  const groups = Array.from(container.querySelectorAll('.custom-forms [role="group"]')).map(g => g.getAttribute('aria-label'))
+  expect(groups).toEqual(['Number', 'Tense', 'Person'])
+  const all = prompts(container)
+  await act(async () => { chip(container, 'Tense', 'Past').click() })
+  expect(prompts(container)).toBe(all / 3)
+  expect(loadSettings(storage)).toMatchObject({ formsPreset: 'custom', customForms: { tense: ['past'] } })
+  await act(async () => { chip(container, 'Tense', 'All').click() })
+  expect(prompts(container)).toBe(all)
+})
+
+test('starting remembers the chapters, and "Last used" brings them back', async () => {
+  const { container, storage } = await mount()
+  expect(button(container, 'Last used')).toBeUndefined()
+  await toggleChapter(container, 'Communicate')
+  await click(container, 'Start')
+  expect(loadSettings(storage).lastChapters).toEqual(['2'])
+  await click(container, 'Study')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+  await click(container, 'Clear')
+  await click(container, 'Last used')
+  expect(chapterTile(container, 'Communicate').getAttribute('aria-pressed')).toBe('true')
+  expect(button(container, 'Last used')).toBeUndefined()
+})
+
+test('Tags appear only when the vocabulary has tags, and narrow the words', async () => {
+  expect((await mount()).container.textContent).not.toContain('Tags')
+  document.body.replaceChildren()
+  const { container, storage } = await mount(new MemoryStorage(), tagged())
+  expect(chip(container, 'Tags', 'At home').textContent).toBe('At home2')
+  await act(async () => { chip(container, 'Tags', 'At home').click() })
+  expect(summary(container)).toContain('2 prompts')
+  expect(loadSettings(storage).selectedTags).toEqual(['at-home'])
+})
+
+test('the colour setting switches the palette and persists', async () => {
+  const { container, storage } = await mount()
+  expect(container.querySelector('.app-shell')!.getAttribute('data-palette')).toBe('blue')
+  await click(container, 'Settings')
+  const sand = Array.from(container.querySelectorAll('label')).find(l => l.textContent === 'Warm sand')!.querySelector('input')!
+  await act(async () => { sand.click() })
+  expect(container.querySelector('.app-shell')!.getAttribute('data-palette')).toBe('sand')
+  expect(loadSettings(storage).palettePreference).toBe('sand')
+})

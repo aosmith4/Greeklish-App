@@ -2,7 +2,9 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
+import { chooseOption } from './test/ui'
 import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
+import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -13,14 +15,12 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
 const threeRows = [
   'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One',
   'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two',
   'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three',
 ]
-const csvOf = (rows: readonly string[]) => `${headers}\n${rows.join('\n')}`
-const fetcherFor = (rows: readonly string[]) => async () => new Response(csvOf(rows), { status: 200 })
+const fetcherFor = (rows: readonly string[]) => vocabFetcher(rows)
 
 let sequence = 0
 const makeRandom = () => { let n = 0; return () => { n += 1; return (n * 0.6180339887) % 1 } }
@@ -34,10 +34,7 @@ async function mount(storage: StorageLike, rows = threeRows, props: Partial<Para
   return { root, container }
 }
 const button = (container: HTMLElement, text: string) => Array.from(container.querySelectorAll('button')).find((item) => item.textContent === text) as HTMLButtonElement
-const choose = async (container: HTMLElement, label: string, value: string) => {
-  const select = container.querySelector(`select[aria-label="${label}"]`) as HTMLSelectElement
-  await act(async () => { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })) })
-}
+const choose = chooseOption
 const type = async (container: HTMLElement, text: string) => {
   const input = container.querySelector('#typed-answer') as HTMLInputElement
   await act(async () => {
@@ -47,9 +44,9 @@ const type = async (container: HTMLElement, text: string) => {
 }
 const submit = async (container: HTMLElement) => { await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) }) }
 const startStrict = async (container: HTMLElement, direction = 'english-to-greek') => {
-  await choose(container, 'Challenge level', 'strict-answer')
-  await choose(container, 'Prompt direction', direction)
-  await act(async () => { button(container, 'Begin review').click() })
+  await choose(container, 'Answer by', 'strict-answer')
+  await choose(container, 'Direction', direction)
+  await act(async () => { button(container, 'Start').click() })
 }
 const unmount = async ({ root }: { root: Root }) => { await act(async () => { root.unmount() }) }
 
@@ -67,14 +64,14 @@ test('a remount restores the same unanswered typed prompt and ignores the typed 
   const second = await mount(storage)
   expect(second.container.querySelector('#review-title')!.textContent).toBe(promptText)
   expect((second.container.querySelector('#typed-answer') as HTMLInputElement).value).toBe('')
-  expect(second.container.textContent).not.toContain('Choose what to practise')
+  expect(second.container.textContent).not.toContain('How to practise')
   expect(loadProgress(storage)).toEqual([])
 })
 
 test('a remount restores a multiple-choice prompt with the same choices in the same order', async () => {
   const storage = new MemoryStorage()
   const first = await mount(storage)
-  await act(async () => { button(first.container, 'Begin review').click() })
+  await act(async () => { button(first.container, 'Start').click() })
   const choices = Array.from(first.container.querySelectorAll('.choice')).map((item) => item.textContent)
   expect(choices).toHaveLength(3)
   await unmount(first)
@@ -132,7 +129,7 @@ test('leaving the review keeps the saved session, progress and settings', async 
   const first = await mount(storage)
   await startStrict(first.container)
   await type(first.container, 'wrong'); await submit(first.container)
-  await act(async () => { button(first.container, 'Exercises').click() })
+  await act(async () => { button(first.container, 'Study').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   expect(loadProgress(storage)).toHaveLength(1)
   expect(loadSettings(storage)).toMatchObject({ challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
@@ -151,9 +148,9 @@ test('starting a new session replaces the saved session and keeps progress', asy
   await unmount(first)
 
   const second = await mount(storage) // restores the first session
-  await act(async () => { button(second.container, 'Exercises').click() })
+  await act(async () => { button(second.container, 'Study').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
-  await act(async () => { button(second.container, 'Begin review').click() })
+  await act(async () => { button(second.container, 'Start').click() })
   const saved = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value
   expect(saved.sessionId).not.toBe(firstSession)
   expect(saved.feedback).toBeUndefined()
@@ -169,9 +166,9 @@ test.each([
   const storage = new MemoryStorage()
   storage.setItem(LOCAL_STATE_KEYS.savedSession, stored)
   const { container } = await mount(storage)
-  expect(container.textContent).toContain('Choose what to practise')
+  expect(container.textContent).toContain('How to practise')
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
-  await act(async () => { button(container, 'Begin review').click() })
+  await act(async () => { button(container, 'Start').click() })
   expect(container.querySelector('#review-title')).not.toBeNull()
 })
 
@@ -181,7 +178,7 @@ test('discards a saved session when its vocabulary entry no longer exists', asyn
   await startStrict(first.container)
   await unmount(first)
   const second = await mount(storage, threeRows.slice(0, 2))
-  expect(second.container.textContent).toContain('Choose what to practise')
+  expect(second.container.textContent).toContain('How to practise')
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
 

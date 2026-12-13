@@ -1,4 +1,6 @@
-import type { AppearancePreference } from '../localState'
+import type { AppearancePreference, HintPreference, PalettePreference } from '../localState'
+import { Segmented } from './controls'
+import { hintPreferences, palettes } from './types'
 import { InstallHelp, type BeforeInstallPromptEvent, type InstallEnvironment } from './InstallHelp'
 import { buildInfo, formatBuildMarker, type BuildInfo } from '../buildInfo'
 import type { PwaUpdateState } from '../pwaUpdate'
@@ -8,26 +10,47 @@ interface SettingsProps {
   appearance: AppearancePreference
   status: VocabularyLoadState
   update: (appearance: AppearancePreference) => void
+  /** Omitted in tests that do not care about hints. */
+  hints?: { preference: HintPreference; update: (preference: HintPreference) => void }
+  palette?: { preference: PalettePreference; update: (preference: PalettePreference) => void }
   /** Service-worker update status; omitted in tests that do not care. */
   updateState?: PwaUpdateState
   build?: BuildInfo
   install?: { environment: InstallEnvironment; promptEvent?: BeforeInstallPromptEvent; onPromptUsed: () => void }
 }
 
-export function Settings({ appearance, status, update, install, updateState, build = buildInfo }: SettingsProps) {
+const appearances: readonly { value: AppearancePreference; label: string }[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+]
+
+export function Settings({ appearance, status, update, hints, palette, install, updateState, build = buildInfo }: SettingsProps) {
   return (
     <section className="card" aria-labelledby="settings-title">
       <p className="eyebrow">Preferences</p>
       <h2 id="settings-title">Settings</h2>
-      <fieldset className="option-group">
-        <legend>Appearance</legend>
-        {(['system', 'light', 'dark'] as const).map(a => (
-          <label className="radio-option" key={a}>
-            <input type="radio" name="appearance" checked={appearance === a} onChange={() => update(a)} />
-            {a[0].toUpperCase() + a.slice(1)}
-          </label>
-        ))}
-      </fieldset>
+      <Segmented legend="Appearance" name="appearance" value={appearance} options={appearances} change={update} />
+      {palette && (
+        <fieldset className="palette-picker">
+          <legend className="field-caption">Colour</legend>
+          <div className="palette-options">
+            {palettes.map(option => (
+              <label className="palette-option" data-palette={option.value} key={option.value}>
+                <input type="radio" name="palette" checked={palette.preference === option.value} onChange={() => palette.update(option.value)} />
+                <span className="swatch" aria-hidden="true" />
+                {option.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {hints && (
+        <>
+          <Segmented legend="Grammar hints" name="hints" value={hints.preference} options={hintPreferences} change={hints.update} />
+          <p className="note">A hint such as "acc. pl." says which form is wanted. It is always shown when the prompt would otherwise have more than one answer.</p>
+        </>
+      )}
       <h3>Vocabulary status</h3>
       <p className="intro" role="status">{describe(status)}</p>
       {install && <InstallHelp {...install} />}

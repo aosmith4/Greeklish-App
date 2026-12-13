@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { AppearancePreference } from '../localState'
+import type { AppearancePreference, PalettePreference } from '../localState'
 import type { View } from './types'
 
 interface ShellProps {
@@ -7,18 +7,25 @@ interface ShellProps {
   view: View
   navigate: (view: Exclude<View, 'review'>) => void
   appearance: AppearancePreference
+  palette?: PalettePreference
   /** Rendered in normal flow directly under the header. */
   banner?: ReactNode
 }
 
-export function Shell({ children, view, navigate, appearance, banner }: ShellProps) {
+const TABS: readonly { view: Exclude<View, 'review'>; label: string }[] = [
+  { view: 'study', label: 'Study' },
+  { view: 'statistics', label: 'Statistics' },
+  { view: 'settings', label: 'Settings' },
+]
+
+export function Shell({ children, view, navigate, appearance, palette = 'blue', banner }: ShellProps) {
   return (
-    <div className="app-shell" data-theme={appearance}>
+    <div className="app-shell" data-theme={appearance} data-palette={palette}>
       <header className="site-header">
         <nav aria-label="Primary">
-          <button className={view === 'exercises' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('exercises')} aria-current={view === 'exercises' ? 'page' : undefined}>Exercises</button>
-          <button className={view === 'statistics' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('statistics')} aria-current={view === 'statistics' ? 'page' : undefined}>Statistics</button>
-          <button className={view === 'settings' ? 'nav-button active' : 'nav-button'} onClick={() => navigate('settings')} aria-current={view === 'settings' ? 'page' : undefined}>Settings</button>
+          {TABS.map(tab => (
+            <button key={tab.view} className="nav-button" onClick={() => navigate(tab.view)} aria-current={view === tab.view ? 'page' : undefined}>{tab.label}</button>
+          ))}
         </nav>
       </header>
       {banner}

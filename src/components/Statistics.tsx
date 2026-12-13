@@ -3,7 +3,7 @@ import { loadProgress, resetProgress, type ProgressRecords, type StorageLike } f
 import { deriveVocabularyFilterOptions } from '../selection'
 import { computeStatistics, formatAccuracy, type AccuracyGroup } from '../statistics'
 import type { VocabularyEntry } from '../vocabulary'
-import { levels } from './types'
+import { levels, wordTypeLabel } from './types'
 
 interface StatisticsProps {
   /** The current vocabulary entries, or `undefined` when no vocabulary is available. */
@@ -29,11 +29,12 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
     const options = deriveVocabularyFilterOptions(entries)
     return computeStatistics({
       records,
-      lookup: id => { const entry = byId.get(id); return entry && { chapter: entry.Chapter, wordType: entry.Type } },
+      lookup: id => { const entry = byId.get(id); return entry && { chapter: entry.chapter, wordType: entry.pos } },
       chapterOrder: options.chapters,
       wordTypeOrder: options.wordTypes,
     })
   }, [entries, records])
+  const chapterTitles = useMemo(() => entries ? deriveVocabularyFilterOptions(entries).chapterTitles : new Map<string, string>(), [entries])
 
   const cancel = () => { setConfirming(false); resetRef.current?.focus() }
 
@@ -80,13 +81,13 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
       </div>
       {failed && <p className="empty-state" role="alert">Progress could not be reset</p>}
       {empty ? (
-        <button className="primary-action" onClick={exercises}>Go to Exercises</button>
+        <button className="primary-action" onClick={exercises}>Go to Study</button>
       ) : (
         <>
           <p className="intro">First-attempt accuracy: correct answers out of all answered prompts.</p>
           <Table title="Overall" groups={[stats.overall]} label={() => 'All answers'} />
-          <Table title="By chapter" groups={stats.chapters} label={key => key} />
-          <Table title="By word type" groups={stats.wordTypes} label={key => key} />
+          <Table title="By chapter" groups={stats.chapters} label={key => chapterTitles.get(key) ?? key} />
+          <Table title="By word type" groups={stats.wordTypes} label={wordTypeLabel} />
           <Table title="By challenge level" groups={stats.challengeLevels} label={levelLabel} />
           {!confirming && <button ref={resetRef} className="secondary-action" onClick={() => { setFailed(false); setJustReset(false); setConfirming(true) }}>Reset progress</button>}
           {confirming && (

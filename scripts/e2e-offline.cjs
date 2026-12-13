@@ -7,10 +7,14 @@ const path = require('node:path')
 
 const PORT = 4173
 const BASE = `http://localhost:${PORT}/Greeklish-App/`
-const CSV_FILE = path.join(__dirname, '..', 'dist', 'Greek Vocab.csv')
+const CSV_FILE = path.join(__dirname, '..', 'dist', 'vocab', 'forms.csv')
 const results = []
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`) }
-const cacheLength = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('greek-learning-app.vocabulary-cache.v1') || '{"entries":[]}').entries.length)
+// Number of forms in the cached forms.csv (data lines after the header).
+const cacheLength = (page) => page.evaluate(() => {
+  const record = JSON.parse(localStorage.getItem('greek-learning-app.vocabulary-cache.v2') || '{}')
+  return record.sources ? record.sources['forms.csv'].trim().split('\n').length - 1 : 0
+})
 
 async function waitForServer() {
   for (let i = 0; i < 50; i++) {
@@ -21,7 +25,7 @@ async function waitForServer() {
 }
 
 async function startReview(page) {
-  await page.getByRole('button', { name: 'Begin review' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   const typed = page.locator('form input')
   if (await typed.count()) {
     await typed.first().fill('test')
@@ -45,7 +49,7 @@ async function startReview(page) {
     await page.goto(BASE)
     await page.evaluate(() => navigator.serviceWorker.ready)
     await page.reload()
-    await page.waitForSelector('text=Begin review')
+    await page.waitForSelector('.start-action')
     check('(a) service worker controls the page', await page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
     const online = await cacheLength(page)
     check('vocabulary cached after online load', online > 0, `${online} entries`)
@@ -53,30 +57,34 @@ async function startReview(page) {
     // (b) offline reload: shell + vocabulary + study
     await context.setOffline(true)
     await page.reload()
-    await page.waitForSelector('text=Begin review')
-    check('(b) offline reload shows shell', await page.locator('h1', { hasText: 'Greek Learning App' }).count() === 1)
-    check('(b) offline reload shows vocabulary (from cache)', /eligible/i.test(await page.locator('main').innerText()) && !/unavailable/i.test(await page.locator('main').innerText()) && await cacheLength(page) === online)
+    await page.waitForSelector('.start-action')
+    check('(b) offline reload shows shell', await page.locator('nav').count() === 1)
+    check('(b) offline reload shows vocabulary (from cache)', /\d+ prompts/.test(await page.locator('main').innerText()) && !/unavailable/i.test(await page.locator('main').innerText()) && await cacheLength(page) === online)
     check('(b) review starts and an answer submits offline', await startReview(page))
 
     // (c) deep path offline returns the shell
     const deep = await context.newPage()
     const response = await deep.goto(`${BASE}some/deep/path`)
-    check('(c) deep path offline serves the shell', Boolean(response) && await deep.locator('h1', { hasText: 'Greek Learning App' }).count() === 1, `status ${response && response.status()}`)
+    check('(c) deep path offline serves the shell', Boolean(response) && await deep.locator('nav').count() === 1, `status ${response && response.status()}`)
     await deep.close()
 
-    // Precached CSV is the fallback when offline and nothing is saved.
+    // Precached vocabulary is the fallback when offline and nothing is saved.
     await page.evaluate(() => localStorage.clear())
     await page.goto(BASE)
-    await page.waitForSelector('text=Begin review')
+    await page.waitForSelector('.start-action')
     check('offline with empty storage falls back to the precached vocabulary', await cacheLength(page) === online)
     await context.setOffline(false)
 
-    // A deployed CSV edit reaches an online user on next launch (no service worker update).
-    const lines = original.trimEnd().split('\n')
-    fs.writeFileSync(CSV_FILE, `${lines.slice(0, -1).join('\n')}\n`)
+    // A deployed vocabulary edit reaches an online user on next launch (no service worker update).
+    // Adds an alternative spelling to the first form: the files stay valid and the form count is unchanged.
+    const lines = original.split('\n')
+    const cells = lines[1].split(',')
+    cells[2] = 'άνδρας'
+    fs.writeFileSync(CSV_FILE, [lines[0], cells.join(','), ...lines.slice(2)].join('\n'))
     await page.reload()
-    await page.waitForSelector('text=Begin review')
-    check('online launch picks up an edited CSV without a service worker update', await cacheLength(page) === online - 1, `${online} -> ${await cacheLength(page)}`)
+    await page.waitForSelector('.start-action')
+    const edited = await page.evaluate(() => JSON.parse(localStorage.getItem('greek-learning-app.vocabulary-cache.v2')).sources['forms.csv'])
+    check('online launch picks up an edited forms.csv without a service worker update', edited.split('\n')[1].split(',')[2] === 'άνδρας' && await cacheLength(page) === online)
     fs.writeFileSync(CSV_FILE, original)
 
     // (d) installability via CDP

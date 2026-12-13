@@ -1,155 +1,142 @@
-import { readFile } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, test } from 'vitest'
+import { sourcesFromRows, vocabFetcher } from './test/vocabFixture'
 import {
+  buildVocabularyEntries,
   loadVocabulary,
-  parseVocabularyCsv,
   readVocabularyCache,
-  stableVocabularyEntryId,
   summarizeContentStatus,
-  vocabularyCsvUrl,
-  type VocabularyField,
+  vocabularyBaseUrl,
+  type VocabularySources,
 } from './vocabulary'
 
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
-const validRow = 'man,άντρας,noun,Noun Case,Nominative Singular,ο,άντρας,,man,1 - Welcome'
-const validCsv = `${headers}\n${validRow}`
+const CACHE = 'greek-learning-app.vocabulary-cache.v2'
+const hello = 'hello,γεια,expression,,,,γεια,,hello,One'
+const thanks = 'thanks,ευχαριστώ,expression,,,,ευχαριστώ,,thank you,One'
+const valid = sourcesFromRows([hello])
 
 class MemoryStorage {
   private readonly values = new Map<string, string>()
   getItem(key: string) { return this.values.get(key) ?? null }
   setItem(key: string, value: string) { this.values.set(key, value) }
+  removeItem(key: string) { this.values.delete(key) }
   setRaw(key: string, value: string) { this.values.set(key, value) }
 }
 
-const networkCsv = (csv: string) => async () => new Response(csv, { status: 200 })
+const serve = (sources: VocabularySources) => vocabFetcher(sources)
 const offline = async () => { throw new Error('offline') }
+const replaceFile = (file: keyof VocabularySources, text: string): VocabularySources => ({ ...valid, [file]: text })
+const header = (file: keyof VocabularySources) => valid[file].split('\n')[0]
 
-describe('vocabulary CSV validation', () => {
-  test('parses the supplied CSV into 425 valid entries', async () => {
-    const csv = await readFile('public/Greek Vocab.csv', 'utf8')
-    const result = parseVocabularyCsv(csv)
-    expect(result.diagnostics).toEqual([])
-    expect(result.entries).toHaveLength(425)
-    expect(result.entries.every((entry) => entry.Greek_Form.length > 0 && entry.English_Form.length > 0)).toBe(true)
+const published = (): VocabularySources => {
+  const file = (name: string) => readFileSync(resolve(process.cwd(), 'public/vocab', name), 'utf8')
+  return { 'chapters.csv': file('chapters.csv'), 'words.csv': file('words.csv'), 'forms.csv': file('forms.csv') }
+}
+
+describe('building entries', () => {
+  test('builds one entry per form of the published vocabulary', () => {
+    const { entries, diagnostics } = buildVocabularyEntries(published())
+    expect(diagnostics).toEqual([])
+    expect(entries.length).toBeGreaterThan(400)
+    expect(new Set(entries.map((entry) => entry.id)).size).toBe(entries.length)
+    const filos = entries.find((entry) => entry.id === 'filos:acc.pl.m')!
+    expect(filos).toMatchObject({ greek: 'φίλους', english: 'friends', wordGreek: 'φίλος', englishNote: 'male', chapter: '2', chapterTitle: 'Communicate', isDictionaryForm: false })
+    expect(entries.find((entry) => entry.id === 'filos:nom.sg.m')?.isDictionaryForm).toBe(true)
   })
 
-  test('uses stable IDs that do not depend on row order', () => {
-    const first = parseVocabularyCsv(`${headers}\n${validRow}\nwoman,γυναίκα,noun,Noun Case,Nominative Singular,η,γυναίκα,,woman,1 - Welcome`)
-    const reordered = parseVocabularyCsv(`${headers}\nwoman,γυναίκα,noun,Noun Case,Nominative Singular,η,γυναίκα,,woman,1 - Welcome\n${validRow}`)
-    expect(reordered.entries.map((entry) => entry.id).sort()).toEqual(first.entries.map((entry) => entry.id).sort())
+  test('form ids come from the word id and grammar, so editing text keeps them', () => {
+    const edited = buildVocabularyEntries(sourcesFromRows([hello.replace(',hello,One', ',hi there,One')])).entries
+    expect(edited.map((entry) => entry.id)).toEqual(buildVocabularyEntries(valid).entries.map((entry) => entry.id))
   })
 
-  test('rejects malformed, duplicate, missing, and unexpected headers', () => {
-    expect(parseVocabularyCsv(`Unexpected,${headers}\n${validRow}`).diagnostics.some((item) => item.message.startsWith('Unexpected header'))).toBe(true)
-    expect(parseVocabularyCsv(headers.replace('Type', 'Greek_Lemma') + `\n${validRow}`).diagnostics.some((item) => item.message.startsWith('Duplicate header'))).toBe(true)
-    expect(parseVocabularyCsv(headers.replace(',Chapter', '') + `\n${validRow}`).diagnostics.some((item) => item.message.startsWith('Missing required header'))).toBe(true)
+  test('reports validation problems with their file and line', () => {
+    const { entries, diagnostics } = buildVocabularyEntries(replaceFile('forms.csv', `${header('forms.csv')}\nhello,γεια,,,,,,,,,,`))
+    expect(entries).toEqual([])
+    expect(diagnostics).toContainEqual({ code: 'invalid-data', message: 'english is required', file: 'forms.csv', line: 2 })
   })
 
-  test('rejects missing answers, duplicate stable IDs, and invalid CSV syntax', () => {
-    expect(parseVocabularyCsv(`${headers}\nman,άντρας,noun,Noun Case,Nominative Singular,ο,,,man,1 - Welcome`).diagnostics.some((item) => item.code === 'required-value')).toBe(true)
-    expect(parseVocabularyCsv(`${validCsv}\n${validRow}`).diagnostics.some((item) => item.code === 'duplicate-id')).toBe(true)
-    expect(parseVocabularyCsv(`${headers}\n"unclosed,field`).diagnostics).toMatchObject([{ code: 'csv-syntax' }])
-  })
-
-  test('treats a header-only CSV (with or without trailing blank lines) as invalid', () => {
-    for (const csv of [headers, `${headers}\n`, `${headers}\n\n\n`]) {
-      expect(parseVocabularyCsv(csv)).toMatchObject({ entries: [], diagnostics: [{ code: 'no-entries' }] })
-    }
-  })
-
-  test('supports commas, escaped quotes, and embedded newlines in quoted values', () => {
-    const result = parseVocabularyCsv(`${headers}\n"hello, friend","λέξη ""quote""",expression,Category,Label,,"line one\nline two",,"say ""hello""",Chapter`)
-    expect(result.diagnostics).toEqual([])
-    expect(result.entries[0]).toMatchObject({ English_Lemma: 'hello, friend', Greek_Lemma: 'λέξη "quote"', Greek_Form: 'line one\nline two', English_Form: 'say "hello"' })
-  })
-
-  test('uses an unambiguous source-field serialization for IDs', () => {
-    const values = Object.fromEntries((['English_Lemma', 'Greek_Lemma', 'Type', 'Category', 'Form_Label', 'Article', 'Greek_Form', 'Pronoun', 'English_Form', 'Chapter'] as VocabularyField[]).map((field) => [field, ''])) as Record<VocabularyField, string>
-    expect(stableVocabularyEntryId({ ...values, English_Lemma: 'a,bc' })).not.toBe(stableVocabularyEntryId({ ...values, English_Lemma: 'a', Greek_Lemma: 'bc' }))
+  test('treats header-only files as having no entries', () => {
+    expect(buildVocabularyEntries(sourcesFromRows([])).diagnostics).toEqual([{ code: 'no-entries', message: 'The vocabulary has no forms.' }])
   })
 })
 
 describe('vocabulary cache and fallback', () => {
-  test('writes and reads a successful network dataset', async () => {
+  test('writes and reads a successful network dataset, and removes the old single-file cache', async () => {
     const storage = new MemoryStorage()
-    const state = await loadVocabulary({ fetcher: networkCsv(validCsv), storage, now: () => new Date('2026-01-01T00:00:00.000Z'), csvUrl: '/Greeklish-App/Greek%20Vocab.csv' })
+    storage.setRaw('greek-learning-app.vocabulary-cache.v1', '{"old":true}')
+    const state = await loadVocabulary({ fetcher: serve(valid), storage, now: () => new Date('2026-01-01T00:00:00.000Z') })
     expect(state.status).toBe('network-data')
     expect(readVocabularyCache(storage)?.entries).toHaveLength(1)
+    expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBeNull()
   })
 
   test('treats corrupt cache JSON as unavailable', async () => {
     const storage = new MemoryStorage()
-    storage.setRaw('greek-learning-app.vocabulary-cache.v1', '{broken')
+    storage.setRaw(CACHE, '{broken')
     expect(readVocabularyCache(storage)).toBeUndefined()
     expect((await loadVocabulary({ fetcher: offline, storage })).status).toBe('first-load-failure')
   })
 
-  test('replaces older valid cache only after a successful refresh', async () => {
+  test('ignores a cache whose files no longer validate', () => {
     const storage = new MemoryStorage()
-    await loadVocabulary({ fetcher: networkCsv(validCsv), storage, now: () => new Date('2026-01-01T00:00:00.000Z') })
-    const updated = `${headers}\n${validRow}\nwoman,γυναίκα,noun,Noun Case,Nominative Singular,η,γυναίκα,,woman,1 - Welcome`
-    await loadVocabulary({ fetcher: networkCsv(updated), storage, now: () => new Date('2026-02-01T00:00:00.000Z') })
-    expect(readVocabularyCache(storage)?.entries).toHaveLength(2)
-    expect(readVocabularyCache(storage)?.loadedAt).toBe('2026-02-01T00:00:00.000Z')
+    storage.setRaw(CACHE, JSON.stringify({ version: 2, cachedAt: '2026-01-01T00:00:00.000Z', sourceUrl: '/', sources: replaceFile('words.csv', 'nonsense') }))
+    expect(readVocabularyCache(storage)).toBeUndefined()
   })
 
-  test('falls back to the last valid cache when offline or when an update is malformed', async () => {
+  test('replaces older valid cache only after a successful refresh', async () => {
     const storage = new MemoryStorage()
-    await loadVocabulary({ fetcher: networkCsv(validCsv), storage })
-    const offlineState = await loadVocabulary({ fetcher: offline, storage })
-    const invalidUpdateState = await loadVocabulary({ fetcher: networkCsv(`${headers}\n"bad`), storage })
-    expect(offlineState.status).toBe('cached-fallback')
-    expect(invalidUpdateState.status).toBe('cached-fallback')
-    if (invalidUpdateState.status === 'cached-fallback') expect(invalidUpdateState.dataset.entries).toHaveLength(1)
+    await loadVocabulary({ fetcher: serve(valid), storage, now: () => new Date('2026-01-01T00:00:00.000Z') })
+    await loadVocabulary({ fetcher: serve(sourcesFromRows([hello, thanks])), storage, now: () => new Date('2026-02-01T00:00:00.000Z') })
+    expect(readVocabularyCache(storage)?.entries).toHaveLength(2)
+    expect(readVocabularyCache(storage)?.loadedAt).toBe('2026-02-01T00:00:00.000Z')
   })
 })
 
 describe('bad refreshes never replace the cache', () => {
   const cachedAt = new Date('2026-01-01T00:00:00.000Z')
-  const badResponses: Record<string, () => Promise<Response>> = {
+  const badResponses: Record<string, (url: string) => Promise<Response>> = {
     offline,
     'HTTP error': async () => new Response('nope', { status: 503 }),
-    'malformed CSV': networkCsv(`${headers}\n"bad`),
-    'invalid header': networkCsv(`${headers.replace('Chapter', 'Unit')}\n${validRow}`),
-    'duplicate ID': networkCsv(`${validCsv}\n${validRow}`),
-    'invalid row': networkCsv(`${headers}\nman,άντρας,noun`),
-    'header-only CSV': networkCsv(`${headers}\n`),
-  } as never
+    'one file missing': async (url) => url.includes('chapters.csv') ? new Response('', { status: 404 }) : serve(valid)(url),
+    'malformed CSV': serve(replaceFile('words.csv', `${header('words.csv')}\n"bad`)),
+    'invalid header': serve(replaceFile('forms.csv', valid['forms.csv'].replace('english', 'meaning'))),
+    'duplicate ID': serve(sourcesFromRows([hello, hello])),
+    'invalid row': serve(replaceFile('words.csv', `${header('words.csv')}\nhello,γεια`)),
+    'wrong accent': serve(sourcesFromRows([thanks.replace(/ευχαριστώ/g, 'ευχαριστω')])),
+    'header-only files': serve(sourcesFromRows([])),
+  }
 
   for (const [name, fetcher] of Object.entries(badResponses)) {
     test(`${name}: uses the valid cache, byte-identical`, async () => {
       const storage = new MemoryStorage()
-      await loadVocabulary({ fetcher: networkCsv(validCsv), storage, now: () => cachedAt })
-      const before = storage.getItem('greek-learning-app.vocabulary-cache.v1')
+      await loadVocabulary({ fetcher: serve(valid), storage, now: () => cachedAt })
+      const before = storage.getItem(CACHE)
       const state = await loadVocabulary({ fetcher, storage, now: () => new Date('2027-01-01T00:00:00.000Z') })
       expect(state.status).toBe('cached-fallback')
       if (state.status === 'cached-fallback') expect(state.dataset.entries).toHaveLength(1)
-      expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBe(before)
+      expect(storage.getItem(CACHE)).toBe(before)
     })
 
     test(`${name}: with no cache reports first-load failure and writes nothing`, async () => {
       const storage = new MemoryStorage()
-      expect((await loadVocabulary({ fetcher, storage })).status).toBe('first-load-failure')
-      expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBeNull()
+      const state = await loadVocabulary({ fetcher, storage })
+      expect(state.status).toBe('first-load-failure')
+      expect(storage.getItem(CACHE)).toBeNull()
     })
   }
 
   test('summarizes status with a plain reason and the cache time', async () => {
     const storage = new MemoryStorage()
-    await loadVocabulary({ fetcher: networkCsv(validCsv), storage, now: () => cachedAt })
+    await loadVocabulary({ fetcher: serve(valid), storage, now: () => cachedAt })
     expect(summarizeContentStatus(await loadVocabulary({ fetcher: offline, storage }))).toMatchObject({ source: 'cached', cachedAt: cachedAt.toISOString(), reason: expect.stringContaining('offline') })
     expect(summarizeContentStatus(await loadVocabulary({ fetcher: async () => new Response('', { status: 404 }), storage })).reason).toContain('404')
-    expect(summarizeContentStatus(await loadVocabulary({ fetcher: networkCsv(headers), storage })).reason).toContain('invalid')
-    expect(summarizeContentStatus(await loadVocabulary({ fetcher: networkCsv(validCsv), storage }))).toMatchObject({ source: 'current' })
-  })
-
-  test('editing any field of a row gives it a new ID, so its progress is removed on reconcile', () => {
-    const original = parseVocabularyCsv(validCsv).entries[0]
-    const edited = parseVocabularyCsv(validCsv.replace(',man,1 - Welcome', ',gentleman,1 - Welcome')).entries[0]
-    expect(edited.id).not.toBe(original.id)
+    expect(summarizeContentStatus(await loadVocabulary({ fetcher: serve(sourcesFromRows([])), storage })).reason).toContain('invalid')
+    expect(summarizeContentStatus(await loadVocabulary({ fetcher: serve(valid), storage }))).toMatchObject({ source: 'current' })
   })
 })
 
-test('builds a Vite base-path-safe runtime CSV URL', () => {
-  expect(vocabularyCsvUrl('/Greeklish-App/')).toBe('/Greeklish-App/Greek%20Vocab.csv')
+test('builds a Vite base-path-safe vocabulary directory URL', () => {
+  expect(vocabularyBaseUrl('/Greeklish-App/')).toBe('/Greeklish-App/vocab/')
+  expect(vocabularyBaseUrl('/Greeklish-App')).toBe('/Greeklish-App/vocab/')
 })

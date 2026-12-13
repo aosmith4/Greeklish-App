@@ -1,19 +1,37 @@
-export const VOCABULARY_FIELDS = [
-  'English_Lemma',
-  'Greek_Lemma',
-  'Type',
-  'Category',
-  'Form_Label',
-  'Article',
-  'Greek_Form',
-  'Pronoun',
-  'English_Form',
-  'Chapter',
-] as const
+import { PARADIGMS, featureKey, formId, type Features, type PartOfSpeech } from './vocab/grammar'
+import { readVocabularyData, type VocabularyIssue } from './vocab/vocabularyData'
 
-export type VocabularyField = (typeof VOCABULARY_FIELDS)[number]
+/** The three files that make up the vocabulary, served from `<base>vocab/`. See docs/vocabulary-model.md. */
+export const VOCABULARY_FILES = ['chapters.csv', 'words.csv', 'forms.csv'] as const
+export type VocabularyFile = (typeof VOCABULARY_FILES)[number]
+export type VocabularySources = { readonly [F in VocabularyFile]: string }
 
-export type VocabularyEntry = Readonly<Record<VocabularyField, string> & { id: string }>
+/**
+ * One reviewable form of a word. Every prompt, progress record and saved queue refers to
+ * one of these by `id`, which is the word ID plus the form's grammar (see `formId`).
+ */
+export interface VocabularyEntry {
+  readonly id: string
+  readonly wordId: string
+  readonly greek: string
+  /** Other accepted Greek spellings. */
+  readonly alt: readonly string[]
+  readonly english: string
+  readonly features: Features
+  readonly pos: PartOfSpeech
+  /** Chapter id from chapters.csv, or '' for a word outside every chapter. */
+  readonly chapter: string
+  readonly chapterTitle: string
+  /** Position of the chapter in display order; words without a chapter sort last. */
+  readonly chapterOrder: number
+  readonly tags: readonly string[]
+  /** The word's dictionary form and meaning, for feedback and grouping. */
+  readonly wordGreek: string
+  readonly wordEnglish: string
+  readonly englishNote: string
+  /** True for the form the book lists (φίλος, μιλάω). */
+  readonly isDictionaryForm: boolean
+}
 
 export interface VocabularyDataset {
   readonly entries: readonly VocabularyEntry[]
@@ -21,24 +39,13 @@ export interface VocabularyDataset {
   readonly sourceUrl: string
 }
 
-export type ContentDiagnosticCode =
-  | 'network'
-  | 'http'
-  | 'csv-syntax'
-  | 'headers'
-  | 'row-columns'
-  | 'required-value'
-  | 'duplicate-id'
-  | 'no-entries'
-  | 'cache-read'
-  | 'cache-write'
-  | 'cache-fallback'
+export type ContentDiagnosticCode = 'network' | 'http' | 'invalid-data' | 'no-entries' | 'cache-write' | 'cache-fallback'
 
 export interface ContentDiagnostic {
   readonly code: ContentDiagnosticCode
   readonly message: string
-  readonly row?: number
-  readonly field?: VocabularyField
+  readonly file?: VocabularyFile
+  readonly line?: number
 }
 
 export type VocabularyLoadState =
@@ -49,19 +56,22 @@ export type VocabularyLoadState =
 
 export const initialVocabularyLoadState: VocabularyLoadState = { status: 'loading', diagnostics: [] }
 
-const CACHE_KEY = 'greek-learning-app.vocabulary-cache.v1'
-const CACHE_VERSION = 1
+/** The cache holds the three source files as fetched; they are validated again whenever they are read. */
+const CACHE_KEY = 'greek-learning-app.vocabulary-cache.v2'
+const LEGACY_CACHE_KEY = 'greek-learning-app.vocabulary-cache.v1'
+const CACHE_VERSION = 2
 
 interface VocabularyCacheRecord {
   readonly version: number
   readonly cachedAt: string
   readonly sourceUrl: string
-  readonly entries: readonly VocabularyEntry[]
+  readonly sources: VocabularySources
 }
 
 interface StorageLike {
   getItem(key: string): string | null
   setItem(key: string, value: string): void
+  removeItem?(key: string): void
 }
 
 interface FetchResponse {
@@ -74,64 +84,59 @@ export interface LoadVocabularyOptions {
   readonly fetcher?: (url: string) => Promise<FetchResponse>
   readonly storage?: StorageLike
   readonly now?: () => Date
-  readonly csvUrl?: string
+  /** Directory URL the three files are served from; defaults to `<base>vocab/`. */
+  readonly baseUrl?: string
 }
 
-export function vocabularyCsvUrl(basePath = import.meta.env.BASE_URL): string {
-  const normalizedBasePath = basePath.endsWith('/') ? basePath : `${basePath}/`
-  return `${normalizedBasePath}Greek%20Vocab.csv`
+export function vocabularyBaseUrl(basePath = import.meta.env.BASE_URL): string {
+  return `${basePath.endsWith('/') ? basePath : `${basePath}/`}vocab/`
 }
 
 /**
  * Cache authority: the validated localStorage catalog is authoritative. The launch fetch uses this URL, which the
- * service worker does not precache (the precache key is the plain CSV URL), so it always reaches the network and a
- * deployed CSV edit arrives on the next launch without a service-worker update. The plain, precached CSV URL is read
- * only when the network is unreachable and there is no valid saved catalog.
+ * service worker does not precache (the precache key is the plain URL), so it always reaches the network and a
+ * deployed vocabulary edit arrives on the next launch without a service-worker update. The plain, precached URLs are
+ * read only when the network is unreachable and there is no valid saved catalog.
  */
-export function vocabularyNetworkUrl(csvUrl: string): string {
-  return `${csvUrl}${csvUrl.includes('?') ? '&' : '?'}network=1`
+export function vocabularyNetworkUrl(fileUrl: string): string {
+  return `${fileUrl}${fileUrl.includes('?') ? '&' : '?'}network=1`
 }
 
-export function stableVocabularyEntryId(values: Readonly<Record<VocabularyField, string>>): string {
-  // Length-prefixing makes every field boundary explicit, including commas and newlines.
-  return `v1:${VOCABULARY_FIELDS.map((field) => `${values[field].length}:${values[field]}`).join('')}`
-}
-
-export function parseVocabularyCsv(csv: string): { readonly entries: readonly VocabularyEntry[]; readonly diagnostics: readonly ContentDiagnostic[] } {
-  const parsedRows = parseCsv(csv)
-  if ('diagnostic' in parsedRows) return { entries: [], diagnostics: [parsedRows.diagnostic] }
-
-  const rows = parsedRows.rows.filter((row) => row.some((value) => value.length > 0))
-  if (rows.length === 0) return { entries: [], diagnostics: [{ code: 'headers', message: 'The vocabulary CSV has no header row.' }] }
-
-  const headerDiagnostics = validateHeaders(rows[0])
-  if (headerDiagnostics.length > 0) return { entries: [], diagnostics: headerDiagnostics }
-
-  const entries: VocabularyEntry[] = []
-  const ids = new Set<string>()
-  const diagnostics: ContentDiagnostic[] = []
-
-  rows.slice(1).forEach((row, index) => {
-    const rowNumber = index + 2
-    if (row.length !== VOCABULARY_FIELDS.length) {
-      diagnostics.push({ code: 'row-columns', row: rowNumber, message: `Row ${rowNumber} has ${row.length} columns; expected ${VOCABULARY_FIELDS.length}.` })
-      return
+/** Validates the three files and builds review entries. Any issue makes the whole vocabulary unusable. */
+export function buildVocabularyEntries(sources: VocabularySources): { readonly entries: readonly VocabularyEntry[]; readonly diagnostics: readonly ContentDiagnostic[] } {
+  const data = readVocabularyData(sources['chapters.csv'], sources['words.csv'], sources['forms.csv'])
+  if (data.issues.length > 0) return { entries: [], diagnostics: data.issues.map(toDiagnostic) }
+  const chapterIndex = new Map(data.chapters.map((chapter, index) => [chapter.id, { title: chapter.title, order: index }]))
+  const words = new Map(data.words.map((word) => [word.id, word]))
+  const entries = data.forms.map((form): VocabularyEntry => {
+    const word = words.get(form.wordId)!
+    const chapter = word.chapter ? chapterIndex.get(word.chapter) : undefined
+    const dictionary = PARADIGMS[word.paradigm].dictionary
+    const dictionaryKey = featureKey(word.gender ? { ...dictionary, gender: word.gender } : dictionary)
+    return {
+      id: formId(word.id, form.features),
+      wordId: word.id,
+      greek: form.greek,
+      alt: form.alt,
+      english: form.english,
+      features: form.features,
+      pos: word.pos,
+      chapter: word.chapter ?? '',
+      chapterTitle: chapter?.title ?? 'No chapter',
+      chapterOrder: chapter?.order ?? data.chapters.length,
+      tags: word.tags,
+      wordGreek: word.greek,
+      wordEnglish: word.english,
+      englishNote: word.englishNote,
+      isDictionaryForm: featureKey(form.features) === dictionaryKey,
     }
-
-    const source = Object.fromEntries(VOCABULARY_FIELDS.map((field, fieldIndex) => [field, row[fieldIndex]])) as Record<VocabularyField, string>
-    for (const field of ['Greek_Form', 'English_Form'] as const) {
-      if (source[field].length === 0) diagnostics.push({ code: 'required-value', row: rowNumber, field, message: `Row ${rowNumber} is missing required ${field}.` })
-    }
-
-    const id = stableVocabularyEntryId(source)
-    if (ids.has(id)) diagnostics.push({ code: 'duplicate-id', row: rowNumber, message: `Row ${rowNumber} duplicates an earlier vocabulary entry.` })
-    ids.add(id)
-    entries.push({ ...source, id })
   })
+  if (entries.length === 0) return { entries: [], diagnostics: [{ code: 'no-entries', message: 'The vocabulary has no forms.' }] }
+  return { entries, diagnostics: [] }
+}
 
-  // A header-only file is never usable: accepting it would replace the cache with nothing.
-  if (diagnostics.length === 0 && entries.length === 0) diagnostics.push({ code: 'no-entries', message: 'The vocabulary CSV has a header row but no vocabulary entries.' })
-  return diagnostics.length > 0 ? { entries: [], diagnostics } : { entries, diagnostics: [] }
+function toDiagnostic(issue: VocabularyIssue): ContentDiagnostic {
+  return { code: 'invalid-data', message: issue.message, file: `${issue.file}.csv`, ...(issue.line ? { line: issue.line } : {}) }
 }
 
 export function readVocabularyCache(storage: StorageLike | undefined): VocabularyDataset | undefined {
@@ -141,38 +146,57 @@ export function readVocabularyCache(storage: StorageLike | undefined): Vocabular
     if (!serialized) return undefined
     const record: unknown = JSON.parse(serialized)
     if (!isCacheRecord(record)) return undefined
-    return { entries: record.entries, loadedAt: record.cachedAt, sourceUrl: record.sourceUrl }
+    const built = buildVocabularyEntries(record.sources)
+    if (built.diagnostics.length > 0) return undefined
+    return { entries: built.entries, loadedAt: record.cachedAt, sourceUrl: record.sourceUrl }
   } catch {
     return undefined
   }
 }
 
+class HttpError { constructor(readonly status: number) {} }
+class InvalidData {}
+
+async function fetchSources(fetcher: NonNullable<LoadVocabularyOptions['fetcher']>, baseUrl: string, network: boolean): Promise<VocabularySources> {
+  const texts = await Promise.all(VOCABULARY_FILES.map(async (file) => {
+    const url = `${baseUrl}${file}`
+    const response = await fetcher(network ? vocabularyNetworkUrl(url) : url)
+    if (!response.ok) throw new HttpError(response.status)
+    return response.text()
+  }))
+  return Object.fromEntries(VOCABULARY_FILES.map((file, index) => [file, texts[index]])) as VocabularySources
+}
+
+function writeCache(storage: StorageLike | undefined, dataset: VocabularyDataset, sources: VocabularySources): void {
+  storage?.setItem(CACHE_KEY, JSON.stringify({ version: CACHE_VERSION, cachedAt: dataset.loadedAt, sourceUrl: dataset.sourceUrl, sources } satisfies VocabularyCacheRecord))
+  // The single-CSV cache from before the structured vocabulary can never be used again.
+  try { storage?.removeItem?.(LEGACY_CACHE_KEY) } catch { /* harmless */ }
+}
+
 export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promise<VocabularyLoadState> {
   const storage = options.storage ?? getBrowserStorage()
-  const csvUrl = options.csvUrl ?? vocabularyCsvUrl()
+  const baseUrl = options.baseUrl ?? vocabularyBaseUrl()
   const now = options.now ?? (() => new Date())
   const diagnostics: ContentDiagnostic[] = []
   const fetcher = options.fetcher ?? ((url: string) => fetch(url, { cache: 'no-cache' }))
 
   try {
-    const response = await fetcher(vocabularyNetworkUrl(csvUrl))
-    if (!response.ok) throw { kind: 'http', status: response.status }
-    const parsed = parseVocabularyCsv(await response.text())
-    if (parsed.diagnostics.length > 0) {
-      diagnostics.push(...parsed.diagnostics)
-      throw { kind: 'invalid' }
+    const sources = await fetchSources(fetcher, baseUrl, true)
+    const built = buildVocabularyEntries(sources)
+    if (built.diagnostics.length > 0) {
+      diagnostics.push(...built.diagnostics)
+      throw new InvalidData()
     }
-
-    const dataset: VocabularyDataset = { entries: parsed.entries, loadedAt: now().toISOString(), sourceUrl: csvUrl }
+    const dataset: VocabularyDataset = { entries: built.entries, loadedAt: now().toISOString(), sourceUrl: baseUrl }
     try {
-      storage?.setItem(CACHE_KEY, JSON.stringify({ version: CACHE_VERSION, cachedAt: dataset.loadedAt, sourceUrl: csvUrl, entries: dataset.entries } satisfies VocabularyCacheRecord))
+      writeCache(storage, dataset, sources)
     } catch {
       diagnostics.push({ code: 'cache-write', message: 'Current vocabulary was loaded, but could not be saved for offline use.' })
     }
     return { status: 'network-data', dataset, diagnostics }
   } catch (error) {
     if (diagnostics.length === 0) {
-      diagnostics.push(isHttpError(error)
+      diagnostics.push(error instanceof HttpError
         ? { code: 'http', message: `Vocabulary request failed with HTTP ${error.status}.` }
         : { code: 'network', message: 'Vocabulary could not be loaded from the network.' })
     }
@@ -180,23 +204,22 @@ export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promi
     if (cached) return { status: 'cached-fallback', dataset: cached, diagnostics: [...diagnostics, { code: 'cache-fallback', message: 'Using the last valid saved vocabulary.' }] }
     // Offline with no saved catalog: the vocabulary precached with the app is the only fallback.
     if (diagnostics[0]?.code === 'network') {
-      const bundled = await loadBundledVocabulary(fetcher, csvUrl, storage, now)
+      const bundled = await loadBundledVocabulary(fetcher, baseUrl, storage, now)
       if (bundled) return { status: 'cached-fallback', dataset: bundled, diagnostics: [...diagnostics, { code: 'cache-fallback', message: 'Using the vocabulary bundled with the app.' }] }
     }
     return { status: 'first-load-failure', diagnostics }
   }
 }
 
-async function loadBundledVocabulary(fetcher: NonNullable<LoadVocabularyOptions['fetcher']>, csvUrl: string, storage: StorageLike | undefined, now: () => Date): Promise<VocabularyDataset | undefined> {
+async function loadBundledVocabulary(fetcher: NonNullable<LoadVocabularyOptions['fetcher']>, baseUrl: string, storage: StorageLike | undefined, now: () => Date): Promise<VocabularyDataset | undefined> {
   try {
-    const response = await fetcher(csvUrl)
-    if (!response.ok) return undefined
-    const parsed = parseVocabularyCsv(await response.text())
-    if (parsed.diagnostics.length > 0) return undefined
-    const dataset: VocabularyDataset = { entries: parsed.entries, loadedAt: now().toISOString(), sourceUrl: csvUrl }
+    const sources = await fetchSources(fetcher, baseUrl, false)
+    const built = buildVocabularyEntries(sources)
+    if (built.diagnostics.length > 0) return undefined
+    const dataset: VocabularyDataset = { entries: built.entries, loadedAt: now().toISOString(), sourceUrl: baseUrl }
     // Never overwrite: save only when there is still no valid catalog.
     if (!readVocabularyCache(storage)) {
-      try { storage?.setItem(CACHE_KEY, JSON.stringify({ version: CACHE_VERSION, cachedAt: dataset.loadedAt, sourceUrl: csvUrl, entries: dataset.entries } satisfies VocabularyCacheRecord)) } catch { /* in-memory use still works */ }
+      try { writeCache(storage, dataset, sources) } catch { /* in-memory use still works */ }
     }
     return dataset
   } catch {
@@ -212,72 +235,19 @@ export interface ContentStatusSummary {
   readonly cachedAt?: string
 }
 
-const INVALID_CODES: readonly ContentDiagnosticCode[] = ['csv-syntax', 'headers', 'row-columns', 'required-value', 'duplicate-id', 'no-entries']
-
 /** Turns a load state into a short, non-technical status for Settings and the fallback banner. */
 export function summarizeContentStatus(state: VocabularyLoadState): ContentStatusSummary {
   if (state.status === 'loading') return { source: 'loading', reason: '' }
   if (state.status === 'network-data') return { source: 'current', reason: '' }
   const http = state.diagnostics.find((item) => item.code === 'http')
-  const invalid = state.diagnostics.some((item) => INVALID_CODES.includes(item.code))
+  const invalid = state.diagnostics.some((item) => item.code === 'invalid-data' || item.code === 'no-entries')
   const reason = http
     ? `the server answered with an error (${http.message.match(/HTTP (\d+)/)?.[1] ?? 'HTTP error'})`
-    : invalid ? 'the latest vocabulary file is invalid'
+    : invalid ? 'the latest vocabulary files are invalid'
       : 'the device appears to be offline or the server could not be reached'
   return state.status === 'cached-fallback'
     ? { source: 'cached', reason, cachedAt: state.dataset.loadedAt }
     : { source: 'unavailable', reason }
-}
-
-function validateHeaders(headers: readonly string[]): ContentDiagnostic[] {
-  const diagnostics: ContentDiagnostic[] = []
-  const seen = new Set<string>()
-  for (const header of headers) {
-    if (seen.has(header)) diagnostics.push({ code: 'headers', message: `Duplicate header: ${header}.` })
-    seen.add(header)
-    if (!(VOCABULARY_FIELDS as readonly string[]).includes(header)) diagnostics.push({ code: 'headers', message: `Unexpected header: ${header}.` })
-  }
-  for (const field of VOCABULARY_FIELDS) if (!seen.has(field)) diagnostics.push({ code: 'headers', field, message: `Missing required header: ${field}.` })
-  if (headers.length !== VOCABULARY_FIELDS.length) diagnostics.push({ code: 'headers', message: `Expected exactly ${VOCABULARY_FIELDS.length} headers; found ${headers.length}.` })
-  return diagnostics
-}
-
-function parseCsv(input: string): { readonly rows: readonly string[][] } | { readonly diagnostic: ContentDiagnostic } {
-  const rows: string[][] = []
-  let row: string[] = []
-  let field = ''
-  let quoted = false
-  let afterQuote = false
-  let rowStarted = false
-  const csv = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input
-
-  const finishRow = () => { row.push(field); rows.push(row); row = []; field = ''; rowStarted = false; afterQuote = false }
-  for (let index = 0; index < csv.length; index += 1) {
-    const character = csv[index]
-    if (quoted) {
-      if (character === '"') {
-        if (csv[index + 1] === '"') { field += '"'; index += 1 } else { quoted = false; afterQuote = true }
-      } else field += character
-      continue
-    }
-    if (afterQuote) {
-      if (character === ',') { row.push(field); field = ''; afterQuote = false; rowStarted = true; continue }
-      if (character === '\r' && csv[index + 1] === '\n') { finishRow(); index += 1; continue }
-      if (character === '\n') { finishRow(); continue }
-      return { diagnostic: { code: 'csv-syntax', message: `Invalid character after closing quote at character ${index + 1}.` } }
-    }
-    if (character === '"') {
-      if (field.length !== 0) return { diagnostic: { code: 'csv-syntax', message: `Unexpected quote in an unquoted field at character ${index + 1}.` } }
-      quoted = true; rowStarted = true; continue
-    }
-    if (character === ',') { row.push(field); field = ''; rowStarted = true; continue }
-    if (character === '\r' && csv[index + 1] === '\n') { finishRow(); index += 1; continue }
-    if (character === '\n') { finishRow(); continue }
-    field += character; rowStarted = true
-  }
-  if (quoted) return { diagnostic: { code: 'csv-syntax', message: 'CSV ended before a quoted field was closed.' } }
-  if (rowStarted || row.length > 0 || field.length > 0) finishRow()
-  return { rows }
 }
 
 function getBrowserStorage(): StorageLike | undefined {
@@ -287,17 +257,6 @@ function getBrowserStorage(): StorageLike | undefined {
 function isCacheRecord(value: unknown): value is VocabularyCacheRecord {
   if (!value || typeof value !== 'object') return false
   const record = value as Partial<VocabularyCacheRecord>
-  if (record.version !== CACHE_VERSION || typeof record.cachedAt !== 'string' || typeof record.sourceUrl !== 'string' || !Array.isArray(record.entries)) return false
-  return record.entries.every((entry) => {
-    if (!entry || typeof entry !== 'object' || typeof entry.id !== 'string') return false
-    const source = entry as VocabularyEntry
-    return VOCABULARY_FIELDS.every((field) => typeof source[field] === 'string')
-      && source.Greek_Form.length > 0
-      && source.English_Form.length > 0
-      && source.id === stableVocabularyEntryId(source)
-  })
-}
-
-function isHttpError(value: unknown): value is { readonly kind: 'http'; readonly status: number } {
-  return Boolean(value && typeof value === 'object' && 'kind' in value && 'status' in value && value.kind === 'http' && typeof value.status === 'number')
+  return record.version === CACHE_VERSION && typeof record.cachedAt === 'string' && typeof record.sourceUrl === 'string'
+    && Boolean(record.sources) && VOCABULARY_FILES.every((file) => typeof record.sources?.[file] === 'string')
 }

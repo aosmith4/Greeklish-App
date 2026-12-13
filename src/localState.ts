@@ -2,6 +2,8 @@
  * Device-local learner state. This deliberately has no dependency on the review
  * algorithm, UI, or statistics calculations so those features can evolve independently.
  */
+import { FEATURE_VALUES } from './vocab/grammar'
+
 export const LOCAL_STATE_KEYS = {
   settings: 'greek-learning-app.local-state.settings.v1',
   progress: 'greek-learning-app.local-state.progress.v1',
@@ -18,6 +20,17 @@ const SCHEMA_VERSIONS = { settings: 1, progress: 2, savedSession: 2 } as const
 export type ChallengeLevel = 'multiple-choice' | 'loose-answer' | 'strict-answer'
 export type PromptDirectionPreference = 'english-to-greek' | 'greek-to-english' | 'random'
 export type AppearancePreference = 'system' | 'light' | 'dark'
+/** Which forms of each word are practised (see docs/vocabulary-model.md, Practice selection). */
+export type FormsPreset = 'dictionary' | 'common' | 'all' | 'custom'
+/** Grammar groups the Custom forms preset can narrow. */
+export const CUSTOM_FORM_FEATURES = ['case', 'number', 'gender', 'tense', 'person', 'emphasis'] as const
+export type CustomFormFeature = (typeof CUSTOM_FORM_FEATURES)[number]
+/** Chosen values per group; a missing or empty group allows every value. */
+export type CustomForms = { readonly [F in CustomFormFeature]?: readonly string[] }
+/** Colour palette; each has a light and a dark version. */
+export type PalettePreference = 'blue' | 'sand'
+/** Whether grammar hints are shown up front or on tap. A prompt that needs its hint always shows it. */
+export type HintPreference = 'always' | 'tap'
 
 export interface LearnerSettings {
   readonly selectedChapters: readonly string[]
@@ -25,6 +38,13 @@ export interface LearnerSettings {
   readonly challengeLevel: ChallengeLevel
   readonly promptDirectionPreference: PromptDirectionPreference
   readonly appearancePreference: AppearancePreference
+  readonly formsPreset: FormsPreset
+  readonly hintPreference: HintPreference
+  readonly palettePreference: PalettePreference
+  readonly selectedTags: readonly string[]
+  readonly customForms: CustomForms
+  /** Chapters of the last review that was started, for "Last used". */
+  readonly lastChapters: readonly string[]
 }
 
 export const defaultLearnerSettings: LearnerSettings = {
@@ -33,7 +53,17 @@ export const defaultLearnerSettings: LearnerSettings = {
   challengeLevel: 'multiple-choice',
   promptDirectionPreference: 'random',
   appearancePreference: 'system',
+  formsPreset: 'dictionary',
+  hintPreference: 'always',
+  palettePreference: 'blue',
+  selectedTags: [],
+  customForms: {},
+  lastChapters: [],
 }
+
+/** Fields added after settings were first stored; a stored record may lack them and gets their defaults. */
+const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters'] as const
+type LaterSetting = (typeof LATER_SETTINGS)[number]
 
 export type AttemptSource = 'normal-cycle' | 'reintroduced'
 export type AttemptDirection = 'english-to-greek' | 'greek-to-english'
@@ -105,8 +135,9 @@ export function saveSettings(settings: LearnerSettings, storage = getBrowserStor
 }
 
 export function loadSettings(storage = getBrowserStorage()): LearnerSettings {
-  const value = readRecord(LOCAL_STATE_KEYS.settings, SCHEMA_VERSIONS.settings, isSettings, storage)
-  return value ?? defaultLearnerSettings
+  // Settings saved before a field existed are completed with its default.
+  const value = readRecord(LOCAL_STATE_KEYS.settings, SCHEMA_VERSIONS.settings, isStoredSettings, storage)
+  return value ? { ...defaultLearnerSettings, ...value } : defaultLearnerSettings
 }
 
 export function saveProgress(progress: ProgressRecords, storage = getBrowserStorage()): boolean {
@@ -211,8 +242,25 @@ function readRecord<T>(key: string, version: number, validate: (value: unknown) 
 }
 
 function isSettings(value: unknown): value is LearnerSettings {
+  return isStoredSettings(value) && LATER_SETTINGS.every((key) => value[key] !== undefined)
+}
+
+function isCustomForms(value: unknown): value is CustomForms {
+  return isRecord(value) && Object.entries(value).every(([feature, values]) =>
+    (CUSTOM_FORM_FEATURES as readonly string[]).includes(feature) && isStringArray(values)
+      && values.every((v) => FEATURE_VALUES[feature as CustomFormFeature].includes(v)))
+}
+
+/** A stored settings record, which may predate the fields in LATER_SETTINGS. */
+function isStoredSettings(value: unknown): value is Omit<LearnerSettings, LaterSetting> & Partial<LearnerSettings> {
   if (!isRecord(value)) return false
-  return isStringArray(value.selectedChapters)
+  return (value.formsPreset === undefined || isOneOf(value.formsPreset, ['dictionary', 'common', 'all', 'custom']))
+    && (value.hintPreference === undefined || isOneOf(value.hintPreference, ['always', 'tap']))
+    && (value.palettePreference === undefined || isOneOf(value.palettePreference, ['blue', 'sand']))
+    && (value.selectedTags === undefined || isStringArray(value.selectedTags))
+    && (value.customForms === undefined || isCustomForms(value.customForms))
+    && (value.lastChapters === undefined || isStringArray(value.lastChapters))
+    && isStringArray(value.selectedChapters)
     && isStringArray(value.selectedWordTypes)
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
     && isOneOf(value.promptDirectionPreference, ['english-to-greek', 'greek-to-english', 'random'])

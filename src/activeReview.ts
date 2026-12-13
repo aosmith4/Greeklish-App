@@ -106,7 +106,7 @@ export function advanceActiveReview(active: ActiveReview, context: ReviewContext
 }
 
 /**
- * Restores the saved session, on launch and from Exercises. The saved session carries its own
+ * Restores the saved session, on launch and from Study. The saved session carries its own
  * selection and challenge level, so settings changed since leaving the review do not matter.
  * It is valid only if the session and every entry ID it uses exist in the current vocabulary;
  * otherwise it is discarded. New vocabulary rows never change a restored queue.
