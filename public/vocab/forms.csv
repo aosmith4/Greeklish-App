@@ -1881,3 +1881,649 @@ dekatos-tritos,δέκατα τρίτα,,nom,pl,n,,,,,,thirteenth
 dekatos-tritos,δέκατα τρίτα,,acc,pl,n,,,,,,thirteenth
 dekatos-tritos,δέκατων τρίτων,δεκάτων τρίτων,gen,pl,n,,,,,,of the thirteenth
 dekatos-tritos,δέκατα τρίτα,,voc,pl,n,,,,,,thirteenth!
+architektonas,αρχιτέκτονας,,nom,sg,m,,,,,,architect
+architektonas,αρχιτέκτονα,,acc,sg,m,,,,,,architect
+architektonas,αρχιτέκτονα,,gen,sg,m,,,,,,of the architect
+architektonas,αρχιτέκτονα,,voc,sg,m,,,,,,architect!
+architektonas,αρχιτέκτονες,,nom,pl,m,,,,,,architects
+architektonas,αρχιτέκτονες,,acc,pl,m,,,,,,architects
+architektonas,αρχιτεκτόνων,,gen,pl,m,,,,,,of the architects
+architektonas,αρχιτέκτονες,,voc,pl,m,,,,,,architects!
+architektonas-f,αρχιτέκτονας,,nom,sg,f,,,,,,architect
+architektonas-f,αρχιτέκτονα,,acc,sg,f,,,,,,architect
+architektonas-f,αρχιτέκτονα,,gen,sg,f,,,,,,of the architect
+architektonas-f,αρχιτέκτονα,,voc,sg,f,,,,,,architect!
+architektonas-f,αρχιτέκτονες,,nom,pl,f,,,,,,architects
+architektonas-f,αρχιτέκτονες,,acc,pl,f,,,,,,architects
+architektonas-f,αρχιτεκτόνων,,gen,pl,f,,,,,,of the architects
+architektonas-f,αρχιτέκτονες,,voc,pl,f,,,,,,architects!
+viologos,βιολόγος,,nom,sg,m,,,,,,biologist
+viologos,βιολόγο,,acc,sg,m,,,,,,biologist
+viologos,βιολόγου,,gen,sg,m,,,,,,of the biologist
+viologos,βιολόγε,,voc,sg,m,,,,,,biologist!
+viologos,βιολόγοι,,nom,pl,m,,,,,,biologists
+viologos,βιολόγους,,acc,pl,m,,,,,,biologists
+viologos,βιολόγων,,gen,pl,m,,,,,,of the biologists
+viologos,βιολόγοι,,voc,pl,m,,,,,,biologists!
+viologos-f,βιολόγος,,nom,sg,f,,,,,,biologist
+viologos-f,βιολόγο,,acc,sg,f,,,,,,biologist
+viologos-f,βιολόγου,,gen,sg,f,,,,,,of the biologist
+viologos-f,βιολόγε,,voc,sg,f,,,,,,biologist!
+viologos-f,βιολόγοι,,nom,pl,f,,,,,,biologists
+viologos-f,βιολόγους,,acc,pl,f,,,,,,biologists
+viologos-f,βιολόγων,,gen,pl,f,,,,,,of the biologists
+viologos-f,βιολόγοι,,voc,pl,f,,,,,,biologists!
+giatros,γιατρός,,nom,sg,m,,,,,,doctor
+giatros,γιατρό,,acc,sg,m,,,,,,doctor
+giatros,γιατρού,,gen,sg,m,,,,,,of the doctor
+giatros,γιατρέ,,voc,sg,m,,,,,,doctor!
+giatros,γιατροί,,nom,pl,m,,,,,,doctors
+giatros,γιατρούς,,acc,pl,m,,,,,,doctors
+giatros,γιατρών,,gen,pl,m,,,,,,of the doctors
+giatros,γιατροί,,voc,pl,m,,,,,,doctors!
+giatros-f,γιατρός,,nom,sg,f,,,,,,doctor
+giatros-f,γιατρό,,acc,sg,f,,,,,,doctor
+giatros-f,γιατρού,,gen,sg,f,,,,,,of the doctor
+giatros-f,γιατρέ,,voc,sg,f,,,,,,doctor!
+giatros-f,γιατροί,,nom,pl,f,,,,,,doctors
+giatros-f,γιατρούς,,acc,pl,f,,,,,,doctors
+giatros-f,γιατρών,,gen,pl,f,,,,,,of the doctors
+giatros-f,γιατροί,,voc,pl,f,,,,,,doctors!
+epicheirimatias,επιχειρηματίας,,nom,sg,m,,,,,,businessman
+epicheirimatias,επιχειρηματία,,acc,sg,m,,,,,,businessman
+epicheirimatias,επιχειρηματία,,gen,sg,m,,,,,,of the businessman
+epicheirimatias,επιχειρηματία,,voc,sg,m,,,,,,businessman!
+epicheirimatias,επιχειρηματίες,,nom,pl,m,,,,,,businessmen
+epicheirimatias,επιχειρηματίες,,acc,pl,m,,,,,,businessmen
+epicheirimatias,επιχειρηματιών,,gen,pl,m,,,,,,of the businessmen
+epicheirimatias,επιχειρηματίες,,voc,pl,m,,,,,,businessmen!
+epicheirimatias-f,επιχειρηματίας,,nom,sg,f,,,,,,businesswoman
+epicheirimatias-f,επιχειρηματία,,acc,sg,f,,,,,,businesswoman
+epicheirimatias-f,επιχειρηματία,,gen,sg,f,,,,,,of the businesswoman
+epicheirimatias-f,επιχειρηματία,,voc,sg,f,,,,,,businesswoman!
+epicheirimatias-f,επιχειρηματίες,,nom,pl,f,,,,,,businesswomen
+epicheirimatias-f,επιχειρηματίες,,acc,pl,f,,,,,,businesswomen
+epicheirimatias-f,επιχειρηματιών,,gen,pl,f,,,,,,of the businesswomen
+epicheirimatias-f,επιχειρηματίες,,voc,pl,f,,,,,,businesswomen!
+ithopoios,ηθοποιός,,nom,sg,m,,,,,,actor
+ithopoios,ηθοποιό,,acc,sg,m,,,,,,actor
+ithopoios,ηθοποιού,,gen,sg,m,,,,,,of the actor
+ithopoios,ηθοποιέ,,voc,sg,m,,,,,,actor!
+ithopoios,ηθοποιοί,,nom,pl,m,,,,,,actors
+ithopoios,ηθοποιούς,,acc,pl,m,,,,,,actors
+ithopoios,ηθοποιών,,gen,pl,m,,,,,,of the actors
+ithopoios,ηθοποιοί,,voc,pl,m,,,,,,actors!
+ithopoios-f,ηθοποιός,,nom,sg,f,,,,,,actress
+ithopoios-f,ηθοποιό,,acc,sg,f,,,,,,actress
+ithopoios-f,ηθοποιού,,gen,sg,f,,,,,,of the actress
+ithopoios-f,ηθοποιέ,,voc,sg,f,,,,,,actress!
+ithopoios-f,ηθοποιοί,,nom,pl,f,,,,,,actresses
+ithopoios-f,ηθοποιούς,,acc,pl,f,,,,,,actresses
+ithopoios-f,ηθοποιών,,gen,pl,f,,,,,,of the actresses
+ithopoios-f,ηθοποιοί,,voc,pl,f,,,,,,actresses!
+mathimatikos,μαθηματικός,,nom,sg,m,,,,,,mathematician
+mathimatikos,μαθηματικό,,acc,sg,m,,,,,,mathematician
+mathimatikos,μαθηματικού,,gen,sg,m,,,,,,of the mathematician
+mathimatikos,μαθηματικέ,,voc,sg,m,,,,,,mathematician!
+mathimatikos,μαθηματικοί,,nom,pl,m,,,,,,mathematicians
+mathimatikos,μαθηματικούς,,acc,pl,m,,,,,,mathematicians
+mathimatikos,μαθηματικών,,gen,pl,m,,,,,,of the mathematicians
+mathimatikos,μαθηματικοί,,voc,pl,m,,,,,,mathematicians!
+mathimatikos-f,μαθηματικός,,nom,sg,f,,,,,,mathematician
+mathimatikos-f,μαθηματικό,,acc,sg,f,,,,,,mathematician
+mathimatikos-f,μαθηματικού,,gen,sg,f,,,,,,of the mathematician
+mathimatikos-f,μαθηματικέ,,voc,sg,f,,,,,,mathematician!
+mathimatikos-f,μαθηματικοί,,nom,pl,f,,,,,,mathematicians
+mathimatikos-f,μαθηματικούς,,acc,pl,f,,,,,,mathematicians
+mathimatikos-f,μαθηματικών,,gen,pl,f,,,,,,of the mathematicians
+mathimatikos-f,μαθηματικοί,,voc,pl,f,,,,,,mathematicians!
+xenagos,ξεναγός,,nom,sg,m,,,,,,tour guide
+xenagos,ξεναγό,,acc,sg,m,,,,,,tour guide
+xenagos,ξεναγού,,gen,sg,m,,,,,,of the tour guide
+xenagos,ξεναγέ,,voc,sg,m,,,,,,tour guide!
+xenagos,ξεναγοί,,nom,pl,m,,,,,,tour guides
+xenagos,ξεναγούς,,acc,pl,m,,,,,,tour guides
+xenagos,ξεναγών,,gen,pl,m,,,,,,of the tour guides
+xenagos,ξεναγοί,,voc,pl,m,,,,,,tour guides!
+xenagos-f,ξεναγός,,nom,sg,f,,,,,,tour guide
+xenagos-f,ξεναγό,,acc,sg,f,,,,,,tour guide
+xenagos-f,ξεναγού,,gen,sg,f,,,,,,of the tour guide
+xenagos-f,ξεναγέ,,voc,sg,f,,,,,,tour guide!
+xenagos-f,ξεναγοί,,nom,pl,f,,,,,,tour guides
+xenagos-f,ξεναγούς,,acc,pl,f,,,,,,tour guides
+xenagos-f,ξεναγών,,gen,pl,f,,,,,,of the tour guides
+xenagos-f,ξεναγοί,,voc,pl,f,,,,,,tour guides!
+oikonomologos,οικονομολόγος,,nom,sg,m,,,,,,economist
+oikonomologos,οικονομολόγο,,acc,sg,m,,,,,,economist
+oikonomologos,οικονομολόγου,,gen,sg,m,,,,,,of the economist
+oikonomologos,οικονομολόγε,,voc,sg,m,,,,,,economist!
+oikonomologos,οικονομολόγοι,,nom,pl,m,,,,,,economists
+oikonomologos,οικονομολόγους,,acc,pl,m,,,,,,economists
+oikonomologos,οικονομολόγων,,gen,pl,m,,,,,,of the economists
+oikonomologos,οικονομολόγοι,,voc,pl,m,,,,,,economists!
+oikonomologos-f,οικονομολόγος,,nom,sg,f,,,,,,economist
+oikonomologos-f,οικονομολόγο,,acc,sg,f,,,,,,economist
+oikonomologos-f,οικονομολόγου,,gen,sg,f,,,,,,of the economist
+oikonomologos-f,οικονομολόγε,,voc,sg,f,,,,,,economist!
+oikonomologos-f,οικονομολόγοι,,nom,pl,f,,,,,,economists
+oikonomologos-f,οικονομολόγους,,acc,pl,f,,,,,,economists
+oikonomologos-f,οικονομολόγων,,gen,pl,f,,,,,,of the economists
+oikonomologos-f,οικονομολόγοι,,voc,pl,f,,,,,,economists!
+tamias,ταμίας,,nom,sg,m,,,,,,cashier
+tamias,ταμία,,acc,sg,m,,,,,,cashier
+tamias,ταμία,,gen,sg,m,,,,,,of the cashier
+tamias,ταμία,,voc,sg,m,,,,,,cashier!
+tamias,ταμίες,,nom,pl,m,,,,,,cashiers
+tamias,ταμίες,,acc,pl,m,,,,,,cashiers
+tamias,ταμιών,,gen,pl,m,,,,,,of the cashiers
+tamias,ταμίες,,voc,pl,m,,,,,,cashiers!
+tamias-f,ταμίας,,nom,sg,f,,,,,,cashier
+tamias-f,ταμία,,acc,sg,f,,,,,,cashier
+tamias-f,ταμία,,gen,sg,f,,,,,,of the cashier
+tamias-f,ταμία,,voc,sg,f,,,,,,cashier!
+tamias-f,ταμίες,,nom,pl,f,,,,,,cashiers
+tamias-f,ταμίες,,acc,pl,f,,,,,,cashiers
+tamias-f,ταμιών,,gen,pl,f,,,,,,of the cashiers
+tamias-f,ταμίες,,voc,pl,f,,,,,,cashiers!
+ydravlikos,υδραυλικός,,nom,sg,m,,,,,,plumber
+ydravlikos,υδραυλικό,,acc,sg,m,,,,,,plumber
+ydravlikos,υδραυλικού,,gen,sg,m,,,,,,of the plumber
+ydravlikos,υδραυλικέ,,voc,sg,m,,,,,,plumber!
+ydravlikos,υδραυλικοί,,nom,pl,m,,,,,,plumbers
+ydravlikos,υδραυλικούς,,acc,pl,m,,,,,,plumbers
+ydravlikos,υδραυλικών,,gen,pl,m,,,,,,of the plumbers
+ydravlikos,υδραυλικοί,,voc,pl,m,,,,,,plumbers!
+ydravlikos-f,υδραυλικός,,nom,sg,f,,,,,,plumber
+ydravlikos-f,υδραυλικό,,acc,sg,f,,,,,,plumber
+ydravlikos-f,υδραυλικού,,gen,sg,f,,,,,,of the plumber
+ydravlikos-f,υδραυλικέ,,voc,sg,f,,,,,,plumber!
+ydravlikos-f,υδραυλικοί,,nom,pl,f,,,,,,plumbers
+ydravlikos-f,υδραυλικούς,,acc,pl,f,,,,,,plumbers
+ydravlikos-f,υδραυλικών,,gen,pl,f,,,,,,of the plumbers
+ydravlikos-f,υδραυλικοί,,voc,pl,f,,,,,,plumbers!
+ypallilos,υπάλληλος,,nom,sg,m,,,,,,employee
+ypallilos,υπάλληλο,,acc,sg,m,,,,,,employee
+ypallilos,υπαλλήλου,,gen,sg,m,,,,,,of the employee
+ypallilos,υπάλληλε,,voc,sg,m,,,,,,employee!
+ypallilos,υπάλληλοι,,nom,pl,m,,,,,,employees
+ypallilos,υπαλλήλους,,acc,pl,m,,,,,,employees
+ypallilos,υπαλλήλων,,gen,pl,m,,,,,,of the employees
+ypallilos,υπάλληλοι,,voc,pl,m,,,,,,employees!
+ypallilos-f,υπάλληλος,,nom,sg,f,,,,,,employee
+ypallilos-f,υπάλληλο,,acc,sg,f,,,,,,employee
+ypallilos-f,υπαλλήλου,,gen,sg,f,,,,,,of the employee
+ypallilos-f,υπάλληλε,,voc,sg,f,,,,,,employee!
+ypallilos-f,υπάλληλοι,,nom,pl,f,,,,,,employees
+ypallilos-f,υπαλλήλους,,acc,pl,f,,,,,,employees
+ypallilos-f,υπαλλήλων,,gen,pl,f,,,,,,of the employees
+ypallilos-f,υπάλληλοι,,voc,pl,f,,,,,,employees!
+farmakopoios,φαρμακοποιός,,nom,sg,m,,,,,,pharmacist
+farmakopoios,φαρμακοποιό,,acc,sg,m,,,,,,pharmacist
+farmakopoios,φαρμακοποιού,,gen,sg,m,,,,,,of the pharmacist
+farmakopoios,φαρμακοποιέ,,voc,sg,m,,,,,,pharmacist!
+farmakopoios,φαρμακοποιοί,,nom,pl,m,,,,,,pharmacists
+farmakopoios,φαρμακοποιούς,,acc,pl,m,,,,,,pharmacists
+farmakopoios,φαρμακοποιών,,gen,pl,m,,,,,,of the pharmacists
+farmakopoios,φαρμακοποιοί,,voc,pl,m,,,,,,pharmacists!
+farmakopoios-f,φαρμακοποιός,,nom,sg,f,,,,,,pharmacist
+farmakopoios-f,φαρμακοποιό,,acc,sg,f,,,,,,pharmacist
+farmakopoios-f,φαρμακοποιού,,gen,sg,f,,,,,,of the pharmacist
+farmakopoios-f,φαρμακοποιέ,,voc,sg,f,,,,,,pharmacist!
+farmakopoios-f,φαρμακοποιοί,,nom,pl,f,,,,,,pharmacists
+farmakopoios-f,φαρμακοποιούς,,acc,pl,f,,,,,,pharmacists
+farmakopoios-f,φαρμακοποιών,,gen,pl,f,,,,,,of the pharmacists
+farmakopoios-f,φαρμακοποιοί,,voc,pl,f,,,,,,pharmacists!
+filologos,φιλόλογος,,nom,sg,m,,,,,,"philologist, Greek teacher"
+filologos,φιλόλογο,,acc,sg,m,,,,,,"philologist, Greek teacher"
+filologos,φιλολόγου,,gen,sg,m,,,,,,"of the philologist, Greek teacher"
+filologos,φιλόλογε,,voc,sg,m,,,,,,"philologist, Greek teacher!"
+filologos,φιλόλογοι,,nom,pl,m,,,,,,"philologists, Greek teachers"
+filologos,φιλολόγους,,acc,pl,m,,,,,,"philologists, Greek teachers"
+filologos,φιλολόγων,,gen,pl,m,,,,,,"of the philologists, Greek teachers"
+filologos,φιλόλογοι,,voc,pl,m,,,,,,"philologists, Greek teachers!"
+filologos-f,φιλόλογος,,nom,sg,f,,,,,,"philologist, Greek teacher"
+filologos-f,φιλόλογο,,acc,sg,f,,,,,,"philologist, Greek teacher"
+filologos-f,φιλολόγου,,gen,sg,f,,,,,,"of the philologist, Greek teacher"
+filologos-f,φιλόλογε,,voc,sg,f,,,,,,"philologist, Greek teacher!"
+filologos-f,φιλόλογοι,,nom,pl,f,,,,,,"philologists, Greek teachers"
+filologos-f,φιλολόγους,,acc,pl,f,,,,,,"philologists, Greek teachers"
+filologos-f,φιλολόγων,,gen,pl,f,,,,,,"of the philologists, Greek teachers"
+filologos-f,φιλόλογοι,,voc,pl,f,,,,,,"philologists, Greek teachers!"
+fotografos,φωτογράφος,,nom,sg,m,,,,,,photographer
+fotografos,φωτογράφο,,acc,sg,m,,,,,,photographer
+fotografos,φωτογράφου,,gen,sg,m,,,,,,of the photographer
+fotografos,φωτογράφε,,voc,sg,m,,,,,,photographer!
+fotografos,φωτογράφοι,,nom,pl,m,,,,,,photographers
+fotografos,φωτογράφους,,acc,pl,m,,,,,,photographers
+fotografos,φωτογράφων,,gen,pl,m,,,,,,of the photographers
+fotografos,φωτογράφοι,,voc,pl,m,,,,,,photographers!
+fotografos-f,φωτογράφος,,nom,sg,f,,,,,,photographer
+fotografos-f,φωτογράφο,,acc,sg,f,,,,,,photographer
+fotografos-f,φωτογράφου,,gen,sg,f,,,,,,of the photographer
+fotografos-f,φωτογράφε,,voc,sg,f,,,,,,photographer!
+fotografos-f,φωτογράφοι,,nom,pl,f,,,,,,photographers
+fotografos-f,φωτογράφους,,acc,pl,f,,,,,,photographers
+fotografos-f,φωτογράφων,,gen,pl,f,,,,,,of the photographers
+fotografos-f,φωτογράφοι,,voc,pl,f,,,,,,photographers!
+grammateas-f,γραμματέας,,nom,sg,f,,,,,,secretary
+grammateas-f,γραμματέα,,acc,sg,f,,,,,,secretary
+grammateas-f,γραμματέα,γραμματέως,gen,sg,f,,,,,,of the secretary
+grammateas-f,γραμματέα,,voc,sg,f,,,,,,secretary!
+grammateas-f,γραμματείς,,nom,pl,f,,,,,,secretaries
+grammateas-f,γραμματείς,,acc,pl,f,,,,,,secretaries
+grammateas-f,γραμματέων,,gen,pl,f,,,,,,of the secretaries
+grammateas-f,γραμματείς,,voc,pl,f,,,,,,secretaries!
+gymnastis,γυμναστής,,nom,sg,m,,,,,,PE teacher
+gymnastis,γυμναστή,,acc,sg,m,,,,,,PE teacher
+gymnastis,γυμναστή,,gen,sg,m,,,,,,of the PE teacher
+gymnastis,γυμναστή,,voc,sg,m,,,,,,PE teacher!
+gymnastis,γυμναστές,,nom,pl,m,,,,,,PE teachers
+gymnastis,γυμναστές,,acc,pl,m,,,,,,PE teachers
+gymnastis,γυμναστών,,gen,pl,m,,,,,,of the PE teachers
+gymnastis,γυμναστές,,voc,pl,m,,,,,,PE teachers!
+gymnastria,γυμνάστρια,,nom,sg,f,,,,,,PE teacher
+gymnastria,γυμνάστρια,,acc,sg,f,,,,,,PE teacher
+gymnastria,γυμνάστριας,,gen,sg,f,,,,,,of the PE teacher
+gymnastria,γυμνάστρια,,voc,sg,f,,,,,,PE teacher!
+gymnastria,γυμνάστριες,,nom,pl,f,,,,,,PE teachers
+gymnastria,γυμνάστριες,,acc,pl,f,,,,,,PE teachers
+gymnastria,γυμναστριών,,gen,pl,f,,,,,,of the PE teachers
+gymnastria,γυμνάστριες,,voc,pl,f,,,,,,PE teachers!
+ergatis,εργάτης,,nom,sg,m,,,,,,labourer
+ergatis,εργάτη,,acc,sg,m,,,,,,labourer
+ergatis,εργάτη,,gen,sg,m,,,,,,of the labourer
+ergatis,εργάτη,,voc,sg,m,,,,,,labourer!
+ergatis,εργάτες,,nom,pl,m,,,,,,labourers
+ergatis,εργάτες,,acc,pl,m,,,,,,labourers
+ergatis,εργατών,,gen,pl,m,,,,,,of the labourers
+ergatis,εργάτες,,voc,pl,m,,,,,,labourers!
+ergatria,εργάτρια,,nom,sg,f,,,,,,labourer
+ergatria,εργάτρια,,acc,sg,f,,,,,,labourer
+ergatria,εργάτριας,,gen,sg,f,,,,,,of the labourer
+ergatria,εργάτρια,,voc,sg,f,,,,,,labourer!
+ergatria,εργάτριες,,nom,pl,f,,,,,,labourers
+ergatria,εργάτριες,,acc,pl,f,,,,,,labourers
+ergatria,εργατριών,,gen,pl,f,,,,,,of the labourers
+ergatria,εργάτριες,,voc,pl,f,,,,,,labourers!
+kathigitis,καθηγητής,,nom,sg,m,,,,,,"subject teacher, professor"
+kathigitis,καθηγητή,,acc,sg,m,,,,,,"subject teacher, professor"
+kathigitis,καθηγητή,,gen,sg,m,,,,,,"of the subject teacher, professor"
+kathigitis,καθηγητή,,voc,sg,m,,,,,,"subject teacher, professor!"
+kathigitis,καθηγητές,,nom,pl,m,,,,,,"subject teachers, professors"
+kathigitis,καθηγητές,,acc,pl,m,,,,,,"subject teachers, professors"
+kathigitis,καθηγητών,,gen,pl,m,,,,,,"of the subject teachers, professors"
+kathigitis,καθηγητές,,voc,pl,m,,,,,,"subject teachers, professors!"
+kathigitria,καθηγήτρια,,nom,sg,f,,,,,,"subject teacher, professor"
+kathigitria,καθηγήτρια,,acc,sg,f,,,,,,"subject teacher, professor"
+kathigitria,καθηγήτριας,,gen,sg,f,,,,,,"of the subject teacher, professor"
+kathigitria,καθηγήτρια,,voc,sg,f,,,,,,"subject teacher, professor!"
+kathigitria,καθηγήτριες,,nom,pl,f,,,,,,"subject teachers, professors"
+kathigitria,καθηγήτριες,,acc,pl,f,,,,,,"subject teachers, professors"
+kathigitria,καθηγητριών,,gen,pl,f,,,,,,"of the subject teachers, professors"
+kathigitria,καθηγήτριες,,voc,pl,f,,,,,,"subject teachers, professors!"
+mageiras,μάγειρας,,nom,sg,m,,,,,,cook
+mageiras,μάγειρα,,acc,sg,m,,,,,,cook
+mageiras,μάγειρα,,gen,sg,m,,,,,,of the cook
+mageiras,μάγειρα,,voc,sg,m,,,,,,cook!
+mageiras,μάγειρες,,nom,pl,m,,,,,,cooks
+mageiras,μάγειρες,,acc,pl,m,,,,,,cooks
+mageiras,μαγείρων,,gen,pl,m,,,,,,of the cooks
+mageiras,μάγειρες,,voc,pl,m,,,,,,cooks!
+mageirissa,μαγείρισσα,,nom,sg,f,,,,,,cook
+mageirissa,μαγείρισσα,,acc,sg,f,,,,,,cook
+mageirissa,μαγείρισσας,,gen,sg,f,,,,,,of the cook
+mageirissa,μαγείρισσα,,voc,sg,f,,,,,,cook!
+mageirissa,μαγείρισσες,,nom,pl,f,,,,,,cooks
+mageirissa,μαγείρισσες,,acc,pl,f,,,,,,cooks
+mageirissa,μαγειρισσών,,gen,pl,f,,,,,,of the cooks
+mageirissa,μαγείρισσες,,voc,pl,f,,,,,,cooks!
+anergos,άνεργος,,nom,sg,m,,,,,,unemployed
+anergos,άνεργο,,acc,sg,m,,,,,,unemployed
+anergos,άνεργου,ανέργου,gen,sg,m,,,,,,of the unemployed
+anergos,άνεργε,,voc,sg,m,,,,,,unemployed!
+anergos,άνεργοι,,nom,pl,m,,,,,,unemployed
+anergos,άνεργους,ανέργους,acc,pl,m,,,,,,unemployed
+anergos,άνεργων,ανέργων,gen,pl,m,,,,,,of the unemployed
+anergos,άνεργοι,,voc,pl,m,,,,,,unemployed!
+anergi,άνεργη,,nom,sg,f,,,,,,unemployed
+anergi,άνεργη,,acc,sg,f,,,,,,unemployed
+anergi,άνεργης,,gen,sg,f,,,,,,of the unemployed
+anergi,άνεργη,,voc,sg,f,,,,,,unemployed!
+anergi,άνεργες,,nom,pl,f,,,,,,unemployed
+anergi,άνεργες,,acc,pl,f,,,,,,unemployed
+anergi,άνεργων,ανέργων,gen,pl,f,,,,,,of the unemployed
+anergi,άνεργες,,voc,pl,f,,,,,,unemployed!
+organismos,οργανισμός,,nom,sg,m,,,,,,organization
+organismos,οργανισμό,,acc,sg,m,,,,,,organization
+organismos,οργανισμού,,gen,sg,m,,,,,,of the organization
+organismos,οργανισμέ,,voc,sg,m,,,,,,organization!
+organismos,οργανισμοί,,nom,pl,m,,,,,,organizations
+organismos,οργανισμούς,,acc,pl,m,,,,,,organizations
+organismos,οργανισμών,,gen,pl,m,,,,,,of the organizations
+organismos,οργανισμοί,,voc,pl,m,,,,,,organizations!
+pateras,πατέρας,,nom,sg,m,,,,,,father
+pateras,πατέρα,,acc,sg,m,,,,,,father
+pateras,πατέρα,,gen,sg,m,,,,,,of the father
+pateras,πατέρα,,voc,sg,m,,,,,,father!
+pateras,πατέρες,,nom,pl,m,,,,,,fathers
+pateras,πατέρες,,acc,pl,m,,,,,,fathers
+pateras,πατέρων,πατεράδων,gen,pl,m,,,,,,of the fathers
+pateras,πατέρες,,voc,pl,m,,,,,,fathers!
+foititis,φοιτητής,,nom,sg,m,,,,,,university student
+foititis,φοιτητή,,acc,sg,m,,,,,,university student
+foititis,φοιτητή,,gen,sg,m,,,,,,of the university student
+foititis,φοιτητή,,voc,sg,m,,,,,,university student!
+foititis,φοιτητές,,nom,pl,m,,,,,,university students
+foititis,φοιτητές,,acc,pl,m,,,,,,university students
+foititis,φοιτητών,,gen,pl,m,,,,,,of the university students
+foititis,φοιτητές,,voc,pl,m,,,,,,university students!
+foititria,φοιτήτρια,,nom,sg,f,,,,,,university student
+foititria,φοιτήτρια,,acc,sg,f,,,,,,university student
+foititria,φοιτήτριας,,gen,sg,f,,,,,,of the university student
+foititria,φοιτήτρια,,voc,sg,f,,,,,,university student!
+foititria,φοιτήτριες,,nom,pl,f,,,,,,university students
+foititria,φοιτήτριες,,acc,pl,f,,,,,,university students
+foititria,φοιτητριών,,gen,pl,f,,,,,,of the university students
+foititria,φοιτήτριες,,voc,pl,f,,,,,,university students!
+fournos,φούρνος,,nom,sg,m,,,,,,bakery
+fournos,φούρνο,,acc,sg,m,,,,,,bakery
+fournos,φούρνου,,gen,sg,m,,,,,,of the bakery
+fournos,φούρνε,,voc,sg,m,,,,,,bakery!
+fournos,φούρνοι,,nom,pl,m,,,,,,bakeries
+fournos,φούρνους,,acc,pl,m,,,,,,bakeries
+fournos,φούρνων,,gen,pl,m,,,,,,of the bakeries
+fournos,φούρνοι,,voc,pl,m,,,,,,bakeries!
+ethniki-trapeza,Εθνική Τράπεζα,,nom,sg,f,,,,,,National Bank
+ethniki-trapeza,Εθνική Τράπεζα,,acc,sg,f,,,,,,National Bank
+ethniki-trapeza,Εθνικής Τράπεζας,,gen,sg,f,,,,,,of the National Bank
+ethniki-trapeza,Εθνική Τράπεζα,,voc,sg,f,,,,,,National Bank!
+epicheirisi,επιχείρηση,,nom,sg,f,,,,,,business
+epicheirisi,επιχείρηση,,acc,sg,f,,,,,,business
+epicheirisi,επιχείρησης,επιχειρήσεως,gen,sg,f,,,,,,of the business
+epicheirisi,επιχείρηση,,voc,sg,f,,,,,,business!
+epicheirisi,επιχειρήσεις,,nom,pl,f,,,,,,businesses
+epicheirisi,επιχειρήσεις,,acc,pl,f,,,,,,businesses
+epicheirisi,επιχειρήσεων,,gen,pl,f,,,,,,of the businesses
+epicheirisi,επιχειρήσεις,,voc,pl,f,,,,,,businesses!
+etaireia,εταιρεία,εταιρία,nom,sg,f,,,,,,company
+etaireia,εταιρεία,εταιρία,acc,sg,f,,,,,,company
+etaireia,εταιρείας,εταιρίας,gen,sg,f,,,,,,of the company
+etaireia,εταιρεία,εταιρία,voc,sg,f,,,,,,company!
+etaireia,εταιρείες,εταιρίες,nom,pl,f,,,,,,companies
+etaireia,εταιρείες,εταιρίες,acc,pl,f,,,,,,companies
+etaireia,εταιρειών,εταιριών,gen,pl,f,,,,,,of the companies
+etaireia,εταιρείες,εταιρίες,voc,pl,f,,,,,,companies!
+iatriki,ιατρική,,nom,sg,f,,,,,,medicine
+iatriki,ιατρική,,acc,sg,f,,,,,,medicine
+iatriki,ιατρικής,,gen,sg,f,,,,,,of the medicine
+iatriki,ιατρική,,voc,sg,f,,,,,,medicine!
+kopela,κοπέλα,,nom,sg,f,,,,,,girl
+kopela,κοπέλα,,acc,sg,f,,,,,,girl
+kopela,κοπέλας,,gen,sg,f,,,,,,of the girl
+kopela,κοπέλα,,voc,sg,f,,,,,,girl!
+kopela,κοπέλες,,nom,pl,f,,,,,,girls
+kopela,κοπέλες,,acc,pl,f,,,,,,girls
+kopela,κοπελών,,gen,pl,f,,,,,,of the girls
+kopela,κοπέλες,,voc,pl,f,,,,,,girls!
+mitera,μητέρα,,nom,sg,f,,,,,,mother
+mitera,μητέρα,,acc,sg,f,,,,,,mother
+mitera,μητέρας,,gen,sg,f,,,,,,of the mother
+mitera,μητέρα,,voc,sg,f,,,,,,mother!
+mitera,μητέρες,,nom,pl,f,,,,,,mothers
+mitera,μητέρες,,acc,pl,f,,,,,,mothers
+mitera,μητέρων,,gen,pl,f,,,,,,of the mothers
+mitera,μητέρες,,voc,pl,f,,,,,,mothers!
+pliroforiki,πληροφορική,,nom,sg,f,,,,,,information technology
+pliroforiki,πληροφορική,,acc,sg,f,,,,,,information technology
+pliroforiki,πληροφορικής,,gen,sg,f,,,,,,of the information technology
+pliroforiki,πληροφορική,,voc,sg,f,,,,,,information technology!
+techniki-etaireia,τεχνική εταιρεία,τεχνική εταιρία,nom,sg,f,,,,,,technical company
+techniki-etaireia,τεχνική εταιρεία,τεχνική εταιρία,acc,sg,f,,,,,,technical company
+techniki-etaireia,τεχνικής εταιρείας,τεχνικής εταιρίας,gen,sg,f,,,,,,of the technical company
+techniki-etaireia,τεχνική εταιρεία,τεχνική εταιρία,voc,sg,f,,,,,,technical company!
+techniki-etaireia,τεχνικές εταιρείες,τεχνικές εταιρίες,nom,pl,f,,,,,,technical companies
+techniki-etaireia,τεχνικές εταιρείες,τεχνικές εταιρίες,acc,pl,f,,,,,,technical companies
+techniki-etaireia,τεχνικών εταιρειών,τεχνικών εταιριών,gen,pl,f,,,,,,of the technical companies
+techniki-etaireia,τεχνικές εταιρείες,τεχνικές εταιρίες,voc,pl,f,,,,,,technical companies!
+trapeza,τράπεζα,,nom,sg,f,,,,,,bank
+trapeza,τράπεζα,,acc,sg,f,,,,,,bank
+trapeza,τράπεζας,,gen,sg,f,,,,,,of the bank
+trapeza,τράπεζα,,voc,sg,f,,,,,,bank!
+trapeza,τράπεζες,,nom,pl,f,,,,,,banks
+trapeza,τράπεζες,,acc,pl,f,,,,,,banks
+trapeza,τραπεζών,,gen,pl,f,,,,,,of the banks
+trapeza,τράπεζες,,voc,pl,f,,,,,,banks!
+filologia,φιλολογία,,nom,sg,f,,,,,,literature
+filologia,φιλολογία,,acc,sg,f,,,,,,literature
+filologia,φιλολογίας,,gen,sg,f,,,,,,of the literature
+filologia,φιλολογία,,voc,sg,f,,,,,,literature!
+filologia,φιλολογίες,,nom,pl,f,,,,,,literatures
+filologia,φιλολογίες,,acc,pl,f,,,,,,literatures
+filologia,φιλολογιών,,gen,pl,f,,,,,,of the literatures
+filologia,φιλολογίες,,voc,pl,f,,,,,,literatures!
+aftokinito,αυτοκίνητο,,nom,sg,n,,,,,,car
+aftokinito,αυτοκίνητο,,acc,sg,n,,,,,,car
+aftokinito,αυτοκινήτου,,gen,sg,n,,,,,,of the car
+aftokinito,αυτοκίνητο,,voc,sg,n,,,,,,car!
+aftokinito,αυτοκίνητα,,nom,pl,n,,,,,,cars
+aftokinito,αυτοκίνητα,,acc,pl,n,,,,,,cars
+aftokinito,αυτοκινήτων,,gen,pl,n,,,,,,of the cars
+aftokinito,αυτοκίνητα,,voc,pl,n,,,,,,cars!
+gymnastirio,γυμναστήριο,,nom,sg,n,,,,,,gym
+gymnastirio,γυμναστήριο,,acc,sg,n,,,,,,gym
+gymnastirio,γυμναστηρίου,,gen,sg,n,,,,,,of the gym
+gymnastirio,γυμναστήριο,,voc,sg,n,,,,,,gym!
+gymnastirio,γυμναστήρια,,nom,pl,n,,,,,,gyms
+gymnastirio,γυμναστήρια,,acc,pl,n,,,,,,gyms
+gymnastirio,γυμναστηρίων,,gen,pl,n,,,,,,of the gyms
+gymnastirio,γυμναστήρια,,voc,pl,n,,,,,,gyms!
+epangelma,επάγγελμα,,nom,sg,n,,,,,,profession
+epangelma,επάγγελμα,,acc,sg,n,,,,,,profession
+epangelma,επαγγέλματος,,gen,sg,n,,,,,,of the profession
+epangelma,επάγγελμα,,voc,sg,n,,,,,,profession!
+epangelma,επαγγέλματα,,nom,pl,n,,,,,,professions
+epangelma,επαγγέλματα,,acc,pl,n,,,,,,professions
+epangelma,επαγγελμάτων,,gen,pl,n,,,,,,of the professions
+epangelma,επαγγέλματα,,voc,pl,n,,,,,,professions!
+ergostasio,εργοστάσιο,,nom,sg,n,,,,,,factory
+ergostasio,εργοστάσιο,,acc,sg,n,,,,,,factory
+ergostasio,εργοστασίου,,gen,sg,n,,,,,,of the factory
+ergostasio,εργοστάσιο,,voc,sg,n,,,,,,factory!
+ergostasio,εργοστάσια,,nom,pl,n,,,,,,factories
+ergostasio,εργοστάσια,,acc,pl,n,,,,,,factories
+ergostasio,εργοστασίων,,gen,pl,n,,,,,,of the factories
+ergostasio,εργοστάσια,,voc,pl,n,,,,,,factories!
+estiatorio,εστιατόριο,,nom,sg,n,,,,,,restaurant
+estiatorio,εστιατόριο,,acc,sg,n,,,,,,restaurant
+estiatorio,εστιατορίου,,gen,sg,n,,,,,,of the restaurant
+estiatorio,εστιατόριο,,voc,sg,n,,,,,,restaurant!
+estiatorio,εστιατόρια,,nom,pl,n,,,,,,restaurants
+estiatorio,εστιατόρια,,acc,pl,n,,,,,,restaurants
+estiatorio,εστιατορίων,,gen,pl,n,,,,,,of the restaurants
+estiatorio,εστιατόρια,,voc,pl,n,,,,,,restaurants!
+theatro,θέατρο,,nom,sg,n,,,,,,theatre
+theatro,θέατρο,,acc,sg,n,,,,,,theatre
+theatro,θεάτρου,,gen,sg,n,,,,,,of the theatre
+theatro,θέατρο,,voc,sg,n,,,,,,theatre!
+theatro,θέατρα,,nom,pl,n,,,,,,theatres
+theatro,θέατρα,,acc,pl,n,,,,,,theatres
+theatro,θεάτρων,,gen,pl,n,,,,,,of the theatres
+theatro,θέατρα,,voc,pl,n,,,,,,theatres!
+nosokomeio,νοσοκομείο,,nom,sg,n,,,,,,hospital
+nosokomeio,νοσοκομείο,,acc,sg,n,,,,,,hospital
+nosokomeio,νοσοκομείου,,gen,sg,n,,,,,,of the hospital
+nosokomeio,νοσοκομείο,,voc,sg,n,,,,,,hospital!
+nosokomeio,νοσοκομεία,,nom,pl,n,,,,,,hospitals
+nosokomeio,νοσοκομεία,,acc,pl,n,,,,,,hospitals
+nosokomeio,νοσοκομείων,,gen,pl,n,,,,,,of the hospitals
+nosokomeio,νοσοκομεία,,voc,pl,n,,,,,,hospitals!
+panepistimio,πανεπιστήμιο,,nom,sg,n,,,,,,university
+panepistimio,πανεπιστήμιο,,acc,sg,n,,,,,,university
+panepistimio,πανεπιστημίου,,gen,sg,n,,,,,,of the university
+panepistimio,πανεπιστήμιο,,voc,sg,n,,,,,,university!
+panepistimio,πανεπιστήμια,,nom,pl,n,,,,,,universities
+panepistimio,πανεπιστήμια,,acc,pl,n,,,,,,universities
+panepistimio,πανεπιστημίων,,gen,pl,n,,,,,,of the universities
+panepistimio,πανεπιστήμια,,voc,pl,n,,,,,,universities!
+sitari,σιτάρι,,nom,sg,n,,,,,,wheat
+sitari,σιτάρι,,acc,sg,n,,,,,,wheat
+sitari,σιταριού,,gen,sg,n,,,,,,of the wheat
+sitari,σιτάρι,,voc,sg,n,,,,,,wheat!
+sitari,σιτάρια,,nom,pl,n,,,,,,wheats
+sitari,σιτάρια,,acc,pl,n,,,,,,wheats
+sitari,σιταριών,,gen,pl,n,,,,,,of the wheats
+sitari,σιτάρια,,voc,pl,n,,,,,,wheats!
+touristiko-grafeio,τουριστικό γραφείο,,nom,sg,n,,,,,,travel agency
+touristiko-grafeio,τουριστικό γραφείο,,acc,sg,n,,,,,,travel agency
+touristiko-grafeio,τουριστικού γραφείου,,gen,sg,n,,,,,,of the travel agency
+touristiko-grafeio,τουριστικό γραφείο,,voc,sg,n,,,,,,travel agency!
+touristiko-grafeio,τουριστικά γραφεία,,nom,pl,n,,,,,,travel agencies
+touristiko-grafeio,τουριστικά γραφεία,,acc,pl,n,,,,,,travel agencies
+touristiko-grafeio,τουριστικών γραφείων,,gen,pl,n,,,,,,of the travel agencies
+touristiko-grafeio,τουριστικά γραφεία,,voc,pl,n,,,,,,travel agencies!
+farmakeio,φαρμακείο,,nom,sg,n,,,,,,pharmacy
+farmakeio,φαρμακείο,,acc,sg,n,,,,,,pharmacy
+farmakeio,φαρμακείου,,gen,sg,n,,,,,,of the pharmacy
+farmakeio,φαρμακείο,,voc,sg,n,,,,,,pharmacy!
+farmakeio,φαρμακεία,,nom,pl,n,,,,,,pharmacies
+farmakeio,φαρμακεία,,acc,pl,n,,,,,,pharmacies
+farmakeio,φαρμακείων,,gen,pl,n,,,,,,of the pharmacies
+farmakeio,φαρμακεία,,voc,pl,n,,,,,,pharmacies!
+pantremenos,παντρεμένος,,nom,sg,m,,,,,,married
+pantremenos,παντρεμένο,,acc,sg,m,,,,,,married
+pantremenos,παντρεμένου,,gen,sg,m,,,,,,of the married
+pantremenos,παντρεμένε,,voc,sg,m,,,,,,married!
+pantremenos,παντρεμένοι,,nom,pl,m,,,,,,married
+pantremenos,παντρεμένους,,acc,pl,m,,,,,,married
+pantremenos,παντρεμένων,,gen,pl,m,,,,,,of the married
+pantremenos,παντρεμένοι,,voc,pl,m,,,,,,married!
+pantremenos,παντρεμένη,,nom,sg,f,,,,,,married
+pantremenos,παντρεμένη,,acc,sg,f,,,,,,married
+pantremenos,παντρεμένης,,gen,sg,f,,,,,,of the married
+pantremenos,παντρεμένη,,voc,sg,f,,,,,,married!
+pantremenos,παντρεμένες,,nom,pl,f,,,,,,married
+pantremenos,παντρεμένες,,acc,pl,f,,,,,,married
+pantremenos,παντρεμένων,,gen,pl,f,,,,,,of the married
+pantremenos,παντρεμένες,,voc,pl,f,,,,,,married!
+pantremenos,παντρεμένο,,nom,sg,n,,,,,,married
+pantremenos,παντρεμένο,,acc,sg,n,,,,,,married
+pantremenos,παντρεμένου,,gen,sg,n,,,,,,of the married
+pantremenos,παντρεμένο,,voc,sg,n,,,,,,married!
+pantremenos,παντρεμένα,,nom,pl,n,,,,,,married
+pantremenos,παντρεμένα,,acc,pl,n,,,,,,married
+pantremenos,παντρεμένων,,gen,pl,n,,,,,,of the married
+pantremenos,παντρεμένα,,voc,pl,n,,,,,,married!
+ekeinos,εκείνος,,nom,sg,m,,,,,,that
+ekeinos,εκείνον,,acc,sg,m,,,,,,that
+ekeinos,εκείνου,,gen,sg,m,,,,,,of that
+ekeinos,εκείνοι,,nom,pl,m,,,,,,those
+ekeinos,εκείνους,,acc,pl,m,,,,,,those
+ekeinos,εκείνων,,gen,pl,m,,,,,,of those
+ekeinos,εκείνη,,nom,sg,f,,,,,,that
+ekeinos,εκείνη,,acc,sg,f,,,,,,that
+ekeinos,εκείνης,,gen,sg,f,,,,,,of that
+ekeinos,εκείνες,,nom,pl,f,,,,,,those
+ekeinos,εκείνες,,acc,pl,f,,,,,,those
+ekeinos,εκείνων,,gen,pl,f,,,,,,of those
+ekeinos,εκείνο,,nom,sg,n,,,,,,that
+ekeinos,εκείνο,,acc,sg,n,,,,,,that
+ekeinos,εκείνου,,gen,sg,n,,,,,,of that
+ekeinos,εκείνα,,nom,pl,n,,,,,,those
+ekeinos,εκείνα,,acc,pl,n,,,,,,those
+ekeinos,εκείνων,,gen,pl,n,,,,,,of those
+gnorizo,γνωρίζω,,,sg,,present,active,ind,1,,I know / get to know
+gnorizo,γνωρίζεις,,,sg,,present,active,ind,2,,you know / get to know
+gnorizo,γνωρίζει,,,sg,,present,active,ind,3,,he/she/it knows / gets to know
+gnorizo,γνωρίζουμε,,,pl,,present,active,ind,1,,we know / get to know
+gnorizo,γνωρίζετε,,,pl,,present,active,ind,2,,you know / get to know
+gnorizo,γνωρίζουν,,,pl,,present,active,ind,3,,they know / get to know
+gnorizo,γνώρισα,,,sg,,past,active,ind,1,,I got to know / met
+gnorizo,γνώρισες,,,sg,,past,active,ind,2,,you got to know / met
+gnorizo,γνώρισε,,,sg,,past,active,ind,3,,he/she/it got to know / met
+gnorizo,γνωρίσαμε,,,pl,,past,active,ind,1,,we got to know / met
+gnorizo,γνωρίσατε,,,pl,,past,active,ind,2,,you got to know / met
+gnorizo,γνώρισαν,,,pl,,past,active,ind,3,,they got to know / met
+gnorizo,θα γνωρίσω,,,sg,,future,active,ind,1,,I will get to know
+gnorizo,θα γνωρίσεις,,,sg,,future,active,ind,2,,you will get to know
+gnorizo,θα γνωρίσει,,,sg,,future,active,ind,3,,he/she/it will get to know
+gnorizo,θα γνωρίσουμε,,,pl,,future,active,ind,1,,we will get to know
+gnorizo,θα γνωρίσετε,,,pl,,future,active,ind,2,,you will get to know
+gnorizo,θα γνωρίσουν,,,pl,,future,active,ind,3,,they will get to know
+xero,ξέρω,,,sg,,present,active,ind,1,,I know
+xero,ξέρεις,,,sg,,present,active,ind,2,,you know
+xero,ξέρει,,,sg,,present,active,ind,3,,he/she/it knows
+xero,ξέρουμε,,,pl,,present,active,ind,1,,we know
+xero,ξέρετε,,,pl,,present,active,ind,2,,you know
+xero,ξέρουν,,,pl,,present,active,ind,3,,they know
+xero,ήξερα,,,sg,,past,active,ind,1,,I knew
+xero,ήξερες,,,sg,,past,active,ind,2,,you knew
+xero,ήξερε,,,sg,,past,active,ind,3,,he/she/it knew
+xero,ξέραμε,,,pl,,past,active,ind,1,,we knew
+xero,ξέρατε,,,pl,,past,active,ind,2,,you knew
+xero,ήξεραν,,,pl,,past,active,ind,3,,they knew
+xero,θα ξέρω,,,sg,,future,active,ind,1,,I will know
+xero,θα ξέρεις,,,sg,,future,active,ind,2,,you will know
+xero,θα ξέρει,,,sg,,future,active,ind,3,,he/she/it will know
+xero,θα ξέρουμε,,,pl,,future,active,ind,1,,we will know
+xero,θα ξέρετε,,,pl,,future,active,ind,2,,you will know
+xero,θα ξέρουν,,,pl,,future,active,ind,3,,they will know
+didasko,διδάσκω,,,sg,,present,active,ind,1,,I teach
+didasko,διδάσκεις,,,sg,,present,active,ind,2,,you teach
+didasko,διδάσκει,,,sg,,present,active,ind,3,,he/she/it teaches
+didasko,διδάσκουμε,,,pl,,present,active,ind,1,,we teach
+didasko,διδάσκετε,,,pl,,present,active,ind,2,,you teach
+didasko,διδάσκουν,,,pl,,present,active,ind,3,,they teach
+didasko,δίδαξα,,,sg,,past,active,ind,1,,I taught
+didasko,δίδαξες,,,sg,,past,active,ind,2,,you taught
+didasko,δίδαξε,,,sg,,past,active,ind,3,,he/she/it taught
+didasko,διδάξαμε,,,pl,,past,active,ind,1,,we taught
+didasko,διδάξατε,,,pl,,past,active,ind,2,,you taught
+didasko,δίδαξαν,,,pl,,past,active,ind,3,,they taught
+didasko,θα διδάξω,,,sg,,future,active,ind,1,,I will teach
+didasko,θα διδάξεις,,,sg,,future,active,ind,2,,you will teach
+didasko,θα διδάξει,,,sg,,future,active,ind,3,,he/she/it will teach
+didasko,θα διδάξουμε,,,pl,,future,active,ind,1,,we will teach
+didasko,θα διδάξετε,,,pl,,future,active,ind,2,,you will teach
+didasko,θα διδάξουν,,,pl,,future,active,ind,3,,they will teach
+doulevo,δουλεύω,,,sg,,present,active,ind,1,,I work
+doulevo,δουλεύεις,,,sg,,present,active,ind,2,,you work
+doulevo,δουλεύει,,,sg,,present,active,ind,3,,he/she/it works
+doulevo,δουλεύουμε,,,pl,,present,active,ind,1,,we work
+doulevo,δουλεύετε,,,pl,,present,active,ind,2,,you work
+doulevo,δουλεύουν,,,pl,,present,active,ind,3,,they work
+doulevo,δούλεψα,,,sg,,past,active,ind,1,,I worked
+doulevo,δούλεψες,,,sg,,past,active,ind,2,,you worked
+doulevo,δούλεψε,,,sg,,past,active,ind,3,,he/she/it worked
+doulevo,δουλέψαμε,,,pl,,past,active,ind,1,,we worked
+doulevo,δουλέψατε,,,pl,,past,active,ind,2,,you worked
+doulevo,δούλεψαν,,,pl,,past,active,ind,3,,they worked
+doulevo,θα δουλέψω,,,sg,,future,active,ind,1,,I will work
+doulevo,θα δουλέψεις,,,sg,,future,active,ind,2,,you will work
+doulevo,θα δουλέψει,,,sg,,future,active,ind,3,,he/she/it will work
+doulevo,θα δουλέψουμε,,,pl,,future,active,ind,1,,we will work
+doulevo,θα δουλέψετε,,,pl,,future,active,ind,2,,you will work
+doulevo,θα δουλέψουν,,,pl,,future,active,ind,3,,they will work
+spoudazo,σπουδάζω,,,sg,,present,active,ind,1,,I study
+spoudazo,σπουδάζεις,,,sg,,present,active,ind,2,,you study
+spoudazo,σπουδάζει,,,sg,,present,active,ind,3,,he/she/it studies
+spoudazo,σπουδάζουμε,,,pl,,present,active,ind,1,,we study
+spoudazo,σπουδάζετε,,,pl,,present,active,ind,2,,you study
+spoudazo,σπουδάζουν,,,pl,,present,active,ind,3,,they study
+spoudazo,σπούδασα,,,sg,,past,active,ind,1,,I studied
+spoudazo,σπούδασες,,,sg,,past,active,ind,2,,you studied
+spoudazo,σπούδασε,,,sg,,past,active,ind,3,,he/she/it studied
+spoudazo,σπουδάσαμε,,,pl,,past,active,ind,1,,we studied
+spoudazo,σπουδάσατε,,,pl,,past,active,ind,2,,you studied
+spoudazo,σπούδασαν,,,pl,,past,active,ind,3,,they studied
+spoudazo,θα σπουδάσω,,,sg,,future,active,ind,1,,I will study
+spoudazo,θα σπουδάσεις,,,sg,,future,active,ind,2,,you will study
+spoudazo,θα σπουδάσει,,,sg,,future,active,ind,3,,he/she/it will study
+spoudazo,θα σπουδάσουμε,,,pl,,future,active,ind,1,,we will study
+spoudazo,θα σπουδάσετε,,,pl,,future,active,ind,2,,you will study
+spoudazo,θα σπουδάσουν,,,pl,,future,active,ind,3,,they will study
+akoma,ακόμα,ακόμη,,,,,,,,,"still, yet"
+dipla,δίπλα,,,,,,,,,,"beside, next to"
+ekei,εκεί,,,,,,,,,,there
+mono,μόνο,,,,,,,,,,only
+omos,όμως,,,,,,,,,,"but, however"
+ti-oraia,τι ωραία!,,,,,,,,,,how nice!

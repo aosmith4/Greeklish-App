@@ -77,7 +77,7 @@ dekaennea-chiliades,δεκαεννέα χιλιάδες,nineteen thousand,,numbe
 eikosi-chiliades,είκοσι χιλιάδες,twenty thousand,,number,,number-thousands,numbers,
 mathitis,μαθητής,pupil,male,noun,m,,2,
 filos,φίλος,friend,male,noun,m,,2,
-grammateas,γραμματέας,secretary,,noun,m,,2,
+grammateas,γραμματέας,secretary,male,noun,m,,2,professions
 katoikos,κάτοικος,resident,,noun,m,,2,
 grammateia,γραμματεία,administration office,,noun,f,,2,
 ethnikotita,εθνικότητα,nationality,,noun,f,,2,
@@ -155,10 +155,10 @@ paraskevi,Παρασκευή,Friday,,noun,f,,4,days
 savvato,Σάββατο,Saturday,,noun,n,,4,days
 kyriaki,Κυριακή,Sunday,,noun,f,,4,days
 savvatokyriako,Σαββατοκύριακο,weekend,,noun,n,,4,days
-daskalos,δάσκαλος,teacher,male,noun,m,,4,
+daskalos,δάσκαλος,teacher,male,noun,m,,4,professions
 ypologistis,υπολογιστής,computer,,noun,m,,4,
 fortistis,φορτιστής,charger,,noun,m,,4,
-daskala,δασκάλα,teacher,female,noun,f,,4,
+daskala,δασκάλα,teacher,female,noun,f,,4,professions
 douleia,δουλειά,work,,noun,f,,4,
 evdomada,εβδομάδα,week,,noun,f,,4,
 ekpompi,εκπομπή,TV programme,,noun,f,,4,
@@ -221,8 +221,8 @@ xenonas,ξενώνας,guest house,,noun,m,,5,
 orofos,όροφος,floor,,noun,m,,5,
 ouranoxystis,ουρανοξύστης,skyscraper,,noun,m,,5,
 charakas,χάρακας,ruler,,noun,m,,5,
-dikigoros,δικηγόρος,lawyer,male,noun,m,,5,
-dikigoros-f,δικηγόρος,lawyer,female,noun,f,,5,
+dikigoros,δικηγόρος,lawyer,male,noun,m,,5,professions
+dikigoros-f,δικηγόρος,lawyer,female,noun,f,,5,professions
 goma,γόμα,eraser,,noun,f,,5,
 diefthynsi,διεύθυνση,address,,noun,f,,5,
 leoforos,λεωφόρος,avenue,,noun,f,,5,
@@ -266,3 +266,81 @@ endekatos,ενδέκατος,eleventh,,number,,adjective,numbers,ordinals
 dodekatos,δωδέκατος,twelfth,,number,,adjective,numbers,ordinals
 eikostos,εικοστός,twentieth,,number,,adjective,numbers,ordinals
 dekatos-tritos,δέκατος τρίτος,thirteenth,,number,,adjective,numbers,ordinals
+architektonas,αρχιτέκτονας,architect,male,noun,m,,6,professions
+architektonas-f,αρχιτέκτονας,architect,female,noun,f,,6,professions
+viologos,βιολόγος,biologist,male,noun,m,,6,professions
+viologos-f,βιολόγος,biologist,female,noun,f,,6,professions
+giatros,γιατρός,doctor,male,noun,m,,6,professions
+giatros-f,γιατρός,doctor,female,noun,f,,6,professions
+epicheirimatias,επιχειρηματίας,businessman,,noun,m,,6,professions
+epicheirimatias-f,επιχειρηματίας,businesswoman,,noun,f,,6,professions
+ithopoios,ηθοποιός,actor,,noun,m,,6,professions
+ithopoios-f,ηθοποιός,actress,,noun,f,,6,professions
+mathimatikos,μαθηματικός,mathematician,male,noun,m,,6,professions
+mathimatikos-f,μαθηματικός,mathematician,female,noun,f,,6,professions
+xenagos,ξεναγός,tour guide,male,noun,m,,6,professions
+xenagos-f,ξεναγός,tour guide,female,noun,f,,6,professions
+oikonomologos,οικονομολόγος,economist,male,noun,m,,6,professions
+oikonomologos-f,οικονομολόγος,economist,female,noun,f,,6,professions
+tamias,ταμίας,cashier,male,noun,m,,6,professions
+tamias-f,ταμίας,cashier,female,noun,f,,6,professions
+ydravlikos,υδραυλικός,plumber,male,noun,m,,6,professions
+ydravlikos-f,υδραυλικός,plumber,female,noun,f,,6,professions
+ypallilos,υπάλληλος,employee,male,noun,m,,6,professions
+ypallilos-f,υπάλληλος,employee,female,noun,f,,6,professions
+farmakopoios,φαρμακοποιός,pharmacist,male,noun,m,,6,professions
+farmakopoios-f,φαρμακοποιός,pharmacist,female,noun,f,,6,professions
+filologos,φιλόλογος,"philologist, Greek teacher",male,noun,m,,6,professions
+filologos-f,φιλόλογος,"philologist, Greek teacher",female,noun,f,,6,professions
+fotografos,φωτογράφος,photographer,male,noun,m,,6,professions
+fotografos-f,φωτογράφος,photographer,female,noun,f,,6,professions
+grammateas-f,γραμματέας,secretary,female,noun,f,,6,professions
+gymnastis,γυμναστής,PE teacher,male,noun,m,,6,professions
+gymnastria,γυμνάστρια,PE teacher,female,noun,f,,6,professions
+ergatis,εργάτης,labourer,male,noun,m,,6,professions
+ergatria,εργάτρια,labourer,female,noun,f,,6,professions
+kathigitis,καθηγητής,"subject teacher, professor",male,noun,m,,6,professions
+kathigitria,καθηγήτρια,"subject teacher, professor",female,noun,f,,6,professions
+mageiras,μάγειρας,cook,male,noun,m,,6,professions
+mageirissa,μαγείρισσα,cook,female,noun,f,,6,professions
+anergos,άνεργος,unemployed,male,noun,m,,6,
+anergi,άνεργη,unemployed,female,noun,f,,6,
+organismos,οργανισμός,organization,,noun,m,,6,
+pateras,πατέρας,father,,noun,m,,6,
+foititis,φοιτητής,university student,male,noun,m,,6,
+foititria,φοιτήτρια,university student,female,noun,f,,6,
+fournos,φούρνος,bakery,,noun,m,,6,
+ethniki-trapeza,Εθνική Τράπεζα,National Bank,,noun,f,noun-sg,6,
+epicheirisi,επιχείρηση,business,,noun,f,,6,
+etaireia,εταιρεία,company,,noun,f,,6,
+iatriki,ιατρική,medicine,,noun,f,noun-sg,6,
+kopela,κοπέλα,girl,young woman,noun,f,,6,
+mitera,μητέρα,mother,,noun,f,,6,
+pliroforiki,πληροφορική,information technology,,noun,f,noun-sg,6,
+techniki-etaireia,τεχνική εταιρεία,technical company,,noun,f,,6,
+trapeza,τράπεζα,bank,,noun,f,,6,
+filologia,φιλολογία,literature,,noun,f,,6,
+aftokinito,αυτοκίνητο,car,,noun,n,,6,
+gymnastirio,γυμναστήριο,gym,,noun,n,,6,
+epangelma,επάγγελμα,profession,,noun,n,,6,
+ergostasio,εργοστάσιο,factory,,noun,n,,6,
+estiatorio,εστιατόριο,restaurant,,noun,n,,6,
+theatro,θέατρο,theatre,,noun,n,,6,
+nosokomeio,νοσοκομείο,hospital,,noun,n,,6,
+panepistimio,πανεπιστήμιο,university,,noun,n,,6,
+sitari,σιτάρι,wheat,,noun,n,,6,
+touristiko-grafeio,τουριστικό γραφείο,travel agency,,noun,n,,6,
+farmakeio,φαρμακείο,pharmacy,,noun,n,,6,
+pantremenos,παντρεμένος,married,,adjective,,,6,
+ekeinos,εκείνος,"that, those",,pronoun,,pronoun-gendered,6,
+gnorizo,γνωρίζω,"to know, to get to know",,verb,,,6,
+xero,ξέρω,to know,,verb,,,6,
+didasko,διδάσκω,to teach,,verb,,,6,
+doulevo,δουλεύω,to work,,verb,,,6,
+spoudazo,σπουδάζω,to study,,verb,,,6,
+akoma,ακόμα,"still, yet",,adverb,,,6,
+dipla,δίπλα,"beside, next to",,adverb,,,6,
+ekei,εκεί,there,,adverb,,,6,
+mono,μόνο,only,,adverb,,,6,
+omos,όμως,"but, however",,conjunction,,,6,
+ti-oraia,τι ωραία!,how nice!,,expression,,,6,
