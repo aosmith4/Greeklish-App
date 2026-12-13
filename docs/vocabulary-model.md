@@ -148,7 +148,8 @@ Rules for the workflow:
 
 - **Photos are never committed.** The repository is public. Only the extracted word rows are saved.
 - No API keys: generation is done by Claude in the session, and the validator is plain code.
-- These steps will be written as a project skill (`/add-vocab`) so every session follows them.
+- **Every word gets its complete table up front**, whatever subset the book introduces: all tenses of a verb, all cases of a noun, and a pronoun's whole table even when only one form (μου) appears. The validator enforces this.
+- These steps are the project skill `/add-vocab` (`.claude/skills/add-vocab/SKILL.md`), so every session follows them.
 
 ## Validation
 
