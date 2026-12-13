@@ -1,487 +1,495 @@
-word_id,greek,alt,case,number,gender,tense,voice,mood,person,english
-antras,άντρας,,nom,sg,m,,,,,man
-antras,άντρα,,acc,sg,m,,,,,man
-antras,άντρα,,gen,sg,m,,,,,of the man
-antras,άντρα,,voc,sg,m,,,,,man!
-antras,άντρες,,nom,pl,m,,,,,men
-antras,άντρες,,acc,pl,m,,,,,men
-antras,αντρών,,gen,pl,m,,,,,of the men
-antras,άντρες,,voc,pl,m,,,,,men!
-kyrios,κύριος,,nom,sg,m,,,,,Mr
-kyrios,κύριο,,acc,sg,m,,,,,Mr
-kyrios,κυρίου,,gen,sg,m,,,,,of the Mr
-kyrios,κύριε,,voc,sg,m,,,,,Mr!
-kyrios,κύριοι,,nom,pl,m,,,,,gentlemen
-kyrios,κυρίους,,acc,pl,m,,,,,gentlemen
-kyrios,κυρίων,,gen,pl,m,,,,,of the gentlemen
-kyrios,κύριοι,,voc,pl,m,,,,,gentlemen!
-skylos,σκύλος,,nom,sg,m,,,,,dog
-skylos,σκύλο,,acc,sg,m,,,,,dog
-skylos,σκύλου,,gen,sg,m,,,,,of the dog
-skylos,σκύλε,,voc,sg,m,,,,,dog!
-skylos,σκύλοι,,nom,pl,m,,,,,dogs
-skylos,σκύλους,,acc,pl,m,,,,,dogs
-skylos,σκύλων,,gen,pl,m,,,,,of the dogs
-skylos,σκύλοι,,voc,pl,m,,,,,dogs!
-gata,γάτα,,nom,sg,f,,,,,cat
-gata,γάτα,,acc,sg,f,,,,,cat
-gata,γάτας,,gen,sg,f,,,,,of the cat
-gata,γάτα,,voc,sg,f,,,,,cat!
-gata,γάτες,,nom,pl,f,,,,,cats
-gata,γάτες,,acc,pl,f,,,,,cats
-gata,γατών,,gen,pl,f,,,,,of the cats
-gata,γάτες,,voc,pl,f,,,,,cats!
-gynaika,γυναίκα,,nom,sg,f,,,,,woman
-gynaika,γυναίκα,,acc,sg,f,,,,,woman
-gynaika,γυναίκας,,gen,sg,f,,,,,of the woman
-gynaika,γυναίκα,,voc,sg,f,,,,,woman!
-gynaika,γυναίκες,,nom,pl,f,,,,,women
-gynaika,γυναίκες,,acc,pl,f,,,,,women
-gynaika,γυναικών,,gen,pl,f,,,,,of the women
-gynaika,γυναίκες,,voc,pl,f,,,,,women!
-kyria,κυρία,,nom,sg,f,,,,,Mrs
-kyria,κυρία,,acc,sg,f,,,,,Mrs
-kyria,κυρίας,,gen,sg,f,,,,,of the Mrs
-kyria,κυρία,,voc,sg,f,,,,,Mrs!
-kyria,κυρίες,,nom,pl,f,,,,,ladies
-kyria,κυρίες,,acc,pl,f,,,,,ladies
-kyria,κυριών,,gen,pl,f,,,,,of the ladies
-kyria,κυρίες,,voc,pl,f,,,,,ladies!
-oikogeneia,οικογένεια,,nom,sg,f,,,,,family
-oikogeneia,οικογένεια,,acc,sg,f,,,,,family
-oikogeneia,οικογένειας,,gen,sg,f,,,,,of the family
-oikogeneia,οικογένεια,,voc,sg,f,,,,,family!
-oikogeneia,οικογένειες,,nom,pl,f,,,,,families
-oikogeneia,οικογένειες,,acc,pl,f,,,,,families
-oikogeneia,οικογενειών,,gen,pl,f,,,,,of the families
-oikogeneia,οικογένειες,,voc,pl,f,,,,,families!
-limani,λιμάνι,,nom,sg,n,,,,,port
-limani,λιμάνι,,acc,sg,n,,,,,port
-limani,λιμανιού,,gen,sg,n,,,,,of the port
-limani,λιμάνι,,voc,sg,n,,,,,port!
-limani,λιμάνια,,nom,pl,n,,,,,ports
-limani,λιμάνια,,acc,pl,n,,,,,ports
-limani,λιμανιών,,gen,pl,n,,,,,of the ports
-limani,λιμάνια,,voc,pl,n,,,,,ports!
-xenodocheio,ξενοδοχείο,,nom,sg,n,,,,,hotel
-xenodocheio,ξενοδοχείο,,acc,sg,n,,,,,hotel
-xenodocheio,ξενοδοχείου,,gen,sg,n,,,,,of the hotel
-xenodocheio,ξενοδοχείο,,voc,sg,n,,,,,hotel!
-xenodocheio,ξενοδοχεία,,nom,pl,n,,,,,hotels
-xenodocheio,ξενοδοχεία,,acc,pl,n,,,,,hotels
-xenodocheio,ξενοδοχείων,,gen,pl,n,,,,,of the hotels
-xenodocheio,ξενοδοχεία,,voc,pl,n,,,,,hotels!
-paidi,παιδί,,nom,sg,n,,,,,child
-paidi,παιδιού,,gen,sg,n,,,,,of the child
-paidi,παιδί,,acc,sg,n,,,,,child
-paidi,παιδί,,voc,sg,n,,,,,child!
-paidi,παιδιά,,nom,pl,n,,,,,children
-paidi,παιδιών,,gen,pl,n,,,,,of the children
-paidi,παιδιά,,acc,pl,n,,,,,children
-paidi,παιδιά,,voc,pl,n,,,,,children!
-spiti,σπίτι,,nom,sg,n,,,,,house
-spiti,σπιτιού,,gen,sg,n,,,,,of the house
-spiti,σπίτι,,acc,sg,n,,,,,house
-spiti,σπίτι,,voc,sg,n,,,,,house!
-spiti,σπίτια,,nom,pl,n,,,,,houses
-spiti,σπιτιών,,gen,pl,n,,,,,of the houses
-spiti,σπίτια,,acc,pl,n,,,,,houses
-spiti,σπίτια,,voc,pl,n,,,,,houses!
-chorio,χωριό,,nom,sg,n,,,,,village
-chorio,χωριού,,gen,sg,n,,,,,of the village
-chorio,χωριό,,acc,sg,n,,,,,village
-chorio,χωριό,,voc,sg,n,,,,,village!
-chorio,χωριά,,nom,pl,n,,,,,villages
-chorio,χωριών,,gen,pl,n,,,,,of the villages
-chorio,χωριά,,acc,pl,n,,,,,villages
-chorio,χωριά,,voc,pl,n,,,,,villages!
-mou,μου,,,,,,,,,my
-ego,εγώ,,,,,,,,,I
-se,σε,,,,,,,,,at
-se,στον,,acc,sg,m,,,,,at the
-se,στην,,acc,sg,f,,,,,at the
-se,στο,,acc,sg,n,,,,,at the
-se,στους,,acc,pl,m,,,,,at the
-se,στις,,acc,pl,f,,,,,at the
-se,στα,,acc,pl,n,,,,,at the
-apo,από,,,,,,,,,from
-apo,από τον,,acc,sg,m,,,,,from the
-apo,από την,,acc,sg,f,,,,,from the
-apo,από το,,acc,sg,n,,,,,from the
-apo,από τους,,acc,pl,m,,,,,from the
-apo,από τις,,acc,pl,f,,,,,from the
-apo,από τα,,acc,pl,n,,,,,from the
-eimai,είμαι,,,sg,,present,active,ind,1,I am
-eimai,είσαι,,,sg,,present,active,ind,2,you are
-eimai,είναι,,,sg,,present,active,ind,3,he/she/it is
-eimai,είμαστε,,,pl,,present,active,ind,1,we are
-eimai,είσαστε,είστε,,pl,,present,active,ind,2,you are
-eimai,είναι,,,pl,,present,active,ind,3,they are
-eimai,ήμουν,ήμουνα,,sg,,past,active,ind,1,I was
-eimai,ήσουν,ήσουνα,,sg,,past,active,ind,2,you were
-eimai,ήταν,,,sg,,past,active,ind,3,he/she/it was
-eimai,ήμαστε,,,pl,,past,active,ind,1,we were
-eimai,ήσαστε,ήσασταν,,pl,,past,active,ind,2,you were
-eimai,ήταν,,,pl,,past,active,ind,3,they were
-eimai,θα είμαι,,,sg,,future,active,ind,1,I will be
-eimai,θα είσαι,,,sg,,future,active,ind,2,you will be
-eimai,θα είναι,,,sg,,future,active,ind,3,he/she/it will be
-eimai,θα είμαστε,,,pl,,future,active,ind,1,we will be
-eimai,θα είσαστε,θα είστε,,pl,,future,active,ind,2,you will be
-eimai,θα είναι,,,pl,,future,active,ind,3,they will be
-nai,ναι,,,,,,,,,yes
-ochi,όχι,,,,,,,,,no
-den,δεν,,,,,,,,,don't / doesn't
-ena,ένας,,nom,sg,m,,,,,one
-ena,έναν,,acc,sg,m,,,,,one
-ena,ενός,,gen,sg,m,,,,,of one
-ena,μία,,nom,sg,f,,,,,one
-ena,μία,,acc,sg,f,,,,,one
-ena,μιας,,gen,sg,f,,,,,of one
-ena,ένα,,nom,sg,n,,,,,one
-ena,ένα,,acc,sg,n,,,,,one
-ena,ενός,,gen,sg,n,,,,,of one
-dyo,δύο,,,,,,,,,two
-tria,τρεις,,nom,pl,m,,,,,three
-tria,τρεις,,nom,pl,f,,,,,three
-tria,τρεις,,acc,pl,m,,,,,three
-tria,τρεις,,acc,pl,f,,,,,three
-tria,τρία,,nom,pl,n,,,,,three
-tria,τρία,,acc,pl,n,,,,,three
-tria,τριών,,gen,pl,m,,,,,of three
-tria,τριών,,gen,pl,f,,,,,of three
-tria,τριών,,gen,pl,n,,,,,of three
-tessera,τέσσερις,,nom,pl,m,,,,,four
-tessera,τέσσερις,,acc,pl,m,,,,,four
-tessera,τεσσάρων,τέσσερων,gen,pl,m,,,,,of four
-tessera,τέσσερις,,nom,pl,f,,,,,four
-tessera,τέσσερις,,acc,pl,f,,,,,four
-tessera,τεσσάρων,τέσσερων,gen,pl,f,,,,,of four
-tessera,τέσσερα,,nom,pl,n,,,,,four
-tessera,τέσσερα,,acc,pl,n,,,,,four
-tessera,τεσσάρων,τέσσερων,gen,pl,n,,,,,of four
-pente,πέντε,,,,,,,,,five
-exi,έξι,,,,,,,,,six
-epta,επτά,,,,,,,,,seven
-okto,οκτώ,,,,,,,,,eight
-ennea,εννέα,,,,,,,,,nine
-deka,δέκα,,,,,,,,,ten
-enteka,έντεκα,,,,,,,,,eleven
-dodeka,δώδεκα,,,,,,,,,twelve
-dekatria,δεκατρία,,,,,,,,,thirteen
-dekatessera,δεκατέσσερα,,,,,,,,,fourteen
-dekapente,δεκαπέντε,,,,,,,,,fifteen
-dekaexi,δεκαέξι,,,,,,,,,sixteen
-dekaepta,δεκαεπτά,,,,,,,,,seventeen
-dekaokto,δεκαοκτώ,,,,,,,,,eighteen
-dekaennea,δεκαεννέα,,,,,,,,,nineteen
-eikosi,είκοσι,,,,,,,,,twenty
-trianta,τριάντα,,,,,,,,,thirty
-saranta,σαράντα,,,,,,,,,fourty
-peninta,πενήντα,,,,,,,,,fifty
-exinta,εξήντα,,,,,,,,,sixty
-evdominta,εβδομήντα,,,,,,,,,seventy
-ogdonta,ογδόντα,,,,,,,,,eighty
-eneninta,ενενήντα,,,,,,,,,ninety
-ekato,εκατό,,,,,,,,,one hundred
-ekaton-ena,εκατόν ένας,,nom,sg,m,,,,,one hundred and one
-ekaton-ena,εκατόν έναν,,acc,sg,m,,,,,one hundred and one
-ekaton-ena,εκατόν ενός,,gen,sg,m,,,,,of one hundred and one
-ekaton-ena,εκατόν μία,,nom,sg,f,,,,,one hundred and one
-ekaton-ena,εκατόν μία,,acc,sg,f,,,,,one hundred and one
-ekaton-ena,εκατόν μιας,,gen,sg,f,,,,,of one hundred and one
-ekaton-ena,εκατόν ένα,,nom,sg,n,,,,,one hundred and one
-ekaton-ena,εκατόν ένα,,acc,sg,n,,,,,one hundred and one
-ekaton-ena,εκατόν ενός,,gen,sg,n,,,,,of one hundred and one
-diakosia,διακόσιοι,,nom,pl,m,,,,,two hundred
-diakosia,διακόσιους,,acc,pl,m,,,,,two hundred
-diakosia,διακοσίων,,gen,pl,m,,,,,of two hundred
-diakosia,διακόσιες,,nom,pl,f,,,,,two hundred
-diakosia,διακόσιες,,acc,pl,f,,,,,two hundred
-diakosia,διακοσίων,,gen,pl,f,,,,,of two hundred
-diakosia,διακόσια,,nom,pl,n,,,,,two hundred
-diakosia,διακόσια,,acc,pl,n,,,,,two hundred
-diakosia,διακοσίων,,gen,pl,n,,,,,of two hundred
-triakosia,τριακόσιοι,,nom,pl,m,,,,,three hundred
-triakosia,τριακόσιους,,acc,pl,m,,,,,three hundred
-triakosia,τριακοσίων,,gen,pl,m,,,,,of three hundred
-triakosia,τριακόσιες,,nom,pl,f,,,,,three hundred
-triakosia,τριακόσιες,,acc,pl,f,,,,,three hundred
-triakosia,τριακοσίων,,gen,pl,f,,,,,of three hundred
-triakosia,τριακόσια,,nom,pl,n,,,,,three hundred
-triakosia,τριακόσια,,acc,pl,n,,,,,three hundred
-triakosia,τριακοσίων,,gen,pl,n,,,,,of three hundred
-tetrakosia,τετρακόσιοι,,nom,pl,m,,,,,four hundred
-tetrakosia,τετρακόσιους,,acc,pl,m,,,,,four hundred
-tetrakosia,τετρακοσίων,,gen,pl,m,,,,,of four hundred
-tetrakosia,τετρακόσιες,,nom,pl,f,,,,,four hundred
-tetrakosia,τετρακόσιες,,acc,pl,f,,,,,four hundred
-tetrakosia,τετρακοσίων,,gen,pl,f,,,,,of four hundred
-tetrakosia,τετρακόσια,,nom,pl,n,,,,,four hundred
-tetrakosia,τετρακόσια,,acc,pl,n,,,,,four hundred
-tetrakosia,τετρακοσίων,,gen,pl,n,,,,,of four hundred
-pentakosia,πεντακόσιοι,,nom,pl,m,,,,,five hundred
-pentakosia,πεντακόσιους,,acc,pl,m,,,,,five hundred
-pentakosia,πεντακοσίων,,gen,pl,m,,,,,of five hundred
-pentakosia,πεντακόσιες,,nom,pl,f,,,,,five hundred
-pentakosia,πεντακόσιες,,acc,pl,f,,,,,five hundred
-pentakosia,πεντακοσίων,,gen,pl,f,,,,,of five hundred
-pentakosia,πεντακόσια,,nom,pl,n,,,,,five hundred
-pentakosia,πεντακόσια,,acc,pl,n,,,,,five hundred
-pentakosia,πεντακοσίων,,gen,pl,n,,,,,of five hundred
-exakosia,εξακόσιοι,,nom,pl,m,,,,,six hundred
-exakosia,εξακόσιους,,acc,pl,m,,,,,six hundred
-exakosia,εξακοσίων,,gen,pl,m,,,,,of six hundred
-exakosia,εξακόσιες,,nom,pl,f,,,,,six hundred
-exakosia,εξακόσιες,,acc,pl,f,,,,,six hundred
-exakosia,εξακοσίων,,gen,pl,f,,,,,of six hundred
-exakosia,εξακόσια,,nom,pl,n,,,,,six hundred
-exakosia,εξακόσια,,acc,pl,n,,,,,six hundred
-exakosia,εξακοσίων,,gen,pl,n,,,,,of six hundred
-eptakosia,επτακόσιοι,,nom,pl,m,,,,,seven hundred
-eptakosia,επτακόσιους,,acc,pl,m,,,,,seven hundred
-eptakosia,επτακοσίων,,gen,pl,m,,,,,of seven hundred
-eptakosia,επτακόσιες,,nom,pl,f,,,,,seven hundred
-eptakosia,επτακόσιες,,acc,pl,f,,,,,seven hundred
-eptakosia,επτακοσίων,,gen,pl,f,,,,,of seven hundred
-eptakosia,επτακόσια,,nom,pl,n,,,,,seven hundred
-eptakosia,επτακόσια,,acc,pl,n,,,,,seven hundred
-eptakosia,επτακοσίων,,gen,pl,n,,,,,of seven hundred
-oktakosia,οκτακόσιοι,,nom,pl,m,,,,,eight hundred
-oktakosia,οκτακόσιους,,acc,pl,m,,,,,eight hundred
-oktakosia,οκτακοσίων,,gen,pl,m,,,,,of eight hundred
-oktakosia,οκτακόσιες,,nom,pl,f,,,,,eight hundred
-oktakosia,οκτακόσιες,,acc,pl,f,,,,,eight hundred
-oktakosia,οκτακοσίων,,gen,pl,f,,,,,of eight hundred
-oktakosia,οκτακόσια,,nom,pl,n,,,,,eight hundred
-oktakosia,οκτακόσια,,acc,pl,n,,,,,eight hundred
-oktakosia,οκτακοσίων,,gen,pl,n,,,,,of eight hundred
-enniakosia,εννιακόσιοι,,nom,pl,m,,,,,nine hundred
-enniakosia,εννιακόσιους,,acc,pl,m,,,,,nine hundred
-enniakosia,εννιακοσίων,,gen,pl,m,,,,,of nine hundred
-enniakosia,εννιακόσιες,,nom,pl,f,,,,,nine hundred
-enniakosia,εννιακόσιες,,acc,pl,f,,,,,nine hundred
-enniakosia,εννιακοσίων,,gen,pl,f,,,,,of nine hundred
-enniakosia,εννιακόσια,,nom,pl,n,,,,,nine hundred
-enniakosia,εννιακόσια,,acc,pl,n,,,,,nine hundred
-enniakosia,εννιακοσίων,,gen,pl,n,,,,,of nine hundred
-chilia,χίλιοι,,nom,pl,m,,,,,one thousand
-chilia,χιλίους,,acc,pl,m,,,,,one thousand
-chilia,χιλίων,,gen,pl,m,,,,,of one thousand
-chilia,χίλιες,,nom,pl,f,,,,,one thousand
-chilia,χίλιες,,acc,pl,f,,,,,one thousand
-chilia,χιλίων,,gen,pl,f,,,,,of one thousand
-chilia,χίλια,,nom,pl,n,,,,,one thousand
-chilia,χίλια,,acc,pl,n,,,,,one thousand
-chilia,χιλίων,,gen,pl,n,,,,,of one thousand
-dyo-chiliades,δύο χιλιάδες,,nom,pl,f,,,,,two thousand
-dyo-chiliades,δύο χιλιάδες,,acc,pl,f,,,,,two thousand
-dyo-chiliades,δύο χιλιάδων,,gen,pl,f,,,,,of two thousand
-treis-chiliades,τρεις χιλιάδες,,nom,pl,f,,,,,three thousand
-treis-chiliades,τρεις χιλιάδες,,acc,pl,f,,,,,three thousand
-treis-chiliades,τριών χιλιάδων,,gen,pl,f,,,,,of three thousand
-tesseris-chiliades,τέσσερις χιλιάδες,,nom,pl,f,,,,,four thousand
-tesseris-chiliades,τέσσερις χιλιάδες,,acc,pl,f,,,,,four thousand
-tesseris-chiliades,τεσσάρων χιλιάδων,τέσσερων χιλιάδων,gen,pl,f,,,,,of four thousand
-pente-chiliades,πέντε χιλιάδες,,nom,pl,f,,,,,five thousand
-pente-chiliades,πέντε χιλιάδες,,acc,pl,f,,,,,five thousand
-pente-chiliades,πέντε χιλιάδων,,gen,pl,f,,,,,of five thousand
-exi-chiliades,έξι χιλιάδες,,nom,pl,f,,,,,six thousand
-exi-chiliades,έξι χιλιάδες,,acc,pl,f,,,,,six thousand
-exi-chiliades,έξι χιλιάδων,,gen,pl,f,,,,,of six thousand
-epta-chiliades,επτά χιλιάδες,,nom,pl,f,,,,,seven thousand
-epta-chiliades,επτά χιλιάδες,,acc,pl,f,,,,,seven thousand
-epta-chiliades,επτά χιλιάδων,,gen,pl,f,,,,,of seven thousand
-okto-chiliades,οκτώ χιλιάδες,,nom,pl,f,,,,,eight thousand
-okto-chiliades,οκτώ χιλιάδες,,acc,pl,f,,,,,eight thousand
-okto-chiliades,οκτώ χιλιάδων,,gen,pl,f,,,,,of eight thousand
-ennea-chiliades,εννέα χιλιάδες,,nom,pl,f,,,,,nine thousand
-ennea-chiliades,εννέα χιλιάδες,,acc,pl,f,,,,,nine thousand
-ennea-chiliades,εννέα χιλιάδων,,gen,pl,f,,,,,of nine thousand
-deka-chiliades,δέκα χιλιάδες,,nom,pl,f,,,,,ten thousand
-deka-chiliades,δέκα χιλιάδες,,acc,pl,f,,,,,ten thousand
-deka-chiliades,δέκα χιλιάδων,,gen,pl,f,,,,,of ten thousand
-enteka-chiliades,έντεκα χιλιάδες,,nom,pl,f,,,,,eleven thousand
-enteka-chiliades,έντεκα χιλιάδες,,acc,pl,f,,,,,eleven thousand
-enteka-chiliades,έντεκα χιλιάδων,,gen,pl,f,,,,,of eleven thousand
-dodeka-chiliades,δώδεκα χιλιάδες,,nom,pl,f,,,,,twelve thousand
-dodeka-chiliades,δώδεκα χιλιάδες,,acc,pl,f,,,,,twelve thousand
-dodeka-chiliades,δώδεκα χιλιάδων,,gen,pl,f,,,,,of twelve thousand
-dekatreis-chiliades,δεκατρείς χιλιάδες,,nom,pl,f,,,,,thirteen thousand
-dekatreis-chiliades,δεκατρείς χιλιάδες,,acc,pl,f,,,,,thirteen thousand
-dekatreis-chiliades,δεκατριών χιλιάδων,,gen,pl,f,,,,,of thirteen thousand
-dekatesseris-chiliades,δεκατέσσερις χιλιάδες,,nom,pl,f,,,,,fourteen thousand
-dekatesseris-chiliades,δεκατέσσερις χιλιάδες,,acc,pl,f,,,,,fourteen thousand
-dekatesseris-chiliades,δεκατεσσάρων χιλιάδων,,gen,pl,f,,,,,of fourteen thousand
-dekapente-chiliades,δεκαπέντε χιλιάδες,,nom,pl,f,,,,,fifteen thousand
-dekapente-chiliades,δεκαπέντε χιλιάδες,,acc,pl,f,,,,,fifteen thousand
-dekapente-chiliades,δεκαπέντε χιλιάδων,,gen,pl,f,,,,,of fifteen thousand
-dekaexi-chiliades,δεκαέξι χιλιάδες,,nom,pl,f,,,,,sixteen thousand
-dekaexi-chiliades,δεκαέξι χιλιάδες,,acc,pl,f,,,,,sixteen thousand
-dekaexi-chiliades,δεκαέξι χιλιάδων,,gen,pl,f,,,,,of sixteen thousand
-dekaepta-chiliades,δεκαεπτά χιλιάδες,,nom,pl,f,,,,,seventeen thousand
-dekaepta-chiliades,δεκαεπτά χιλιάδες,,acc,pl,f,,,,,seventeen thousand
-dekaepta-chiliades,δεκαεπτά χιλιάδων,,gen,pl,f,,,,,of seventeen thousand
-dekaokto-chiliades,δεκαοκτώ χιλιάδες,,nom,pl,f,,,,,eighteen thousand
-dekaokto-chiliades,δεκαοκτώ χιλιάδες,,acc,pl,f,,,,,eighteen thousand
-dekaokto-chiliades,δεκαοκτώ χιλιάδων,,gen,pl,f,,,,,of eighteen thousand
-dekaennea-chiliades,δεκαεννέα χιλιάδες,,nom,pl,f,,,,,nineteen thousand
-dekaennea-chiliades,δεκαεννέα χιλιάδες,,acc,pl,f,,,,,nineteen thousand
-dekaennea-chiliades,δεκαεννέα χιλιάδων,,gen,pl,f,,,,,of nineteen thousand
-eikosi-chiliades,είκοσι χιλιάδες,,nom,pl,f,,,,,twenty thousand
-eikosi-chiliades,είκοσι χιλιάδες,,acc,pl,f,,,,,twenty thousand
-eikosi-chiliades,είκοσι χιλιάδων,,gen,pl,f,,,,,of twenty thousand
-mathitis,μαθητής,,nom,sg,m,,,,,pupil
-mathitis,μαθητή,,acc,sg,m,,,,,pupil
-mathitis,μαθητή,,gen,sg,m,,,,,of the pupil
-mathitis,μαθητή,,voc,sg,m,,,,,pupil!
-mathitis,μαθητές,,nom,pl,m,,,,,pupils
-mathitis,μαθητές,,acc,pl,m,,,,,pupils
-mathitis,μαθητών,,gen,pl,m,,,,,of the pupils
-mathitis,μαθητές,,voc,pl,m,,,,,pupils!
-filos,φίλος,,nom,sg,m,,,,,friend
-filos,φίλο,,acc,sg,m,,,,,friend
-filos,φίλου,,gen,sg,m,,,,,of the friend
-filos,φίλε,,voc,sg,m,,,,,friend!
-filos,φίλοι,,nom,pl,m,,,,,friends
-filos,φίλους,,acc,pl,m,,,,,friends
-filos,φίλων,,gen,pl,m,,,,,of the friends
-filos,φίλοι,,voc,pl,m,,,,,friends!
-grammateas,γραμματέας,,nom,sg,m,,,,,secretary
-grammateas,γραμματέα,,acc,sg,m,,,,,secretary
-grammateas,γραμματέα,,gen,sg,m,,,,,of the secretary
-grammateas,γραμματέα,,voc,sg,m,,,,,secretary!
-grammateas,γραμματείς,,nom,pl,m,,,,,secretaries
-grammateas,γραμματείς,,acc,pl,m,,,,,secretaries
-grammateas,γραμματέων,,gen,pl,m,,,,,of the secretaries
-grammateas,γραμματείς,,voc,pl,m,,,,,secretaries!
-katoikos,κάτοικος,,nom,sg,m,,,,,resident
-katoikos,κάτοικο,,acc,sg,m,,,,,resident
-katoikos,κατοίκου,,gen,sg,m,,,,,of the resident
-katoikos,κάτοικε,,voc,sg,m,,,,,resident!
-katoikos,κάτοικοι,,nom,pl,m,,,,,residents
-katoikos,κατοίκους,,acc,pl,m,,,,,residents
-katoikos,κατοίκων,,gen,pl,m,,,,,of the residents
-katoikos,κάτοικοι,,voc,pl,m,,,,,residents!
-grammateia,γραμματεία,,nom,sg,f,,,,,administration office
-grammateia,γραμματεία,,acc,sg,f,,,,,administration office
-grammateia,γραμματείας,,gen,sg,f,,,,,of the administration office
-grammateia,γραμματεία,,voc,sg,f,,,,,administration office!
-grammateia,γραμματείες,,nom,pl,f,,,,,administration offices
-grammateia,γραμματείες,,acc,pl,f,,,,,administration offices
-grammateia,γραμματειών,,gen,pl,f,,,,,of the administration offices
-grammateia,γραμματείες,,voc,pl,f,,,,,administration offices!
-ethnikotita,εθνικότητα,,nom,sg,f,,,,,nationality
-ethnikotita,εθνικότητα,,acc,sg,f,,,,,nationality
-ethnikotita,εθνικότητας,,gen,sg,f,,,,,of the nationality
-ethnikotita,εθνικότητα,,voc,sg,f,,,,,nationality!
-ethnikotita,εθνικότητες,,nom,pl,f,,,,,nationalities
-ethnikotita,εθνικότητες,,acc,pl,f,,,,,nationalities
-ethnikotita,εθνικοτήτων,,gen,pl,f,,,,,of the nationalities
-ethnikotita,εθνικότητες,,voc,pl,f,,,,,nationalities!
-fili,φίλη,,nom,sg,f,,,,,friend
-fili,φίλη,,acc,sg,f,,,,,friend
-fili,φίλης,,gen,sg,f,,,,,of the friend
-fili,φίλη,,voc,sg,f,,,,,friend!
-fili,φίλες,,nom,pl,f,,,,,friends
-fili,φίλες,,acc,pl,f,,,,,friends
-fili,φίλων,,gen,pl,f,,,,,of the friends
-fili,φίλες,,voc,pl,f,,,,,friends!
-chora,χώρα,,nom,sg,f,,,,,country
-chora,χώρα,,acc,sg,f,,,,,country
-chora,χώρας,,gen,sg,f,,,,,of the country
-chora,χώρα,,voc,sg,f,,,,,country!
-chora,χώρες,,nom,pl,f,,,,,countries
-chora,χώρες,,acc,pl,f,,,,,countries
-chora,χωρών,,gen,pl,f,,,,,of the countries
-chora,χώρες,,voc,pl,f,,,,,countries!
-agori,αγόρι,,nom,sg,n,,,,,boy
-agori,αγόρι,,acc,sg,n,,,,,boy
-agori,αγοριού,,gen,sg,n,,,,,of the boy
-agori,αγόρι,,voc,sg,n,,,,,boy!
-agori,αγόρια,,nom,pl,n,,,,,boys
-agori,αγόρια,,acc,pl,n,,,,,boys
-agori,αγοριών,,gen,pl,n,,,,,of the boys
-agori,αγόρια,,voc,pl,n,,,,,boys!
-koritsi,κορίτσι,,nom,sg,n,,,,,girl
-koritsi,κορίτσι,,acc,sg,n,,,,,girl
-koritsi,κοριτσιού,,gen,sg,n,,,,,of the girl
-koritsi,κορίτσι,,voc,sg,n,,,,,girl!
-koritsi,κορίτσια,,nom,pl,n,,,,,girls
-koritsi,κορίτσια,,acc,pl,n,,,,,girls
-koritsi,κοριτσιών,,gen,pl,n,,,,,of the girls
-koritsi,κορίτσια,,voc,pl,n,,,,,girls!
-mouseio,μουσείο,,nom,sg,n,,,,,museum
-mouseio,μουσείο,,acc,sg,n,,,,,museum
-mouseio,μουσείου,,gen,sg,n,,,,,of the museum
-mouseio,μουσείο,,voc,sg,n,,,,,museum!
-mouseio,μουσεία,,nom,pl,n,,,,,museums
-mouseio,μουσεία,,acc,pl,n,,,,,museums
-mouseio,μουσείων,,gen,pl,n,,,,,of the museums
-mouseio,μουσεία,,voc,pl,n,,,,,museums!
-onoma,όνομα,,nom,sg,n,,,,,name
-onoma,όνομα,,acc,sg,n,,,,,name
-onoma,ονόματος,,gen,sg,n,,,,,of the name
-onoma,όνομα,,voc,sg,n,,,,,name!
-onoma,ονόματα,,nom,pl,n,,,,,names
-onoma,ονόματα,,acc,pl,n,,,,,names
-onoma,ονομάτων,,gen,pl,n,,,,,of the names
-onoma,ονόματα,,voc,pl,n,,,,,names!
-scholeio,σχολείο,,nom,sg,n,,,,,school
-scholeio,σχολείο,,acc,sg,n,,,,,school
-scholeio,σχολείου,,gen,sg,n,,,,,of the school
-scholeio,σχολείο,,voc,sg,n,,,,,school!
-scholeio,σχολεία,,nom,pl,n,,,,,schools
-scholeio,σχολεία,,acc,pl,n,,,,,schools
-scholeio,σχολείων,,gen,pl,n,,,,,of the schools
-scholeio,σχολεία,,voc,pl,n,,,,,schools!
-aytos,αυτός,,nom,sg,m,,,,,this
-aytos,αυτόν,,acc,sg,m,,,,,this
-aytos,αυτού,,gen,sg,m,,,,,of this
-aytos,αυτοί,,nom,pl,m,,,,,these
-aytos,αυτούς,,acc,pl,m,,,,,these
-aytos,αυτών,,gen,pl,m,,,,,of these
-aytos,αυτή,,nom,sg,f,,,,,this
-aytos,αυτήν,,acc,sg,f,,,,,this
-aytos,αυτής,,gen,sg,f,,,,,of this
-aytos,αυτές,,nom,pl,f,,,,,these
-aytos,αυτές,,acc,pl,f,,,,,these
-aytos,αυτών,,gen,pl,f,,,,,of these
-aytos,αυτό,,nom,sg,n,,,,,this
-aytos,αυτό,,acc,sg,n,,,,,this
-aytos,αυτού,,gen,sg,n,,,,,of this
-aytos,αυτά,,nom,pl,n,,,,,these
-aytos,αυτά,,acc,pl,n,,,,,these
-aytos,αυτών,,gen,pl,n,,,,,of these
-poios,ποιος,,nom,sg,m,,,,,who?
-poios,ποιον,,acc,sg,m,,,,,whom?
-poios,ποιου,ποιανού,gen,sg,m,,,,,whose?
-poios,ποιοι,,nom,pl,m,,,,,who?
-poios,ποιους,,acc,pl,m,,,,,whom?
-poios,ποιων,ποιανών,gen,pl,m,,,,,whose?
-poios,ποια,,nom,sg,f,,,,,who?
-poios,ποια,,acc,sg,f,,,,,whom?
-poios,ποιας,ποιανής,gen,sg,f,,,,,whose?
-poios,ποιες,,nom,pl,f,,,,,who?
-poios,ποιες,,acc,pl,f,,,,,whom?
-poios,ποιων,ποιανών,gen,pl,f,,,,,whose?
-poios,ποιο,,nom,sg,n,,,,,who?
-poios,ποιο,,acc,sg,n,,,,,whom?
-poios,ποιου,ποιανού,gen,sg,n,,,,,whose?
-poios,ποια,,nom,pl,n,,,,,who?
-poios,ποια,,acc,pl,n,,,,,whom?
-poios,ποιων,ποιανών,gen,pl,n,,,,,whose?
-ayrio,αύριο,,,,,,,,,tomorrow
-malista,μάλιστα,,,,,,,,,sure
-pali,πάλι,,,,,,,,,again
-poly,πολύ,,,,,,,,,very
-fetos,φέτος,,,,,,,,,this year
-oraia,ωραία,,,,,,,,,"well, nice"
-i,ή,,,,,,,,,or
-kai,και,,,,,,,,,and
-loipon,λοιπόν,,,,,,,,,so
-a,α!,,,,,,,,,ah!
-kalimera,καλημέρα!,,,,,,,,,good morning!
-kalinychta,καληνύχτα!,,,,,,,,,good night!
-kalispera,καλησπέρα!,,,,,,,,,good evening!
-oriste,ορίστε,,,,,,,,,here it is / you are
+word_id,greek,alt,case,number,gender,tense,voice,mood,person,emphasis,english
+antras,άντρας,,nom,sg,m,,,,,,man
+antras,άντρα,,acc,sg,m,,,,,,man
+antras,άντρα,,gen,sg,m,,,,,,of the man
+antras,άντρα,,voc,sg,m,,,,,,man!
+antras,άντρες,,nom,pl,m,,,,,,men
+antras,άντρες,,acc,pl,m,,,,,,men
+antras,αντρών,,gen,pl,m,,,,,,of the men
+antras,άντρες,,voc,pl,m,,,,,,men!
+kyrios,κύριος,,nom,sg,m,,,,,,Mr
+kyrios,κύριο,,acc,sg,m,,,,,,Mr
+kyrios,κυρίου,,gen,sg,m,,,,,,of the Mr
+kyrios,κύριε,,voc,sg,m,,,,,,Mr!
+kyrios,κύριοι,,nom,pl,m,,,,,,gentlemen
+kyrios,κυρίους,,acc,pl,m,,,,,,gentlemen
+kyrios,κυρίων,,gen,pl,m,,,,,,of the gentlemen
+kyrios,κύριοι,,voc,pl,m,,,,,,gentlemen!
+skylos,σκύλος,,nom,sg,m,,,,,,dog
+skylos,σκύλο,,acc,sg,m,,,,,,dog
+skylos,σκύλου,,gen,sg,m,,,,,,of the dog
+skylos,σκύλε,,voc,sg,m,,,,,,dog!
+skylos,σκύλοι,,nom,pl,m,,,,,,dogs
+skylos,σκύλους,,acc,pl,m,,,,,,dogs
+skylos,σκύλων,,gen,pl,m,,,,,,of the dogs
+skylos,σκύλοι,,voc,pl,m,,,,,,dogs!
+gata,γάτα,,nom,sg,f,,,,,,cat
+gata,γάτα,,acc,sg,f,,,,,,cat
+gata,γάτας,,gen,sg,f,,,,,,of the cat
+gata,γάτα,,voc,sg,f,,,,,,cat!
+gata,γάτες,,nom,pl,f,,,,,,cats
+gata,γάτες,,acc,pl,f,,,,,,cats
+gata,γατών,,gen,pl,f,,,,,,of the cats
+gata,γάτες,,voc,pl,f,,,,,,cats!
+gynaika,γυναίκα,,nom,sg,f,,,,,,woman
+gynaika,γυναίκα,,acc,sg,f,,,,,,woman
+gynaika,γυναίκας,,gen,sg,f,,,,,,of the woman
+gynaika,γυναίκα,,voc,sg,f,,,,,,woman!
+gynaika,γυναίκες,,nom,pl,f,,,,,,women
+gynaika,γυναίκες,,acc,pl,f,,,,,,women
+gynaika,γυναικών,,gen,pl,f,,,,,,of the women
+gynaika,γυναίκες,,voc,pl,f,,,,,,women!
+kyria,κυρία,,nom,sg,f,,,,,,Mrs
+kyria,κυρία,,acc,sg,f,,,,,,Mrs
+kyria,κυρίας,,gen,sg,f,,,,,,of the Mrs
+kyria,κυρία,,voc,sg,f,,,,,,Mrs!
+kyria,κυρίες,,nom,pl,f,,,,,,ladies
+kyria,κυρίες,,acc,pl,f,,,,,,ladies
+kyria,κυριών,,gen,pl,f,,,,,,of the ladies
+kyria,κυρίες,,voc,pl,f,,,,,,ladies!
+oikogeneia,οικογένεια,,nom,sg,f,,,,,,family
+oikogeneia,οικογένεια,,acc,sg,f,,,,,,family
+oikogeneia,οικογένειας,,gen,sg,f,,,,,,of the family
+oikogeneia,οικογένεια,,voc,sg,f,,,,,,family!
+oikogeneia,οικογένειες,,nom,pl,f,,,,,,families
+oikogeneia,οικογένειες,,acc,pl,f,,,,,,families
+oikogeneia,οικογενειών,,gen,pl,f,,,,,,of the families
+oikogeneia,οικογένειες,,voc,pl,f,,,,,,families!
+limani,λιμάνι,,nom,sg,n,,,,,,port
+limani,λιμάνι,,acc,sg,n,,,,,,port
+limani,λιμανιού,,gen,sg,n,,,,,,of the port
+limani,λιμάνι,,voc,sg,n,,,,,,port!
+limani,λιμάνια,,nom,pl,n,,,,,,ports
+limani,λιμάνια,,acc,pl,n,,,,,,ports
+limani,λιμανιών,,gen,pl,n,,,,,,of the ports
+limani,λιμάνια,,voc,pl,n,,,,,,ports!
+xenodocheio,ξενοδοχείο,,nom,sg,n,,,,,,hotel
+xenodocheio,ξενοδοχείο,,acc,sg,n,,,,,,hotel
+xenodocheio,ξενοδοχείου,,gen,sg,n,,,,,,of the hotel
+xenodocheio,ξενοδοχείο,,voc,sg,n,,,,,,hotel!
+xenodocheio,ξενοδοχεία,,nom,pl,n,,,,,,hotels
+xenodocheio,ξενοδοχεία,,acc,pl,n,,,,,,hotels
+xenodocheio,ξενοδοχείων,,gen,pl,n,,,,,,of the hotels
+xenodocheio,ξενοδοχεία,,voc,pl,n,,,,,,hotels!
+paidi,παιδί,,nom,sg,n,,,,,,child
+paidi,παιδιού,,gen,sg,n,,,,,,of the child
+paidi,παιδί,,acc,sg,n,,,,,,child
+paidi,παιδί,,voc,sg,n,,,,,,child!
+paidi,παιδιά,,nom,pl,n,,,,,,children
+paidi,παιδιών,,gen,pl,n,,,,,,of the children
+paidi,παιδιά,,acc,pl,n,,,,,,children
+paidi,παιδιά,,voc,pl,n,,,,,,children!
+spiti,σπίτι,,nom,sg,n,,,,,,house
+spiti,σπιτιού,,gen,sg,n,,,,,,of the house
+spiti,σπίτι,,acc,sg,n,,,,,,house
+spiti,σπίτι,,voc,sg,n,,,,,,house!
+spiti,σπίτια,,nom,pl,n,,,,,,houses
+spiti,σπιτιών,,gen,pl,n,,,,,,of the houses
+spiti,σπίτια,,acc,pl,n,,,,,,houses
+spiti,σπίτια,,voc,pl,n,,,,,,houses!
+chorio,χωριό,,nom,sg,n,,,,,,village
+chorio,χωριού,,gen,sg,n,,,,,,of the village
+chorio,χωριό,,acc,sg,n,,,,,,village
+chorio,χωριό,,voc,sg,n,,,,,,village!
+chorio,χωριά,,nom,pl,n,,,,,,villages
+chorio,χωριών,,gen,pl,n,,,,,,of the villages
+chorio,χωριά,,acc,pl,n,,,,,,villages
+chorio,χωριά,,voc,pl,n,,,,,,villages!
+ego,εγώ,,nom,sg,,,,,,,I
+ego,εμένα,,acc,sg,,,,,,strong,me
+ego,με,,acc,sg,,,,,,weak,me
+ego,εμένα,,gen,sg,,,,,,strong,to me
+ego,μου,,gen,sg,,,,,,weak,my / to me
+ego,εμείς,,nom,pl,,,,,,,we
+ego,εμάς,,acc,pl,,,,,,strong,us
+ego,μας,,acc,pl,,,,,,weak,us
+ego,εμάς,,gen,pl,,,,,,strong,to us
+ego,μας,,gen,pl,,,,,,weak,our / to us
+se,σε,,,,,,,,,,at
+se,στον,,acc,sg,m,,,,,,at the
+se,στην,,acc,sg,f,,,,,,at the
+se,στο,,acc,sg,n,,,,,,at the
+se,στους,,acc,pl,m,,,,,,at the
+se,στις,,acc,pl,f,,,,,,at the
+se,στα,,acc,pl,n,,,,,,at the
+apo,από,,,,,,,,,,from
+apo,από τον,,acc,sg,m,,,,,,from the
+apo,από την,,acc,sg,f,,,,,,from the
+apo,από το,,acc,sg,n,,,,,,from the
+apo,από τους,,acc,pl,m,,,,,,from the
+apo,από τις,,acc,pl,f,,,,,,from the
+apo,από τα,,acc,pl,n,,,,,,from the
+eimai,είμαι,,,sg,,present,active,ind,1,,I am
+eimai,είσαι,,,sg,,present,active,ind,2,,you are
+eimai,είναι,,,sg,,present,active,ind,3,,he/she/it is
+eimai,είμαστε,,,pl,,present,active,ind,1,,we are
+eimai,είσαστε,είστε,,pl,,present,active,ind,2,,you are
+eimai,είναι,,,pl,,present,active,ind,3,,they are
+eimai,ήμουν,ήμουνα,,sg,,past,active,ind,1,,I was
+eimai,ήσουν,ήσουνα,,sg,,past,active,ind,2,,you were
+eimai,ήταν,,,sg,,past,active,ind,3,,he/she/it was
+eimai,ήμαστε,,,pl,,past,active,ind,1,,we were
+eimai,ήσαστε,ήσασταν,,pl,,past,active,ind,2,,you were
+eimai,ήταν,,,pl,,past,active,ind,3,,they were
+eimai,θα είμαι,,,sg,,future,active,ind,1,,I will be
+eimai,θα είσαι,,,sg,,future,active,ind,2,,you will be
+eimai,θα είναι,,,sg,,future,active,ind,3,,he/she/it will be
+eimai,θα είμαστε,,,pl,,future,active,ind,1,,we will be
+eimai,θα είσαστε,θα είστε,,pl,,future,active,ind,2,,you will be
+eimai,θα είναι,,,pl,,future,active,ind,3,,they will be
+nai,ναι,,,,,,,,,,yes
+ochi,όχι,,,,,,,,,,no
+den,δεν,,,,,,,,,,don't / doesn't
+ena,ένας,,nom,sg,m,,,,,,one
+ena,έναν,,acc,sg,m,,,,,,one
+ena,ενός,,gen,sg,m,,,,,,of one
+ena,μία,,nom,sg,f,,,,,,one
+ena,μία,,acc,sg,f,,,,,,one
+ena,μιας,,gen,sg,f,,,,,,of one
+ena,ένα,,nom,sg,n,,,,,,one
+ena,ένα,,acc,sg,n,,,,,,one
+ena,ενός,,gen,sg,n,,,,,,of one
+dyo,δύο,,,,,,,,,,two
+tria,τρεις,,nom,pl,m,,,,,,three
+tria,τρεις,,nom,pl,f,,,,,,three
+tria,τρεις,,acc,pl,m,,,,,,three
+tria,τρεις,,acc,pl,f,,,,,,three
+tria,τρία,,nom,pl,n,,,,,,three
+tria,τρία,,acc,pl,n,,,,,,three
+tria,τριών,,gen,pl,m,,,,,,of three
+tria,τριών,,gen,pl,f,,,,,,of three
+tria,τριών,,gen,pl,n,,,,,,of three
+tessera,τέσσερις,,nom,pl,m,,,,,,four
+tessera,τέσσερις,,acc,pl,m,,,,,,four
+tessera,τεσσάρων,τέσσερων,gen,pl,m,,,,,,of four
+tessera,τέσσερις,,nom,pl,f,,,,,,four
+tessera,τέσσερις,,acc,pl,f,,,,,,four
+tessera,τεσσάρων,τέσσερων,gen,pl,f,,,,,,of four
+tessera,τέσσερα,,nom,pl,n,,,,,,four
+tessera,τέσσερα,,acc,pl,n,,,,,,four
+tessera,τεσσάρων,τέσσερων,gen,pl,n,,,,,,of four
+pente,πέντε,,,,,,,,,,five
+exi,έξι,,,,,,,,,,six
+epta,επτά,,,,,,,,,,seven
+okto,οκτώ,,,,,,,,,,eight
+ennea,εννέα,,,,,,,,,,nine
+deka,δέκα,,,,,,,,,,ten
+enteka,έντεκα,,,,,,,,,,eleven
+dodeka,δώδεκα,,,,,,,,,,twelve
+dekatria,δεκατρία,,,,,,,,,,thirteen
+dekatessera,δεκατέσσερα,,,,,,,,,,fourteen
+dekapente,δεκαπέντε,,,,,,,,,,fifteen
+dekaexi,δεκαέξι,,,,,,,,,,sixteen
+dekaepta,δεκαεπτά,,,,,,,,,,seventeen
+dekaokto,δεκαοκτώ,,,,,,,,,,eighteen
+dekaennea,δεκαεννέα,,,,,,,,,,nineteen
+eikosi,είκοσι,,,,,,,,,,twenty
+trianta,τριάντα,,,,,,,,,,thirty
+saranta,σαράντα,,,,,,,,,,fourty
+peninta,πενήντα,,,,,,,,,,fifty
+exinta,εξήντα,,,,,,,,,,sixty
+evdominta,εβδομήντα,,,,,,,,,,seventy
+ogdonta,ογδόντα,,,,,,,,,,eighty
+eneninta,ενενήντα,,,,,,,,,,ninety
+ekato,εκατό,,,,,,,,,,one hundred
+ekaton-ena,εκατόν ένας,,nom,sg,m,,,,,,one hundred and one
+ekaton-ena,εκατόν έναν,,acc,sg,m,,,,,,one hundred and one
+ekaton-ena,εκατόν ενός,,gen,sg,m,,,,,,of one hundred and one
+ekaton-ena,εκατόν μία,,nom,sg,f,,,,,,one hundred and one
+ekaton-ena,εκατόν μία,,acc,sg,f,,,,,,one hundred and one
+ekaton-ena,εκατόν μιας,,gen,sg,f,,,,,,of one hundred and one
+ekaton-ena,εκατόν ένα,,nom,sg,n,,,,,,one hundred and one
+ekaton-ena,εκατόν ένα,,acc,sg,n,,,,,,one hundred and one
+ekaton-ena,εκατόν ενός,,gen,sg,n,,,,,,of one hundred and one
+diakosia,διακόσιοι,,nom,pl,m,,,,,,two hundred
+diakosia,διακόσιους,,acc,pl,m,,,,,,two hundred
+diakosia,διακοσίων,,gen,pl,m,,,,,,of two hundred
+diakosia,διακόσιες,,nom,pl,f,,,,,,two hundred
+diakosia,διακόσιες,,acc,pl,f,,,,,,two hundred
+diakosia,διακοσίων,,gen,pl,f,,,,,,of two hundred
+diakosia,διακόσια,,nom,pl,n,,,,,,two hundred
+diakosia,διακόσια,,acc,pl,n,,,,,,two hundred
+diakosia,διακοσίων,,gen,pl,n,,,,,,of two hundred
+triakosia,τριακόσιοι,,nom,pl,m,,,,,,three hundred
+triakosia,τριακόσιους,,acc,pl,m,,,,,,three hundred
+triakosia,τριακοσίων,,gen,pl,m,,,,,,of three hundred
+triakosia,τριακόσιες,,nom,pl,f,,,,,,three hundred
+triakosia,τριακόσιες,,acc,pl,f,,,,,,three hundred
+triakosia,τριακοσίων,,gen,pl,f,,,,,,of three hundred
+triakosia,τριακόσια,,nom,pl,n,,,,,,three hundred
+triakosia,τριακόσια,,acc,pl,n,,,,,,three hundred
+triakosia,τριακοσίων,,gen,pl,n,,,,,,of three hundred
+tetrakosia,τετρακόσιοι,,nom,pl,m,,,,,,four hundred
+tetrakosia,τετρακόσιους,,acc,pl,m,,,,,,four hundred
+tetrakosia,τετρακοσίων,,gen,pl,m,,,,,,of four hundred
+tetrakosia,τετρακόσιες,,nom,pl,f,,,,,,four hundred
+tetrakosia,τετρακόσιες,,acc,pl,f,,,,,,four hundred
+tetrakosia,τετρακοσίων,,gen,pl,f,,,,,,of four hundred
+tetrakosia,τετρακόσια,,nom,pl,n,,,,,,four hundred
+tetrakosia,τετρακόσια,,acc,pl,n,,,,,,four hundred
+tetrakosia,τετρακοσίων,,gen,pl,n,,,,,,of four hundred
+pentakosia,πεντακόσιοι,,nom,pl,m,,,,,,five hundred
+pentakosia,πεντακόσιους,,acc,pl,m,,,,,,five hundred
+pentakosia,πεντακοσίων,,gen,pl,m,,,,,,of five hundred
+pentakosia,πεντακόσιες,,nom,pl,f,,,,,,five hundred
+pentakosia,πεντακόσιες,,acc,pl,f,,,,,,five hundred
+pentakosia,πεντακοσίων,,gen,pl,f,,,,,,of five hundred
+pentakosia,πεντακόσια,,nom,pl,n,,,,,,five hundred
+pentakosia,πεντακόσια,,acc,pl,n,,,,,,five hundred
+pentakosia,πεντακοσίων,,gen,pl,n,,,,,,of five hundred
+exakosia,εξακόσιοι,,nom,pl,m,,,,,,six hundred
+exakosia,εξακόσιους,,acc,pl,m,,,,,,six hundred
+exakosia,εξακοσίων,,gen,pl,m,,,,,,of six hundred
+exakosia,εξακόσιες,,nom,pl,f,,,,,,six hundred
+exakosia,εξακόσιες,,acc,pl,f,,,,,,six hundred
+exakosia,εξακοσίων,,gen,pl,f,,,,,,of six hundred
+exakosia,εξακόσια,,nom,pl,n,,,,,,six hundred
+exakosia,εξακόσια,,acc,pl,n,,,,,,six hundred
+exakosia,εξακοσίων,,gen,pl,n,,,,,,of six hundred
+eptakosia,επτακόσιοι,,nom,pl,m,,,,,,seven hundred
+eptakosia,επτακόσιους,,acc,pl,m,,,,,,seven hundred
+eptakosia,επτακοσίων,,gen,pl,m,,,,,,of seven hundred
+eptakosia,επτακόσιες,,nom,pl,f,,,,,,seven hundred
+eptakosia,επτακόσιες,,acc,pl,f,,,,,,seven hundred
+eptakosia,επτακοσίων,,gen,pl,f,,,,,,of seven hundred
+eptakosia,επτακόσια,,nom,pl,n,,,,,,seven hundred
+eptakosia,επτακόσια,,acc,pl,n,,,,,,seven hundred
+eptakosia,επτακοσίων,,gen,pl,n,,,,,,of seven hundred
+oktakosia,οκτακόσιοι,,nom,pl,m,,,,,,eight hundred
+oktakosia,οκτακόσιους,,acc,pl,m,,,,,,eight hundred
+oktakosia,οκτακοσίων,,gen,pl,m,,,,,,of eight hundred
+oktakosia,οκτακόσιες,,nom,pl,f,,,,,,eight hundred
+oktakosia,οκτακόσιες,,acc,pl,f,,,,,,eight hundred
+oktakosia,οκτακοσίων,,gen,pl,f,,,,,,of eight hundred
+oktakosia,οκτακόσια,,nom,pl,n,,,,,,eight hundred
+oktakosia,οκτακόσια,,acc,pl,n,,,,,,eight hundred
+oktakosia,οκτακοσίων,,gen,pl,n,,,,,,of eight hundred
+enniakosia,εννιακόσιοι,,nom,pl,m,,,,,,nine hundred
+enniakosia,εννιακόσιους,,acc,pl,m,,,,,,nine hundred
+enniakosia,εννιακοσίων,,gen,pl,m,,,,,,of nine hundred
+enniakosia,εννιακόσιες,,nom,pl,f,,,,,,nine hundred
+enniakosia,εννιακόσιες,,acc,pl,f,,,,,,nine hundred
+enniakosia,εννιακοσίων,,gen,pl,f,,,,,,of nine hundred
+enniakosia,εννιακόσια,,nom,pl,n,,,,,,nine hundred
+enniakosia,εννιακόσια,,acc,pl,n,,,,,,nine hundred
+enniakosia,εννιακοσίων,,gen,pl,n,,,,,,of nine hundred
+chilia,χίλιοι,,nom,pl,m,,,,,,one thousand
+chilia,χιλίους,,acc,pl,m,,,,,,one thousand
+chilia,χιλίων,,gen,pl,m,,,,,,of one thousand
+chilia,χίλιες,,nom,pl,f,,,,,,one thousand
+chilia,χίλιες,,acc,pl,f,,,,,,one thousand
+chilia,χιλίων,,gen,pl,f,,,,,,of one thousand
+chilia,χίλια,,nom,pl,n,,,,,,one thousand
+chilia,χίλια,,acc,pl,n,,,,,,one thousand
+chilia,χιλίων,,gen,pl,n,,,,,,of one thousand
+dyo-chiliades,δύο χιλιάδες,,nom,pl,f,,,,,,two thousand
+dyo-chiliades,δύο χιλιάδες,,acc,pl,f,,,,,,two thousand
+dyo-chiliades,δύο χιλιάδων,,gen,pl,f,,,,,,of two thousand
+treis-chiliades,τρεις χιλιάδες,,nom,pl,f,,,,,,three thousand
+treis-chiliades,τρεις χιλιάδες,,acc,pl,f,,,,,,three thousand
+treis-chiliades,τριών χιλιάδων,,gen,pl,f,,,,,,of three thousand
+tesseris-chiliades,τέσσερις χιλιάδες,,nom,pl,f,,,,,,four thousand
+tesseris-chiliades,τέσσερις χιλιάδες,,acc,pl,f,,,,,,four thousand
+tesseris-chiliades,τεσσάρων χιλιάδων,τέσσερων χιλιάδων,gen,pl,f,,,,,,of four thousand
+pente-chiliades,πέντε χιλιάδες,,nom,pl,f,,,,,,five thousand
+pente-chiliades,πέντε χιλιάδες,,acc,pl,f,,,,,,five thousand
+pente-chiliades,πέντε χιλιάδων,,gen,pl,f,,,,,,of five thousand
+exi-chiliades,έξι χιλιάδες,,nom,pl,f,,,,,,six thousand
+exi-chiliades,έξι χιλιάδες,,acc,pl,f,,,,,,six thousand
+exi-chiliades,έξι χιλιάδων,,gen,pl,f,,,,,,of six thousand
+epta-chiliades,επτά χιλιάδες,,nom,pl,f,,,,,,seven thousand
+epta-chiliades,επτά χιλιάδες,,acc,pl,f,,,,,,seven thousand
+epta-chiliades,επτά χιλιάδων,,gen,pl,f,,,,,,of seven thousand
+okto-chiliades,οκτώ χιλιάδες,,nom,pl,f,,,,,,eight thousand
+okto-chiliades,οκτώ χιλιάδες,,acc,pl,f,,,,,,eight thousand
+okto-chiliades,οκτώ χιλιάδων,,gen,pl,f,,,,,,of eight thousand
+ennea-chiliades,εννέα χιλιάδες,,nom,pl,f,,,,,,nine thousand
+ennea-chiliades,εννέα χιλιάδες,,acc,pl,f,,,,,,nine thousand
+ennea-chiliades,εννέα χιλιάδων,,gen,pl,f,,,,,,of nine thousand
+deka-chiliades,δέκα χιλιάδες,,nom,pl,f,,,,,,ten thousand
+deka-chiliades,δέκα χιλιάδες,,acc,pl,f,,,,,,ten thousand
+deka-chiliades,δέκα χιλιάδων,,gen,pl,f,,,,,,of ten thousand
+enteka-chiliades,έντεκα χιλιάδες,,nom,pl,f,,,,,,eleven thousand
+enteka-chiliades,έντεκα χιλιάδες,,acc,pl,f,,,,,,eleven thousand
+enteka-chiliades,έντεκα χιλιάδων,,gen,pl,f,,,,,,of eleven thousand
+dodeka-chiliades,δώδεκα χιλιάδες,,nom,pl,f,,,,,,twelve thousand
+dodeka-chiliades,δώδεκα χιλιάδες,,acc,pl,f,,,,,,twelve thousand
+dodeka-chiliades,δώδεκα χιλιάδων,,gen,pl,f,,,,,,of twelve thousand
+dekatreis-chiliades,δεκατρείς χιλιάδες,,nom,pl,f,,,,,,thirteen thousand
+dekatreis-chiliades,δεκατρείς χιλιάδες,,acc,pl,f,,,,,,thirteen thousand
+dekatreis-chiliades,δεκατριών χιλιάδων,,gen,pl,f,,,,,,of thirteen thousand
+dekatesseris-chiliades,δεκατέσσερις χιλιάδες,,nom,pl,f,,,,,,fourteen thousand
+dekatesseris-chiliades,δεκατέσσερις χιλιάδες,,acc,pl,f,,,,,,fourteen thousand
+dekatesseris-chiliades,δεκατεσσάρων χιλιάδων,,gen,pl,f,,,,,,of fourteen thousand
+dekapente-chiliades,δεκαπέντε χιλιάδες,,nom,pl,f,,,,,,fifteen thousand
+dekapente-chiliades,δεκαπέντε χιλιάδες,,acc,pl,f,,,,,,fifteen thousand
+dekapente-chiliades,δεκαπέντε χιλιάδων,,gen,pl,f,,,,,,of fifteen thousand
+dekaexi-chiliades,δεκαέξι χιλιάδες,,nom,pl,f,,,,,,sixteen thousand
+dekaexi-chiliades,δεκαέξι χιλιάδες,,acc,pl,f,,,,,,sixteen thousand
+dekaexi-chiliades,δεκαέξι χιλιάδων,,gen,pl,f,,,,,,of sixteen thousand
+dekaepta-chiliades,δεκαεπτά χιλιάδες,,nom,pl,f,,,,,,seventeen thousand
+dekaepta-chiliades,δεκαεπτά χιλιάδες,,acc,pl,f,,,,,,seventeen thousand
+dekaepta-chiliades,δεκαεπτά χιλιάδων,,gen,pl,f,,,,,,of seventeen thousand
+dekaokto-chiliades,δεκαοκτώ χιλιάδες,,nom,pl,f,,,,,,eighteen thousand
+dekaokto-chiliades,δεκαοκτώ χιλιάδες,,acc,pl,f,,,,,,eighteen thousand
+dekaokto-chiliades,δεκαοκτώ χιλιάδων,,gen,pl,f,,,,,,of eighteen thousand
+dekaennea-chiliades,δεκαεννέα χιλιάδες,,nom,pl,f,,,,,,nineteen thousand
+dekaennea-chiliades,δεκαεννέα χιλιάδες,,acc,pl,f,,,,,,nineteen thousand
+dekaennea-chiliades,δεκαεννέα χιλιάδων,,gen,pl,f,,,,,,of nineteen thousand
+eikosi-chiliades,είκοσι χιλιάδες,,nom,pl,f,,,,,,twenty thousand
+eikosi-chiliades,είκοσι χιλιάδες,,acc,pl,f,,,,,,twenty thousand
+eikosi-chiliades,είκοσι χιλιάδων,,gen,pl,f,,,,,,of twenty thousand
+mathitis,μαθητής,,nom,sg,m,,,,,,pupil
+mathitis,μαθητή,,acc,sg,m,,,,,,pupil
+mathitis,μαθητή,,gen,sg,m,,,,,,of the pupil
+mathitis,μαθητή,,voc,sg,m,,,,,,pupil!
+mathitis,μαθητές,,nom,pl,m,,,,,,pupils
+mathitis,μαθητές,,acc,pl,m,,,,,,pupils
+mathitis,μαθητών,,gen,pl,m,,,,,,of the pupils
+mathitis,μαθητές,,voc,pl,m,,,,,,pupils!
+filos,φίλος,,nom,sg,m,,,,,,friend
+filos,φίλο,,acc,sg,m,,,,,,friend
+filos,φίλου,,gen,sg,m,,,,,,of the friend
+filos,φίλε,,voc,sg,m,,,,,,friend!
+filos,φίλοι,,nom,pl,m,,,,,,friends
+filos,φίλους,,acc,pl,m,,,,,,friends
+filos,φίλων,,gen,pl,m,,,,,,of the friends
+filos,φίλοι,,voc,pl,m,,,,,,friends!
+grammateas,γραμματέας,,nom,sg,m,,,,,,secretary
+grammateas,γραμματέα,,acc,sg,m,,,,,,secretary
+grammateas,γραμματέα,,gen,sg,m,,,,,,of the secretary
+grammateas,γραμματέα,,voc,sg,m,,,,,,secretary!
+grammateas,γραμματείς,,nom,pl,m,,,,,,secretaries
+grammateas,γραμματείς,,acc,pl,m,,,,,,secretaries
+grammateas,γραμματέων,,gen,pl,m,,,,,,of the secretaries
+grammateas,γραμματείς,,voc,pl,m,,,,,,secretaries!
+katoikos,κάτοικος,,nom,sg,m,,,,,,resident
+katoikos,κάτοικο,,acc,sg,m,,,,,,resident
+katoikos,κατοίκου,,gen,sg,m,,,,,,of the resident
+katoikos,κάτοικε,,voc,sg,m,,,,,,resident!
+katoikos,κάτοικοι,,nom,pl,m,,,,,,residents
+katoikos,κατοίκους,,acc,pl,m,,,,,,residents
+katoikos,κατοίκων,,gen,pl,m,,,,,,of the residents
+katoikos,κάτοικοι,,voc,pl,m,,,,,,residents!
+grammateia,γραμματεία,,nom,sg,f,,,,,,administration office
+grammateia,γραμματεία,,acc,sg,f,,,,,,administration office
+grammateia,γραμματείας,,gen,sg,f,,,,,,of the administration office
+grammateia,γραμματεία,,voc,sg,f,,,,,,administration office!
+grammateia,γραμματείες,,nom,pl,f,,,,,,administration offices
+grammateia,γραμματείες,,acc,pl,f,,,,,,administration offices
+grammateia,γραμματειών,,gen,pl,f,,,,,,of the administration offices
+grammateia,γραμματείες,,voc,pl,f,,,,,,administration offices!
+ethnikotita,εθνικότητα,,nom,sg,f,,,,,,nationality
+ethnikotita,εθνικότητα,,acc,sg,f,,,,,,nationality
+ethnikotita,εθνικότητας,,gen,sg,f,,,,,,of the nationality
+ethnikotita,εθνικότητα,,voc,sg,f,,,,,,nationality!
+ethnikotita,εθνικότητες,,nom,pl,f,,,,,,nationalities
+ethnikotita,εθνικότητες,,acc,pl,f,,,,,,nationalities
+ethnikotita,εθνικοτήτων,,gen,pl,f,,,,,,of the nationalities
+ethnikotita,εθνικότητες,,voc,pl,f,,,,,,nationalities!
+fili,φίλη,,nom,sg,f,,,,,,friend
+fili,φίλη,,acc,sg,f,,,,,,friend
+fili,φίλης,,gen,sg,f,,,,,,of the friend
+fili,φίλη,,voc,sg,f,,,,,,friend!
+fili,φίλες,,nom,pl,f,,,,,,friends
+fili,φίλες,,acc,pl,f,,,,,,friends
+fili,φίλων,,gen,pl,f,,,,,,of the friends
+fili,φίλες,,voc,pl,f,,,,,,friends!
+chora,χώρα,,nom,sg,f,,,,,,country
+chora,χώρα,,acc,sg,f,,,,,,country
+chora,χώρας,,gen,sg,f,,,,,,of the country
+chora,χώρα,,voc,sg,f,,,,,,country!
+chora,χώρες,,nom,pl,f,,,,,,countries
+chora,χώρες,,acc,pl,f,,,,,,countries
+chora,χωρών,,gen,pl,f,,,,,,of the countries
+chora,χώρες,,voc,pl,f,,,,,,countries!
+agori,αγόρι,,nom,sg,n,,,,,,boy
+agori,αγόρι,,acc,sg,n,,,,,,boy
+agori,αγοριού,,gen,sg,n,,,,,,of the boy
+agori,αγόρι,,voc,sg,n,,,,,,boy!
+agori,αγόρια,,nom,pl,n,,,,,,boys
+agori,αγόρια,,acc,pl,n,,,,,,boys
+agori,αγοριών,,gen,pl,n,,,,,,of the boys
+agori,αγόρια,,voc,pl,n,,,,,,boys!
+koritsi,κορίτσι,,nom,sg,n,,,,,,girl
+koritsi,κορίτσι,,acc,sg,n,,,,,,girl
+koritsi,κοριτσιού,,gen,sg,n,,,,,,of the girl
+koritsi,κορίτσι,,voc,sg,n,,,,,,girl!
+koritsi,κορίτσια,,nom,pl,n,,,,,,girls
+koritsi,κορίτσια,,acc,pl,n,,,,,,girls
+koritsi,κοριτσιών,,gen,pl,n,,,,,,of the girls
+koritsi,κορίτσια,,voc,pl,n,,,,,,girls!
+mouseio,μουσείο,,nom,sg,n,,,,,,museum
+mouseio,μουσείο,,acc,sg,n,,,,,,museum
+mouseio,μουσείου,,gen,sg,n,,,,,,of the museum
+mouseio,μουσείο,,voc,sg,n,,,,,,museum!
+mouseio,μουσεία,,nom,pl,n,,,,,,museums
+mouseio,μουσεία,,acc,pl,n,,,,,,museums
+mouseio,μουσείων,,gen,pl,n,,,,,,of the museums
+mouseio,μουσεία,,voc,pl,n,,,,,,museums!
+onoma,όνομα,,nom,sg,n,,,,,,name
+onoma,όνομα,,acc,sg,n,,,,,,name
+onoma,ονόματος,,gen,sg,n,,,,,,of the name
+onoma,όνομα,,voc,sg,n,,,,,,name!
+onoma,ονόματα,,nom,pl,n,,,,,,names
+onoma,ονόματα,,acc,pl,n,,,,,,names
+onoma,ονομάτων,,gen,pl,n,,,,,,of the names
+onoma,ονόματα,,voc,pl,n,,,,,,names!
+scholeio,σχολείο,,nom,sg,n,,,,,,school
+scholeio,σχολείο,,acc,sg,n,,,,,,school
+scholeio,σχολείου,,gen,sg,n,,,,,,of the school
+scholeio,σχολείο,,voc,sg,n,,,,,,school!
+scholeio,σχολεία,,nom,pl,n,,,,,,schools
+scholeio,σχολεία,,acc,pl,n,,,,,,schools
+scholeio,σχολείων,,gen,pl,n,,,,,,of the schools
+scholeio,σχολεία,,voc,pl,n,,,,,,schools!
+aytos,αυτός,,nom,sg,m,,,,,,this
+aytos,αυτόν,,acc,sg,m,,,,,,this
+aytos,αυτού,,gen,sg,m,,,,,,of this
+aytos,αυτοί,,nom,pl,m,,,,,,these
+aytos,αυτούς,,acc,pl,m,,,,,,these
+aytos,αυτών,,gen,pl,m,,,,,,of these
+aytos,αυτή,,nom,sg,f,,,,,,this
+aytos,αυτήν,,acc,sg,f,,,,,,this
+aytos,αυτής,,gen,sg,f,,,,,,of this
+aytos,αυτές,,nom,pl,f,,,,,,these
+aytos,αυτές,,acc,pl,f,,,,,,these
+aytos,αυτών,,gen,pl,f,,,,,,of these
+aytos,αυτό,,nom,sg,n,,,,,,this
+aytos,αυτό,,acc,sg,n,,,,,,this
+aytos,αυτού,,gen,sg,n,,,,,,of this
+aytos,αυτά,,nom,pl,n,,,,,,these
+aytos,αυτά,,acc,pl,n,,,,,,these
+aytos,αυτών,,gen,pl,n,,,,,,of these
+poios,ποιος,,nom,sg,m,,,,,,who?
+poios,ποιον,,acc,sg,m,,,,,,whom?
+poios,ποιου,ποιανού,gen,sg,m,,,,,,whose?
+poios,ποιοι,,nom,pl,m,,,,,,who?
+poios,ποιους,,acc,pl,m,,,,,,whom?
+poios,ποιων,ποιανών,gen,pl,m,,,,,,whose?
+poios,ποια,,nom,sg,f,,,,,,who?
+poios,ποια,,acc,sg,f,,,,,,whom?
+poios,ποιας,ποιανής,gen,sg,f,,,,,,whose?
+poios,ποιες,,nom,pl,f,,,,,,who?
+poios,ποιες,,acc,pl,f,,,,,,whom?
+poios,ποιων,ποιανών,gen,pl,f,,,,,,whose?
+poios,ποιο,,nom,sg,n,,,,,,who?
+poios,ποιο,,acc,sg,n,,,,,,whom?
+poios,ποιου,ποιανού,gen,sg,n,,,,,,whose?
+poios,ποια,,nom,pl,n,,,,,,who?
+poios,ποια,,acc,pl,n,,,,,,whom?
+poios,ποιων,ποιανών,gen,pl,n,,,,,,whose?
+ayrio,αύριο,,,,,,,,,,tomorrow
+malista,μάλιστα,,,,,,,,,,sure
+pali,πάλι,,,,,,,,,,again
+poly,πολύ,,,,,,,,,,very
+fetos,φέτος,,,,,,,,,,this year
+oraia,ωραία,,,,,,,,,,"well, nice"
+i,ή,,,,,,,,,,or
+kai,και,,,,,,,,,,and
+loipon,λοιπόν,,,,,,,,,,so
+a,α!,,,,,,,,,,ah!
+kalimera,καλημέρα!,,,,,,,,,,good morning!
+kalinychta,καληνύχτα!,,,,,,,,,,good night!
+kalispera,καλησπέρα!,,,,,,,,,,good evening!
+oriste,ορίστε,,,,,,,,,,here it is / you are

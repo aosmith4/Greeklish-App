@@ -10,12 +10,15 @@ import {
 import { accentProblem, containsGreek, greekWords, isGreekText } from './greekText.ts'
 
 export const WORD_COLUMNS = ['id', 'greek', 'english', 'english_note', 'pos', 'gender', 'paradigm', 'chapter', 'tags'] as const
-export const CHAPTER_COLUMNS = ['number', 'title'] as const
-export const FORM_COLUMNS = ['word_id', 'greek', 'alt', 'case', 'number', 'gender', 'tense', 'voice', 'mood', 'person', 'english'] as const
+export const CHAPTER_COLUMNS = ['id', 'title'] as const
+export const FORM_COLUMNS = ['word_id', 'greek', 'alt', 'case', 'number', 'gender', 'tense', 'voice', 'mood', 'person', 'emphasis', 'english'] as const
 
 export interface Chapter {
-  readonly number: number
+  /** A book chapter number ("3") or a name for a group outside the book's numbering ("numbers"). */
+  readonly id: string
   readonly title: string
+  /** Set when the id is a book chapter number. */
+  readonly number?: number
 }
 
 export interface Word {
@@ -26,7 +29,7 @@ export interface Word {
   readonly pos: PartOfSpeech
   readonly gender?: Gender
   readonly paradigm: ParadigmName
-  readonly chapter?: number
+  readonly chapter?: string
   readonly tags: readonly string[]
 }
 
@@ -101,13 +104,16 @@ export function readVocabularyData(chaptersCsv: string, wordsCsv: string, formsC
   const issues: VocabularyIssue[] = []
   const chapters: Chapter[] = []
   for (const row of readTable('chapters', chaptersCsv, CHAPTER_COLUMNS, issues)) {
-    const number = Number(row.number)
-    if (!Number.isInteger(number) || number < 1) issues.push({ file: 'chapters', line: row.line, message: `number "${row.number}" must be a whole number from 1` })
-    else if (chapters.some((chapter) => chapter.number === number)) issues.push({ file: 'chapters', line: row.line, message: `Duplicate chapter ${number}` })
-    else if (!row.title) issues.push({ file: 'chapters', line: row.line, message: 'title is required' })
-    else chapters.push({ number, title: row.title })
+    const at = (message: string) => issues.push({ file: 'chapters', line: row.line, message })
+    if (!ID_PATTERN.test(row.id)) at(`id "${row.id}" must be a chapter number or lowercase Latin letters, digits and single hyphens`)
+    else if (chapters.some((chapter) => chapter.id === row.id)) at(`Duplicate chapter "${row.id}"`)
+    else if (!row.title) at('title is required')
+    else chapters.push({ id: row.id, title: row.title, ...(/^[1-9][0-9]*$/.test(row.id) ? { number: Number(row.id) } : {}) })
   }
-  chapters.sort((first, second) => first.number - second.number)
+  // Book chapters in number order, then named chapters in file order.
+  chapters.sort((first, second) => first.number === undefined || second.number === undefined
+    ? Number(first.number === undefined) - Number(second.number === undefined)
+    : first.number - second.number)
   const words: Word[] = []
   const wordsById = new Map<string, Word>()
 
@@ -131,11 +137,8 @@ export function readVocabularyData(chaptersCsv: string, wordsCsv: string, formsC
     const paradigm = (row.paradigm || DEFAULT_PARADIGM[pos]) as ParadigmName
     if (!(paradigm in PARADIGMS)) at(`paradigm "${row.paradigm}" is not defined; known: ${Object.keys(PARADIGMS).join(', ')}`)
 
-    let chapter: number | undefined
-    if (row.chapter) {
-      chapter = Number(row.chapter)
-      if (!chapters.some((known) => known.number === chapter)) at(`chapter "${row.chapter}" is not in chapters.csv`)
-    }
+    const chapter = row.chapter || undefined
+    if (chapter && !chapters.some((known) => known.id === chapter)) at(`chapter "${row.chapter}" is not in chapters.csv`)
     const tags = row.tags ? row.tags.split(';').map((tag) => tag.trim()) : []
     for (const tag of tags) if (!TAG_PATTERN.test(tag)) at(`tag "${tag}" must be lowercase Latin letters, digits and single hyphens`)
 

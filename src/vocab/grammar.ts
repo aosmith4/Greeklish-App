@@ -11,6 +11,8 @@ export const TENSES = ['present', 'past', 'future'] as const
 export const VOICES = ['active'] as const
 export const MOODS = ['ind'] as const
 export const PERSONS = ['1', '2', '3'] as const
+/** Strong (stressed) and weak (unstressed, clitic) pronoun forms: εμένα / με. */
+export const EMPHASES = ['strong', 'weak'] as const
 
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number]
 export type Gender = (typeof GENDERS)[number]
@@ -20,9 +22,10 @@ export type Tense = (typeof TENSES)[number]
 export type Voice = (typeof VOICES)[number]
 export type Mood = (typeof MOODS)[number]
 export type Person = (typeof PERSONS)[number]
+export type Emphasis = (typeof EMPHASES)[number]
 
 /** The grammar columns of a form, in the order used for form keys. Blank (absent) means "does not apply". */
-export const FEATURES = ['case', 'number', 'gender', 'tense', 'voice', 'mood', 'person'] as const
+export const FEATURES = ['case', 'number', 'gender', 'tense', 'voice', 'mood', 'person', 'emphasis'] as const
 export type Feature = (typeof FEATURES)[number]
 
 export interface Features {
@@ -33,6 +36,7 @@ export interface Features {
   readonly voice?: Voice
   readonly mood?: Mood
   readonly person?: Person
+  readonly emphasis?: Emphasis
 }
 
 export const FEATURE_VALUES: { readonly [F in Feature]: readonly string[] } = {
@@ -43,6 +47,7 @@ export const FEATURE_VALUES: { readonly [F in Feature]: readonly string[] } = {
   voice: VOICES,
   mood: MOODS,
   person: PERSONS,
+  emphasis: EMPHASES,
 }
 
 /** Stable key for a feature combination, e.g. "acc.pl.m" or "past.active.ind.1.sg" ordered by FEATURES. Empty for invariable forms. */
@@ -85,6 +90,17 @@ export const PARADIGMS = {
   verb: {
     slots: product({ tense: TENSES, voice: VOICES, mood: MOODS, person: PERSONS, number: NUMBERS }),
     dictionary: { tense: 'present', voice: 'active', mood: 'ind', person: '1', number: 'sg' },
+  },
+  /**
+   * Personal pronouns of the 1st and 2nd person, one word per person (εγώ, εσύ): a single nominative,
+   * then strong and weak accusative and genitive forms (εμένα / με, εμένα / μου), singular and plural.
+   */
+  'personal-pronoun': {
+    slots: NUMBERS.flatMap((number) => [
+      { case: 'nom', number },
+      ...(['acc', 'gen'] as const).flatMap((grammaticalCase) => EMPHASES.map((emphasis) => ({ case: grammaticalCase, number, emphasis }))),
+    ]),
+    dictionary: { case: 'nom', number: 'sg' },
   },
   /** Pronouns that decline like adjectives without a vocative: αυτός, ποιος. */
   'pronoun-gendered': { slots: product({ case: THREE_CASES, number: NUMBERS, gender: GENDERS }), dictionary: { case: 'nom', number: 'sg', gender: 'm' } },
@@ -134,7 +150,7 @@ const SUBJECT_PRONOUNS: { readonly [P in Person]: { readonly [N in GrammaticalNu
   3: { sg: 'αυτός/αυτή/αυτό', pl: 'αυτοί/αυτές/αυτά' },
 }
 
-/** The subject pronoun for a verb form, or undefined for non-verbs. */
+/** The subject pronoun for a verb form, or undefined for non-verbs. Only verbs have a tense, so pronoun forms never get one. */
 export function subjectPronoun(features: Features): string | undefined {
-  return features.person && features.number ? SUBJECT_PRONOUNS[features.person][features.number] : undefined
+  return features.tense && features.person && features.number ? SUBJECT_PRONOUNS[features.person][features.number] : undefined
 }
