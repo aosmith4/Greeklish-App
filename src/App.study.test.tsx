@@ -50,9 +50,9 @@ const prompts = (container: HTMLElement) => Number(/(\d+) prompts?/.exec(summary
 test('chapter tiles show word counts, and choosing chapters updates the summary', async () => {
   const { container, storage } = await mount()
   expect(chapterTile(container, 'Welcome').getAttribute('aria-label')).toBe('Chapter 1, Welcome, 19 words')
-  expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers57 words')
+  expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers71 words')
   expect(summary(container)).toContain('All chapters')
-  expect(summary(container)).toContain('All words, dictionary form, 215 prompts')
+  expect(summary(container)).toContain('All words, dictionary form, 267 prompts')
   await toggleChapter(container, 'Welcome')
   await toggleChapter(container, 'Numbers')
   expect(summary(container)).toContain('Chapter 1 and Numbers')

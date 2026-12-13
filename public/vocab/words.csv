@@ -214,3 +214,55 @@ etsi-ki-etsi,έτσι κι έτσι,so and so,,expression,,,4,feelings
 den-eimai-kala,δεν είμαι καλά,I am not well,,expression,,,4,feelings
 eimai-chalia,είμαι χάλια,I feel awful,,expression,,,4,feelings
 pos-to-lene-afto-ellinika,πώς το λένε αυτό ελληνικά;,how do you say that in Greek?,,expression,,,4,
+arithmos,αριθμός,number,,noun,m,,5,
+kipos,κήπος,garden,,noun,m,,5,
+markadoros,μαρκαδόρος,marker,,noun,m,,5,
+xenonas,ξενώνας,guest house,,noun,m,,5,
+orofos,όροφος,floor,,noun,m,,5,
+ouranoxystis,ουρανοξύστης,skyscraper,,noun,m,,5,
+charakas,χάρακας,ruler,,noun,m,,5,
+dikigoros,δικηγόρος,lawyer,male,noun,m,,5,
+dikigoros-f,δικηγόρος,lawyer,female,noun,f,,5,
+goma,γόμα,eraser,,noun,f,,5,
+diefthynsi,διεύθυνση,address,,noun,f,,5,
+leoforos,λεωφόρος,avenue,,noun,f,,5,
+monokatoikia,μονοκατοικία,detached house,,noun,f,,5,
+xystra,ξύστρα,sharpener,,noun,f,,5,
+odos,οδός,street,,noun,f,,5,
+plateia,πλατεία,square,,noun,f,,5,
+polykatoikia,πολυκατοικία,"block of flats, apartment building",,noun,f,,5,
+diamerisma,διαμέρισμα,apartment,,noun,n,,5,
+isogeio,ισόγειο,ground floor,,noun,n,,5,
+kentro,κέντρο,centre,,noun,n,,5,
+kinito,κινητό,mobile phone,,noun,n,,5,
+molyvi,μολύβι,pencil,,noun,n,,5,
+proastio,προάστιο,suburb,,noun,n,,5,
+stathero,σταθερό,"home telephone, land line",,noun,n,,5,
+stylo,στυλό,pen,,noun,n,,5,
+tachydromeio,ταχυδρομείο,post office,,noun,n,,5,
+tilefono,τηλέφωνο,telephone,,noun,n,,5,
+fistiki,φιστίκι,pistachio,,noun,n,,5,
+charti,χαρτί,paper,,noun,n,,5,
+kriti,Κρήτη,Crete,island,noun,f,noun-sg,5,
+genniemai,γεννιέμαι,to be born,,verb,,,5,
+echo,έχω,to have,,verb,,,5,
+meno,μένω,"to stay, to live",,verb,,,5,
+akrivos,ακριβώς,exactly,,adverb,,,5,
+konta,κοντά,near,,adverb,,,5,
+makria,μακριά,far,,adverb,,,5,
+tora,τώρα,now,,adverb,,,5,
+alla,αλλά,but,,conjunction,,,5,
+protos,πρώτος,first,,number,,adjective,numbers,ordinals
+defteros,δεύτερος,second,,number,,adjective,numbers,ordinals
+tritos,τρίτος,third,,number,,adjective,numbers,ordinals
+tetartos,τέταρτος,fourth,,number,,adjective,numbers,ordinals
+pemptos,πέμπτος,fifth,,number,,adjective,numbers,ordinals
+ektos,έκτος,sixth,,number,,adjective,numbers,ordinals
+evdomos,έβδομος,seventh,,number,,adjective,numbers,ordinals
+ogdoos,όγδοος,eighth,,number,,adjective,numbers,ordinals
+enatos,ένατος,ninth,,number,,adjective,numbers,ordinals
+dekatos,δέκατος,tenth,,number,,adjective,numbers,ordinals
+endekatos,ενδέκατος,eleventh,,number,,adjective,numbers,ordinals
+dodekatos,δωδέκατος,twelfth,,number,,adjective,numbers,ordinals
+eikostos,εικοστός,twentieth,,number,,adjective,numbers,ordinals
+dekatos-tritos,δέκατος τρίτος,thirteenth,,number,,adjective,numbers,ordinals
