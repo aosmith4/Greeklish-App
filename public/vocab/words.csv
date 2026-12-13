@@ -93,7 +93,7 @@ poios,ποιος,who?,,pronoun,,pronoun-gendered,2,
 avrio,αύριο,tomorrow,,adverb,,,2,
 malista,μάλιστα,sure,,adverb,,,2,
 pali,πάλι,again,,adverb,,,2,
-poly,πολύ,very,,adverb,,,2,
+poly,πολύ,"very, a lot",,adverb,,,2,
 fetos,φέτος,this year,,adverb,,,2,
 oraia,ωραία,"well, nice",,adverb,,,2,
 i,ή,or,,conjunction,,,2,
@@ -405,3 +405,83 @@ kano-pezoporia,κάνω πεζοπορία,I hike,,expression,,,7,
 pao-ekdromi,πάω εκδρομή,I go on a trip,,expression,,,7,
 pao-peripato,πάω περίπατο,I go for a walk,,expression,,,7,
 poso-kanei,πόσο κάνει;,how much does it cost?,,expression,,,7,
+skinothetis,σκηνοθέτης,director,male,noun,m,,8,professions
+tragoudistis,τραγουδιστής,singer,male,noun,m,,8,professions
+zografos,ζωγράφος,painter,male,noun,m,,8,professions
+mousikos,μουσικός,musician,male,noun,m,,8,professions
+titlos,τίτλος,title,,noun,m,,8,
+chiros,χήρος,widower,,noun,m,,8,
+choros,χορός,dance,,noun,m,,8,
+skinothetria,σκηνοθέτρια,director,female,noun,f,,8,professions
+tragoudistria,τραγουδίστρια,singer,female,noun,f,,8,professions
+zografos-f,ζωγράφος,painter,female,noun,f,,8,professions
+mousikos-f,μουσικός,musician,female,noun,f,,8,professions
+chira,χήρα,widow,,noun,f,,8,
+akropoli,Ακρόπολη,Acropolis,,noun,f,noun-sg,8,
+ascholia,ασχολία,occupation,,noun,f,,8,
+glossa,γλώσσα,language,,noun,f,,8,
+ekthesi,έκθεση,exhibition,,noun,f,,8,
+zoi,ζωή,life,,noun,f,,8,
+theatrologia,θεατρολογία,theatre studies,,noun,f,noun-sg,8,
+istioploia,ιστιοπλοΐα,sailing,,noun,f,noun-sg,8,sports
+istoria,ιστορία,history,,noun,f,,8,
+kori,κόρη,daughter,,noun,f,,8,
+logotechnia,λογοτεχνία,literature,"books, poetry",noun,f,,8,
+mageiriki,μαγειρική,cooking,,noun,f,noun-sg,8,hobbies
+moda,μόδα,fashion,,noun,f,noun-sg,8,
+mousiki-technologia,μουσική τεχνολογία,music technology,,noun,f,noun-sg,8,
+oikologia,οικολογία,ecology,,noun,f,noun-sg,8,
+plaka,Πλάκα,Plaka,area of Athens,noun,f,noun-sg,8,
+poiisi,ποίηση,poetry,,noun,f,noun-sg,8,
+tzaz,τζαζ,jazz,,noun,f,noun-sg,8,music
+gymnasio,γυμνάσιο,high school,ages 12–15,noun,n,,8,
+lykeio,λύκειο,"high school, lyceum",ages 15–18,noun,n,,8,
+diavasma,διάβασμα,reading,,noun,n,noun-sg,8,hobbies
+internet,ίντερνετ,internet,,noun,n,noun-sg,8,
+diadiktyo,διαδίκτυο,internet,formal,noun,n,noun-sg,8,
+kalokairi,καλοκαίρι,summer,,noun,n,,8,
+kolympi,κολύμπι,swimming,,noun,n,noun-sg,8,sports
+krasi,κρασί,wine,,noun,n,,8,
+ntizain,ντιζάιν,design,,noun,n,noun-sg,8,
+perpatima,περπάτημα,walking,,noun,n,noun-sg,8,hobbies
+profil,προφίλ,profile,,noun,n,,8,
+rantevou,ραντεβού,appointment,,noun,n,,8,
+rialiti,ριάλιτι,reality show,,noun,n,,8,
+rok,ροκ,rock,music,noun,n,noun-sg,8,music
+serfingk,σέρφινγκ,surfing,,noun,n,noun-sg,8,sports
+sinema,σινεμά,cinema,informal,noun,n,,8,
+spor,σπορ,sport,,noun,n,,8,sports
+strasvourgo,Στρασβούργο,Strasbourg,city,noun,n,noun-sg,8,
+chompi,χόμπι,hobby,,noun,n,,8,hobbies
+psarema,ψάρεμα,fishing,,noun,n,noun-sg,8,hobbies
+agapimenos,αγαπημένος,favourite,,adjective,,,8,
+arravoniasmenos,αρραβωνιασμένος,engaged,,adjective,,,8,
+diazevgmenos,διαζευγμένος,divorced,formal,adjective,,,8,
+chorismenos,χωρισμένος,divorced,separated,adjective,,,8,
+eleftheros,ελεύθερος,single,,adjective,,,8,
+erotevmenos,ερωτευμένος,in love,,adjective,,,8,
+agapao,αγαπάω,to love,,verb,,,8,
+latrevo,λατρεύω,to adore,,verb,,,8,
+mathaino,μαθαίνω,to learn,,verb,,,8,
+milao,μιλάω,to speak,,verb,,,8,
+arketa,αρκετά,"enough, quite a lot",,adverb,,,8,
+arketa-kala,αρκετά καλά,quite well,,adverb,,,8,
+idiaitera,ιδιαίτερα,particularly,,adverb,,,8,
+katholou,καθόλου,not at all,,adverb,,,8,
+ligo,λίγο,a little,,adverb,,,8,
+mazi,μαζί,together,,adverb,,,8,
+para-poly,πάρα πολύ,very much,,adverb,,,8,
+teleia,τέλεια,perfectly,,adverb,,,8,
+kato-apo,κάτω από,"under, below",,preposition,,invariable,8,
+mou-aresei,μου αρέσει,I like,,expression,,,8,
+to-latrevo,το λατρεύω,I adore it,,expression,,,8,
+anglika,αγγλικά,in English,,adverb,,,8,languages
+alvanika,αλβανικά,in Albanian,,adverb,,,8,languages
+gallika,γαλλικά,in French,,adverb,,,8,languages
+germanika,γερμανικά,in German,,adverb,,,8,languages
+ispanika,ισπανικά,in Spanish,,adverb,,,8,languages
+italika,ιταλικά,in Italian,,adverb,,,8,languages
+ollandika,ολλανδικά,in Dutch,,adverb,,,8,languages
+oukranika,ουκρανικά,in Ukrainian,,adverb,,,8,languages
+rosika,ρωσικά,in Russian,,adverb,,,8,languages
+tourkika,τουρκικά,in Turkish,,adverb,,,8,languages
