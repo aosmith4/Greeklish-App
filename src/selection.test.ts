@@ -18,8 +18,8 @@ const published = (): readonly VocabularyEntry[] => {
 describe('dynamic vocabulary filters', () => {
   test('lists chapters in chapters.csv order with titles, and parts of speech in a fixed order', () => {
     const options = deriveVocabularyFilterOptions(published())
-    expect(options.chapters).toEqual(['1', '2', '3', '4', '5', '6', 'numbers'])
-    expect(Object.fromEntries(options.chapterTitles)).toEqual({ 1: 'Welcome', 2: 'Communicate', 3: 'Geography', 4: 'In Class', 5: 'Living', 6: 'Get to Know', numbers: 'Numbers' })
+    expect(options.chapters).toEqual(['1', '2', '3', '4', '5', '6', '7', 'numbers'])
+    expect(Object.fromEntries(options.chapterTitles)).toEqual({ 1: 'Welcome', 2: 'Communicate', 3: 'Geography', 4: 'In Class', 5: 'Living', 6: 'Get to Know', 7: 'To Do', numbers: 'Numbers' })
     expect(options.wordTypes[0]).toBe('noun')
     expect(options.wordTypes).toContain('number')
     expect(new Set(options.wordTypes).size).toBe(options.wordTypes.length)

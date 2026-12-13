@@ -52,7 +52,7 @@ test('chapter tiles show word counts, and choosing chapters updates the summary'
   expect(chapterTile(container, 'Welcome').getAttribute('aria-label')).toBe('Chapter 1, Welcome, 19 words')
   expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers71 words')
   expect(summary(container)).toContain('All chapters')
-  expect(summary(container)).toContain('All words, dictionary form, 345 prompts')
+  expect(summary(container)).toContain('All words, dictionary form, 406 prompts')
   await toggleChapter(container, 'Welcome')
   await toggleChapter(container, 'Numbers')
   expect(summary(container)).toContain('Chapter 1 and Numbers')

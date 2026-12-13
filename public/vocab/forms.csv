@@ -2527,3 +2527,413 @@ ekei,εκεί,,,,,,,,,,there
 mono,μόνο,,,,,,,,,,only
 omos,όμως,,,,,,,,,,"but, however"
 ti-oraia,τι ωραία!,,,,,,,,,,how nice!
+agonas,αγώνας,,nom,sg,m,,,,,,match
+agonas,αγώνα,,acc,sg,m,,,,,,match
+agonas,αγώνα,,gen,sg,m,,,,,,of the match
+agonas,αγώνα,,voc,sg,m,,,,,,match!
+agonas,αγώνες,,nom,pl,m,,,,,,matches
+agonas,αγώνες,,acc,pl,m,,,,,,matches
+agonas,αγώνων,,gen,pl,m,,,,,,of the matches
+agonas,αγώνες,,voc,pl,m,,,,,,matches!
+kairos,καιρός,,nom,sg,m,,,,,,weather
+kairos,καιρό,,acc,sg,m,,,,,,weather
+kairos,καιρού,,gen,sg,m,,,,,,of the weather
+kairos,καιρέ,,voc,sg,m,,,,,,weather!
+kairos,καιροί,,nom,pl,m,,,,,,times
+kairos,καιρούς,,acc,pl,m,,,,,,times
+kairos,καιρών,,gen,pl,m,,,,,,of the times
+kairos,καιροί,,voc,pl,m,,,,,,times!
+kinimatografos,κινηματογράφος,,nom,sg,m,,,,,,cinema
+kinimatografos,κινηματογράφο,,acc,sg,m,,,,,,cinema
+kinimatografos,κινηματογράφου,,gen,sg,m,,,,,,of the cinema
+kinimatografos,κινηματογράφε,,voc,sg,m,,,,,,cinema!
+kinimatografos,κινηματογράφοι,,nom,pl,m,,,,,,cinemas
+kinimatografos,κινηματογράφους,,acc,pl,m,,,,,,cinemas
+kinimatografos,κινηματογράφων,,gen,pl,m,,,,,,of the cinemas
+kinimatografos,κινηματογράφοι,,voc,pl,m,,,,,,cinemas!
+peripatos,περίπατος,,nom,sg,m,,,,,,walk
+peripatos,περίπατο,,acc,sg,m,,,,,,walk
+peripatos,περιπάτου,,gen,sg,m,,,,,,of the walk
+peripatos,περίπατε,,voc,sg,m,,,,,,walk!
+peripatos,περίπατοι,,nom,pl,m,,,,,,walks
+peripatos,περιπάτους,,acc,pl,m,,,,,,walks
+peripatos,περιπάτων,,gen,pl,m,,,,,,of the walks
+peripatos,περίπατοι,,voc,pl,m,,,,,,walks!
+volta,βόλτα,,nom,sg,f,,,,,,"walk, stroll"
+volta,βόλτα,,acc,sg,f,,,,,,"walk, stroll"
+volta,βόλτας,,gen,sg,f,,,,,,"of the walk, stroll"
+volta,βόλτα,,voc,sg,f,,,,,,"walk, stroll!"
+volta,βόλτες,,nom,pl,f,,,,,,"walks, strolls"
+volta,βόλτες,,acc,pl,f,,,,,,"walks, strolls"
+volta,βολτών,,gen,pl,f,,,,,,"of the walks, strolls"
+volta,βόλτες,,voc,pl,f,,,,,,"walks, strolls!"
+gymnastiki,γυμναστική,,nom,sg,f,,,,,,gymnastics
+gymnastiki,γυμναστική,,acc,sg,f,,,,,,gymnastics
+gymnastiki,γυμναστικής,,gen,sg,f,,,,,,of the gymnastics
+gymnastiki,γυμναστική,,voc,sg,f,,,,,,gymnastics!
+ekdromi,εκδρομή,,nom,sg,f,,,,,,trip
+ekdromi,εκδρομή,,acc,sg,f,,,,,,trip
+ekdromi,εκδρομής,,gen,sg,f,,,,,,of the trip
+ekdromi,εκδρομή,,voc,sg,f,,,,,,trip!
+ekdromi,εκδρομές,,nom,pl,f,,,,,,trips
+ekdromi,εκδρομές,,acc,pl,f,,,,,,trips
+ekdromi,εκδρομών,,gen,pl,f,,,,,,of the trips
+ekdromi,εκδρομές,,voc,pl,f,,,,,,trips!
+zesti,ζέστη,,nom,sg,f,,,,,,heat
+zesti,ζέστη,,acc,sg,f,,,,,,heat
+zesti,ζέστης,,gen,sg,f,,,,,,of the heat
+zesti,ζέστη,,voc,sg,f,,,,,,heat!
+iliotherapeia,ηλιοθεραπεία,,nom,sg,f,,,,,,sunbathing
+iliotherapeia,ηλιοθεραπεία,,acc,sg,f,,,,,,sunbathing
+iliotherapeia,ηλιοθεραπείας,,gen,sg,f,,,,,,of the sunbathing
+iliotherapeia,ηλιοθεραπεία,,voc,sg,f,,,,,,sunbathing!
+ippasia,ιππασία,,nom,sg,f,,,,,,horseback riding
+ippasia,ιππασία,,acc,sg,f,,,,,,horseback riding
+ippasia,ιππασίας,,gen,sg,f,,,,,,of the horseback riding
+ippasia,ιππασία,,voc,sg,f,,,,,,horseback riding!
+kithara,κιθάρα,,nom,sg,f,,,,,,guitar
+kithara,κιθάρα,,acc,sg,f,,,,,,guitar
+kithara,κιθάρας,,gen,sg,f,,,,,,of the guitar
+kithara,κιθάρα,,voc,sg,f,,,,,,guitar!
+kithara,κιθάρες,,nom,pl,f,,,,,,guitars
+kithara,κιθάρες,,acc,pl,f,,,,,,guitars
+kithara,κιθαρών,,gen,pl,f,,,,,,of the guitars
+kithara,κιθάρες,,voc,pl,f,,,,,,guitars!
+mousiki,μουσική,,nom,sg,f,,,,,,music
+mousiki,μουσική,,acc,sg,f,,,,,,music
+mousiki,μουσικής,,gen,sg,f,,,,,,of the music
+mousiki,μουσική,,voc,sg,f,,,,,,music!
+omeleta,ομελέτα,,nom,sg,f,,,,,,omelette
+omeleta,ομελέτα,,acc,sg,f,,,,,,omelette
+omeleta,ομελέτας,,gen,sg,f,,,,,,of the omelette
+omeleta,ομελέτα,,voc,sg,f,,,,,,omelette!
+omeleta,ομελέτες,,nom,pl,f,,,,,,omelettes
+omeleta,ομελέτες,,acc,pl,f,,,,,,omelettes
+omeleta,ομελετών,,gen,pl,f,,,,,,of the omelettes
+omeleta,ομελέτες,,voc,pl,f,,,,,,omelettes!
+parea,παρέα,,nom,sg,f,,,,,,"company, group of friends"
+parea,παρέα,,acc,sg,f,,,,,,"company, group of friends"
+parea,παρέας,,gen,sg,f,,,,,,"of the company, group of friends"
+parea,παρέα,,voc,sg,f,,,,,,"company, group of friends!"
+parea,παρέες,,nom,pl,f,,,,,,"companies, groups of friends"
+parea,παρέες,,acc,pl,f,,,,,,"companies, groups of friends"
+parea,παρεών,,gen,pl,f,,,,,,"of the companies, groups of friends"
+parea,παρέες,,voc,pl,f,,,,,,"companies, groups of friends!"
+pezoporia,πεζοπορία,,nom,sg,f,,,,,,hiking
+pezoporia,πεζοπορία,,acc,sg,f,,,,,,hiking
+pezoporia,πεζοπορίας,,gen,sg,f,,,,,,of the hiking
+pezoporia,πεζοπορία,,voc,sg,f,,,,,,hiking!
+salata,σαλάτα,,nom,sg,f,,,,,,salad
+salata,σαλάτα,,acc,sg,f,,,,,,salad
+salata,σαλάτας,,gen,sg,f,,,,,,of the salad
+salata,σαλάτα,,voc,sg,f,,,,,,salad!
+salata,σαλάτες,,nom,pl,f,,,,,,salads
+salata,σαλάτες,,acc,pl,f,,,,,,salads
+salata,σαλατών,,gen,pl,f,,,,,,of the salads
+salata,σαλάτες,,voc,pl,f,,,,,,salads!
+tainia,ταινία,,nom,sg,f,,,,,,film
+tainia,ταινία,,acc,sg,f,,,,,,film
+tainia,ταινίας,,gen,sg,f,,,,,,of the film
+tainia,ταινία,,voc,sg,f,,,,,,film!
+tainia,ταινίες,,nom,pl,f,,,,,,films
+tainia,ταινίες,,acc,pl,f,,,,,,films
+tainia,ταινιών,,gen,pl,f,,,,,,of the films
+tainia,ταινίες,,voc,pl,f,,,,,,films!
+tileorasi,τηλεόραση,,nom,sg,f,,,,,,television
+tileorasi,τηλεόραση,,acc,sg,f,,,,,,television
+tileorasi,τηλεόρασης,τηλεοράσεως,gen,sg,f,,,,,,of the television
+tileorasi,τηλεόραση,,voc,sg,f,,,,,,television!
+tileorasi,τηλεοράσεις,,nom,pl,f,,,,,,televisions
+tileorasi,τηλεοράσεις,,acc,pl,f,,,,,,televisions
+tileorasi,τηλεοράσεων,,gen,pl,f,,,,,,of the televisions
+tileorasi,τηλεοράσεις,,voc,pl,f,,,,,,televisions!
+vivliopoleio,βιβλιοπωλείο,,nom,sg,n,,,,,,bookshop
+vivliopoleio,βιβλιοπωλείο,,acc,sg,n,,,,,,bookshop
+vivliopoleio,βιβλιοπωλείου,,gen,sg,n,,,,,,of the bookshop
+vivliopoleio,βιβλιοπωλείο,,voc,sg,n,,,,,,bookshop!
+vivliopoleio,βιβλιοπωλεία,,nom,pl,n,,,,,,bookshops
+vivliopoleio,βιβλιοπωλεία,,acc,pl,n,,,,,,bookshops
+vivliopoleio,βιβλιοπωλείων,,gen,pl,n,,,,,,of the bookshops
+vivliopoleio,βιβλιοπωλεία,,voc,pl,n,,,,,,bookshops!
+violi,βιολί,,nom,sg,n,,,,,,violin
+violi,βιολί,,acc,sg,n,,,,,,violin
+violi,βιολιού,,gen,sg,n,,,,,,of the violin
+violi,βιολί,,voc,sg,n,,,,,,violin!
+violi,βιολιά,,nom,pl,n,,,,,,violins
+violi,βιολιά,,acc,pl,n,,,,,,violins
+violi,βιολιών,,gen,pl,n,,,,,,of the violins
+violi,βιολιά,,voc,pl,n,,,,,,violins!
+volei,βόλεϊ,,nom,sg,n,,,,,,volleyball
+volei,βόλεϊ,,acc,sg,n,,,,,,volleyball
+volei,βόλεϊ,,gen,sg,n,,,,,,of the volleyball
+volei,βόλεϊ,,voc,sg,n,,,,,,volleyball!
+gipedo,γήπεδο,,nom,sg,n,,,,,,court
+gipedo,γήπεδο,,acc,sg,n,,,,,,court
+gipedo,γηπέδου,,gen,sg,n,,,,,,of the court
+gipedo,γήπεδο,,voc,sg,n,,,,,,court!
+gipedo,γήπεδα,,nom,pl,n,,,,,,courts
+gipedo,γήπεδα,,acc,pl,n,,,,,,courts
+gipedo,γηπέδων,,gen,pl,n,,,,,,of the courts
+gipedo,γήπεδα,,voc,pl,n,,,,,,courts!
+glyko,γλυκό,,nom,sg,n,,,,,,sweet
+glyko,γλυκό,,acc,sg,n,,,,,,sweet
+glyko,γλυκού,,gen,sg,n,,,,,,of the sweet
+glyko,γλυκό,,voc,sg,n,,,,,,sweet!
+glyko,γλυκά,,nom,pl,n,,,,,,sweets
+glyko,γλυκά,,acc,pl,n,,,,,,sweets
+glyko,γλυκών,,gen,pl,n,,,,,,of the sweets
+glyko,γλυκά,,voc,pl,n,,,,,,sweets!
+gramma,γράμμα,,nom,sg,n,,,,,,letter
+gramma,γράμμα,,acc,sg,n,,,,,,letter
+gramma,γράμματος,,gen,sg,n,,,,,,of the letter
+gramma,γράμμα,,voc,sg,n,,,,,,letter!
+gramma,γράμματα,,nom,pl,n,,,,,,letters
+gramma,γράμματα,,acc,pl,n,,,,,,letters
+gramma,γραμμάτων,,gen,pl,n,,,,,,of the letters
+gramma,γράμματα,,voc,pl,n,,,,,,letters!
+evro,ευρώ,,nom,sg,n,,,,,,euro
+evro,ευρώ,,acc,sg,n,,,,,,euro
+evro,ευρώ,,gen,sg,n,,,,,,of the euro
+evro,ευρώ,,voc,sg,n,,,,,,euro!
+evro,ευρώ,,nom,pl,n,,,,,,euros
+evro,ευρώ,,acc,pl,n,,,,,,euros
+evro,ευρώ,,gen,pl,n,,,,,,of the euros
+evro,ευρώ,,voc,pl,n,,,,,,euros!
+kagiak,καγιάκ,,nom,sg,n,,,,,,kayak
+kagiak,καγιάκ,,acc,sg,n,,,,,,kayak
+kagiak,καγιάκ,,gen,sg,n,,,,,,of the kayak
+kagiak,καγιάκ,,voc,sg,n,,,,,,kayak!
+kagiak,καγιάκ,,nom,pl,n,,,,,,kayaks
+kagiak,καγιάκ,,acc,pl,n,,,,,,kayaks
+kagiak,καγιάκ,,gen,pl,n,,,,,,of the kayaks
+kagiak,καγιάκ,,voc,pl,n,,,,,,kayaks!
+kryo,κρύο,,nom,sg,n,,,,,,cold
+kryo,κρύο,,acc,sg,n,,,,,,cold
+kryo,κρύου,,gen,sg,n,,,,,,of the cold
+kryo,κρύο,,voc,sg,n,,,,,,cold!
+mesimeri,μεσημέρι,,nom,sg,n,,,,,,noon
+mesimeri,μεσημέρι,,acc,sg,n,,,,,,noon
+mesimeri,μεσημεριού,,gen,sg,n,,,,,,of the noon
+mesimeri,μεσημέρι,,voc,sg,n,,,,,,noon!
+mesimeri,μεσημέρια,,nom,pl,n,,,,,,noons
+mesimeri,μεσημέρια,,acc,pl,n,,,,,,noons
+mesimeri,μεσημεριών,,gen,pl,n,,,,,,of the noons
+mesimeri,μεσημέρια,,voc,pl,n,,,,,,noons!
+motokros,μοτοκρός,,nom,sg,n,,,,,,motocross
+motokros,μοτοκρός,,acc,sg,n,,,,,,motocross
+motokros,μοτοκρός,,gen,sg,n,,,,,,of the motocross
+motokros,μοτοκρός,,voc,sg,n,,,,,,motocross!
+mpanio,μπάνιο,,nom,sg,n,,,,,,"bath, swim"
+mpanio,μπάνιο,,acc,sg,n,,,,,,"bath, swim"
+mpanio,μπάνιου,,gen,sg,n,,,,,,"of the bath, swim"
+mpanio,μπάνιο,,voc,sg,n,,,,,,"bath, swim!"
+mpanio,μπάνια,,nom,pl,n,,,,,,"baths, swims"
+mpanio,μπάνια,,acc,pl,n,,,,,,"baths, swims"
+mpanio,μπάνιων,,gen,pl,n,,,,,,"of the baths, swims"
+mpanio,μπάνια,,voc,pl,n,,,,,,"baths, swims!"
+mpasket,μπάσκετ,,nom,sg,n,,,,,,basketball
+mpasket,μπάσκετ,,acc,sg,n,,,,,,basketball
+mpasket,μπάσκετ,,gen,sg,n,,,,,,of the basketball
+mpasket,μπάσκετ,,voc,sg,n,,,,,,basketball!
+mpritz,μπριτζ,,nom,sg,n,,,,,,bridge (card game)
+mpritz,μπριτζ,,acc,sg,n,,,,,,bridge (card game)
+mpritz,μπριτζ,,gen,sg,n,,,,,,of the bridge (card game)
+mpritz,μπριτζ,,voc,sg,n,,,,,,bridge (card game)!
+periodiko,περιοδικό,,nom,sg,n,,,,,,magazine
+periodiko,περιοδικό,,acc,sg,n,,,,,,magazine
+periodiko,περιοδικού,,gen,sg,n,,,,,,of the magazine
+periodiko,περιοδικό,,voc,sg,n,,,,,,magazine!
+periodiko,περιοδικά,,nom,pl,n,,,,,,magazines
+periodiko,περιοδικά,,acc,pl,n,,,,,,magazines
+periodiko,περιοδικών,,gen,pl,n,,,,,,of the magazines
+periodiko,περιοδικά,,voc,pl,n,,,,,,magazines!
+piano,πιάνο,,nom,sg,n,,,,,,piano
+piano,πιάνο,,acc,sg,n,,,,,,piano
+piano,πιάνου,,gen,sg,n,,,,,,of the piano
+piano,πιάνο,,voc,sg,n,,,,,,piano!
+piano,πιάνα,,nom,pl,n,,,,,,pianos
+piano,πιάνα,,acc,pl,n,,,,,,pianos
+piano,πιάνων,,gen,pl,n,,,,,,of the pianos
+piano,πιάνα,,voc,pl,n,,,,,,pianos!
+podilato,ποδήλατο,,nom,sg,n,,,,,,bicycle
+podilato,ποδήλατο,,acc,sg,n,,,,,,bicycle
+podilato,ποδηλάτου,,gen,sg,n,,,,,,of the bicycle
+podilato,ποδήλατο,,voc,sg,n,,,,,,bicycle!
+podilato,ποδήλατα,,nom,pl,n,,,,,,bicycles
+podilato,ποδήλατα,,acc,pl,n,,,,,,bicycles
+podilato,ποδηλάτων,,gen,pl,n,,,,,,of the bicycles
+podilato,ποδήλατα,,voc,pl,n,,,,,,bicycles!
+radiofono,ραδιόφωνο,,nom,sg,n,,,,,,radio
+radiofono,ραδιόφωνο,,acc,sg,n,,,,,,radio
+radiofono,ραδιοφώνου,,gen,sg,n,,,,,,of the radio
+radiofono,ραδιόφωνο,,voc,sg,n,,,,,,radio!
+radiofono,ραδιόφωνα,,nom,pl,n,,,,,,radios
+radiofono,ραδιόφωνα,,acc,pl,n,,,,,,radios
+radiofono,ραδιοφώνων,,gen,pl,n,,,,,,of the radios
+radiofono,ραδιόφωνα,,voc,pl,n,,,,,,radios!
+rafting,ράφτινγκ,,nom,sg,n,,,,,,rafting
+rafting,ράφτινγκ,,acc,sg,n,,,,,,rafting
+rafting,ράφτινγκ,,gen,sg,n,,,,,,of the rafting
+rafting,ράφτινγκ,,voc,sg,n,,,,,,rafting!
+podosfairo,ποδόσφαιρο,,nom,sg,n,,,,,,"football, soccer"
+podosfairo,ποδόσφαιρο,,acc,sg,n,,,,,,"football, soccer"
+podosfairo,ποδοσφαίρου,,gen,sg,n,,,,,,"of the football, soccer"
+podosfairo,ποδόσφαιρο,,voc,sg,n,,,,,,"football, soccer!"
+serf,σερφ,,nom,sg,n,,,,,,windsurfing
+serf,σερφ,,acc,sg,n,,,,,,windsurfing
+serf,σερφ,,gen,sg,n,,,,,,of the windsurfing
+serf,σερφ,,voc,sg,n,,,,,,windsurfing!
+sirial,σίριαλ,,nom,sg,n,,,,,,TV series
+sirial,σίριαλ,,acc,sg,n,,,,,,TV series
+sirial,σίριαλ,,gen,sg,n,,,,,,of the TV series
+sirial,σίριαλ,,voc,sg,n,,,,,,TV series!
+sirial,σίριαλ,,nom,pl,n,,,,,,TV series
+sirial,σίριαλ,,acc,pl,n,,,,,,TV series
+sirial,σίριαλ,,gen,pl,n,,,,,,of the TV series
+sirial,σίριαλ,,voc,pl,n,,,,,,TV series!
+skaki,σκάκι,,nom,sg,n,,,,,,chess
+skaki,σκάκι,,acc,sg,n,,,,,,chess
+skaki,σκακιού,,gen,sg,n,,,,,,of the chess
+skaki,σκάκι,,voc,sg,n,,,,,,chess!
+tavli,τάβλι,,nom,sg,n,,,,,,backgammon
+tavli,τάβλι,,acc,sg,n,,,,,,backgammon
+tavli,ταβλιού,,gen,sg,n,,,,,,of the backgammon
+tavli,τάβλι,,voc,sg,n,,,,,,backgammon!
+tenis,τένις,,nom,sg,n,,,,,,tennis
+tenis,τένις,,acc,sg,n,,,,,,tennis
+tenis,τένις,,gen,sg,n,,,,,,of the tennis
+tenis,τένις,,voc,sg,n,,,,,,tennis!
+tost,τοστ,,nom,sg,n,,,,,,toasted sandwich
+tost,τοστ,,acc,sg,n,,,,,,toasted sandwich
+tost,τοστ,,gen,sg,n,,,,,,of the toasted sandwich
+tost,τοστ,,voc,sg,n,,,,,,toasted sandwich!
+tost,τοστ,,nom,pl,n,,,,,,toasted sandwiches
+tost,τοστ,,acc,pl,n,,,,,,toasted sandwiches
+tost,τοστ,,gen,pl,n,,,,,,of the toasted sandwiches
+tost,τοστ,,voc,pl,n,,,,,,toasted sandwiches!
+tragoudi,τραγούδι,,nom,sg,n,,,,,,song
+tragoudi,τραγούδι,,acc,sg,n,,,,,,song
+tragoudi,τραγουδιού,,gen,sg,n,,,,,,of the song
+tragoudi,τραγούδι,,voc,sg,n,,,,,,song!
+tragoudi,τραγούδια,,nom,pl,n,,,,,,songs
+tragoudi,τραγούδια,,acc,pl,n,,,,,,songs
+tragoudi,τραγουδιών,,gen,pl,n,,,,,,of the songs
+tragoudi,τραγούδια,,voc,pl,n,,,,,,songs!
+akouo,ακούω,,,sg,,present,active,ind,1,,I listen
+akouo,ακούς,,,sg,,present,active,ind,2,,you listen
+akouo,ακούει,,,sg,,present,active,ind,3,,he/she/it listens
+akouo,ακούμε,,,pl,,present,active,ind,1,,we listen
+akouo,ακούτε,,,pl,,present,active,ind,2,,you listen
+akouo,ακούν,ακούνε,,pl,,present,active,ind,3,,they listen
+akouo,άκουσα,,,sg,,past,active,ind,1,,I listened
+akouo,άκουσες,,,sg,,past,active,ind,2,,you listened
+akouo,άκουσε,,,sg,,past,active,ind,3,,he/she/it listened
+akouo,ακούσαμε,,,pl,,past,active,ind,1,,we listened
+akouo,ακούσατε,,,pl,,past,active,ind,2,,you listened
+akouo,άκουσαν,,,pl,,past,active,ind,3,,they listened
+akouo,θα ακούσω,,,sg,,future,active,ind,1,,I will listen
+akouo,θα ακούσεις,,,sg,,future,active,ind,2,,you will listen
+akouo,θα ακούσει,,,sg,,future,active,ind,3,,he/she/it will listen
+akouo,θα ακούσουμε,,,pl,,future,active,ind,1,,we will listen
+akouo,θα ακούσετε,,,pl,,future,active,ind,2,,you will listen
+akouo,θα ακούσουν,,,pl,,future,active,ind,3,,they will listen
+grafo,γράφω,,,sg,,present,active,ind,1,,I write
+grafo,γράφεις,,,sg,,present,active,ind,2,,you write
+grafo,γράφει,,,sg,,present,active,ind,3,,he/she/it writes
+grafo,γράφουμε,,,pl,,present,active,ind,1,,we write
+grafo,γράφετε,,,pl,,present,active,ind,2,,you write
+grafo,γράφουν,,,pl,,present,active,ind,3,,they write
+grafo,έγραψα,,,sg,,past,active,ind,1,,I wrote
+grafo,έγραψες,,,sg,,past,active,ind,2,,you wrote
+grafo,έγραψε,,,sg,,past,active,ind,3,,he/she/it wrote
+grafo,γράψαμε,,,pl,,past,active,ind,1,,we wrote
+grafo,γράψατε,,,pl,,past,active,ind,2,,you wrote
+grafo,έγραψαν,,,pl,,past,active,ind,3,,they wrote
+grafo,θα γράψω,,,sg,,future,active,ind,1,,I will write
+grafo,θα γράψεις,,,sg,,future,active,ind,2,,you will write
+grafo,θα γράψει,,,sg,,future,active,ind,3,,he/she/it will write
+grafo,θα γράψουμε,,,pl,,future,active,ind,1,,we will write
+grafo,θα γράψετε,,,pl,,future,active,ind,2,,you will write
+grafo,θα γράψουν,,,pl,,future,active,ind,3,,they will write
+gyrizo,γυρίζω,,,sg,,present,active,ind,1,,I turn
+gyrizo,γυρίζεις,,,sg,,present,active,ind,2,,you turn
+gyrizo,γυρίζει,,,sg,,present,active,ind,3,,he/she/it turns
+gyrizo,γυρίζουμε,,,pl,,present,active,ind,1,,we turn
+gyrizo,γυρίζετε,,,pl,,present,active,ind,2,,you turn
+gyrizo,γυρίζουν,,,pl,,present,active,ind,3,,they turn
+gyrizo,γύρισα,,,sg,,past,active,ind,1,,I turned
+gyrizo,γύρισες,,,sg,,past,active,ind,2,,you turned
+gyrizo,γύρισε,,,sg,,past,active,ind,3,,he/she/it turned
+gyrizo,γυρίσαμε,,,pl,,past,active,ind,1,,we turned
+gyrizo,γυρίσατε,,,pl,,past,active,ind,2,,you turned
+gyrizo,γύρισαν,,,pl,,past,active,ind,3,,they turned
+gyrizo,θα γυρίσω,,,sg,,future,active,ind,1,,I will turn
+gyrizo,θα γυρίσεις,,,sg,,future,active,ind,2,,you will turn
+gyrizo,θα γυρίσει,,,sg,,future,active,ind,3,,he/she/it will turn
+gyrizo,θα γυρίσουμε,,,pl,,future,active,ind,1,,we will turn
+gyrizo,θα γυρίσετε,,,pl,,future,active,ind,2,,you will turn
+gyrizo,θα γυρίσουν,,,pl,,future,active,ind,3,,they will turn
+mageirevo,μαγειρεύω,,,sg,,present,active,ind,1,,I cook
+mageirevo,μαγειρεύεις,,,sg,,present,active,ind,2,,you cook
+mageirevo,μαγειρεύει,,,sg,,present,active,ind,3,,he/she/it cooks
+mageirevo,μαγειρεύουμε,,,pl,,present,active,ind,1,,we cook
+mageirevo,μαγειρεύετε,,,pl,,present,active,ind,2,,you cook
+mageirevo,μαγειρεύουν,,,pl,,present,active,ind,3,,they cook
+mageirevo,μαγείρεψα,,,sg,,past,active,ind,1,,I cooked
+mageirevo,μαγείρεψες,,,sg,,past,active,ind,2,,you cooked
+mageirevo,μαγείρεψε,,,sg,,past,active,ind,3,,he/she/it cooked
+mageirevo,μαγειρέψαμε,,,pl,,past,active,ind,1,,we cooked
+mageirevo,μαγειρέψατε,,,pl,,past,active,ind,2,,you cooked
+mageirevo,μαγείρεψαν,,,pl,,past,active,ind,3,,they cooked
+mageirevo,θα μαγειρέψω,,,sg,,future,active,ind,1,,I will cook
+mageirevo,θα μαγειρέψεις,,,sg,,future,active,ind,2,,you will cook
+mageirevo,θα μαγειρέψει,,,sg,,future,active,ind,3,,he/she/it will cook
+mageirevo,θα μαγειρέψουμε,,,pl,,future,active,ind,1,,we will cook
+mageirevo,θα μαγειρέψετε,,,pl,,future,active,ind,2,,you will cook
+mageirevo,θα μαγειρέψουν,,,pl,,future,active,ind,3,,they will cook
+paizo,παίζω,,,sg,,present,active,ind,1,,I play
+paizo,παίζεις,,,sg,,present,active,ind,2,,you play
+paizo,παίζει,,,sg,,present,active,ind,3,,he/she/it plays
+paizo,παίζουμε,,,pl,,present,active,ind,1,,we play
+paizo,παίζετε,,,pl,,present,active,ind,2,,you play
+paizo,παίζουν,,,pl,,present,active,ind,3,,they play
+paizo,έπαιξα,,,sg,,past,active,ind,1,,I played
+paizo,έπαιξες,,,sg,,past,active,ind,2,,you played
+paizo,έπαιξε,,,sg,,past,active,ind,3,,he/she/it played
+paizo,παίξαμε,,,pl,,past,active,ind,1,,we played
+paizo,παίξατε,,,pl,,past,active,ind,2,,you played
+paizo,έπαιξαν,,,pl,,past,active,ind,3,,they played
+paizo,θα παίξω,,,sg,,future,active,ind,1,,I will play
+paizo,θα παίξεις,,,sg,,future,active,ind,2,,you will play
+paizo,θα παίξει,,,sg,,future,active,ind,3,,he/she/it will play
+paizo,θα παίξουμε,,,pl,,future,active,ind,1,,we will play
+paizo,θα παίξετε,,,pl,,future,active,ind,2,,you will play
+paizo,θα παίξουν,,,pl,,future,active,ind,3,,they will play
+pao,πάω,,,sg,,present,active,ind,1,,I go
+pao,πας,,,sg,,present,active,ind,2,,you go
+pao,πάει,,,sg,,present,active,ind,3,,he/she/it goes
+pao,πάμε,,,pl,,present,active,ind,1,,we go
+pao,πάτε,,,pl,,present,active,ind,2,,you go
+pao,πάνε,,,pl,,present,active,ind,3,,they go
+pao,πήγα,,,sg,,past,active,ind,1,,I went
+pao,πήγες,,,sg,,past,active,ind,2,,you went
+pao,πήγε,,,sg,,past,active,ind,3,,he/she/it went
+pao,πήγαμε,,,pl,,past,active,ind,1,,we went
+pao,πήγατε,,,pl,,past,active,ind,2,,you went
+pao,πήγαν,πήγανε,,pl,,past,active,ind,3,,they went
+pao,θα πάω,,,sg,,future,active,ind,1,,I will go
+pao,θα πας,,,sg,,future,active,ind,2,,you will go
+pao,θα πάει,,,sg,,future,active,ind,3,,he/she/it will go
+pao,θα πάμε,,,pl,,future,active,ind,1,,we will go
+pao,θα πάτε,,,pl,,future,active,ind,2,,you will go
+pao,θα πάνε,,,pl,,future,active,ind,3,,they will go
+kathe,κάθε,,,,,,,,,,every
+poso,πόσο,,,,,,,,,,how much?
+pote,πότε,,,,,,,,,,when?
+synithos,συνήθως,,,,,,,,,,usually
+vlepo-tileorasi,βλέπω τηλεόραση,,,,,,,,,,I watch TV
+kano-mpanio,κάνω μπάνιο,,,,,,,,,,"I take a bath, I swim"
+kano-pezoporia,κάνω πεζοπορία,,,,,,,,,,I hike
+pao-ekdromi,πάω εκδρομή,,,,,,,,,,I go on a trip
+pao-peripato,πάω περίπατο,πάω βόλτα,,,,,,,,,I go for a walk
+poso-kanei,πόσο κάνει;,,,,,,,,,,how much does it cost?
