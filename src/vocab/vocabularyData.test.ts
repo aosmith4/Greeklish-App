@@ -81,6 +81,11 @@ describe('readVocabularyData', () => {
     expect(messages(result).some((message) => message.startsWith('"ego" (personal-pronoun) is missing 8 form(s): acc.sg.strong, gen.sg.strong, gen.sg.weak'))).toBe(true)
   })
 
+  it('gives αυτός strong and weak forms for every gender and number', () => {
+    const result = read(['aftos,αυτός,"he, she, it; this",,pronoun,,personal-pronoun-3,2,'], ['aftos,αυτός,,nom,sg,m,,,,,,he / this'])
+    expect(messages(result).some((message) => message.startsWith('"aftos" (personal-pronoun-3) is missing 29 form(s)'))).toBe(true)
+  })
+
   it('rejects a wrong header', () => {
     const result = readVocabularyData(CHAPTERS, 'id,greek\n', FORMS_HEADER)
     expect(result.issues[0]).toMatchObject({ file: 'words', line: 1 })

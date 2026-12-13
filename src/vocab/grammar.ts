@@ -102,6 +102,17 @@ export const PARADIGMS = {
     ]),
     dictionary: { case: 'nom', number: 'sg' },
   },
+  /**
+   * The 3rd-person personal pronoun αυτός, which is also the demonstrative "this": per gender and number,
+   * the nominative, then strong and weak accusative and genitive (αυτόν / τον, αυτού / του).
+   */
+  'personal-pronoun-3': {
+    slots: NUMBERS.flatMap((number) => GENDERS.flatMap((gender) => [
+      { case: 'nom', number, gender },
+      ...(['acc', 'gen'] as const).flatMap((grammaticalCase) => EMPHASES.map((emphasis) => ({ case: grammaticalCase, number, gender, emphasis }))),
+    ])),
+    dictionary: { case: 'nom', number: 'sg', gender: 'm' },
+  },
   /** Pronouns that decline like adjectives without a vocative: αυτός, ποιος. */
   'pronoun-gendered': { slots: product({ case: THREE_CASES, number: NUMBERS, gender: GENDERS }), dictionary: { case: 'nom', number: 'sg', gender: 'm' } },
   /** Singular declinable numbers: ένα, εκατόν ένα. The book lists the neuter. */

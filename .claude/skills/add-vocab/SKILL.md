@@ -43,7 +43,7 @@ Turns photos of the book's vocabulary sections, or typed words and phrases, into
 
    Never put articles or subject pronouns in `greek`; the app derives them. Prepositions joined with the article (στον) are the exception, as described in the doc.
 
-5. **Assign ids.** Transliterate the Greek to a lowercase Latin slug (φίλος → filos, χωριό → chorio). On a clash with an existing id, append the part of speech (`-noun`, `-verb`).
+5. **Assign ids.** Transliterate the Greek to a lowercase Latin slug, without accents: φίλος → filos, χωριό → chorio, ου → ou, αυ/ευ → af/ef before θ κ ξ π σ τ φ χ ψ and at the end, otherwise av/ev (αυτός → aftos, αύριο → avrio). Spaces become hyphens. On a clash with an existing id, append the part of speech (`-noun`, `-verb`).
 
 6. **Validate.** Run `npm run check-vocab`. Fix every problem it reports and run it again until it passes. If a fix needs the learner's judgment, ask.
 

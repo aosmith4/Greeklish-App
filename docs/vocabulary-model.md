@@ -94,7 +94,8 @@ A config lists, per part of speech, the forms every word must have. The validato
 | `adjective` | gender [m f n] × case [nom acc gen voc] × number [sg pl] |
 | `verb` | tense [present past future] × person [1 2 3] × number [sg pl], voice active, mood ind |
 | `personal-pronoun` | per number: nominative, then strong and weak accusative and genitive (εγώ, εμένα, με, εμένα, μου; εμείς, εμάς, μας, εμάς, μας). One word per person; the person is implied by the word. |
-| `pronoun-gendered` | gender × case [nom acc gen] × number, e.g. αυτός, ποιος |
+| `personal-pronoun-3` | per gender and number: nominative, then strong and weak accusative and genitive (αυτός, αυτόν, τον, αυτού, του …), 30 forms. Used by αυτός, which is both "he, she, it" and "this". |
+| `pronoun-gendered` | gender × case [nom acc gen] × number, e.g. ποιος |
 | `number-sg` | gender × case [nom acc gen], singular, e.g. ένα; dictionary form is the neuter |
 | `number-pl` | gender × case [nom acc gen], plural, e.g. τρία, διακόσια; dictionary form is the neuter |
 | `number-thousands` | feminine plural × case [nom acc gen], e.g. δύο χιλιάδες |
@@ -169,17 +170,16 @@ Checks:
 
 ## Migrating the current CSV
 
-Done: the 425 rows became 3 chapters, 105 words and 494 forms. The old file stays until the app loader is switched over. The conversion:
+Done: the 425 rows became 3 chapters, 105 words and 506 forms. The old file stays until the app loader is switched over. The conversion:
 
 - Group rows by `Greek_Lemma` + `Type` into `words.csv`; assign slugs.
 - Parse the existing `Form_Label` formats (`Accusative Singular`, `Accusative Singular Masculine`, `Masculine Accusative`, `Preposition with definite article (...)`, `Present 1S`, `Base`) into grammar columns.
 - Take noun gender from the nominative singular article.
 - Map `numbers` to `number`; take chapter ids and titles from labels like `1 - Welcome`; `Numbers` becomes the named chapter `numbers`.
-- Fill gaps the old generator left: pronouns such as αυτός and ποιος were stored as invariable and need their own paradigms; εγώ gets its strong and weak forms, and μου, formerly its own word, becomes the weak genitive of εγώ; είσαστε gets `alt` είστε.
+- Fill gaps the old generator left: pronouns such as αυτός and ποιος were stored as invariable and need their own paradigms; εγώ and αυτός get their strong and weak forms, and μου, formerly its own word, becomes the weak genitive of εγώ; είσαστε gets `alt` είστε.
 - Normalize English forms (some rows include "the", some do not) and move disambiguation like "pupil (masc.)" into `english_note`.
 - Corrections to the old generated data: ναί → ναι (a monosyllable takes no accent); the thousands rebuilt as feminine only, removing τρία χιλιάδες / τέσσερα χιλιάδες and the vocative of δύο χιλιάδες, and adding the genitive to 5,000–20,000; τέσσερων → τεσσάρων (alt τέσσερων); plural of Mr / Mrs as gentlemen / ladies; είμαι given the English "to be" with alternatives είστε, ήμουνα, ήσουνα, ήσασταν.
 
 ## Open questions
 
-- Third-person personal pronouns: the weak forms (τον, την, το; του, της) are not modelled yet; αυτός is currently the demonstrative only.
 - Study screen layout (next design step).

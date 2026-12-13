@@ -443,24 +443,36 @@ scholeio,σχολεία,,nom,pl,n,,,,,,schools
 scholeio,σχολεία,,acc,pl,n,,,,,,schools
 scholeio,σχολείων,,gen,pl,n,,,,,,of the schools
 scholeio,σχολεία,,voc,pl,n,,,,,,schools!
-aytos,αυτός,,nom,sg,m,,,,,,this
-aytos,αυτόν,,acc,sg,m,,,,,,this
-aytos,αυτού,,gen,sg,m,,,,,,of this
-aytos,αυτοί,,nom,pl,m,,,,,,these
-aytos,αυτούς,,acc,pl,m,,,,,,these
-aytos,αυτών,,gen,pl,m,,,,,,of these
-aytos,αυτή,,nom,sg,f,,,,,,this
-aytos,αυτήν,,acc,sg,f,,,,,,this
-aytos,αυτής,,gen,sg,f,,,,,,of this
-aytos,αυτές,,nom,pl,f,,,,,,these
-aytos,αυτές,,acc,pl,f,,,,,,these
-aytos,αυτών,,gen,pl,f,,,,,,of these
-aytos,αυτό,,nom,sg,n,,,,,,this
-aytos,αυτό,,acc,sg,n,,,,,,this
-aytos,αυτού,,gen,sg,n,,,,,,of this
-aytos,αυτά,,nom,pl,n,,,,,,these
-aytos,αυτά,,acc,pl,n,,,,,,these
-aytos,αυτών,,gen,pl,n,,,,,,of these
+aftos,αυτός,,nom,sg,m,,,,,,he / this
+aftos,αυτόν,,acc,sg,m,,,,,strong,him / this
+aftos,τον,,acc,sg,m,,,,,weak,him
+aftos,αυτού,,gen,sg,m,,,,,strong,his
+aftos,του,,gen,sg,m,,,,,weak,his / to him
+aftos,αυτή,,nom,sg,f,,,,,,she / this
+aftos,αυτήν,αυτή,acc,sg,f,,,,,strong,her / this
+aftos,την,,acc,sg,f,,,,,weak,her
+aftos,αυτής,,gen,sg,f,,,,,strong,her
+aftos,της,,gen,sg,f,,,,,weak,her / to her
+aftos,αυτό,,nom,sg,n,,,,,,it / this
+aftos,αυτό,,acc,sg,n,,,,,strong,it / this
+aftos,το,,acc,sg,n,,,,,weak,it
+aftos,αυτού,,gen,sg,n,,,,,strong,its
+aftos,του,,gen,sg,n,,,,,weak,its / to it
+aftos,αυτοί,,nom,pl,m,,,,,,they / these
+aftos,αυτούς,,acc,pl,m,,,,,strong,them / these
+aftos,τους,,acc,pl,m,,,,,weak,them
+aftos,αυτών,,gen,pl,m,,,,,strong,their
+aftos,τους,,gen,pl,m,,,,,weak,their / to them
+aftos,αυτές,,nom,pl,f,,,,,,they / these
+aftos,αυτές,,acc,pl,f,,,,,strong,them / these
+aftos,τις,,acc,pl,f,,,,,weak,them
+aftos,αυτών,,gen,pl,f,,,,,strong,their
+aftos,τους,,gen,pl,f,,,,,weak,their / to them
+aftos,αυτά,,nom,pl,n,,,,,,they / these
+aftos,αυτά,,acc,pl,n,,,,,strong,them / these
+aftos,τα,,acc,pl,n,,,,,weak,them
+aftos,αυτών,,gen,pl,n,,,,,strong,their
+aftos,τους,,gen,pl,n,,,,,weak,their / to them
 poios,ποιος,,nom,sg,m,,,,,,who?
 poios,ποιον,,acc,sg,m,,,,,,whom?
 poios,ποιου,ποιανού,gen,sg,m,,,,,,whose?
@@ -479,7 +491,7 @@ poios,ποιου,ποιανού,gen,sg,n,,,,,,whose?
 poios,ποια,,nom,pl,n,,,,,,who?
 poios,ποια,,acc,pl,n,,,,,,whom?
 poios,ποιων,ποιανών,gen,pl,n,,,,,,whose?
-ayrio,αύριο,,,,,,,,,,tomorrow
+avrio,αύριο,,,,,,,,,,tomorrow
 malista,μάλιστα,,,,,,,,,,sure
 pali,πάλι,,,,,,,,,,again
 poly,πολύ,,,,,,,,,,very
