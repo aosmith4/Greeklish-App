@@ -27,6 +27,13 @@ const tagged = (): VocabularySources => {
   return { ...sources, 'words.csv': sources['words.csv'].replace('skylos,σκύλος,dog,,noun,m,,1,', 'skylos,σκύλος,dog,,noun,m,,1,at-home').replace('gata,γάτα,cat,,noun,f,,1,', 'gata,γάτα,cat,,noun,f,,1,at-home') }
 }
 
+/** The published vocabulary without its tags, to test how the Study screen looks when no word has tags. */
+const untagged = (): VocabularySources => {
+  const sources = published()
+  const [header, ...rows] = sources['words.csv'].split('\n')
+  return { ...sources, 'words.csv': [header, ...rows.map((row) => row.replace(/,[a-z0-9;-]+$/, ','))].join('\n') }
+}
+
 async function mount(storage: StorageLike = new MemoryStorage(), sources: VocabularySources = published()) {
   const container = document.createElement('div')
   document.body.append(container)
@@ -45,7 +52,7 @@ test('chapter tiles show word counts, and choosing chapters updates the summary'
   expect(chapterTile(container, 'Welcome').getAttribute('aria-label')).toBe('Chapter 1, Welcome, 19 words')
   expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers57 words')
   expect(summary(container)).toContain('All chapters')
-  expect(summary(container)).toContain('All words, dictionary form, 138 prompts')
+  expect(summary(container)).toContain('All words, dictionary form, 215 prompts')
   await toggleChapter(container, 'Welcome')
   await toggleChapter(container, 'Numbers')
   expect(summary(container)).toContain('Chapter 1 and Numbers')
@@ -94,7 +101,7 @@ test('starting remembers the chapters, and "Last used" brings them back', async 
 })
 
 test('Tags appear only when the vocabulary has tags, and narrow the words', async () => {
-  expect((await mount()).container.textContent).not.toContain('Tags')
+  expect((await mount(new MemoryStorage(), untagged())).container.textContent).not.toContain('Tags')
   document.body.replaceChildren()
   const { container, storage } = await mount(new MemoryStorage(), tagged())
   expect(chip(container, 'Tags', 'At home').textContent).toBe('At home2')
