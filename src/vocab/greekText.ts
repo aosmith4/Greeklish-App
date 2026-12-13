@@ -9,7 +9,8 @@ const DIGRAPHS = new Set(['αι', 'ει', 'οι', 'υι', 'ου', 'αυ', 'ευ'
 /** Polysyllabic spellings that are pronounced with synizesis and correctly carry no accent. */
 export const UNACCENTED_POLYSYLLABLES: ReadonlySet<string> = new Set([
   'ποιος', 'ποια', 'ποιο', 'ποιον', 'ποιου', 'ποιοι', 'ποιους', 'ποιων', 'ποιας', 'ποιες',
-  'μια', 'μιας', 'δυο', 'γεια',
+  'μια', 'μιας', 'δυο', 'γεια', 'για', 'πιο',
+  'πιω', 'πιεις', 'πιει', 'πιουν',
 ])
 
 /** Monosyllables that correctly carry an accent. */

@@ -86,6 +86,8 @@ const THREE_CASES = ['nom', 'acc', 'gen'] as const
  */
 export const PARADIGMS = {
   noun: { slots: product({ case: CASES, number: NUMBERS }), dictionary: { case: 'nom', number: 'sg' } },
+  /** Nouns with no plural: proper names and compass points such as Αθήνα, Ελλάδα, Βορράς. */
+  'noun-sg': { slots: product({ case: CASES, number: ['sg'] }), dictionary: { case: 'nom', number: 'sg' } },
   adjective: { slots: product({ case: CASES, number: NUMBERS, gender: GENDERS }), dictionary: { case: 'nom', number: 'sg', gender: 'm' } },
   verb: {
     slots: product({ tense: TENSES, voice: VOICES, mood: MOODS, person: PERSONS, number: NUMBERS }),
