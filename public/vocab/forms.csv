@@ -505,3 +505,232 @@ kalimera,καλημέρα!,,,,,,,,,,good morning!
 kalinychta,καληνύχτα!,,,,,,,,,,good night!
 kalispera,καλησπέρα!,,,,,,,,,,good evening!
 oriste,ορίστε,,,,,,,,,,here it is / you are
+aeras,αέρας,,nom,sg,m,,,,,,"air, wind"
+aeras,αέρα,,acc,sg,m,,,,,,"air, wind"
+aeras,αέρα,,gen,sg,m,,,,,,"of the air, wind"
+aeras,αέρα,,voc,sg,m,,,,,,"air, wind!"
+aeras,αέρηδες,,nom,pl,m,,,,,,winds
+aeras,αέρηδες,,acc,pl,m,,,,,,winds
+aeras,αέρηδων,,gen,pl,m,,,,,,of the winds
+aeras,αέρηδες,,voc,pl,m,,,,,,winds!
+vorras,Βορράς,,nom,sg,m,,,,,,North
+vorras,Βορρά,,acc,sg,m,,,,,,North
+vorras,Βορρά,,gen,sg,m,,,,,,of the North
+vorras,Βορρά,,voc,sg,m,,,,,,North!
+ilios,ήλιος,,nom,sg,m,,,,,,sun
+ilios,ήλιο,,acc,sg,m,,,,,,sun
+ilios,ηλίου,ήλιου,gen,sg,m,,,,,,of the sun
+ilios,ήλιε,,voc,sg,m,,,,,,sun!
+ilios,ήλιοι,,nom,pl,m,,,,,,suns
+ilios,ήλιους,ηλίους,acc,pl,m,,,,,,suns
+ilios,ηλίων,ήλιων,gen,pl,m,,,,,,of the suns
+ilios,ήλιοι,,voc,pl,m,,,,,,suns!
+notos,Νότος,,nom,sg,m,,,,,,South
+notos,Νότο,,acc,sg,m,,,,,,South
+notos,Νότου,,gen,sg,m,,,,,,of the South
+notos,Νότε,,voc,sg,m,,,,,,South!
+olympos,Όλυμπος,,nom,sg,m,,,,,,Olympus
+olympos,Όλυμπο,,acc,sg,m,,,,,,Olympus
+olympos,Ολύμπου,,gen,sg,m,,,,,,of Olympus
+olympos,Όλυμπε,,voc,sg,m,,,,,,Olympus!
+ouranos,ουρανός,,nom,sg,m,,,,,,sky
+ouranos,ουρανό,,acc,sg,m,,,,,,sky
+ouranos,ουρανού,,gen,sg,m,,,,,,of the sky
+ouranos,ουρανέ,,voc,sg,m,,,,,,sky!
+ouranos,ουρανοί,,nom,pl,m,,,,,,skies
+ouranos,ουρανούς,,acc,pl,m,,,,,,skies
+ouranos,ουρανών,,gen,pl,m,,,,,,of the skies
+ouranos,ουρανοί,,voc,pl,m,,,,,,skies!
+peiraias,Πειραιάς,,nom,sg,m,,,,,,Piraeus
+peiraias,Πειραιά,,acc,sg,m,,,,,,Piraeus
+peiraias,Πειραιά,,gen,sg,m,,,,,,of Piraeus
+peiraias,Πειραιά,,voc,sg,m,,,,,,Piraeus!
+potamos,ποταμός,,nom,sg,m,,,,,,river
+potamos,ποταμό,,acc,sg,m,,,,,,river
+potamos,ποταμού,,gen,sg,m,,,,,,of the river
+potamos,ποταμέ,,voc,sg,m,,,,,,river!
+potamos,ποταμοί,,nom,pl,m,,,,,,rivers
+potamos,ποταμούς,,acc,pl,m,,,,,,rivers
+potamos,ποταμών,,gen,pl,m,,,,,,of the rivers
+potamos,ποταμοί,,voc,pl,m,,,,,,rivers!
+chartis,χάρτης,,nom,sg,m,,,,,,map
+chartis,χάρτη,,acc,sg,m,,,,,,map
+chartis,χάρτη,,gen,sg,m,,,,,,of the map
+chartis,χάρτη,,voc,sg,m,,,,,,map!
+chartis,χάρτες,,nom,pl,m,,,,,,maps
+chartis,χάρτες,,acc,pl,m,,,,,,maps
+chartis,χαρτών,,gen,pl,m,,,,,,of the maps
+chartis,χάρτες,,voc,pl,m,,,,,,maps!
+athina,Αθήνα,,nom,sg,f,,,,,,Athens
+athina,Αθήνα,,acc,sg,f,,,,,,Athens
+athina,Αθήνας,,gen,sg,f,,,,,,of Athens
+athina,Αθήνα,,voc,sg,f,,,,,,Athens!
+anatoli,Ανατολή,,nom,sg,f,,,,,,East
+anatoli,Ανατολή,,acc,sg,f,,,,,,East
+anatoli,Ανατολής,,gen,sg,f,,,,,,of the East
+anatoli,Ανατολή,,voc,sg,f,,,,,,East!
+valitsa,βαλίτσα,,nom,sg,f,,,,,,suitcase
+valitsa,βαλίτσα,,acc,sg,f,,,,,,suitcase
+valitsa,βαλίτσας,,gen,sg,f,,,,,,of the suitcase
+valitsa,βαλίτσα,,voc,sg,f,,,,,,suitcase!
+valitsa,βαλίτσες,,nom,pl,f,,,,,,suitcases
+valitsa,βαλίτσες,,acc,pl,f,,,,,,suitcases
+valitsa,βαλιτσών,,gen,pl,f,,,,,,of the suitcases
+valitsa,βαλίτσες,,voc,pl,f,,,,,,suitcases!
+geografia,γεωγραφία,,nom,sg,f,,,,,,geography
+geografia,γεωγραφία,,acc,sg,f,,,,,,geography
+geografia,γεωγραφίας,,gen,sg,f,,,,,,of the geography
+geografia,γεωγραφία,,voc,sg,f,,,,,,geography!
+geografia,γεωγραφίες,,nom,pl,f,,,,,,geographies
+geografia,γεωγραφίες,,acc,pl,f,,,,,,geographies
+geografia,γεωγραφιών,,gen,pl,f,,,,,,of the geographies
+geografia,γεωγραφίες,,voc,pl,f,,,,,,geographies!
+gi,Γη,,nom,sg,f,,,,,,Earth
+gi,Γη,,acc,sg,f,,,,,,Earth
+gi,Γης,,gen,sg,f,,,,,,of the Earth
+gi,Γη,,voc,sg,f,,,,,,Earth!
+dysi,Δύση,,nom,sg,f,,,,,,West
+dysi,Δύση,,acc,sg,f,,,,,,West
+dysi,Δύσης,,gen,sg,f,,,,,,of the West
+dysi,Δύση,,voc,sg,f,,,,,,West!
+ellada,Ελλάδα,,nom,sg,f,,,,,,Greece
+ellada,Ελλάδα,,acc,sg,f,,,,,,Greece
+ellada,Ελλάδας,Ελλάδος,gen,sg,f,,,,,,of Greece
+ellada,Ελλάδα,,voc,sg,f,,,,,,Greece!
+evropi,Ευρώπη,,nom,sg,f,,,,,,Europe
+evropi,Ευρώπη,,acc,sg,f,,,,,,Europe
+evropi,Ευρώπης,,gen,sg,f,,,,,,of Europe
+evropi,Ευρώπη,,voc,sg,f,,,,,,Europe!
+ipeiros,ήπειρος,,nom,sg,f,,,,,,continent
+ipeiros,ήπειρο,,acc,sg,f,,,,,,continent
+ipeiros,ηπείρου,,gen,sg,f,,,,,,of the continent
+ipeiros,ήπειρε,,voc,sg,f,,,,,,continent!
+ipeiros,ήπειροι,,nom,pl,f,,,,,,continents
+ipeiros,ηπείρους,,acc,pl,f,,,,,,continents
+ipeiros,ηπείρων,,gen,pl,f,,,,,,of the continents
+ipeiros,ήπειροι,,voc,pl,f,,,,,,continents!
+thalassa,θάλασσα,,nom,sg,f,,,,,,sea
+thalassa,θάλασσα,,acc,sg,f,,,,,,sea
+thalassa,θάλασσας,,gen,sg,f,,,,,,of the sea
+thalassa,θάλασσα,,voc,sg,f,,,,,,sea!
+thalassa,θάλασσες,,nom,pl,f,,,,,,seas
+thalassa,θάλασσες,,acc,pl,f,,,,,,seas
+thalassa,θαλασσών,,gen,pl,f,,,,,,of the seas
+thalassa,θάλασσες,,voc,pl,f,,,,,,seas!
+limni,λίμνη,,nom,sg,f,,,,,,lake
+limni,λίμνη,,acc,sg,f,,,,,,lake
+limni,λίμνης,,gen,sg,f,,,,,,of the lake
+limni,λίμνη,,voc,sg,f,,,,,,lake!
+limni,λίμνες,,nom,pl,f,,,,,,lakes
+limni,λίμνες,,acc,pl,f,,,,,,lakes
+limni,λιμνών,,gen,pl,f,,,,,,of the lakes
+limni,λίμνες,,voc,pl,f,,,,,,lakes!
+mesogeios,Μεσόγειος,,nom,sg,f,,,,,,Mediterranean Sea
+mesogeios,Μεσόγειο,,acc,sg,f,,,,,,Mediterranean Sea
+mesogeios,Μεσογείου,,gen,sg,f,,,,,,of the Mediterranean Sea
+mesogeios,Μεσόγειε,,voc,sg,f,,,,,,Mediterranean Sea!
+poli,πόλη,,nom,sg,f,,,,,,"town, city"
+poli,πόλη,,acc,sg,f,,,,,,"town, city"
+poli,πόλης,πόλεως,gen,sg,f,,,,,,"of the town, city"
+poli,πόλη,,voc,sg,f,,,,,,"town, city!"
+poli,πόλεις,,nom,pl,f,,,,,,"towns, cities"
+poli,πόλεις,,acc,pl,f,,,,,,"towns, cities"
+poli,πόλεων,,gen,pl,f,,,,,,"of the towns, cities"
+poli,πόλεις,,voc,pl,f,,,,,,"towns, cities!"
+pyxida,πυξίδα,,nom,sg,f,,,,,,compass
+pyxida,πυξίδα,,acc,sg,f,,,,,,compass
+pyxida,πυξίδας,,gen,sg,f,,,,,,of the compass
+pyxida,πυξίδα,,voc,sg,f,,,,,,compass!
+pyxida,πυξίδες,,nom,pl,f,,,,,,compasses
+pyxida,πυξίδες,,acc,pl,f,,,,,,compasses
+pyxida,πυξίδων,,gen,pl,f,,,,,,of the compasses
+pyxida,πυξίδες,,voc,pl,f,,,,,,compasses!
+asteri,αστέρι,,nom,sg,n,,,,,,star
+asteri,αστέρι,,acc,sg,n,,,,,,star
+asteri,αστεριού,,gen,sg,n,,,,,,of the star
+asteri,αστέρι,,voc,sg,n,,,,,,star!
+asteri,αστέρια,,nom,pl,n,,,,,,stars
+asteri,αστέρια,,acc,pl,n,,,,,,stars
+asteri,αστεριών,,gen,pl,n,,,,,,of the stars
+asteri,αστέρια,,voc,pl,n,,,,,,stars!
+vouno,βουνό,,nom,sg,n,,,,,,mountain
+vouno,βουνό,,acc,sg,n,,,,,,mountain
+vouno,βουνού,,gen,sg,n,,,,,,of the mountain
+vouno,βουνό,,voc,sg,n,,,,,,mountain!
+vouno,βουνά,,nom,pl,n,,,,,,mountains
+vouno,βουνά,,acc,pl,n,,,,,,mountains
+vouno,βουνών,,gen,pl,n,,,,,,of the mountains
+vouno,βουνά,,voc,pl,n,,,,,,mountains!
+dasos,δάσος,,nom,sg,n,,,,,,forest
+dasos,δάσος,,acc,sg,n,,,,,,forest
+dasos,δάσους,,gen,sg,n,,,,,,of the forest
+dasos,δάσος,,voc,sg,n,,,,,,forest!
+dasos,δάση,,nom,pl,n,,,,,,forests
+dasos,δάση,,acc,pl,n,,,,,,forests
+dasos,δασών,,gen,pl,n,,,,,,of the forests
+dasos,δάση,,voc,pl,n,,,,,,forests!
+diavatirio,διαβατήριο,,nom,sg,n,,,,,,passport
+diavatirio,διαβατήριο,,acc,sg,n,,,,,,passport
+diavatirio,διαβατηρίου,,gen,sg,n,,,,,,of the passport
+diavatirio,διαβατήριο,,voc,sg,n,,,,,,passport!
+diavatirio,διαβατήρια,,nom,pl,n,,,,,,passports
+diavatirio,διαβατήρια,,acc,pl,n,,,,,,passports
+diavatirio,διαβατηρίων,,gen,pl,n,,,,,,of the passports
+diavatirio,διαβατήρια,,voc,pl,n,,,,,,passports!
+eisitirio,εισιτήριο,,nom,sg,n,,,,,,ticket
+eisitirio,εισιτήριο,,acc,sg,n,,,,,,ticket
+eisitirio,εισιτηρίου,,gen,sg,n,,,,,,of the ticket
+eisitirio,εισιτήριο,,voc,sg,n,,,,,,ticket!
+eisitirio,εισιτήρια,,nom,pl,n,,,,,,tickets
+eisitirio,εισιτήρια,,acc,pl,n,,,,,,tickets
+eisitirio,εισιτηρίων,,gen,pl,n,,,,,,of the tickets
+eisitirio,εισιτήρια,,voc,pl,n,,,,,,tickets!
+nisi,νησί,,nom,sg,n,,,,,,island
+nisi,νησί,,acc,sg,n,,,,,,island
+nisi,νησιού,,gen,sg,n,,,,,,of the island
+nisi,νησί,,voc,sg,n,,,,,,island!
+nisi,νησιά,,nom,pl,n,,,,,,islands
+nisi,νησιά,,acc,pl,n,,,,,,islands
+nisi,νησιών,,gen,pl,n,,,,,,of the islands
+nisi,νησιά,,voc,pl,n,,,,,,islands!
+synnefo,σύννεφο,,nom,sg,n,,,,,,cloud
+synnefo,σύννεφο,,acc,sg,n,,,,,,cloud
+synnefo,συννέφου,,gen,sg,n,,,,,,of the cloud
+synnefo,σύννεφο,,voc,sg,n,,,,,,cloud!
+synnefo,σύννεφα,,nom,pl,n,,,,,,clouds
+synnefo,σύννεφα,,acc,pl,n,,,,,,clouds
+synnefo,συννέφων,,gen,pl,n,,,,,,of the clouds
+synnefo,σύννεφα,,voc,pl,n,,,,,,clouds!
+feggari,φεγγάρι,,nom,sg,n,,,,,,moon
+feggari,φεγγάρι,,acc,sg,n,,,,,,moon
+feggari,φεγγαριού,,gen,sg,n,,,,,,of the moon
+feggari,φεγγάρι,,voc,sg,n,,,,,,moon!
+feggari,φεγγάρια,,nom,pl,n,,,,,,moons
+feggari,φεγγάρια,,acc,pl,n,,,,,,moons
+feggari,φεγγαριών,,gen,pl,n,,,,,,of the moons
+feggari,φεγγάρια,,voc,pl,n,,,,,,moons!
+ligos,λίγος,,nom,sg,m,,,,,,a little
+ligos,λίγο,,acc,sg,m,,,,,,a little
+ligos,λίγου,,gen,sg,m,,,,,,of a little
+ligos,λίγε,,voc,sg,m,,,,,,a little!
+ligos,λίγοι,,nom,pl,m,,,,,,few
+ligos,λίγους,,acc,pl,m,,,,,,few
+ligos,λίγων,,gen,pl,m,,,,,,of few
+ligos,λίγοι,,voc,pl,m,,,,,,few!
+ligos,λίγη,,nom,sg,f,,,,,,a little
+ligos,λίγη,,acc,sg,f,,,,,,a little
+ligos,λίγης,,gen,sg,f,,,,,,of a little
+ligos,λίγη,,voc,sg,f,,,,,,a little!
+ligos,λίγες,,nom,pl,f,,,,,,few
+ligos,λίγες,,acc,pl,f,,,,,,few
+ligos,λίγων,,gen,pl,f,,,,,,of few
+ligos,λίγες,,voc,pl,f,,,,,,few!
+ligos,λίγο,,nom,sg,n,,,,,,a little
+ligos,λίγο,,acc,sg,n,,,,,,a little
+ligos,λίγου,,gen,sg,n,,,,,,of a little
+ligos,λίγο,,voc,sg,n,,,,,,a little!
+ligos,λίγα,,nom,pl,n,,,,,,few
+ligos,λίγα,,acc,pl,n,,,,,,few
+ligos,λίγων,,gen,pl,n,,,,,,of few
+ligos,λίγα,,voc,pl,n,,,,,,few!
+ti,τι,,,,,,,,,,what?

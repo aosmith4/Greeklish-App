@@ -91,6 +91,7 @@ A config lists, per part of speech, the forms every word must have. The validato
 | Paradigm | Forms |
 |---|---|
 | `noun` | case [nom acc gen voc] × number [sg pl] |
+| `noun-sg` | case [nom acc gen voc], singular only, for proper names and compass points (Αθήνα, Βορράς) |
 | `adjective` | gender [m f n] × case [nom acc gen voc] × number [sg pl] |
 | `verb` | tense [present past future] × person [1 2 3] × number [sg pl], voice active, mood ind |
 | `personal-pronoun` | per number: nominative, then strong and weak accusative and genitive (εγώ, εμένα, με, εμένα, μου; εμείς, εμάς, μας, εμάς, μας). One word per person; the person is implied by the word. |
