@@ -140,15 +140,15 @@ eimai,θα είναι,,,pl,,future,active,ind,3,,they will be
 nai,ναι,,,,,,,,,,yes
 ochi,όχι,,,,,,,,,,no
 den,δεν,,,,,,,,,,don't / doesn't
-ena,ένας,,nom,sg,m,,,,,,one
-ena,έναν,,acc,sg,m,,,,,,one
-ena,ενός,,gen,sg,m,,,,,,of one
-ena,μία,,nom,sg,f,,,,,,one
-ena,μία,,acc,sg,f,,,,,,one
-ena,μιας,,gen,sg,f,,,,,,of one
-ena,ένα,,nom,sg,n,,,,,,one
-ena,ένα,,acc,sg,n,,,,,,one
-ena,ενός,,gen,sg,n,,,,,,of one
+ena,ένας,,nom,sg,m,,,,,,one; a/an
+ena,έναν,,acc,sg,m,,,,,,one; a/an
+ena,ενός,,gen,sg,m,,,,,,of one; of a/an
+ena,μία,μια,nom,sg,f,,,,,,one; a/an
+ena,μία,μια,acc,sg,f,,,,,,one; a/an
+ena,μιας,,gen,sg,f,,,,,,of one; of a/an
+ena,ένα,,nom,sg,n,,,,,,one; a/an
+ena,ένα,,acc,sg,n,,,,,,one; a/an
+ena,ενός,,gen,sg,n,,,,,,of one; of a/an
 dyo,δύο,,,,,,,,,,two
 tria,τρεις,,nom,pl,m,,,,,,three
 tria,τρεις,,nom,pl,f,,,,,,three
