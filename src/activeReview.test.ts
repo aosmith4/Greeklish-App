@@ -2,6 +2,8 @@
 import { describe, expect, test } from 'vitest'
 import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { testEntry } from './test/vocabFixture'
+import type { PartOfSpeech } from './vocab/grammar'
 import type { VocabularyEntry } from './vocabulary'
 
 class MemoryStorage implements StorageLike {
@@ -11,10 +13,7 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const entry = (id: string, Type = 'noun'): VocabularyEntry => ({
-  id, Type, English_Form: `English ${id}`, Greek_Form: `Ελληνικά ${id}`,
-  English_Lemma: `English ${id}`, Greek_Lemma: `Ελληνικά ${id}`, Category: '', Form_Label: '', Article: '', Pronoun: '', Chapter: 'One',
-})
+const entry = (id: string, pos: PartOfSpeech = 'noun'): VocabularyEntry => testEntry(id, { pos })
 const entries = ['a', 'b', 'c', 'd', 'e'].map((id, index) => entry(id, index % 2 ? 'verb' : 'noun'))
 const settings = (overrides: Partial<LearnerSettings> = {}): LearnerSettings => ({ ...defaultLearnerSettings, challengeLevel: 'strict-answer', promptDirectionPreference: 'random', ...overrides })
 

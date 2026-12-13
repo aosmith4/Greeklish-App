@@ -29,7 +29,7 @@ class MemoryStorage implements StorageLike {
 }
 
 const settings: LearnerSettings = {
-  selectedChapters: ['1 - Welcome'], selectedWordTypes: ['noun'], challengeLevel: 'strict-answer', promptDirectionPreference: 'greek-to-english', appearancePreference: 'dark',
+  selectedChapters: ['1 - Welcome'], selectedWordTypes: ['noun'], challengeLevel: 'strict-answer', promptDirectionPreference: 'greek-to-english', appearancePreference: 'dark', formsPreset: 'common', hintPreference: 'tap',
 }
 const selection: SavedSessionSelection = { ...settings }
 const attempt = (n: number, entryId = 'v1:one', correct = true): AttemptRecord => ({

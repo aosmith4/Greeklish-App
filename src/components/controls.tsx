@@ -1,4 +1,4 @@
-export function Group({ title, options, selected, toggle }: { title: string; options: readonly string[]; selected: readonly string[]; toggle: (value: string) => void }) {
+export function Group({ title, options, selected, toggle, label = value => value }: { title: string; options: readonly string[]; selected: readonly string[]; toggle: (value: string) => void; label?: (value: string) => string }) {
   return (
     <fieldset className="option-group">
       <legend>{title}</legend>
@@ -6,7 +6,7 @@ export function Group({ title, options, selected, toggle }: { title: string; opt
         {options.map(option => (
           <label className="check-option" key={option}>
             <input type="checkbox" checked={selected.includes(option)} onChange={() => toggle(option)} />
-            {option}
+            {label(option)}
           </label>
         ))}
       </div>

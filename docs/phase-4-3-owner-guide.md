@@ -41,19 +41,19 @@ If `gh` says the API call failed, do the same in the browser: the test repo's **
 ### 1.2 Build a labelled site (tested)
 
 ```bash
-scripts/build-test-deploy.sh <label> [csv-file]
+scripts/build-test-deploy.sh <label> [vocab-dir]
 ```
 
-Builds the **working tree** (or `SOURCE_REF=<git ref>`) in a temporary copy with `VITE_BUILD_LABEL=<label>` and an optional replacement CSV, then writes the finished site root to `.test-deploy/site` (override with `OUT_DIR`). It never touches `public/` or `dist/`. It prints the `sw.js` md5 and the CSV hash you use later to see that Pages is serving the new build.
+Builds the **working tree** (or `SOURCE_REF=<git ref>`) in a temporary copy with `VITE_BUILD_LABEL=<label>` and an optional replacement vocabulary folder (`chapters.csv`, `words.csv`, `forms.csv`), then writes the finished site root to `.test-deploy/site` (override with `OUT_DIR`). It never touches `public/` or `dist/`. It prints the `sw.js` md5 and the `words.csv` hash you use later to see that Pages is serving the new build.
 
-Make the two replacement CSV files (tested):
+Make the two replacement vocabulary folders (tested):
 
 ```bash
-scripts/make-test-csv.sh edited      # data row 1 moves to a new chapter "99 - Edited Row"  -> .test-deploy/csv/edited.csv
-scripts/make-test-csv.sh malformed   # the edited file plus one row with a missing field    -> .test-deploy/csv/malformed.csv
+scripts/make-test-vocab.sh edited      # new chapter "99,Edited Row"; άντρας (man) moves into it  -> .test-deploy/vocab/edited/
+scripts/make-test-vocab.sh malformed   # the edited folder plus one words.csv row with a missing field -> .test-deploy/vocab/malformed/
 ```
 
-The edited chapter is deliberate: a new "99 - Edited Row" checkbox appears in Exercises, and selecting only it gives exactly one entry (`man` / `άντρας`), which also makes the Greek keyboard tests (group f) deterministic.
+The edited chapter is deliberate: a new "Edited Row" checkbox appears in Exercises, and selecting only it with Forms set to Dictionary gives exactly one entry (`man` / `άντρας`), which also makes the Greek keyboard tests (group f) deterministic.
 
 ### 1.3 Push a build (git commands tested against a local bare repository; the GitHub push itself is untestable here)
 
@@ -74,7 +74,7 @@ Check whether Pages is serving it yet (untestable here):
 ```bash
 gh api "repos/$TEST_OWNER/Greeklish-App/pages/builds/latest" --jq .status      # "built" when the Pages build finished
 curl -s "https://$TEST_OWNER.github.io/Greeklish-App/sw.js" | md5sum            # must equal the "sw.js : md5" line the build script printed
-curl -s "https://$TEST_OWNER.github.io/Greeklish-App/Greek%20Vocab.csv" | sha256sum | cut -c1-12   # must equal "csv ... sha256"
+curl -s "https://$TEST_OWNER.github.io/Greeklish-App/vocab/words.csv" | sha256sum | cut -c1-12   # must equal "words.csv sha256"
 curl -sI "https://$TEST_OWNER.github.io/Greeklish-App/sw.js" | grep -i cache-control                # expect max-age=600
 ```
 
@@ -87,9 +87,9 @@ Run the rows in order; each row is one deploy. The **wait rule** applies to ever
 | t0 (existing-data run only) | `SOURCE_REF=aa2caba scripts/build-test-deploy.sh t0 && deploy t0` | The Phase 4.1 build (no version marker, auto-updating worker): the "earlier version" that gets upgraded. | D-i2 (and D-i3 deploys `u1`, the current build) |
 | t1 baseline | `scripts/build-test-deploy.sh t1 && deploy t1` | Starting point for a fresh install; first build with the version marker. | groups a, b, e, g, h; D-d1 |
 | t2 version bump | `scripts/build-test-deploy.sh t2 && deploy t2` | Same CSV, new build: an update becomes available while the app is installed. | D-d2 to D-d6, D-d11, D-d13 |
-| t3 edited CSV | `scripts/make-test-csv.sh edited && scripts/build-test-deploy.sh t3 .test-deploy/csv/edited.csv && deploy t3` | An edited row, plus another update (every build changes `sw.js`, so a banner is expected here too). | D-c1, D-d7, group f |
-| t4 malformed CSV | `scripts/make-test-csv.sh malformed && scripts/build-test-deploy.sh t4 .test-deploy/csv/malformed.csv && deploy t4` | The app must keep the last valid cache and say why. | D-c2, D-c3 |
-| t5 version bump while a review is open | `scripts/build-test-deploy.sh t5 .test-deploy/csv/edited.csv && deploy t5` | A valid CSV again (status returns to current) and an update that must not apply during a review. | D-c4, D-d8, D-d9, D-d10 |
+| t3 edited vocabulary | `scripts/make-test-vocab.sh edited && scripts/build-test-deploy.sh t3 .test-deploy/vocab/edited && deploy t3` | An edited row, plus another update (every build changes `sw.js`, so a banner is expected here too). | D-c1, D-d7, group f |
+| t4 malformed vocabulary | `scripts/make-test-vocab.sh malformed && scripts/build-test-deploy.sh t4 .test-deploy/vocab/malformed && deploy t4` | The app must keep the last valid cache and say why. | D-c2, D-c3 |
+| t5 version bump while a review is open | `scripts/build-test-deploy.sh t5 .test-deploy/vocab/edited && deploy t5` | Valid vocabulary again (status returns to current) and an update that must not apply during a review. | D-c4, D-d8, D-d9, D-d10 |
 
 For the existing-data run (group i), run t0, then the whole table again from t1, using labels `u1` to `u5` instead of `t1` to `t5` so the runs can be told apart (checklist group i).
 
@@ -156,19 +156,19 @@ No substitute exists for reading `persisted()` on iOS; the iPhone half of D-e5 c
 
 ### 3.4 Console snippets
 
-Paste into the inspector Console. Keys: `settings.v1`, `progress.v1`, `saved-session.v1` (all under `greek-learning-app.local-state.`) and `greek-learning-app.vocabulary-cache.v1`.
+Paste into the inspector Console. Keys: `settings.v1`, `progress.v1`, `saved-session.v1` (all under `greek-learning-app.local-state.`) and `greek-learning-app.vocabulary-cache.v2` (builds before the per-form vocabulary used `.v1`).
 
 Snapshot (prints, per key, size, a short hash and the item count; two snapshots with equal lines mean the data is byte-identical). Name the snapshots S0, S1, ... in your notes and paste the output into the Result line:
 
 ```js snippet:snapshot
 (() => {
-  const keys = ['greek-learning-app.local-state.settings.v1', 'greek-learning-app.local-state.progress.v1', 'greek-learning-app.local-state.saved-session.v1', 'greek-learning-app.vocabulary-cache.v1']
+  const keys = ['greek-learning-app.local-state.settings.v1', 'greek-learning-app.local-state.progress.v1', 'greek-learning-app.local-state.saved-session.v1', 'greek-learning-app.vocabulary-cache.v2']
   const hash = (s) => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(16) }
   const lines = keys.map((k) => {
     const v = localStorage.getItem(k)
     if (v === null) return k.replace('greek-learning-app.', '') + ': MISSING'
     let items = ''
-    try { const j = JSON.parse(v); const list = Array.isArray(j.value) ? j.value : j.entries; if (Array.isArray(list)) items = ', ' + list.length + ' items' } catch (e) { items = ', unreadable JSON' }
+    try { const j = JSON.parse(v); if (Array.isArray(j.value)) items = ', ' + j.value.length + ' items'; else if (j.sources) items = ', ' + (j.sources['forms.csv'].trim().split('\n').length - 1) + ' forms' } catch (e) { items = ', unreadable JSON' }
     return k.replace('greek-learning-app.', '') + ': ' + v.length + ' chars, hash ' + hash(v) + items
   })
   console.log(lines.join('\n'))
@@ -210,7 +210,7 @@ console.log(String(sessionStorage.getItem('greeklish.pwa-update.apply-guard')))
 
 | Command | Status |
 |---|---|
-| `scripts/make-test-csv.sh edited|malformed`, `scripts/build-test-deploy.sh <label> [csv]`, `SOURCE_REF=aa2caba ...` | tested (`npm run e2e:kit`) |
+| `scripts/make-test-vocab.sh edited|malformed`, `scripts/build-test-deploy.sh <label> [vocab-dir]`, `SOURCE_REF=aa2caba ...` | tested (`npm run e2e:kit`) |
 | `scripts/serve-site.cjs <dir> [port]` | tested |
 | `deploy()` git steps | tested against a local bare repository |
 | Console snippets in 3.4 | tested in Chromium (`npm run e2e:kit`) |

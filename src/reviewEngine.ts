@@ -1,4 +1,6 @@
+import { normalizeLooseAnswer } from './answerMatching'
 import type { ChallengeLevel, PromptDirectionPreference } from './localState'
+import { formLabel } from './vocab/hints'
 import type { VocabularyEntry } from './vocabulary'
 
 /** Injectable so a session and its choices can be reproduced in tests. */
@@ -36,6 +38,15 @@ export interface ReviewPrompt {
   readonly promptText: string
   readonly requiredAnswerLanguage: AnswerLanguage
   readonly expectedAnswer: string
+  /** Every answer marked correct: the expected answer plus accepted alternatives. */
+  readonly acceptedAnswers: readonly string[]
+  /** Grammar label for the form, e.g. "acc. pl.". Absent for a dictionary form that needs none. */
+  readonly hint?: string
+  /**
+   * True when the prompt cannot be answered without the hint: another eligible form has the same
+   * prompt and a different answer. The hint is then always shown, whatever the learner's setting.
+   */
+  readonly hintRequired: boolean
   readonly challengeLevel: ChallengeLevel
   /** Present only for the Multiple Choice challenge level. */
   readonly multipleChoice?: MultipleChoiceResult
@@ -85,7 +96,7 @@ export interface ReviewSession {
   snapshot(): ReviewSessionSnapshot
 }
 
-export const REVIEW_SNAPSHOT_VERSION = 1
+export const REVIEW_SNAPSHOT_VERSION = 2
 
 /** Compact record of past directions. It holds all the data that direction balancing uses. */
 export interface DirectionSummary {
@@ -394,7 +405,8 @@ function readPrompt(
   if (value.challengeLevel !== options.challengeLevel) return undefined
 
   // Derive the fixed text from the entry. A saved prompt that disagrees is corrupt.
-  const expected = createReviewPrompt(entry, [entry], options.challengeLevel, value.direction)
+  // Choices are checked separately below, so build the prompt without them.
+  const expected = createReviewPrompt(entry, options.eligibleEntries, 'loose-answer', value.direction)
   if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
 
   const multipleChoice = readMultipleChoice(value.multipleChoice, options.challengeLevel, expected.expectedAnswer)
@@ -408,6 +420,9 @@ function readPrompt(
     promptText: expected.promptText,
     requiredAnswerLanguage: expected.requiredAnswerLanguage,
     expectedAnswer: expected.expectedAnswer,
+    acceptedAnswers: expected.acceptedAnswers,
+    ...(expected.hint ? { hint: expected.hint } : {}),
+    hintRequired: expected.hintRequired,
     challengeLevel: options.challengeLevel,
     ...(multipleChoice ? { multipleChoice } : {}),
   }
@@ -442,8 +457,11 @@ export function createReviewPrompt(
   random: RandomSource = Math.random,
 ): ReviewPrompt {
   const isEnglishToGreek = direction === 'english-to-greek'
-  const promptText = isEnglishToGreek ? entry.English_Form : entry.Greek_Form
-  const expectedAnswer = isEnglishToGreek ? entry.Greek_Form : entry.English_Form
+  const promptText = promptTextFor(entry, direction)
+  const expectedAnswer = answerForDirection(entry, direction)
+  const hintRequired = isAmbiguous(entry, eligibleEntries, direction)
+  const label = formLabel(entry.features, entry.pos)
+  const hint = label && (!entry.isDictionaryForm || hintRequired) ? label : undefined
   return {
     entry,
     // Standalone prompt creation is not tied to a queue attempt.
@@ -454,6 +472,9 @@ export function createReviewPrompt(
     promptText,
     requiredAnswerLanguage: isEnglishToGreek ? 'Greek' : 'English',
     expectedAnswer,
+    acceptedAnswers: acceptedAnswersFor(entry, direction),
+    ...(hint ? { hint } : {}),
+    hintRequired: hintRequired && hint !== undefined,
     challengeLevel,
     ...(challengeLevel === 'multiple-choice'
       ? { multipleChoice: createMultipleChoiceOptions(entry, eligibleEntries, direction, random) }
@@ -461,9 +482,34 @@ export function createReviewPrompt(
   }
 }
 
+/** English prompts carry the word's note ("friend (male)") so two words with one English meaning stay distinct. */
+function promptTextFor(entry: VocabularyEntry, direction: ReviewDirection): string {
+  if (direction === 'greek-to-english') return entry.greek
+  return entry.englishNote ? `${entry.english} (${entry.englishNote})` : entry.english
+}
+
+/** English answers may list alternatives as "he / this"; each part is accepted on its own. */
+export function acceptedAnswersFor(entry: VocabularyEntry, direction: ReviewDirection): readonly string[] {
+  const answers = direction === 'english-to-greek'
+    ? [entry.greek, ...entry.alt]
+    : [entry.english, ...entry.english.split(' / ').map((part) => part.trim())]
+  return [...new Set(answers.filter(Boolean))]
+}
+
+/** True when another eligible form shows the same prompt but expects a different answer. */
+function isAmbiguous(entry: VocabularyEntry, eligibleEntries: readonly VocabularyEntry[], direction: ReviewDirection): boolean {
+  const prompt = promptTextFor(entry, direction)
+  const accepted = new Set(acceptedAnswersFor(entry, direction).map(normalizeLooseAnswer))
+  return eligibleEntries.some((other) => other.id !== entry.id
+    && promptTextFor(other, direction) === prompt
+    && !accepted.has(normalizeLooseAnswer(answerForDirection(other, direction))))
+}
+
 /**
- * Picks one correct answer and two unique wrong displayed answers. When that is
- * impossible, the explicit unavailable result lets the UI choose a safe fallback.
+ * Picks one correct answer and two unique wrong displayed answers. Other forms of the same word
+ * come first, then words of the same part of speech, then the rest. An option that would also be
+ * accepted for this prompt is never offered. When that leaves too few options, the explicit
+ * unavailable result lets the UI choose a safe fallback.
  */
 export function createMultipleChoiceOptions(
   entry: VocabularyEntry,
@@ -472,12 +518,16 @@ export function createMultipleChoiceOptions(
   random: RandomSource = Math.random,
 ): MultipleChoiceResult {
   const expectedAnswer = answerForDirection(entry, direction)
-  const sameType = uniqueAnswers(eligibleEntries, entry, direction, true)
-  // De-duplicate across type groups too: the same displayed translation can
-  // legitimately exist on entries with different word types.
-  const sameTypeAnswers = new Set(sameType)
-  const otherTypes = uniqueAnswers(eligibleEntries, entry, direction, false).filter((answer) => !sameTypeAnswers.has(answer))
-  const distractors = [...shuffle(sameType, random), ...shuffle(otherTypes, random)].slice(0, 2)
+  const seen = new Set(acceptedAnswersFor(entry, direction).map(normalizeLooseAnswer))
+  const tiers: string[][] = [[], [], []]
+  for (const candidate of eligibleEntries) {
+    const answer = answerForDirection(candidate, direction)
+    const key = normalizeLooseAnswer(answer)
+    if (seen.has(key)) continue
+    seen.add(key)
+    tiers[candidate.wordId === entry.wordId ? 0 : candidate.pos === entry.pos ? 1 : 2].push(answer)
+  }
+  const distractors = tiers.flatMap((tier) => shuffle(tier, random)).slice(0, 2)
 
   if (distractors.length !== 2) return { status: 'unavailable', reason: 'insufficient-distinct-options' }
 
@@ -516,28 +566,8 @@ function chooseDirection(
   return random() < 0.5 ? 'english-to-greek' : 'greek-to-english'
 }
 
-function uniqueAnswers(
-  entries: readonly VocabularyEntry[],
-  correctEntry: VocabularyEntry,
-  direction: ReviewDirection,
-  requireSameType: boolean,
-): readonly string[] {
-  const correctAnswer = answerForDirection(correctEntry, direction)
-  const seen = new Set<string>([correctAnswer])
-  const answers: string[] = []
-  for (const candidate of entries) {
-    if ((candidate.Type === correctEntry.Type) !== requireSameType) continue
-    const answer = answerForDirection(candidate, direction)
-    if (!seen.has(answer)) {
-      seen.add(answer)
-      answers.push(answer)
-    }
-  }
-  return answers
-}
-
 function answerForDirection(entry: VocabularyEntry, direction: ReviewDirection): string {
-  return direction === 'english-to-greek' ? entry.Greek_Form : entry.English_Form
+  return direction === 'english-to-greek' ? entry.greek : entry.english
 }
 
 function shuffle<T>(values: readonly T[], random: RandomSource): T[] {

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { REVIEW_UPDATE_NOTE } from './components/UpdateBanner'
 import { LOCAL_STATE_KEYS, type StorageLike } from './localState'
+import { vocabFetcher } from './test/vocabFixture'
 import { createFakeUpdate, type FakeUpdate } from './test/pwaFakes'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -15,10 +16,9 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const CACHE = 'greek-learning-app.vocabulary-cache.v1'
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
+const CACHE = 'greek-learning-app.vocabulary-cache.v2'
 const rows = ['hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One', 'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two', 'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three']
-const fetcher = async () => new Response(`${headers}\n${rows.join('\n')}`, { status: 200 })
+const fetcher = vocabFetcher(rows)
 let sequence = 0
 const makeRandom = () => { let n = 0; return () => { n += 1; return (n * 0.6180339887) % 1 } }
 const base = { now: () => new Date('2026-02-03T04:05:06.000Z'), createSessionId: () => `update-session-${++sequence}` }

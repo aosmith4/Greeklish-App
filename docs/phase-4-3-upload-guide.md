@@ -1,5 +1,7 @@
 # Test site upload guide (no terminal)
 
+> **Historical.** The zips this guide describes were built before the vocabulary moved to `vocab/chapters.csv`, `words.csv` and `forms.csv`; they contain the old `Greek Vocab.csv`. For a new test origin, build fresh sites with the owner guide.
+
 You will put the test version of the app on the internet by uploading files in your web browser. You need: your GitHub login, the `aosmith4-test/Greeklish-App` repository (already created, currently empty), and the file `greeklish-test-sites.zip`.
 
 **The idea:** the zip holds one folder per test version (`t1`, `t2`, ...). Every time the checklist says "deploy t2", you upload the contents of the folder `t2` to your test repository. Phones then see a new version of the app. Each folder already contains its own label and its own vocabulary file, so there is nothing to build or type.

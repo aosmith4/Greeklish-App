@@ -3,6 +3,8 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, test } from 'vitest'
 import { App } from './App'
 import { LOCAL_STATE_KEYS, loadProgress, loadSettings, type StorageLike } from './localState'
+import { sourcesFromRows, vocabFetcher } from './test/vocabFixture'
+import { readVocabularyCache, type VocabularySources } from './vocabulary'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -13,31 +15,35 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const CACHE = 'greek-learning-app.vocabulary-cache.v1'
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
+const CACHE = 'greek-learning-app.vocabulary-cache.v2'
 const hello = 'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One'
 const run = 'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two'
 const book = 'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three'
 const water = 'water,νερό,noun,Common,Base,,νερό,,water,Four'
 const rows3 = [hello, run, book]
-const csvOf = (rows: readonly string[]) => `${headers}\n${rows.join('\n')}`
-const ok = (rows: readonly string[]) => async () => new Response(csvOf(rows), { status: 200 })
+type Fetcher = (url: string) => Promise<Response>
+const ok = (rows: readonly string[]): Fetcher => vocabFetcher(rows)
+/** Valid sources for one word, with one file replaced. */
+const withFile = (file: keyof VocabularySources, text: string): Fetcher => vocabFetcher({ ...sourcesFromRows([hello]), [file]: text })
+const headerOf = (file: keyof VocabularySources) => sourcesFromRows([hello])[file].split('\n')[0]
 const offline = async () => { throw new Error('offline') }
-const bad: Record<string, () => Promise<Response>> = {
+const bad: Record<string, Fetcher> = {
   offline,
   'HTTP failure': async () => new Response('', { status: 500 }),
-  'malformed CSV': async () => new Response(`${headers}\n"unterminated`, { status: 200 }),
-  'invalid header': async () => new Response(`${headers.replace('Chapter', 'Unit')}\n${hello}`, { status: 200 }),
+  'one file missing': async (url: string) => url.includes('forms.csv') ? new Response('', { status: 404 }) : ok([hello])(url),
+  'malformed CSV': withFile('words.csv', `${headerOf('words.csv')}\n"unterminated`),
+  'invalid header': withFile('words.csv', `${headerOf('words.csv').replace('chapter', 'unit')}\nhello,γεια,hello,,expression,,invariable,one,`),
   'duplicate ID': ok([hello, hello]),
-  'invalid row': async () => new Response(`${headers}\nhello,γεια`, { status: 200 }),
-  'header-only CSV': async () => new Response(`${headers}\n`, { status: 200 }),
+  'invalid row': withFile('words.csv', `${headerOf('words.csv')}\nhello,γεια`),
+  'missing accent': ok([book.replace(',βιβλίο,,book', ',βιβλιο,,book')]),
+  'header-only CSV': vocabFetcher(sourcesFromRows([])),
 }
 
 let sequence = 0
 const makeRandom = (seed = 0.6180339887) => { let n = 0; return () => { n += 1; return (n * seed) % 1 } }
 const base = { now: () => new Date('2026-02-03T04:05:06.000Z'), createSessionId: () => `refresh-session-${++sequence}` }
 
-async function mount(storage: StorageLike, fetcher: () => Promise<Response> = ok(rows3), seed?: number): Promise<{ root: Root; container: HTMLElement }> {
+async function mount(storage: StorageLike, fetcher: Fetcher = ok(rows3), seed?: number): Promise<{ root: Root; container: HTMLElement }> {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -79,7 +85,7 @@ test('valid network data replaces an older cached vocabulary and is used immedia
   await unmount(await mount(storage, ok([hello])))
   const second = await mount(storage, ok(rows3))
   expect(second.container.textContent).toContain('3 eligible entries')
-  expect(JSON.parse(storage.getItem(CACHE)!).entries).toHaveLength(3)
+  expect(new Set(readVocabularyCache(storage)!.entries.map(e => e.wordId)).size).toBe(3)
   await click(second.container, 'Settings')
   expect(second.container.textContent).toContain('Vocabulary is current.')
 })
@@ -115,7 +121,7 @@ describe('a bad refresh keeps the cache, progress and saved session', () => {
     await answerWrong(first.container)
     await unmount(first)
     const second = await mount(storage, bad['header-only CSV'])
-    expect(second.container.textContent).toContain('the latest vocabulary file is invalid')
+    expect(second.container.textContent).toContain('the latest vocabulary files are invalid')
     expect(loadProgress(storage)).toHaveLength(1)
     expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   })
@@ -151,7 +157,7 @@ test('added rows become selectable after a valid refresh but never join a restor
   expect(JSON.stringify(savedSession(storage).eligibleEntryIds)).toContain('water')
 })
 
-test('an edited row is removed plus added: its progress goes and the session using it is discarded', async () => {
+test('an edited word keeps its id and progress; a removed word loses its progress and discards a session using it', async () => {
   const storage = new MemoryStorage()
   const first = await mount(storage)
   await startStrict(first.container)
@@ -162,16 +168,12 @@ test('an edited row is removed plus added: its progress goes and the session usi
   const answeredIds = loadProgress(storage).map(r => r.entryId)
   expect(answeredIds).toHaveLength(2)
 
-  // Editing one field of one row gives it a new ID (removed + added); other rows keep theirs.
-  const oldEntries: { id: string; English_Lemma: string }[] = JSON.parse(storage.getItem(CACHE)!).entries
-  const helloId = oldEntries.find(e => e.English_Lemma === 'hello')!.id
-  expect(answeredIds).toContain(helloId)
-  const second = await mount(storage, ok([hello.replace('hello,γεια', 'hello!,γεια'), run, book]))
-  const newEntries: { id: string; English_Lemma: string }[] = JSON.parse(storage.getItem(CACHE)!).entries
-  expect(newEntries.find(e => e.English_Lemma === 'hello!')!.id).not.toBe(helloId)
-  expect(newEntries.some(e => e.id === helloId)).toBe(false)
-  expect(loadProgress(storage).map(r => r.entryId)).toEqual(answeredIds.filter(id => id !== helloId))
-  expect(second.container.textContent).toContain('Choose what to practise') // session contained the edited row → discarded
+  // Ids come from words.csv, not the row's content: correcting the English keeps 'hello'. Removing 'run' drops it.
+  const second = await mount(storage, ok([hello.replace(',hello,One', ',hi,One'), book]))
+  const ids = readVocabularyCache(storage)!.entries.map(e => e.id)
+  expect(ids).toEqual(['hello', 'book:nom.sg.n', 'book:nom.pl.n', 'book:acc.sg.n', 'book:acc.pl.n', 'book:gen.sg.n', 'book:gen.pl.n', 'book:voc.sg.n', 'book:voc.pl.n'])
+  expect(loadProgress(storage).map(r => r.entryId)).toEqual(answeredIds.filter(id => id !== 'run'))
+  expect(second.container.textContent).toContain('Choose what to practise') // the session used 'run', so it is discarded
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
 
@@ -203,7 +205,7 @@ test('launch restore keeps a session after the filter or level changed (path B)'
   expect(title(first.container)).toBe(prompt)
   await click(first.container, 'Exercises')
   await unmount(first)
-  expect(loadSettings(storage).selectedChapters).toEqual(['One'])
+  expect(loadSettings(storage).selectedChapters).toEqual(['one'])
 
   const second = await mount(storage, ok(rows3), 0.3)
   expect(title(second.container)).toBe(prompt) // launch still opens the review view

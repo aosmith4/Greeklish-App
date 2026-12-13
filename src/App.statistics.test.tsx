@@ -3,6 +3,8 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type StorageLike } from './localState'
+import { vocabFetcher } from './test/vocabFixture'
+import { readVocabularyCache } from './vocabulary'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -14,19 +16,18 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { if (this.failRemove) throw new Error('remove'); this.values.delete(key) }
 }
 
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
 const rows = [
   'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One',
   'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two',
   'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three',
 ]
-const fetcher = async () => new Response(`${headers}\n${rows.join('\n')}`, { status: 200 })
+const fetcher = vocabFetcher(rows)
 const failingFetcher = async () => { throw new Error('offline') }
 let sequence = 0
 const makeRandom = () => { let n = 0; return () => { n += 1; return (n * 0.6180339887) % 1 } }
 const base = { now: () => new Date('2026-02-03T04:05:06.000Z'), createSessionId: () => `stat-session-${++sequence}` }
 
-async function mount(storage: StorageLike, fetch: () => Promise<Response> = fetcher): Promise<{ root: Root; container: HTMLElement }> {
+async function mount(storage: StorageLike, fetch: (url: string) => Promise<Response> = fetcher): Promise<{ root: Root; container: HTMLElement }> {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -55,7 +56,7 @@ const startStrict = async (container: HTMLElement) => {
 }
 
 /** Entry IDs come from the cached vocabulary the app wrote on first load. */
-const entryIds = (storage: MemoryStorage): string[] => JSON.parse(storage.getItem('greek-learning-app.vocabulary-cache.v1')!).entries.map((entry: { id: string }) => entry.id)
+const entryIds = (storage: MemoryStorage): string[] => readVocabularyCache(storage)!.entries.map(entry => entry.id)
 const record = (n: number, entryId: string, correct: boolean, challengeLevel: AttemptRecord['challengeLevel'] = 'multiple-choice'): AttemptRecord =>
   ({ attemptId: `old:${n}`, sessionId: 'old', entryId, recordedAt: '2026-01-01T00:00:00.000Z', correct, challengeLevel, direction: 'greek-to-english', source: 'normal-cycle' })
 async function seeded(correct = 7, wrong = 3) {
@@ -135,7 +136,7 @@ test('confirmed reset clears progress only and shows the empty state', async () 
   const first = await mount(storage)
   await startStrict(first.container)
   const sessionBefore = storage.getItem(LOCAL_STATE_KEYS.savedSession)
-  const cacheBefore = storage.getItem('greek-learning-app.vocabulary-cache.v1')
+  const cacheBefore = storage.getItem('greek-learning-app.vocabulary-cache.v2')
   const settingsBefore = storage.getItem(LOCAL_STATE_KEYS.settings)
   await click(first.container, 'Statistics')
   await click(first.container, 'Reset progress')
@@ -144,7 +145,7 @@ test('confirmed reset clears progress only and shows the empty state', async () 
   expect(first.container.querySelector('[role="status"]')!.textContent).toContain('No answers yet')
   expect(button(first.container, 'Reset progress')).toBeUndefined()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(sessionBefore)
-  expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBe(cacheBefore)
+  expect(storage.getItem('greek-learning-app.vocabulary-cache.v2')).toBe(cacheBefore)
   expect(storage.getItem(LOCAL_STATE_KEYS.settings)).toBe(settingsBefore)
   expect(loadSettings(storage).appearancePreference).toBe('dark')
 })

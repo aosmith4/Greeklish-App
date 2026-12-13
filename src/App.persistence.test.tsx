@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
+import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -13,14 +14,12 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
 const threeRows = [
   'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One',
   'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two',
   'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three',
 ]
-const csvOf = (rows: readonly string[]) => `${headers}\n${rows.join('\n')}`
-const fetcherFor = (rows: readonly string[]) => async () => new Response(csvOf(rows), { status: 200 })
+const fetcherFor = (rows: readonly string[]) => vocabFetcher(rows)
 
 let sequence = 0
 const makeRandom = () => { let n = 0; return () => { n += 1; return (n * 0.6180339887) % 1 } }

@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import type { HintPreference } from '../localState'
 import type { ReviewPrompt } from '../reviewEngine'
+import { definiteArticle } from '../vocab/grammar'
+import { formLabel, formLabelLong } from '../vocab/hints'
 import type { Feedback } from './types'
 
 interface ReviewProps {
@@ -12,16 +16,29 @@ interface ReviewProps {
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
   exercises: () => void
+  hintPreference?: HintPreference
 }
 
-export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, submit, choose, next, exercises }: ReviewProps) {
+/** Articles are shown only with nouns and adjectives; pronoun and preposition forms already include theirs. */
+function withArticle(prompt: ReviewPrompt): string {
+  const { entry } = prompt
+  const article = entry.pos === 'noun' || entry.pos === 'adjective' ? definiteArticle(entry.features) : undefined
+  return article ? `${article} ${entry.greek}` : entry.greek
+}
+
+export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, submit, choose, next, exercises, hintPreference = 'always' }: ReviewProps) {
+  const [revealedFor, setRevealedFor] = useState<number>()
+  const hintVisible = Boolean(prompt.hint) && (prompt.hintRequired || hintPreference === 'always' || revealedFor === prompt.attempt || Boolean(feedback))
   const choice = prompt.challengeLevel === 'multiple-choice'
   const unavailable = choice && prompt.multipleChoice?.status === 'unavailable'
   const greek = !choice && prompt.requiredAnswerLanguage === 'Greek'
   return (
     <section className="card review-card" aria-labelledby="review-title">
       {!choice && <p className="eyebrow">{prompt.challengeLevel.replace('-', ' ')}</p>}
-      <h2 id="review-title">{prompt.promptText}</h2>
+      <h2 id="review-title" lang={prompt.direction === 'greek-to-english' ? 'el' : undefined}>{prompt.promptText}</h2>
+      {prompt.hint && (hintVisible
+        ? <p className="form-hint"><abbr title={formLabelLong(prompt.entry.features, prompt.entry.pos)}>{prompt.hint}</abbr></p>
+        : <button type="button" className="hint-button" onClick={() => setRevealedFor(prompt.attempt)}>Show hint</button>)}
       {!choice && <p className="answer-language">Answer in: <strong>{prompt.requiredAnswerLanguage}</strong></p>}
       {unavailable ? (
         <>
@@ -53,6 +70,8 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
         <div className={feedback.correct ? 'feedback correct-feedback' : 'feedback incorrect-feedback'} role="status">
           <strong>{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
           {!feedback.correct && <span> Expected answer: {prompt.expectedAnswer}</span>}
+          <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>
+          {prompt.acceptedAnswers.length > 1 && <span className="feedback-alternatives"> Also accepted: {prompt.acceptedAnswers.filter(a => a !== prompt.expectedAnswer).join(', ')}</span>}
           <button className="primary-action" onClick={next}>Next</button>
         </div>
       )}

@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { loadSettings, saveSettings, type StorageLike } from './localState'
+import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -13,12 +14,11 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
 const oneEntry = 'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One'
 const threeEntries = [oneEntry, 'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two', 'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three'].join('\n')
-const responseFor = (rows: string) => async () => new Response(`${headers}\n${rows}`, { status: 200 })
+const responseFor = (rows: string) => vocabFetcher(rows.split('\n'))
 
-async function renderApp(storage = new MemoryStorage(), rows = threeEntries, fetcher = responseFor(rows)): Promise<{ root: Root; container: HTMLElement; storage: MemoryStorage }> {
+async function renderApp(storage = new MemoryStorage(), rows = threeEntries, fetcher: (url: string) => Promise<Response> = responseFor(rows)): Promise<{ root: Root; container: HTMLElement; storage: MemoryStorage }> {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -141,7 +141,7 @@ test('appearance preferences persist across remounts, including system under lig
   const originalMatchMedia = window.matchMedia
   for (const matches of [false, true]) {
     window.matchMedia = ((query: string) => ({ matches: query === '(prefers-color-scheme: dark)' && matches, media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false })) as typeof window.matchMedia
-    saveSettings({ selectedChapters: [], selectedWordTypes: [], challengeLevel: 'multiple-choice', promptDirectionPreference: 'random', appearancePreference: 'system' }, storage)
+    saveSettings({ selectedChapters: [], selectedWordTypes: [], challengeLevel: 'multiple-choice', promptDirectionPreference: 'random', appearancePreference: 'system', formsPreset: 'dictionary', hintPreference: 'always' }, storage)
     const { root, container } = await renderApp(storage)
     expect(container.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('system')
     await act(async () => { root.unmount() })

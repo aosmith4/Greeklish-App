@@ -1,6 +1,6 @@
 # Vocabulary data model
 
-Status: data files, validator and CI check are in place (`public/vocab/`, `src/vocab/`, `npm run check-vocab`). The app still reads the old CSV until the loader is switched over. This design replaces the single `public/Greek Vocab.csv` (one row per form, grammar packed into a free-text `Form_Label`) and the Google Sheets + Gemini script that produced it.
+Status: data files, validator and CI check are in place (`public/vocab/`, `src/vocab/`, `npm run check-vocab`). The app reads these files: one review entry per form, grammar hints with the ambiguity rule, the Forms setting (Dictionary / Common / All; Custom comes with the Study screen) and the hint setting. This design replaced the single `public/Greek Vocab.csv` (one row per form, grammar packed into a free-text `Form_Label`) and the Google Sheets + Gemini script that produced it.
 
 This document records decisions. When implementation forces a change, update this file in the same commit.
 
@@ -170,7 +170,7 @@ Checks:
 
 ## Migrating the current CSV
 
-Done: the 425 rows became 3 chapters, 105 words and 506 forms. The old file stays until the app loader is switched over. The conversion:
+Done: the 425 rows became 3 chapters, 105 words and 506 forms, and the old file was removed. Progress recorded against the old IDs was reset once. The conversion:
 
 - Group rows by `Greek_Lemma` + `Type` into `words.csv`; assign slugs.
 - Parse the existing `Form_Label` formats (`Accusative Singular`, `Accusative Singular Masculine`, `Masculine Accusative`, `Preposition with definite article (...)`, `Present 1S`, `Base`) into grammar columns.

@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { loadSettings, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -13,16 +14,14 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const headers = 'English_Lemma,Greek_Lemma,Type,Category,Form_Label,Article,Greek_Form,Pronoun,English_Form,Chapter'
 const rows = [
   'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One',
   'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two',
 ].join('\n')
-const csv = `${headers}\n${rows}`
-const success = async () => new Response(csv, { status: 200 })
+const success = vocabFetcher(rows.split('\n'))
 const unavailable = async () => { throw new Error('offline') }
 
-async function renderApp(storage: StorageLike, fetcher = success): Promise<{ root: Root; container: HTMLElement }> {
+async function renderApp(storage: StorageLike, fetcher: (url: string) => Promise<Response> = success): Promise<{ root: Root; container: HTMLElement }> {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -41,7 +40,7 @@ test('changes the eligible count when a selection changes', async () => {
 
 test('persists challenge and direction changes without changing appearance preference', async () => {
   const storage = new MemoryStorage()
-  const original: LearnerSettings = { selectedChapters: [], selectedWordTypes: [], challengeLevel: 'multiple-choice', promptDirectionPreference: 'random', appearancePreference: 'dark' }
+  const original: LearnerSettings = { selectedChapters: [], selectedWordTypes: [], challengeLevel: 'multiple-choice', promptDirectionPreference: 'random', appearancePreference: 'dark', formsPreset: 'dictionary', hintPreference: 'always' }
   saveSettings(original, storage)
   const { container } = await renderApp(storage)
   const selects = container.querySelectorAll('select')
@@ -66,19 +65,20 @@ test('restores persisted selection settings after remounting', async () => {
 
 test('reconciles stale saved labels after loading vocabulary without changing other settings', async () => {
   const storage = new MemoryStorage()
-  saveSettings({ selectedChapters: ['Missing', 'One'], selectedWordTypes: ['missing', 'expression'], challengeLevel: 'loose-answer', promptDirectionPreference: 'english-to-greek', appearancePreference: 'light' }, storage)
+  saveSettings({ selectedChapters: ['missing', 'one'], selectedWordTypes: ['missing', 'expression'], challengeLevel: 'loose-answer', promptDirectionPreference: 'english-to-greek', appearancePreference: 'light', formsPreset: 'common', hintPreference: 'tap' }, storage)
   const { container } = await renderApp(storage)
-  expect(loadSettings(storage)).toEqual({ selectedChapters: ['One'], selectedWordTypes: ['expression'], challengeLevel: 'loose-answer', promptDirectionPreference: 'english-to-greek', appearancePreference: 'light' })
+  expect(loadSettings(storage)).toEqual({ selectedChapters: ['one'], selectedWordTypes: ['expression'], challengeLevel: 'loose-answer', promptDirectionPreference: 'english-to-greek', appearancePreference: 'light', formsPreset: 'common', hintPreference: 'tap' })
   expect(container.textContent).toContain('1 eligible entry')
 })
 
 test('shows loading, cached fallback, and unavailable states', async () => {
-  let resolveFetch: ((response: Response) => void) | undefined
-  const pending = () => new Promise<Response>((resolve) => { resolveFetch = resolve })
+  let release: (() => void) | undefined
+  const gate = new Promise<void>((resolve) => { release = resolve })
+  const pending = async (url: string) => { await gate; return success(url) }
   const storage = new MemoryStorage()
   const loading = await renderApp(storage, pending)
   expect(loading.container.textContent).toContain('Loading vocabulary')
-  await act(async () => { resolveFetch?.(new Response(csv, { status: 200 })) })
+  await act(async () => { release?.() })
   await act(async () => {})
   expect(loading.container.textContent).toContain('2 eligible entries')
   const fallback = await renderApp(storage, unavailable)
@@ -120,8 +120,7 @@ test('multiple choice unavailable explains the limitation and keeps a route to e
 })
 
 test('multiple choice submits from its choice value and locks choices after feedback', async () => {
-  const threeRows = `${rows}\nbook,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three`
-  const { container } = await renderApp(new MemoryStorage(), async () => new Response(`${headers}\n${threeRows}`, { status: 200 }))
+  const { container } = await renderApp(new MemoryStorage(), vocabFetcher([...rows.split('\n'), 'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three']))
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Begin review') as HTMLButtonElement).click() })
   const choices = container.querySelectorAll('.choice')
   expect(choices.length).toBe(3)
@@ -138,4 +137,16 @@ test('opens settings and persists the light appearance preference', async () => 
   await act(async () => { (Array.from(container.querySelectorAll('input')).find((input) => input.type === 'radio' && input.parentElement?.textContent === 'Light') as HTMLInputElement).click() })
   expect(loadSettings(storage).appearancePreference).toBe('light')
   expect(container.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('light')
+})
+
+test('the grammar hint setting and the Forms setting persist', async () => {
+  const storage = new MemoryStorage()
+  const { container } = await renderApp(storage)
+  const forms = container.querySelector('select[aria-label="Forms"]') as HTMLSelectElement
+  await act(async () => { forms.value = 'all'; forms.dispatchEvent(new Event('change', { bubbles: true })) })
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Settings') as HTMLButtonElement).click() })
+  const tap = Array.from(container.querySelectorAll('label')).find(label => label.textContent === 'Show on tap')?.querySelector('input') as HTMLInputElement
+  expect(container.textContent).toContain('Grammar hints')
+  await act(async () => { tap.click() })
+  expect(loadSettings(storage)).toMatchObject({ formsPreset: 'all', hintPreference: 'tap' })
 })

@@ -1,12 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
 import { describe, expect, it } from 'vitest'
+import { testEntry } from './test/vocabFixture'
+import type { PartOfSpeech } from './vocab/grammar'
 import type { VocabularyEntry } from './vocabulary'
 import { createReviewSession, hydrateReviewSession, type ReviewPrompt, type ReviewSession, type ReviewSessionOptions } from './reviewEngine'
 
-const entry = (id: string, Type: string): VocabularyEntry => ({
-  id, Type, English_Form: `English ${id}`, Greek_Form: `Ελληνικά ${id}`,
-  English_Lemma: `English ${id}`, Greek_Lemma: `Ελληνικά ${id}`, Category: '', Form_Label: '', Article: '', Pronoun: '', Chapter: '1',
-})
+const entry = (id: string, pos: PartOfSpeech): VocabularyEntry => testEntry(id, { pos })
 const pool = ['a', 'b', 'c', 'd', 'e', 'f'].map((id, index) => entry(id, index % 2 ? 'verb' : 'noun'))
 
 /** A random source whose position can be read, so a test can resume it at the same place. */

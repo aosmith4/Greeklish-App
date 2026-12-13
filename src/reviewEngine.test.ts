@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { testEntry } from './test/vocabFixture'
+import type { PartOfSpeech } from './vocab/grammar'
 import type { VocabularyEntry } from './vocabulary'
 import { createMultipleChoiceOptions, createReviewPrompt, createReviewRotation, createReviewSession } from './reviewEngine'
 
-const entry = (id: string, Type: string, english = `English ${id}`, greek = `Ελληνικά ${id}`): VocabularyEntry => ({
-  id, Type, English_Form: english, Greek_Form: greek,
-  English_Lemma: english, Greek_Lemma: greek, Category: '', Form_Label: '', Article: '', Pronoun: '', Chapter: '1',
-})
+const entry = (id: string, pos: PartOfSpeech, english = `English ${id}`, greek = `Ελληνικά ${id}`): VocabularyEntry => testEntry(id, { pos, english, greek })
 
 const entries = [entry('one', 'noun'), entry('two', 'noun'), entry('three', 'noun'), entry('four', 'verb')]
 const alwaysLow = () => 0
@@ -133,5 +132,61 @@ describe('review engine', () => {
     expect(result.status).toBe('available')
     if (result.status !== 'available') return
     expect(new Set(result.choices.map((choice) => choice.text)).size).toBe(3)
+  })
+})
+
+describe('forms, hints and accepted answers', () => {
+  const form = (id: string, greek: string, english: string, features: VocabularyEntry['features'], overrides: Partial<VocabularyEntry> = {}) =>
+    testEntry(`filos:${id}`, { wordId: 'filos', wordGreek: 'φίλος', wordEnglish: 'friend', pos: 'noun', greek, english, features, isDictionaryForm: id === 'nom.sg.m', ...overrides })
+  const nomSg = form('nom.sg.m', 'φίλος', 'friend', { case: 'nom', number: 'sg', gender: 'm' })
+  const accSg = form('acc.sg.m', 'φίλο', 'friend', { case: 'acc', number: 'sg', gender: 'm' })
+  const genPl = form('gen.pl.m', 'φίλων', 'of the friends', { case: 'gen', number: 'pl', gender: 'm' })
+  const nomPl = form('nom.pl.m', 'φίλοι', 'friends', { case: 'nom', number: 'pl', gender: 'm' })
+  const vocPl = form('voc.pl.m', 'φίλοι', 'friends!', { case: 'voc', number: 'pl', gender: 'm' })
+  const forms = [nomSg, accSg, genPl, nomPl, vocPl]
+
+  it('gives no hint to an unambiguous dictionary form', () => {
+    const prompt = createReviewPrompt(nomSg, [nomSg], 'loose-answer', 'english-to-greek')
+    expect(prompt.hint).toBeUndefined()
+    expect(prompt.hintRequired).toBe(false)
+  })
+
+  it('requires the hint when another eligible form has the same prompt and a different answer', () => {
+    const prompt = createReviewPrompt(accSg, forms, 'loose-answer', 'english-to-greek')
+    expect(prompt).toMatchObject({ promptText: 'friend', expectedAnswer: 'φίλο', hint: 'acc. sg.', hintRequired: true })
+    expect(createReviewPrompt(nomSg, forms, 'loose-answer', 'english-to-greek')).toMatchObject({ hint: 'nom. sg.', hintRequired: true })
+  })
+
+  it('offers an optional hint for a non-dictionary form that is not ambiguous', () => {
+    expect(createReviewPrompt(genPl, forms, 'loose-answer', 'english-to-greek')).toMatchObject({ hint: 'gen. pl.', hintRequired: false })
+  })
+
+  it('does not require a hint when the other forms share the answer after loose normalization', () => {
+    // φίλοι means "friends" and "friends!"; both answers are the same once punctuation is ignored.
+    expect(createReviewPrompt(nomPl, forms, 'loose-answer', 'greek-to-english').hintRequired).toBe(false)
+  })
+
+  it('adds the English note to English prompts', () => {
+    expect(createReviewPrompt(testEntry('fili', { english: 'friend', englishNote: 'female' }), [], 'loose-answer', 'english-to-greek').promptText).toBe('friend (female)')
+  })
+
+  it('accepts Greek alternatives and each part of a "/" English answer', () => {
+    const eiste = testEntry('eimai:2pl', { greek: 'είσαστε', alt: ['είστε'], english: 'you are' })
+    expect(createReviewPrompt(eiste, [], 'loose-answer', 'english-to-greek').acceptedAnswers).toEqual(['είσαστε', 'είστε'])
+    const aftos = testEntry('aftos', { greek: 'αυτός', english: 'he / this' })
+    expect(createReviewPrompt(aftos, [], 'loose-answer', 'greek-to-english').acceptedAnswers).toEqual(['he / this', 'he', 'this'])
+  })
+
+  it('prefers other forms of the same word as wrong options, and never offers an option that would also be correct', () => {
+    const others = [testEntry('x', { pos: 'noun', greek: 'σκύλος' }), testEntry('y', { pos: 'noun', greek: 'γάτα' })]
+    const result = createMultipleChoiceOptions(genPl, [...forms, ...others], 'english-to-greek', alwaysLow)
+    expect(result.status).toBe('available')
+    if (result.status !== 'available') return
+    const wrong = result.choices.filter((choice) => !choice.isCorrect).map((choice) => choice.text)
+    expect(wrong.every((text) => ['φίλος', 'φίλο', 'φίλοι'].includes(text))).toBe(true)
+
+    const english = createMultipleChoiceOptions(nomPl, [...forms, testEntry('z', { english: 'dog' })], 'greek-to-english', alwaysLow)
+    if (english.status !== 'available') throw new Error('expected choices')
+    expect(english.choices.map((choice) => choice.text)).not.toContain('friends!')
   })
 })

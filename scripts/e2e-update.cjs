@@ -15,7 +15,7 @@ const PORT = 4180
 const BASE = `http://localhost:${PORT}/Greeklish-App/`
 const SHOTS = process.env.E2E_SHOTS || path.join(os.tmpdir(), 'greeklish-update-shots')
 const KEYS = ['greek-learning-app.local-state.settings.v1', 'greek-learning-app.local-state.progress.v1', 'greek-learning-app.local-state.saved-session.v1']
-const CACHE_KEY = 'greek-learning-app.vocabulary-cache.v1'
+const CACHE_KEY = 'greek-learning-app.vocabulary-cache.v2'
 const results = []
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`) }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -59,7 +59,7 @@ async function install(browser, label, viewport = { width: 393, height: 852 }) {
   return { context, page, controlled }
 }
 const counter = (page) => { const c = { navs: 0 }; page.on('framenavigated', (f) => { if (f === page.mainFrame()) c.navs += 1 }); return c }
-const snapshot = (page) => page.evaluate(([keys, cache]) => ({ keys: keys.map((k) => localStorage.getItem(k)), vocab: JSON.stringify((JSON.parse(localStorage.getItem(cache) || '{"entries":[]}')).entries) }), [KEYS, CACHE_KEY])
+const snapshot = (page) => page.evaluate(([keys, cache]) => ({ keys: keys.map((k) => localStorage.getItem(k)), vocab: JSON.stringify((JSON.parse(localStorage.getItem(cache) || '{}')).sources) }), [KEYS, CACHE_KEY])
 
 const builds = {}
 let tmp
@@ -70,11 +70,11 @@ async function scenarioTapAndData(browser) {
   const nc = counter(page)
   // Progress + saved session on v1.
   await page.locator('select[aria-label="Prompt direction"]').selectOption('greek-to-english')
-  await page.getByRole('button', { name: 'Begin review' }).click()
+  await page.getByRole('button', { name: 'Begin review' }).first().click()
   const promptText = await page.locator('#review-title').innerText()
   await page.locator('.choice').first().click()
   await page.locator('.feedback').waitFor()
-  await page.getByRole('button', { name: '← Exercises' }).click()
+  await nav(page, 'Exercises').click()
   const before = await snapshot(page)
   await page.evaluate(() => { window.__tab = 'same-tab' })
   served = builds.v2
@@ -85,15 +85,15 @@ async function scenarioTapAndData(browser) {
   check('(1) banner has role=status, aria-live=polite, no review note outside review', (await banner.getAttribute('role')) === 'status' && (await banner.getAttribute('aria-live')) === 'polite' && !/unsent typed answer/.test(await banner.innerText()))
 
   await page.getByRole('button', { name: 'Update now' }).click()
-  await waitFor(() => page.locator('h1').count().then((n) => n === 1).catch(() => false) && nc.navs >= 1)
+  await waitFor(() => page.locator('nav').count().then((n) => n === 1).catch(() => false) && nc.navs >= 1)
   await sleep(2500)
   check('(2) tap Update: the page reloaded exactly once and never again', nc.navs === 1, `navigations=${nc.navs}`)
   const m = await marker(page)
   check('(2) Settings shows the v2 marker, no banner left', /\(v2\)/.test(m) && (await page.locator('.update-banner').count()) === 0, m)
   const after = await snapshot(page)
-  check('(3) settings, progress and saved session are byte-identical after the update; vocabulary entries unchanged', JSON.stringify(after.keys) === JSON.stringify(before.keys) && after.vocab === before.vocab && before.keys.every(Boolean))
+  check('(3) settings, progress and saved session are byte-identical after the update; vocabulary sources unchanged', JSON.stringify(after.keys) === JSON.stringify(before.keys) && after.vocab === before.vocab && before.keys.every(Boolean))
   const resumeVisible = await page.getByRole('button', { name: 'Resume review' }).count()
-  if (resumeVisible) await page.getByRole('button', { name: 'Resume review' }).click()
+  if (resumeVisible) await page.getByRole('button', { name: 'Resume review' }).first().click()
   const resumed = await page.locator('#review-title').count() ? await page.locator('#review-title').innerText() : ''
   check('(3) Resume review still works and shows the same prompt', resumed === promptText, `${promptText} -> ${resumed}`)
   await context.close()
@@ -111,7 +111,7 @@ async function scenarioLaunchApply(browser) {
   const fresh = await context.newPage()
   const nc = counter(fresh)
   await fresh.goto(BASE)
-  await fresh.waitForSelector('h1', { timeout: 15000 })
+  await fresh.waitForSelector('nav', { timeout: 15000 })
   await sleep(2500)
   const m = await marker(fresh)
   const guard = await fresh.evaluate(() => sessionStorage.getItem('greeklish.pwa-update.apply-guard'))
@@ -124,7 +124,7 @@ async function scenarioLaunchApply(browser) {
 async function scenarioReviewOpen(browser) {
   const { context, page } = await install(browser, 'v1')
   const nc = counter(page)
-  await page.getByRole('button', { name: 'Begin review' }).click()
+  await page.getByRole('button', { name: 'Begin review' }).first().click()
   const title = await page.locator('#review-title').innerText()
   await page.evaluate(() => { window.__tab = 'review-tab' })
   served = builds.v3
@@ -180,7 +180,7 @@ async function scenarioOffline(browser) {
   await page.getByRole('button', { name: 'Update now' }).click()
   await waitFor(() => nc.navs >= 1)
   await sleep(2000)
-  const ok = await waitFor(() => page.locator('h1').count().then((n) => n === 1))
+  const ok = await waitFor(() => page.locator('nav').count().then((n) => n === 1))
   const m = ok ? await marker(page) : ''
   check('(7) Update tapped while offline works: reloads once offline onto v2', ok && /\(v2\)/.test(m) && nc.navs === 1, `${m}; navigations=${nc.navs}`)
   await context.close()
@@ -246,23 +246,23 @@ async function scenarioLayout(browser) {
       await shot(`${tagBase}-exercises`)
       // multiple-choice review
       await page.locator('select[aria-label="Challenge level"]').selectOption('multiple-choice')
-      await page.getByRole('button', { name: 'Begin review' }).click()
+      await page.getByRole('button', { name: 'Begin review' }).first().click()
       const mc = await assertLayout(`${tagBase} review-mc`); noteOnlyInReview = noteOnlyInReview && mc.note
       await shot(`${tagBase}-review-mc`)
       await page.locator('.choice').first().click()
       await page.locator('.feedback').waitFor()
       await assertLayout(`${tagBase} review-mc-feedback`)
-      await page.getByRole('button', { name: '← Exercises' }).click()
+      await nav(page, 'Exercises').click()
       // typed review
       await page.locator('select[aria-label="Challenge level"]').selectOption('strict-answer')
-      await page.getByRole('button', { name: 'Begin review' }).click()
+      await page.getByRole('button', { name: 'Begin review' }).first().click()
       const ty = await assertLayout(`${tagBase} review-typed`); noteOnlyInReview = noteOnlyInReview && ty.note
       await shot(`${tagBase}-review-typed`)
       await page.locator('#typed-answer').fill('x')
       await page.getByRole('button', { name: 'Submit answer' }).click()
       await page.locator('.feedback').waitFor()
       await assertLayout(`${tagBase} review-typed-feedback`)
-      await page.getByRole('button', { name: '← Exercises' }).click()
+      await nav(page, 'Exercises').click()
     }
   }
   check('banner layout at 360x740, 393x852, 412x915 x light/dark/system(light,dark) x Exercises/Review(mc,typed,feedback): in flow under the header, no overlap with Submit/Next/inputs/choices, Update button >= 44x44, no horizontal overflow', failures === 0, `${combos} states checked, ${failures} problems; screenshots in ${SHOTS}`)

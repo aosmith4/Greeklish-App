@@ -132,9 +132,10 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const submit = () => {
     const prompt = active?.prompt
     if (!active || !prompt || prompt.challengeLevel === 'multiple-choice') return
-    const result = evaluateAnswer({ challengeLevel: prompt.challengeLevel, expectedAnswer: prompt.expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage })
+    const { challengeLevel } = prompt
+    const correct = prompt.acceptedAnswers.some(expectedAnswer => evaluateAnswer({ challengeLevel, expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage }).correct)
     if (prompt.requiredAnswerLanguage === 'Greek') setHintSeen(true)
-    setActive(submitActiveReview(active, { correct: result.correct }, context))
+    setActive(submitActiveReview(active, { correct }, context))
   }
 
   const choose = (choice: { text: string; isCorrect: boolean }) => {
@@ -146,7 +147,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} canResume={view === 'exercises' && hasResumableReview(content.dataset.entries, context)} resume={resume} />}
       {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('exercises')} />}
-      {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} />}
+      {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} />}
       {view === 'review' && active && (
         <Review
           prompt={active.prompt}
@@ -159,11 +160,12 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
           choose={choose}
           next={next}
           exercises={resetReview}
+          hintPreference={settings.hintPreference}
         />
       )}
     </Shell>
   )
 }
 
-function sameSettings(a: LearnerSettings, b: LearnerSettings) { return a.challengeLevel === b.challengeLevel && a.promptDirectionPreference === b.promptDirectionPreference && a.appearancePreference === b.appearancePreference && a.selectedChapters.join('\0') === b.selectedChapters.join('\0') && a.selectedWordTypes.join('\0') === b.selectedWordTypes.join('\0') }
+function sameSettings(a: LearnerSettings, b: LearnerSettings) { return a.challengeLevel === b.challengeLevel && a.promptDirectionPreference === b.promptDirectionPreference && a.appearancePreference === b.appearancePreference && a.formsPreset === b.formsPreset && a.hintPreference === b.hintPreference && a.selectedChapters.join('\0') === b.selectedChapters.join('\0') && a.selectedWordTypes.join('\0') === b.selectedWordTypes.join('\0') }
 export { defaultLearnerSettings }
