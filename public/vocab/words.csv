@@ -192,7 +192,7 @@ arga,αργά,late,,adverb,,,4,
 argotera,αργότερα,later,,adverb,,,4,
 ellinika,ελληνικά,in Greek,,adverb,,,4,
 entaxei,εντάξει,all right,,adverb,,,4,
-etsi,έτσι,like this,,adverb,,,4,
+etsi,έτσι,"like this, so",,adverb,,,4,
 kala,καλά,well,,adverb,,,4,
 meta,μετά,"after, then",,adverb,,,4,
 pio,πιο,more,,adverb,,,4,
@@ -360,7 +360,7 @@ omeleta,ομελέτα,omelette,,noun,f,,7,
 parea,παρέα,"company, group of friends",,noun,f,,7,
 pezoporia,πεζοπορία,hiking,,noun,f,noun-sg,7,sports
 salata,σαλάτα,salad,,noun,f,,7,
-tainia,ταινία,film,,noun,f,,7,
+tainia,ταινία,"film, movie",,noun,f,,7,
 tileorasi,τηλεόραση,television,,noun,f,,7,
 vivliopoleio,βιβλιοπωλείο,bookshop,,noun,n,,7,
 violi,βιολί,violin,,noun,n,,7,instruments
@@ -485,3 +485,96 @@ ollandika,ολλανδικά,in Dutch,,adverb,,,8,languages
 oukranika,ουκρανικά,in Ukrainian,,adverb,,,8,languages
 rosika,ρωσικά,in Russian,,adverb,,,8,languages
 tourkika,τουρκικά,in Turkish,,adverb,,,8,languages
+goneas,γονέας,parent,,noun,m,,review-1,family
+mpampas,μπαμπάς,dad,,noun,m,,review-1,family
+naos,ναός,temple,,noun,m,,review-1,
+pelatis,πελάτης,customer,male,noun,m,,review-1,
+diefthyntis,διευθυντής,headmaster,,noun,m,,review-1,professions
+servitoros,σερβιτόρος,waiter,,noun,m,,review-1,professions
+protagonistis,πρωταγωνιστής,leading actor,,noun,m,,review-1,professions
+synthetis,συνθέτης,composer,male,noun,m,,review-1,professions
+politikos,πολιτικός,politician,male,noun,m,,review-1,professions
+angeioplastis,αγγειοπλάστης,potter,,noun,m,,review-1,professions
+glyptis,γλύπτης,sculptor,,noun,m,,review-1,professions
+choreftis,χορευτής,dancer,male,noun,m,,review-1,professions
+syntaxiouchos,συνταξιούχος,retired,male,noun,m,,review-1,
+anthropos,άνθρωπος,"human being, man",,noun,m,,review-1,
+chairetismos,χαιρετισμός,greeting,,noun,m,,review-1,
+dromos,δρόμος,"street, road",,noun,m,,review-1,
+mama,μαμά,mum,,noun,f,,review-1,family
+adelfi,αδελφή,sister,,noun,f,,review-1,family
+pelatissa,πελάτισσα,customer,female,noun,f,,review-1,
+diefthyntria,διευθύντρια,headmistress,,noun,f,,review-1,professions
+servitora,σερβιτόρα,waitress,,noun,f,,review-1,professions
+protagonistria,πρωταγωνίστρια,leading actress,,noun,f,,review-1,professions
+synthetria,συνθέτρια,composer,female,noun,f,,review-1,professions
+politikos-f,πολιτικός,politician,female,noun,f,,review-1,professions
+chorevtria,χορεύτρια,dancer,female,noun,f,,review-1,professions
+syntaxiouchos-f,συνταξιούχος,retired,female,noun,f,,review-1,
+symmathitria,συμμαθήτρια,classmate,female,noun,f,,review-1,
+paralia,παραλία,beach,,noun,f,,review-1,
+elia,ελιά,"olive tree, olive",,noun,f,,review-1,
+karta,κάρτα,"postcard, card",,noun,f,,review-1,
+fotografia,φωτογραφία,photograph,,noun,f,,review-1,
+chelona,χελώνα,turtle,,noun,f,,review-1,
+kafeteria,καφετέρια,coffee shop,,noun,f,,review-1,
+prova,πρόβα,rehearsal,,noun,f,,review-1,
+techni,τέχνη,art,,noun,f,,review-1,
+geitonia,γειτονιά,neighbourhood,,noun,f,,review-1,
+prosochi,προσοχή,attention,,noun,f,noun-sg,review-1,
+romaiki-agora,ρωμαϊκή αγορά,Roman agora,,noun,f,noun-sg,review-1,
+meil,μέιλ,e-mail,,noun,n,,review-1,
+fili-noun,φιλί,kiss,,noun,n,,review-1,
+filaki,φιλάκι,kiss,little kiss,noun,n,,review-1,
+domatio,δωμάτιο,room,,noun,n,,review-1,
+archeio,αρχείο,file,,noun,n,,review-1,
+ergo,έργο,work,"artwork, project",noun,n,,review-1,
+prosopo,πρόσωπο,person,,noun,n,,review-1,
+ergastirio,εργαστήριο,"workshop, laboratory",,noun,n,,review-1,
+arthro,άρθρο,article,,noun,n,,review-1,
+synedrio,συνέδριο,conference,,noun,n,,review-1,
+chtapodi,χταπόδι,octopus,,noun,n,,review-1,
+thema,θέμα,"topic, subject",,noun,n,,review-1,
+nomisma,νόμισμα,"coin, currency",,noun,n,,review-1,
+minyma,μήνυμα,message,,noun,n,,review-1,
+synkrotima,συγκρότημα,band,,noun,n,,review-1,music
+souper-market,σούπερ μάρκετ,supermarket,,noun,n,,review-1,
+vals,βαλς,waltz,,noun,n,noun-sg,review-1,dances
+mpreik-ntans,μπρέικ ντανς,break dance,,noun,n,noun-sg,review-1,dances
+tango,ταγκό,tango,,noun,n,noun-sg,review-1,dances
+flamenko,φλαμέγκο,flamenco,,noun,n,noun-sg,review-1,dances
+etoimos,έτοιμος,ready,,adjective,,,review-1,
+agapitos,αγαπητός,dear,,adjective,,,review-1,
+afstiros,αυστηρός,strict,,adjective,,,review-1,
+katapliktikos,καταπληκτικός,amazing,,adjective,,,review-1,
+allos,άλλος,"another, other",,pronoun,,pronoun-gendered,review-1,
+meletao,μελετάω,to study,"revise, read up",verb,,,review-1,
+stelno,στέλνω,to send,,verb,,,review-1,
+filo,φιλώ,to kiss,,verb,,,review-1,
+zografizo,ζωγραφίζω,to paint,,verb,,,review-1,
+genika,γενικά,generally,,adverb,,,review-1,
+epitelous,επιτέλους,"at last, finally",,adverb,,,review-1,
+synecheia,συνέχεια,continuously,,adverb,,,review-1,
+anamesa,ανάμεσα,between,,adverb,,,review-1,
+pote-adverb,ποτέ,never,,adverb,,,review-1,
+idi,ήδη,already,,adverb,,,review-1,
+sychna,συχνά,often,,adverb,,,review-1,
+vevaios,βεβαίως,of course,,adverb,,,review-1,
+mipos,μήπως,maybe…?,,adverb,,,review-1,
+vasika,βασικά,basically,,adverb,,,review-1,
+en-to-metaxy,εν τω μεταξύ,"in the meantime, meanwhile",,adverb,,,review-1,
+persi,πέρσι,last year,,adverb,,,review-1,
+opos,όπως,such as,,conjunction,,,review-1,
+po-po,πω πω!,wow!,,interjection,,,review-1,
+oi-dyo,οι δύο,both,,expression,,,review-1,
+ti-krima,τι κρίμα!,what a pity!,,expression,,,review-1,
+ti-allo,τι άλλο;,what else?,,expression,,,review-1,
+pairno-fotografies,παίρνω φωτογραφίες,I take photos,,expression,,,review-1,
+odos-oneiron,οδός Ονείρων,Dream Street,,expression,,,review-1,
+kathe-pote,κάθε πότε;,how often?,,expression,,,review-1,
+stous-goneis-mou,στους γονείς μου,to my parents,,expression,,,review-1,
+sta-paidia,στα παιδιά,to the children,,expression,,,review-1,
+tou-stelno,του στέλνω,I send him,,expression,,,review-1,
+se-filo,σε φιλώ,I kiss you,,expression,,,review-1,
+se-poion,σε ποιον;,to whom?,,expression,,,review-1,
+me-poion,με ποιον;,with whom?,,expression,,,review-1,

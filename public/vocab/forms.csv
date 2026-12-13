@@ -1228,7 +1228,7 @@ arga,αργά,,,,,,,,,,late
 argotera,αργότερα,,,,,,,,,,later
 ellinika,ελληνικά,,,,,,,,,,in Greek
 entaxei,εντάξει,,,,,,,,,,all right
-etsi,έτσι,,,,,,,,,,like this
+etsi,έτσι,,,,,,,,,,"like this, so"
 kala,καλά,,,,,,,,,,well
 meta,μετά,,,,,,,,,,"after, then"
 pio,πιο,,,,,,,,,,more
@@ -2631,14 +2631,14 @@ salata,σαλάτες,,nom,pl,f,,,,,,salads
 salata,σαλάτες,,acc,pl,f,,,,,,salads
 salata,σαλατών,,gen,pl,f,,,,,,of the salads
 salata,σαλάτες,,voc,pl,f,,,,,,salads!
-tainia,ταινία,,nom,sg,f,,,,,,film
-tainia,ταινία,,acc,sg,f,,,,,,film
-tainia,ταινίας,,gen,sg,f,,,,,,of the film
-tainia,ταινία,,voc,sg,f,,,,,,film!
-tainia,ταινίες,,nom,pl,f,,,,,,films
-tainia,ταινίες,,acc,pl,f,,,,,,films
-tainia,ταινιών,,gen,pl,f,,,,,,of the films
-tainia,ταινίες,,voc,pl,f,,,,,,films!
+tainia,ταινία,,nom,sg,f,,,,,,"film, movie"
+tainia,ταινία,,acc,sg,f,,,,,,"film, movie"
+tainia,ταινίας,,gen,sg,f,,,,,,"of the film, movie"
+tainia,ταινία,,voc,sg,f,,,,,,"film, movie!"
+tainia,ταινίες,,nom,pl,f,,,,,,"films, movies"
+tainia,ταινίες,,acc,pl,f,,,,,,"films, movies"
+tainia,ταινιών,,gen,pl,f,,,,,,"of the films, movies"
+tainia,ταινίες,,voc,pl,f,,,,,,"films, movies!"
 tileorasi,τηλεόραση,,nom,sg,f,,,,,,television
 tileorasi,τηλεόραση,,acc,sg,f,,,,,,television
 tileorasi,τηλεόρασης,τηλεοράσεως,gen,sg,f,,,,,,of the television
@@ -3486,3 +3486,655 @@ ollandika,ολλανδικά,,,,,,,,,,in Dutch
 oukranika,ουκρανικά,,,,,,,,,,in Ukrainian
 rosika,ρωσικά,,,,,,,,,,in Russian
 tourkika,τουρκικά,,,,,,,,,,in Turkish
+goneas,γονέας,,nom,sg,m,,,,,,parent
+goneas,γονέα,,acc,sg,m,,,,,,parent
+goneas,γονέα,,gen,sg,m,,,,,,of the parent
+goneas,γονέα,,voc,sg,m,,,,,,parent!
+goneas,γονείς,,nom,pl,m,,,,,,parents
+goneas,γονείς,,acc,pl,m,,,,,,parents
+goneas,γονέων,,gen,pl,m,,,,,,of the parents
+goneas,γονείς,,voc,pl,m,,,,,,parents!
+mpampas,μπαμπάς,,nom,sg,m,,,,,,dad
+mpampas,μπαμπά,,acc,sg,m,,,,,,dad
+mpampas,μπαμπά,,gen,sg,m,,,,,,of the dad
+mpampas,μπαμπά,,voc,sg,m,,,,,,dad!
+mpampas,μπαμπάδες,,nom,pl,m,,,,,,dads
+mpampas,μπαμπάδες,,acc,pl,m,,,,,,dads
+mpampas,μπαμπάδων,,gen,pl,m,,,,,,of the dads
+mpampas,μπαμπάδες,,voc,pl,m,,,,,,dads!
+naos,ναός,,nom,sg,m,,,,,,temple
+naos,ναό,,acc,sg,m,,,,,,temple
+naos,ναού,,gen,sg,m,,,,,,of the temple
+naos,ναέ,,voc,sg,m,,,,,,temple!
+naos,ναοί,,nom,pl,m,,,,,,temples
+naos,ναούς,,acc,pl,m,,,,,,temples
+naos,ναών,,gen,pl,m,,,,,,of the temples
+naos,ναοί,,voc,pl,m,,,,,,temples!
+pelatis,πελάτης,,nom,sg,m,,,,,,customer
+pelatis,πελάτη,,acc,sg,m,,,,,,customer
+pelatis,πελάτη,,gen,sg,m,,,,,,of the customer
+pelatis,πελάτη,,voc,sg,m,,,,,,customer!
+pelatis,πελάτες,,nom,pl,m,,,,,,customers
+pelatis,πελάτες,,acc,pl,m,,,,,,customers
+pelatis,πελατών,,gen,pl,m,,,,,,of the customers
+pelatis,πελάτες,,voc,pl,m,,,,,,customers!
+diefthyntis,διευθυντής,,nom,sg,m,,,,,,headmaster
+diefthyntis,διευθυντή,,acc,sg,m,,,,,,headmaster
+diefthyntis,διευθυντή,,gen,sg,m,,,,,,of the headmaster
+diefthyntis,διευθυντή,,voc,sg,m,,,,,,headmaster!
+diefthyntis,διευθυντές,,nom,pl,m,,,,,,headmasters
+diefthyntis,διευθυντές,,acc,pl,m,,,,,,headmasters
+diefthyntis,διευθυντών,,gen,pl,m,,,,,,of the headmasters
+diefthyntis,διευθυντές,,voc,pl,m,,,,,,headmasters!
+servitoros,σερβιτόρος,,nom,sg,m,,,,,,waiter
+servitoros,σερβιτόρο,,acc,sg,m,,,,,,waiter
+servitoros,σερβιτόρου,,gen,sg,m,,,,,,of the waiter
+servitoros,σερβιτόρε,,voc,sg,m,,,,,,waiter!
+servitoros,σερβιτόροι,,nom,pl,m,,,,,,waiters
+servitoros,σερβιτόρους,,acc,pl,m,,,,,,waiters
+servitoros,σερβιτόρων,,gen,pl,m,,,,,,of the waiters
+servitoros,σερβιτόροι,,voc,pl,m,,,,,,waiters!
+protagonistis,πρωταγωνιστής,,nom,sg,m,,,,,,leading actor
+protagonistis,πρωταγωνιστή,,acc,sg,m,,,,,,leading actor
+protagonistis,πρωταγωνιστή,,gen,sg,m,,,,,,of the leading actor
+protagonistis,πρωταγωνιστή,,voc,sg,m,,,,,,leading actor!
+protagonistis,πρωταγωνιστές,,nom,pl,m,,,,,,leading actors
+protagonistis,πρωταγωνιστές,,acc,pl,m,,,,,,leading actors
+protagonistis,πρωταγωνιστών,,gen,pl,m,,,,,,of the leading actors
+protagonistis,πρωταγωνιστές,,voc,pl,m,,,,,,leading actors!
+synthetis,συνθέτης,,nom,sg,m,,,,,,composer
+synthetis,συνθέτη,,acc,sg,m,,,,,,composer
+synthetis,συνθέτη,,gen,sg,m,,,,,,of the composer
+synthetis,συνθέτη,,voc,sg,m,,,,,,composer!
+synthetis,συνθέτες,,nom,pl,m,,,,,,composers
+synthetis,συνθέτες,,acc,pl,m,,,,,,composers
+synthetis,συνθετών,,gen,pl,m,,,,,,of the composers
+synthetis,συνθέτες,,voc,pl,m,,,,,,composers!
+politikos,πολιτικός,,nom,sg,m,,,,,,politician
+politikos,πολιτικό,,acc,sg,m,,,,,,politician
+politikos,πολιτικού,,gen,sg,m,,,,,,of the politician
+politikos,πολιτικέ,,voc,sg,m,,,,,,politician!
+politikos,πολιτικοί,,nom,pl,m,,,,,,politicians
+politikos,πολιτικούς,,acc,pl,m,,,,,,politicians
+politikos,πολιτικών,,gen,pl,m,,,,,,of the politicians
+politikos,πολιτικοί,,voc,pl,m,,,,,,politicians!
+angeioplastis,αγγειοπλάστης,,nom,sg,m,,,,,,potter
+angeioplastis,αγγειοπλάστη,,acc,sg,m,,,,,,potter
+angeioplastis,αγγειοπλάστη,,gen,sg,m,,,,,,of the potter
+angeioplastis,αγγειοπλάστη,,voc,sg,m,,,,,,potter!
+angeioplastis,αγγειοπλάστες,,nom,pl,m,,,,,,potters
+angeioplastis,αγγειοπλάστες,,acc,pl,m,,,,,,potters
+angeioplastis,αγγειοπλαστών,,gen,pl,m,,,,,,of the potters
+angeioplastis,αγγειοπλάστες,,voc,pl,m,,,,,,potters!
+glyptis,γλύπτης,,nom,sg,m,,,,,,sculptor
+glyptis,γλύπτη,,acc,sg,m,,,,,,sculptor
+glyptis,γλύπτη,,gen,sg,m,,,,,,of the sculptor
+glyptis,γλύπτη,,voc,sg,m,,,,,,sculptor!
+glyptis,γλύπτες,,nom,pl,m,,,,,,sculptors
+glyptis,γλύπτες,,acc,pl,m,,,,,,sculptors
+glyptis,γλυπτών,,gen,pl,m,,,,,,of the sculptors
+glyptis,γλύπτες,,voc,pl,m,,,,,,sculptors!
+choreftis,χορευτής,,nom,sg,m,,,,,,dancer
+choreftis,χορευτή,,acc,sg,m,,,,,,dancer
+choreftis,χορευτή,,gen,sg,m,,,,,,of the dancer
+choreftis,χορευτή,,voc,sg,m,,,,,,dancer!
+choreftis,χορευτές,,nom,pl,m,,,,,,dancers
+choreftis,χορευτές,,acc,pl,m,,,,,,dancers
+choreftis,χορευτών,,gen,pl,m,,,,,,of the dancers
+choreftis,χορευτές,,voc,pl,m,,,,,,dancers!
+syntaxiouchos,συνταξιούχος,,nom,sg,m,,,,,,retired
+syntaxiouchos,συνταξιούχο,,acc,sg,m,,,,,,retired
+syntaxiouchos,συνταξιούχου,,gen,sg,m,,,,,,of the retired
+syntaxiouchos,συνταξιούχε,,voc,sg,m,,,,,,retired!
+syntaxiouchos,συνταξιούχοι,,nom,pl,m,,,,,,retired
+syntaxiouchos,συνταξιούχους,,acc,pl,m,,,,,,retired
+syntaxiouchos,συνταξιούχων,,gen,pl,m,,,,,,of the retired
+syntaxiouchos,συνταξιούχοι,,voc,pl,m,,,,,,retired!
+anthropos,άνθρωπος,,nom,sg,m,,,,,,"human being, man"
+anthropos,άνθρωπο,,acc,sg,m,,,,,,"human being, man"
+anthropos,ανθρώπου,,gen,sg,m,,,,,,"of the human being, man"
+anthropos,άνθρωπε,,voc,sg,m,,,,,,"human being, man!"
+anthropos,άνθρωποι,,nom,pl,m,,,,,,"human beings, people"
+anthropos,ανθρώπους,,acc,pl,m,,,,,,"human beings, people"
+anthropos,ανθρώπων,,gen,pl,m,,,,,,"of the human beings, people"
+anthropos,άνθρωποι,,voc,pl,m,,,,,,"human beings, people!"
+chairetismos,χαιρετισμός,,nom,sg,m,,,,,,greeting
+chairetismos,χαιρετισμό,,acc,sg,m,,,,,,greeting
+chairetismos,χαιρετισμού,,gen,sg,m,,,,,,of the greeting
+chairetismos,χαιρετισμέ,,voc,sg,m,,,,,,greeting!
+chairetismos,χαιρετισμοί,,nom,pl,m,,,,,,greetings
+chairetismos,χαιρετισμούς,,acc,pl,m,,,,,,greetings
+chairetismos,χαιρετισμών,,gen,pl,m,,,,,,of the greetings
+chairetismos,χαιρετισμοί,,voc,pl,m,,,,,,greetings!
+dromos,δρόμος,,nom,sg,m,,,,,,"street, road"
+dromos,δρόμο,,acc,sg,m,,,,,,"street, road"
+dromos,δρόμου,,gen,sg,m,,,,,,"of the street, road"
+dromos,δρόμε,,voc,sg,m,,,,,,"street, road!"
+dromos,δρόμοι,,nom,pl,m,,,,,,"streets, roads"
+dromos,δρόμους,,acc,pl,m,,,,,,"streets, roads"
+dromos,δρόμων,,gen,pl,m,,,,,,"of the streets, roads"
+dromos,δρόμοι,,voc,pl,m,,,,,,"streets, roads!"
+mama,μαμά,,nom,sg,f,,,,,,mum
+mama,μαμά,,acc,sg,f,,,,,,mum
+mama,μαμάς,,gen,sg,f,,,,,,of the mum
+mama,μαμά,,voc,sg,f,,,,,,mum!
+mama,μαμάδες,,nom,pl,f,,,,,,mums
+mama,μαμάδες,,acc,pl,f,,,,,,mums
+mama,μαμάδων,,gen,pl,f,,,,,,of the mums
+mama,μαμάδες,,voc,pl,f,,,,,,mums!
+adelfi,αδελφή,αδερφή,nom,sg,f,,,,,,sister
+adelfi,αδελφή,αδερφή,acc,sg,f,,,,,,sister
+adelfi,αδελφής,αδερφής,gen,sg,f,,,,,,of the sister
+adelfi,αδελφή,αδερφή,voc,sg,f,,,,,,sister!
+adelfi,αδελφές,αδερφές,nom,pl,f,,,,,,sisters
+adelfi,αδελφές,αδερφές,acc,pl,f,,,,,,sisters
+adelfi,αδελφών,αδερφών,gen,pl,f,,,,,,of the sisters
+adelfi,αδελφές,αδερφές,voc,pl,f,,,,,,sisters!
+pelatissa,πελάτισσα,,nom,sg,f,,,,,,customer
+pelatissa,πελάτισσα,,acc,sg,f,,,,,,customer
+pelatissa,πελάτισσας,,gen,sg,f,,,,,,of the customer
+pelatissa,πελάτισσα,,voc,sg,f,,,,,,customer!
+pelatissa,πελάτισσες,,nom,pl,f,,,,,,customers
+pelatissa,πελάτισσες,,acc,pl,f,,,,,,customers
+pelatissa,πελατισσών,,gen,pl,f,,,,,,of the customers
+pelatissa,πελάτισσες,,voc,pl,f,,,,,,customers!
+diefthyntria,διευθύντρια,,nom,sg,f,,,,,,headmistress
+diefthyntria,διευθύντρια,,acc,sg,f,,,,,,headmistress
+diefthyntria,διευθύντριας,,gen,sg,f,,,,,,of the headmistress
+diefthyntria,διευθύντρια,,voc,sg,f,,,,,,headmistress!
+diefthyntria,διευθύντριες,,nom,pl,f,,,,,,headmistresses
+diefthyntria,διευθύντριες,,acc,pl,f,,,,,,headmistresses
+diefthyntria,διευθυντριών,,gen,pl,f,,,,,,of the headmistresses
+diefthyntria,διευθύντριες,,voc,pl,f,,,,,,headmistresses!
+servitora,σερβιτόρα,,nom,sg,f,,,,,,waitress
+servitora,σερβιτόρα,,acc,sg,f,,,,,,waitress
+servitora,σερβιτόρας,,gen,sg,f,,,,,,of the waitress
+servitora,σερβιτόρα,,voc,sg,f,,,,,,waitress!
+servitora,σερβιτόρες,,nom,pl,f,,,,,,waitresses
+servitora,σερβιτόρες,,acc,pl,f,,,,,,waitresses
+servitora,σερβιτορών,,gen,pl,f,,,,,,of the waitresses
+servitora,σερβιτόρες,,voc,pl,f,,,,,,waitresses!
+protagonistria,πρωταγωνίστρια,,nom,sg,f,,,,,,leading actress
+protagonistria,πρωταγωνίστρια,,acc,sg,f,,,,,,leading actress
+protagonistria,πρωταγωνίστριας,,gen,sg,f,,,,,,of the leading actress
+protagonistria,πρωταγωνίστρια,,voc,sg,f,,,,,,leading actress!
+protagonistria,πρωταγωνίστριες,,nom,pl,f,,,,,,leading actresses
+protagonistria,πρωταγωνίστριες,,acc,pl,f,,,,,,leading actresses
+protagonistria,πρωταγωνιστριών,,gen,pl,f,,,,,,of the leading actresses
+protagonistria,πρωταγωνίστριες,,voc,pl,f,,,,,,leading actresses!
+synthetria,συνθέτρια,,nom,sg,f,,,,,,composer
+synthetria,συνθέτρια,,acc,sg,f,,,,,,composer
+synthetria,συνθέτριας,,gen,sg,f,,,,,,of the composer
+synthetria,συνθέτρια,,voc,sg,f,,,,,,composer!
+synthetria,συνθέτριες,,nom,pl,f,,,,,,composers
+synthetria,συνθέτριες,,acc,pl,f,,,,,,composers
+synthetria,συνθετριών,,gen,pl,f,,,,,,of the composers
+synthetria,συνθέτριες,,voc,pl,f,,,,,,composers!
+politikos-f,πολιτικός,,nom,sg,f,,,,,,politician
+politikos-f,πολιτικό,,acc,sg,f,,,,,,politician
+politikos-f,πολιτικού,,gen,sg,f,,,,,,of the politician
+politikos-f,πολιτικέ,,voc,sg,f,,,,,,politician!
+politikos-f,πολιτικοί,,nom,pl,f,,,,,,politicians
+politikos-f,πολιτικούς,,acc,pl,f,,,,,,politicians
+politikos-f,πολιτικών,,gen,pl,f,,,,,,of the politicians
+politikos-f,πολιτικοί,,voc,pl,f,,,,,,politicians!
+chorevtria,χορεύτρια,,nom,sg,f,,,,,,dancer
+chorevtria,χορεύτρια,,acc,sg,f,,,,,,dancer
+chorevtria,χορεύτριας,,gen,sg,f,,,,,,of the dancer
+chorevtria,χορεύτρια,,voc,sg,f,,,,,,dancer!
+chorevtria,χορεύτριες,,nom,pl,f,,,,,,dancers
+chorevtria,χορεύτριες,,acc,pl,f,,,,,,dancers
+chorevtria,χορευτριών,,gen,pl,f,,,,,,of the dancers
+chorevtria,χορεύτριες,,voc,pl,f,,,,,,dancers!
+syntaxiouchos-f,συνταξιούχος,,nom,sg,f,,,,,,retired
+syntaxiouchos-f,συνταξιούχο,,acc,sg,f,,,,,,retired
+syntaxiouchos-f,συνταξιούχου,,gen,sg,f,,,,,,of the retired
+syntaxiouchos-f,συνταξιούχε,,voc,sg,f,,,,,,retired!
+syntaxiouchos-f,συνταξιούχοι,,nom,pl,f,,,,,,retired
+syntaxiouchos-f,συνταξιούχους,,acc,pl,f,,,,,,retired
+syntaxiouchos-f,συνταξιούχων,,gen,pl,f,,,,,,of the retired
+syntaxiouchos-f,συνταξιούχοι,,voc,pl,f,,,,,,retired!
+symmathitria,συμμαθήτρια,,nom,sg,f,,,,,,classmate
+symmathitria,συμμαθήτρια,,acc,sg,f,,,,,,classmate
+symmathitria,συμμαθήτριας,,gen,sg,f,,,,,,of the classmate
+symmathitria,συμμαθήτρια,,voc,sg,f,,,,,,classmate!
+symmathitria,συμμαθήτριες,,nom,pl,f,,,,,,classmates
+symmathitria,συμμαθήτριες,,acc,pl,f,,,,,,classmates
+symmathitria,συμμαθητριών,,gen,pl,f,,,,,,of the classmates
+symmathitria,συμμαθήτριες,,voc,pl,f,,,,,,classmates!
+paralia,παραλία,,nom,sg,f,,,,,,beach
+paralia,παραλία,,acc,sg,f,,,,,,beach
+paralia,παραλίας,,gen,sg,f,,,,,,of the beach
+paralia,παραλία,,voc,sg,f,,,,,,beach!
+paralia,παραλίες,,nom,pl,f,,,,,,beaches
+paralia,παραλίες,,acc,pl,f,,,,,,beaches
+paralia,παραλιών,,gen,pl,f,,,,,,of the beaches
+paralia,παραλίες,,voc,pl,f,,,,,,beaches!
+elia,ελιά,,nom,sg,f,,,,,,"olive tree, olive"
+elia,ελιά,,acc,sg,f,,,,,,"olive tree, olive"
+elia,ελιάς,,gen,sg,f,,,,,,"of the olive tree, olive"
+elia,ελιά,,voc,sg,f,,,,,,"olive tree, olive!"
+elia,ελιές,,nom,pl,f,,,,,,"olive trees, olives"
+elia,ελιές,,acc,pl,f,,,,,,"olive trees, olives"
+elia,ελιών,,gen,pl,f,,,,,,"of the olive trees, olives"
+elia,ελιές,,voc,pl,f,,,,,,"olive trees, olives!"
+karta,κάρτα,,nom,sg,f,,,,,,"postcard, card"
+karta,κάρτα,,acc,sg,f,,,,,,"postcard, card"
+karta,κάρτας,,gen,sg,f,,,,,,"of the postcard, card"
+karta,κάρτα,,voc,sg,f,,,,,,"postcard, card!"
+karta,κάρτες,,nom,pl,f,,,,,,"postcards, cards"
+karta,κάρτες,,acc,pl,f,,,,,,"postcards, cards"
+karta,καρτών,,gen,pl,f,,,,,,"of the postcards, cards"
+karta,κάρτες,,voc,pl,f,,,,,,"postcards, cards!"
+fotografia,φωτογραφία,,nom,sg,f,,,,,,photograph
+fotografia,φωτογραφία,,acc,sg,f,,,,,,photograph
+fotografia,φωτογραφίας,,gen,sg,f,,,,,,of the photograph
+fotografia,φωτογραφία,,voc,sg,f,,,,,,photograph!
+fotografia,φωτογραφίες,,nom,pl,f,,,,,,photographs
+fotografia,φωτογραφίες,,acc,pl,f,,,,,,photographs
+fotografia,φωτογραφιών,,gen,pl,f,,,,,,of the photographs
+fotografia,φωτογραφίες,,voc,pl,f,,,,,,photographs!
+chelona,χελώνα,,nom,sg,f,,,,,,turtle
+chelona,χελώνα,,acc,sg,f,,,,,,turtle
+chelona,χελώνας,,gen,sg,f,,,,,,of the turtle
+chelona,χελώνα,,voc,sg,f,,,,,,turtle!
+chelona,χελώνες,,nom,pl,f,,,,,,turtles
+chelona,χελώνες,,acc,pl,f,,,,,,turtles
+chelona,χελωνών,,gen,pl,f,,,,,,of the turtles
+chelona,χελώνες,,voc,pl,f,,,,,,turtles!
+kafeteria,καφετέρια,,nom,sg,f,,,,,,coffee shop
+kafeteria,καφετέρια,,acc,sg,f,,,,,,coffee shop
+kafeteria,καφετέριας,,gen,sg,f,,,,,,of the coffee shop
+kafeteria,καφετέρια,,voc,sg,f,,,,,,coffee shop!
+kafeteria,καφετέριες,,nom,pl,f,,,,,,coffee shops
+kafeteria,καφετέριες,,acc,pl,f,,,,,,coffee shops
+kafeteria,καφετεριών,,gen,pl,f,,,,,,of the coffee shops
+kafeteria,καφετέριες,,voc,pl,f,,,,,,coffee shops!
+prova,πρόβα,,nom,sg,f,,,,,,rehearsal
+prova,πρόβα,,acc,sg,f,,,,,,rehearsal
+prova,πρόβας,,gen,sg,f,,,,,,of the rehearsal
+prova,πρόβα,,voc,sg,f,,,,,,rehearsal!
+prova,πρόβες,,nom,pl,f,,,,,,rehearsals
+prova,πρόβες,,acc,pl,f,,,,,,rehearsals
+prova,προβών,,gen,pl,f,,,,,,of the rehearsals
+prova,πρόβες,,voc,pl,f,,,,,,rehearsals!
+techni,τέχνη,,nom,sg,f,,,,,,art
+techni,τέχνη,,acc,sg,f,,,,,,art
+techni,τέχνης,,gen,sg,f,,,,,,of the art
+techni,τέχνη,,voc,sg,f,,,,,,art!
+techni,τέχνες,,nom,pl,f,,,,,,arts
+techni,τέχνες,,acc,pl,f,,,,,,arts
+techni,τεχνών,,gen,pl,f,,,,,,of the arts
+techni,τέχνες,,voc,pl,f,,,,,,arts!
+geitonia,γειτονιά,,nom,sg,f,,,,,,neighbourhood
+geitonia,γειτονιά,,acc,sg,f,,,,,,neighbourhood
+geitonia,γειτονιάς,,gen,sg,f,,,,,,of the neighbourhood
+geitonia,γειτονιά,,voc,sg,f,,,,,,neighbourhood!
+geitonia,γειτονιές,,nom,pl,f,,,,,,neighbourhoods
+geitonia,γειτονιές,,acc,pl,f,,,,,,neighbourhoods
+geitonia,γειτονιών,,gen,pl,f,,,,,,of the neighbourhoods
+geitonia,γειτονιές,,voc,pl,f,,,,,,neighbourhoods!
+prosochi,προσοχή,,nom,sg,f,,,,,,attention
+prosochi,προσοχή,,acc,sg,f,,,,,,attention
+prosochi,προσοχής,,gen,sg,f,,,,,,of the attention
+prosochi,προσοχή,,voc,sg,f,,,,,,attention!
+romaiki-agora,ρωμαϊκή αγορά,,nom,sg,f,,,,,,Roman agora
+romaiki-agora,ρωμαϊκή αγορά,,acc,sg,f,,,,,,Roman agora
+romaiki-agora,ρωμαϊκής αγοράς,,gen,sg,f,,,,,,of the Roman agora
+romaiki-agora,ρωμαϊκή αγορά,,voc,sg,f,,,,,,Roman agora!
+meil,μέιλ,,nom,sg,n,,,,,,e-mail
+meil,μέιλ,,acc,sg,n,,,,,,e-mail
+meil,μέιλ,,gen,sg,n,,,,,,of the e-mail
+meil,μέιλ,,voc,sg,n,,,,,,e-mail!
+meil,μέιλ,,nom,pl,n,,,,,,e-mails
+meil,μέιλ,,acc,pl,n,,,,,,e-mails
+meil,μέιλ,,gen,pl,n,,,,,,of the e-mails
+meil,μέιλ,,voc,pl,n,,,,,,e-mails!
+fili-noun,φιλί,,nom,sg,n,,,,,,kiss
+fili-noun,φιλί,,acc,sg,n,,,,,,kiss
+fili-noun,φιλιού,,gen,sg,n,,,,,,of the kiss
+fili-noun,φιλί,,voc,sg,n,,,,,,kiss!
+fili-noun,φιλιά,,nom,pl,n,,,,,,kisses
+fili-noun,φιλιά,,acc,pl,n,,,,,,kisses
+fili-noun,φιλιών,,gen,pl,n,,,,,,of the kisses
+fili-noun,φιλιά,,voc,pl,n,,,,,,kisses!
+filaki,φιλάκι,,nom,sg,n,,,,,,kiss
+filaki,φιλάκι,,acc,sg,n,,,,,,kiss
+filaki,φιλακιού,,gen,sg,n,,,,,,of the kiss
+filaki,φιλάκι,,voc,sg,n,,,,,,kiss!
+filaki,φιλάκια,,nom,pl,n,,,,,,kisses
+filaki,φιλάκια,,acc,pl,n,,,,,,kisses
+filaki,φιλακιών,,gen,pl,n,,,,,,of the kisses
+filaki,φιλάκια,,voc,pl,n,,,,,,kisses!
+domatio,δωμάτιο,,nom,sg,n,,,,,,room
+domatio,δωμάτιο,,acc,sg,n,,,,,,room
+domatio,δωματίου,,gen,sg,n,,,,,,of the room
+domatio,δωμάτιο,,voc,sg,n,,,,,,room!
+domatio,δωμάτια,,nom,pl,n,,,,,,rooms
+domatio,δωμάτια,,acc,pl,n,,,,,,rooms
+domatio,δωματίων,,gen,pl,n,,,,,,of the rooms
+domatio,δωμάτια,,voc,pl,n,,,,,,rooms!
+archeio,αρχείο,,nom,sg,n,,,,,,file
+archeio,αρχείο,,acc,sg,n,,,,,,file
+archeio,αρχείου,,gen,sg,n,,,,,,of the file
+archeio,αρχείο,,voc,sg,n,,,,,,file!
+archeio,αρχεία,,nom,pl,n,,,,,,files
+archeio,αρχεία,,acc,pl,n,,,,,,files
+archeio,αρχείων,,gen,pl,n,,,,,,of the files
+archeio,αρχεία,,voc,pl,n,,,,,,files!
+ergo,έργο,,nom,sg,n,,,,,,work
+ergo,έργο,,acc,sg,n,,,,,,work
+ergo,έργου,,gen,sg,n,,,,,,of the work
+ergo,έργο,,voc,sg,n,,,,,,work!
+ergo,έργα,,nom,pl,n,,,,,,works
+ergo,έργα,,acc,pl,n,,,,,,works
+ergo,έργων,,gen,pl,n,,,,,,of the works
+ergo,έργα,,voc,pl,n,,,,,,works!
+prosopo,πρόσωπο,,nom,sg,n,,,,,,person
+prosopo,πρόσωπο,,acc,sg,n,,,,,,person
+prosopo,προσώπου,,gen,sg,n,,,,,,of the person
+prosopo,πρόσωπο,,voc,sg,n,,,,,,person!
+prosopo,πρόσωπα,,nom,pl,n,,,,,,"people, personalities"
+prosopo,πρόσωπα,,acc,pl,n,,,,,,"people, personalities"
+prosopo,προσώπων,,gen,pl,n,,,,,,"of the people, personalities"
+prosopo,πρόσωπα,,voc,pl,n,,,,,,"people, personalities!"
+ergastirio,εργαστήριο,,nom,sg,n,,,,,,"workshop, laboratory"
+ergastirio,εργαστήριο,,acc,sg,n,,,,,,"workshop, laboratory"
+ergastirio,εργαστηρίου,,gen,sg,n,,,,,,"of the workshop, laboratory"
+ergastirio,εργαστήριο,,voc,sg,n,,,,,,"workshop, laboratory!"
+ergastirio,εργαστήρια,,nom,pl,n,,,,,,"workshops, laboratories"
+ergastirio,εργαστήρια,,acc,pl,n,,,,,,"workshops, laboratories"
+ergastirio,εργαστηρίων,,gen,pl,n,,,,,,"of the workshops, laboratories"
+ergastirio,εργαστήρια,,voc,pl,n,,,,,,"workshops, laboratories!"
+arthro,άρθρο,,nom,sg,n,,,,,,article
+arthro,άρθρο,,acc,sg,n,,,,,,article
+arthro,άρθρου,,gen,sg,n,,,,,,of the article
+arthro,άρθρο,,voc,sg,n,,,,,,article!
+arthro,άρθρα,,nom,pl,n,,,,,,articles
+arthro,άρθρα,,acc,pl,n,,,,,,articles
+arthro,άρθρων,,gen,pl,n,,,,,,of the articles
+arthro,άρθρα,,voc,pl,n,,,,,,articles!
+synedrio,συνέδριο,,nom,sg,n,,,,,,conference
+synedrio,συνέδριο,,acc,sg,n,,,,,,conference
+synedrio,συνεδρίου,,gen,sg,n,,,,,,of the conference
+synedrio,συνέδριο,,voc,sg,n,,,,,,conference!
+synedrio,συνέδρια,,nom,pl,n,,,,,,conferences
+synedrio,συνέδρια,,acc,pl,n,,,,,,conferences
+synedrio,συνεδρίων,,gen,pl,n,,,,,,of the conferences
+synedrio,συνέδρια,,voc,pl,n,,,,,,conferences!
+chtapodi,χταπόδι,,nom,sg,n,,,,,,octopus
+chtapodi,χταπόδι,,acc,sg,n,,,,,,octopus
+chtapodi,χταποδιού,,gen,sg,n,,,,,,of the octopus
+chtapodi,χταπόδι,,voc,sg,n,,,,,,octopus!
+chtapodi,χταπόδια,,nom,pl,n,,,,,,octopuses
+chtapodi,χταπόδια,,acc,pl,n,,,,,,octopuses
+chtapodi,χταποδιών,,gen,pl,n,,,,,,of the octopuses
+chtapodi,χταπόδια,,voc,pl,n,,,,,,octopuses!
+thema,θέμα,,nom,sg,n,,,,,,"topic, subject"
+thema,θέμα,,acc,sg,n,,,,,,"topic, subject"
+thema,θέματος,,gen,sg,n,,,,,,"of the topic, subject"
+thema,θέμα,,voc,sg,n,,,,,,"topic, subject!"
+thema,θέματα,,nom,pl,n,,,,,,"topics, subjects"
+thema,θέματα,,acc,pl,n,,,,,,"topics, subjects"
+thema,θεμάτων,,gen,pl,n,,,,,,"of the topics, subjects"
+thema,θέματα,,voc,pl,n,,,,,,"topics, subjects!"
+nomisma,νόμισμα,,nom,sg,n,,,,,,"coin, currency"
+nomisma,νόμισμα,,acc,sg,n,,,,,,"coin, currency"
+nomisma,νομίσματος,,gen,sg,n,,,,,,"of the coin, currency"
+nomisma,νόμισμα,,voc,sg,n,,,,,,"coin, currency!"
+nomisma,νομίσματα,,nom,pl,n,,,,,,"coins, currencies"
+nomisma,νομίσματα,,acc,pl,n,,,,,,"coins, currencies"
+nomisma,νομισμάτων,,gen,pl,n,,,,,,"of the coins, currencies"
+nomisma,νομίσματα,,voc,pl,n,,,,,,"coins, currencies!"
+minyma,μήνυμα,,nom,sg,n,,,,,,message
+minyma,μήνυμα,,acc,sg,n,,,,,,message
+minyma,μηνύματος,,gen,sg,n,,,,,,of the message
+minyma,μήνυμα,,voc,sg,n,,,,,,message!
+minyma,μηνύματα,,nom,pl,n,,,,,,messages
+minyma,μηνύματα,,acc,pl,n,,,,,,messages
+minyma,μηνυμάτων,,gen,pl,n,,,,,,of the messages
+minyma,μηνύματα,,voc,pl,n,,,,,,messages!
+synkrotima,συγκρότημα,,nom,sg,n,,,,,,band
+synkrotima,συγκρότημα,,acc,sg,n,,,,,,band
+synkrotima,συγκροτήματος,,gen,sg,n,,,,,,of the band
+synkrotima,συγκρότημα,,voc,sg,n,,,,,,band!
+synkrotima,συγκροτήματα,,nom,pl,n,,,,,,bands
+synkrotima,συγκροτήματα,,acc,pl,n,,,,,,bands
+synkrotima,συγκροτημάτων,,gen,pl,n,,,,,,of the bands
+synkrotima,συγκροτήματα,,voc,pl,n,,,,,,bands!
+souper-market,σούπερ μάρκετ,,nom,sg,n,,,,,,supermarket
+souper-market,σούπερ μάρκετ,,acc,sg,n,,,,,,supermarket
+souper-market,σούπερ μάρκετ,,gen,sg,n,,,,,,of the supermarket
+souper-market,σούπερ μάρκετ,,voc,sg,n,,,,,,supermarket!
+souper-market,σούπερ μάρκετ,,nom,pl,n,,,,,,supermarkets
+souper-market,σούπερ μάρκετ,,acc,pl,n,,,,,,supermarkets
+souper-market,σούπερ μάρκετ,,gen,pl,n,,,,,,of the supermarkets
+souper-market,σούπερ μάρκετ,,voc,pl,n,,,,,,supermarkets!
+vals,βαλς,,nom,sg,n,,,,,,waltz
+vals,βαλς,,acc,sg,n,,,,,,waltz
+vals,βαλς,,gen,sg,n,,,,,,of the waltz
+vals,βαλς,,voc,sg,n,,,,,,waltz!
+mpreik-ntans,μπρέικ ντανς,,nom,sg,n,,,,,,break dance
+mpreik-ntans,μπρέικ ντανς,,acc,sg,n,,,,,,break dance
+mpreik-ntans,μπρέικ ντανς,,gen,sg,n,,,,,,of the break dance
+mpreik-ntans,μπρέικ ντανς,,voc,sg,n,,,,,,break dance!
+tango,ταγκό,,nom,sg,n,,,,,,tango
+tango,ταγκό,,acc,sg,n,,,,,,tango
+tango,ταγκό,,gen,sg,n,,,,,,of the tango
+tango,ταγκό,,voc,sg,n,,,,,,tango!
+flamenko,φλαμέγκο,,nom,sg,n,,,,,,flamenco
+flamenko,φλαμέγκο,,acc,sg,n,,,,,,flamenco
+flamenko,φλαμέγκο,,gen,sg,n,,,,,,of the flamenco
+flamenko,φλαμέγκο,,voc,sg,n,,,,,,flamenco!
+etoimos,έτοιμος,,nom,sg,m,,,,,,ready
+etoimos,έτοιμο,,acc,sg,m,,,,,,ready
+etoimos,έτοιμου,ετοίμου,gen,sg,m,,,,,,of the ready
+etoimos,έτοιμε,,voc,sg,m,,,,,,ready!
+etoimos,έτοιμη,,nom,sg,f,,,,,,ready
+etoimos,έτοιμη,,acc,sg,f,,,,,,ready
+etoimos,έτοιμης,,gen,sg,f,,,,,,of the ready
+etoimos,έτοιμη,,voc,sg,f,,,,,,ready!
+etoimos,έτοιμο,,nom,sg,n,,,,,,ready
+etoimos,έτοιμο,,acc,sg,n,,,,,,ready
+etoimos,έτοιμου,ετοίμου,gen,sg,n,,,,,,of the ready
+etoimos,έτοιμο,,voc,sg,n,,,,,,ready!
+etoimos,έτοιμοι,,nom,pl,m,,,,,,ready
+etoimos,έτοιμους,,acc,pl,m,,,,,,ready
+etoimos,έτοιμων,,gen,pl,m,,,,,,of the ready
+etoimos,έτοιμοι,,voc,pl,m,,,,,,ready!
+etoimos,έτοιμες,,nom,pl,f,,,,,,ready
+etoimos,έτοιμες,,acc,pl,f,,,,,,ready
+etoimos,έτοιμων,,gen,pl,f,,,,,,of the ready
+etoimos,έτοιμες,,voc,pl,f,,,,,,ready!
+etoimos,έτοιμα,,nom,pl,n,,,,,,ready
+etoimos,έτοιμα,,acc,pl,n,,,,,,ready
+etoimos,έτοιμων,,gen,pl,n,,,,,,of the ready
+etoimos,έτοιμα,,voc,pl,n,,,,,,ready!
+agapitos,αγαπητός,,nom,sg,m,,,,,,dear
+agapitos,αγαπητό,,acc,sg,m,,,,,,dear
+agapitos,αγαπητού,,gen,sg,m,,,,,,of the dear
+agapitos,αγαπητέ,,voc,sg,m,,,,,,dear!
+agapitos,αγαπητή,,nom,sg,f,,,,,,dear
+agapitos,αγαπητή,,acc,sg,f,,,,,,dear
+agapitos,αγαπητής,,gen,sg,f,,,,,,of the dear
+agapitos,αγαπητή,,voc,sg,f,,,,,,dear!
+agapitos,αγαπητό,,nom,sg,n,,,,,,dear
+agapitos,αγαπητό,,acc,sg,n,,,,,,dear
+agapitos,αγαπητού,,gen,sg,n,,,,,,of the dear
+agapitos,αγαπητό,,voc,sg,n,,,,,,dear!
+agapitos,αγαπητοί,,nom,pl,m,,,,,,dear
+agapitos,αγαπητούς,,acc,pl,m,,,,,,dear
+agapitos,αγαπητών,,gen,pl,m,,,,,,of the dear
+agapitos,αγαπητοί,,voc,pl,m,,,,,,dear!
+agapitos,αγαπητές,,nom,pl,f,,,,,,dear
+agapitos,αγαπητές,,acc,pl,f,,,,,,dear
+agapitos,αγαπητών,,gen,pl,f,,,,,,of the dear
+agapitos,αγαπητές,,voc,pl,f,,,,,,dear!
+agapitos,αγαπητά,,nom,pl,n,,,,,,dear
+agapitos,αγαπητά,,acc,pl,n,,,,,,dear
+agapitos,αγαπητών,,gen,pl,n,,,,,,of the dear
+agapitos,αγαπητά,,voc,pl,n,,,,,,dear!
+afstiros,αυστηρός,,nom,sg,m,,,,,,strict
+afstiros,αυστηρό,,acc,sg,m,,,,,,strict
+afstiros,αυστηρού,,gen,sg,m,,,,,,of the strict
+afstiros,αυστηρέ,,voc,sg,m,,,,,,strict!
+afstiros,αυστηρή,,nom,sg,f,,,,,,strict
+afstiros,αυστηρή,,acc,sg,f,,,,,,strict
+afstiros,αυστηρής,,gen,sg,f,,,,,,of the strict
+afstiros,αυστηρή,,voc,sg,f,,,,,,strict!
+afstiros,αυστηρό,,nom,sg,n,,,,,,strict
+afstiros,αυστηρό,,acc,sg,n,,,,,,strict
+afstiros,αυστηρού,,gen,sg,n,,,,,,of the strict
+afstiros,αυστηρό,,voc,sg,n,,,,,,strict!
+afstiros,αυστηροί,,nom,pl,m,,,,,,strict
+afstiros,αυστηρούς,,acc,pl,m,,,,,,strict
+afstiros,αυστηρών,,gen,pl,m,,,,,,of the strict
+afstiros,αυστηροί,,voc,pl,m,,,,,,strict!
+afstiros,αυστηρές,,nom,pl,f,,,,,,strict
+afstiros,αυστηρές,,acc,pl,f,,,,,,strict
+afstiros,αυστηρών,,gen,pl,f,,,,,,of the strict
+afstiros,αυστηρές,,voc,pl,f,,,,,,strict!
+afstiros,αυστηρά,,nom,pl,n,,,,,,strict
+afstiros,αυστηρά,,acc,pl,n,,,,,,strict
+afstiros,αυστηρών,,gen,pl,n,,,,,,of the strict
+afstiros,αυστηρά,,voc,pl,n,,,,,,strict!
+katapliktikos,καταπληκτικός,,nom,sg,m,,,,,,amazing
+katapliktikos,καταπληκτικό,,acc,sg,m,,,,,,amazing
+katapliktikos,καταπληκτικού,,gen,sg,m,,,,,,of the amazing
+katapliktikos,καταπληκτικέ,,voc,sg,m,,,,,,amazing!
+katapliktikos,καταπληκτική,,nom,sg,f,,,,,,amazing
+katapliktikos,καταπληκτική,,acc,sg,f,,,,,,amazing
+katapliktikos,καταπληκτικής,,gen,sg,f,,,,,,of the amazing
+katapliktikos,καταπληκτική,,voc,sg,f,,,,,,amazing!
+katapliktikos,καταπληκτικό,,nom,sg,n,,,,,,amazing
+katapliktikos,καταπληκτικό,,acc,sg,n,,,,,,amazing
+katapliktikos,καταπληκτικού,,gen,sg,n,,,,,,of the amazing
+katapliktikos,καταπληκτικό,,voc,sg,n,,,,,,amazing!
+katapliktikos,καταπληκτικοί,,nom,pl,m,,,,,,amazing
+katapliktikos,καταπληκτικούς,,acc,pl,m,,,,,,amazing
+katapliktikos,καταπληκτικών,,gen,pl,m,,,,,,of the amazing
+katapliktikos,καταπληκτικοί,,voc,pl,m,,,,,,amazing!
+katapliktikos,καταπληκτικές,,nom,pl,f,,,,,,amazing
+katapliktikos,καταπληκτικές,,acc,pl,f,,,,,,amazing
+katapliktikos,καταπληκτικών,,gen,pl,f,,,,,,of the amazing
+katapliktikos,καταπληκτικές,,voc,pl,f,,,,,,amazing!
+katapliktikos,καταπληκτικά,,nom,pl,n,,,,,,amazing
+katapliktikos,καταπληκτικά,,acc,pl,n,,,,,,amazing
+katapliktikos,καταπληκτικών,,gen,pl,n,,,,,,of the amazing
+katapliktikos,καταπληκτικά,,voc,pl,n,,,,,,amazing!
+allos,άλλος,,nom,sg,m,,,,,,another
+allos,άλλον,άλλο,acc,sg,m,,,,,,another
+allos,άλλου,,gen,sg,m,,,,,,of another
+allos,άλλοι,,nom,pl,m,,,,,,others
+allos,άλλους,,acc,pl,m,,,,,,others
+allos,άλλων,,gen,pl,m,,,,,,of others
+allos,άλλη,,nom,sg,f,,,,,,another
+allos,άλλη,,acc,sg,f,,,,,,another
+allos,άλλης,,gen,sg,f,,,,,,of another
+allos,άλλες,,nom,pl,f,,,,,,others
+allos,άλλες,,acc,pl,f,,,,,,others
+allos,άλλων,,gen,pl,f,,,,,,of others
+allos,άλλο,,nom,sg,n,,,,,,another
+allos,άλλο,,acc,sg,n,,,,,,another
+allos,άλλου,,gen,sg,n,,,,,,of another
+allos,άλλα,,nom,pl,n,,,,,,others
+allos,άλλα,,acc,pl,n,,,,,,others
+allos,άλλων,,gen,pl,n,,,,,,of others
+meletao,μελετάω,μελετώ,,sg,,present,active,ind,1,,I study
+meletao,μελετάς,,,sg,,present,active,ind,2,,you study
+meletao,μελετάει,μελετά,,sg,,present,active,ind,3,,he/she/it studies
+meletao,μελετάμε,μελετούμε,,pl,,present,active,ind,1,,we study
+meletao,μελετάτε,,,pl,,present,active,ind,2,,you study
+meletao,μελετάνε,μελετούν;μελετούνε,,pl,,present,active,ind,3,,they study
+meletao,μελέτησα,,,sg,,past,active,ind,1,,I studied
+meletao,μελέτησες,,,sg,,past,active,ind,2,,you studied
+meletao,μελέτησε,,,sg,,past,active,ind,3,,he/she/it studied
+meletao,μελετήσαμε,,,pl,,past,active,ind,1,,we studied
+meletao,μελετήσατε,,,pl,,past,active,ind,2,,you studied
+meletao,μελέτησαν,μελετήσανε,,pl,,past,active,ind,3,,they studied
+meletao,θα μελετήσω,,,sg,,future,active,ind,1,,I will study
+meletao,θα μελετήσεις,,,sg,,future,active,ind,2,,you will study
+meletao,θα μελετήσει,,,sg,,future,active,ind,3,,he/she/it will study
+meletao,θα μελετήσουμε,,,pl,,future,active,ind,1,,we will study
+meletao,θα μελετήσετε,,,pl,,future,active,ind,2,,you will study
+meletao,θα μελετήσουν,θα μελετήσουνε,,pl,,future,active,ind,3,,they will study
+stelno,στέλνω,,,sg,,present,active,ind,1,,I send
+stelno,στέλνεις,,,sg,,present,active,ind,2,,you send
+stelno,στέλνει,,,sg,,present,active,ind,3,,he/she/it sends
+stelno,στέλνουμε,,,pl,,present,active,ind,1,,we send
+stelno,στέλνετε,,,pl,,present,active,ind,2,,you send
+stelno,στέλνουν,στέλνουνε,,pl,,present,active,ind,3,,they send
+stelno,έστειλα,,,sg,,past,active,ind,1,,I sent
+stelno,έστειλες,,,sg,,past,active,ind,2,,you sent
+stelno,έστειλε,,,sg,,past,active,ind,3,,he/she/it sent
+stelno,στείλαμε,,,pl,,past,active,ind,1,,we sent
+stelno,στείλατε,,,pl,,past,active,ind,2,,you sent
+stelno,έστειλαν,στείλανε,,pl,,past,active,ind,3,,they sent
+stelno,θα στείλω,,,sg,,future,active,ind,1,,I will send
+stelno,θα στείλεις,,,sg,,future,active,ind,2,,you will send
+stelno,θα στείλει,,,sg,,future,active,ind,3,,he/she/it will send
+stelno,θα στείλουμε,,,pl,,future,active,ind,1,,we will send
+stelno,θα στείλετε,,,pl,,future,active,ind,2,,you will send
+stelno,θα στείλουν,θα στείλουνε,,pl,,future,active,ind,3,,they will send
+filo,φιλώ,φιλάω,,sg,,present,active,ind,1,,I kiss
+filo,φιλάς,,,sg,,present,active,ind,2,,you kiss
+filo,φιλάει,φιλά,,sg,,present,active,ind,3,,he/she/it kisses
+filo,φιλάμε,φιλούμε,,pl,,present,active,ind,1,,we kiss
+filo,φιλάτε,,,pl,,present,active,ind,2,,you kiss
+filo,φιλάνε,φιλούν;φιλούνε,,pl,,present,active,ind,3,,they kiss
+filo,φίλησα,,,sg,,past,active,ind,1,,I kissed
+filo,φίλησες,,,sg,,past,active,ind,2,,you kissed
+filo,φίλησε,,,sg,,past,active,ind,3,,he/she/it kissed
+filo,φιλήσαμε,,,pl,,past,active,ind,1,,we kissed
+filo,φιλήσατε,,,pl,,past,active,ind,2,,you kissed
+filo,φίλησαν,φιλήσανε,,pl,,past,active,ind,3,,they kissed
+filo,θα φιλήσω,,,sg,,future,active,ind,1,,I will kiss
+filo,θα φιλήσεις,,,sg,,future,active,ind,2,,you will kiss
+filo,θα φιλήσει,,,sg,,future,active,ind,3,,he/she/it will kiss
+filo,θα φιλήσουμε,,,pl,,future,active,ind,1,,we will kiss
+filo,θα φιλήσετε,,,pl,,future,active,ind,2,,you will kiss
+filo,θα φιλήσουν,θα φιλήσουνε,,pl,,future,active,ind,3,,they will kiss
+zografizo,ζωγραφίζω,,,sg,,present,active,ind,1,,I paint
+zografizo,ζωγραφίζεις,,,sg,,present,active,ind,2,,you paint
+zografizo,ζωγραφίζει,,,sg,,present,active,ind,3,,he/she/it paints
+zografizo,ζωγραφίζουμε,,,pl,,present,active,ind,1,,we paint
+zografizo,ζωγραφίζετε,,,pl,,present,active,ind,2,,you paint
+zografizo,ζωγραφίζουν,ζωγραφίζουνε,,pl,,present,active,ind,3,,they paint
+zografizo,ζωγράφισα,,,sg,,past,active,ind,1,,I painted
+zografizo,ζωγράφισες,,,sg,,past,active,ind,2,,you painted
+zografizo,ζωγράφισε,,,sg,,past,active,ind,3,,he/she/it painted
+zografizo,ζωγραφίσαμε,,,pl,,past,active,ind,1,,we painted
+zografizo,ζωγραφίσατε,,,pl,,past,active,ind,2,,you painted
+zografizo,ζωγράφισαν,ζωγραφίσανε,,pl,,past,active,ind,3,,they painted
+zografizo,θα ζωγραφίσω,,,sg,,future,active,ind,1,,I will paint
+zografizo,θα ζωγραφίσεις,,,sg,,future,active,ind,2,,you will paint
+zografizo,θα ζωγραφίσει,,,sg,,future,active,ind,3,,he/she/it will paint
+zografizo,θα ζωγραφίσουμε,,,pl,,future,active,ind,1,,we will paint
+zografizo,θα ζωγραφίσετε,,,pl,,future,active,ind,2,,you will paint
+zografizo,θα ζωγραφίσουν,θα ζωγραφίσουνε,,pl,,future,active,ind,3,,they will paint
+genika,γενικά,,,,,,,,,,generally
+epitelous,επιτέλους,,,,,,,,,,"at last, finally"
+synecheia,συνέχεια,,,,,,,,,,continuously
+anamesa,ανάμεσα,,,,,,,,,,between
+pote-adverb,ποτέ,,,,,,,,,,never
+idi,ήδη,,,,,,,,,,already
+sychna,συχνά,,,,,,,,,,often
+vevaios,βεβαίως,,,,,,,,,,of course
+mipos,μήπως,,,,,,,,,,maybe…?
+vasika,βασικά,,,,,,,,,,basically
+en-to-metaxy,εν τω μεταξύ,,,,,,,,,,"in the meantime, meanwhile"
+persi,πέρσι,πέρυσι,,,,,,,,,last year
+opos,όπως,,,,,,,,,,such as
+po-po,πω πω!,,,,,,,,,,wow!
+oi-dyo,οι δύο,,,,,,,,,,both
+ti-krima,τι κρίμα!,,,,,,,,,,what a pity!
+ti-allo,τι άλλο;,,,,,,,,,,what else?
+pairno-fotografies,παίρνω φωτογραφίες,,,,,,,,,,I take photos
+odos-oneiron,οδός Ονείρων,,,,,,,,,,Dream Street
+kathe-pote,κάθε πότε;,,,,,,,,,,how often?
+stous-goneis-mou,στους γονείς μου,,,,,,,,,,to my parents
+sta-paidia,στα παιδιά,,,,,,,,,,to the children
+tou-stelno,του στέλνω,,,,,,,,,,I send him
+se-filo,σε φιλώ,,,,,,,,,,I kiss you
+se-poion,σε ποιον;,,,,,,,,,,to whom?
+me-poion,με ποιον;,,,,,,,,,,with whom?
