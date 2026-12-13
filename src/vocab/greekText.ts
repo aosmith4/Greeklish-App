@@ -1,0 +1,82 @@
+/** Greek spelling helpers shared by the validator and, later, the accent and missing-letter activities. */
+
+const TONOS = '\u0301'
+const DIAERESIS = '\u0308'
+const VOWELS = new Set(['α', 'ε', 'η', 'ι', 'ο', 'υ', 'ω'])
+/** Vowel pairs that are spelled as one syllable nucleus unless split by an accent on the first letter or a diaeresis. */
+const DIGRAPHS = new Set(['αι', 'ει', 'οι', 'υι', 'ου', 'αυ', 'ευ', 'ηυ'])
+
+/** Polysyllabic spellings that are pronounced with synizesis and correctly carry no accent. */
+export const UNACCENTED_POLYSYLLABLES: ReadonlySet<string> = new Set([
+  'ποιος', 'ποια', 'ποιο', 'ποιον', 'ποιου', 'ποιοι', 'ποιους', 'ποιων', 'ποιας', 'ποιες',
+  'μια', 'μιας', 'δυο',
+])
+
+/** Monosyllables that correctly carry an accent. */
+export const ACCENTED_MONOSYLLABLES: ReadonlySet<string> = new Set(['ή', 'πού', 'πώς'])
+
+const GREEK_LETTER = /[\u0370-\u03ff\u1f00-\u1fff]/u
+const ALLOWED_GREEK_TEXT = /^(?:[\u0370-\u03ff\u1f00-\u1fff !?;,.'’·/()-]|\u0301|\u0308)+$/u
+
+export function containsGreek(text: string): boolean {
+  return GREEK_LETTER.test(text)
+}
+
+/** True when text is made only of Greek letters, spaces and common punctuation. */
+export function isGreekText(text: string): boolean {
+  return ALLOWED_GREEK_TEXT.test(text.normalize('NFD'))
+}
+
+/** Splits text into lowercase words, dropping punctuation. */
+export function greekWords(text: string): string[] {
+  return text.toLocaleLowerCase('el').split(/[\s/]+/).map((word) => word.replace(/[!?;,.'’·()-]/g, '')).filter(Boolean)
+}
+
+interface Letter { readonly base: string; readonly accented: boolean; readonly diaeresis: boolean }
+
+function letters(word: string): Letter[] {
+  const result: Letter[] = []
+  for (const character of word.toLocaleLowerCase('el').normalize('NFD')) {
+    const last = result.at(-1)
+    if (character === TONOS && last) result[result.length - 1] = { ...last, accented: true }
+    else if (character === DIAERESIS && last) result[result.length - 1] = { ...last, diaeresis: true }
+    else result.push({ base: character === 'ς' ? 'σ' : character, accented: false, diaeresis: false })
+  }
+  return result
+}
+
+/** Counts written syllables: vowel digraphs count once; synizesis (ποιος, μια) is not detected. */
+export function syllableCount(word: string): number {
+  const list = letters(word)
+  let count = 0
+  for (let index = 0; index < list.length; index += 1) {
+    const current = list[index]
+    if (!VOWELS.has(current.base)) continue
+    count += 1
+    const next = list[index + 1]
+    if (next && VOWELS.has(next.base) && !next.diaeresis && !current.accented && DIGRAPHS.has(current.base + next.base)) index += 1
+  }
+  return count
+}
+
+export function accentCount(word: string): number {
+  return [...word.normalize('NFD')].filter((character) => character === TONOS).length
+}
+
+/**
+ * Returns a problem description when a single Greek word breaks the accent rules:
+ * words of more than one syllable carry exactly one accent, monosyllables none (with known exceptions).
+ */
+export function accentProblem(word: string): string | undefined {
+  const lower = word.toLocaleLowerCase('el')
+  const accents = accentCount(lower)
+  const syllables = syllableCount(lower)
+  if (syllables === 0) return undefined
+  if (syllables === 1) {
+    if (accents > 0 && !ACCENTED_MONOSYLLABLES.has(lower)) return `"${word}" has one syllable and should have no accent`
+    return undefined
+  }
+  if (accents === 0 && UNACCENTED_POLYSYLLABLES.has(lower)) return undefined
+  if (accents !== 1) return `"${word}" should have exactly one accent; found ${accents}`
+  return undefined
+}

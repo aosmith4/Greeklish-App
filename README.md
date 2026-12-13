@@ -64,6 +64,7 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npm run check-vocab  # validate public/vocab/*.csv (also runs before every deploy)
 npm run preview
 npm run icons        # regenerate PNG icons
 npm run e2e:offline  # Playwright PWA checks against a built preview (run build first)
