@@ -44,7 +44,7 @@ async function waitFor(fn, timeout = 15000) {
 async function marker(page) {
   await nav(page, 'Settings').click()
   const text = await page.locator('.build-marker').innerText()
-  await nav(page, 'Exercises').click()
+  await nav(page, 'Study').click()
   return text
 }
 async function install(browser, label, viewport = { width: 393, height: 852 }) {
@@ -54,7 +54,7 @@ async function install(browser, label, viewport = { width: 393, height: 852 }) {
   await page.goto(BASE)
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()
-  await page.waitForSelector('text=Begin review')
+  await page.waitForSelector('.start-action')
   const controlled = await page.evaluate(() => Boolean(navigator.serviceWorker.controller))
   return { context, page, controlled }
 }
@@ -69,12 +69,12 @@ async function scenarioTapAndData(browser) {
   check('(1) v1 loaded and controlled by its service worker', controlled && /\(v1\)/.test(await marker(page)))
   const nc = counter(page)
   // Progress + saved session on v1.
-  await page.locator('select[aria-label="Prompt direction"]').selectOption('greek-to-english')
-  await page.getByRole('button', { name: 'Begin review' }).first().click()
+  await page.getByRole('radio', { name: 'To English' }).check()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   const promptText = await page.locator('#review-title').innerText()
   await page.locator('.choice').first().click()
   await page.locator('.feedback').waitFor()
-  await nav(page, 'Exercises').click()
+  await nav(page, 'Study').click()
   const before = await snapshot(page)
   await page.evaluate(() => { window.__tab = 'same-tab' })
   served = builds.v2
@@ -92,10 +92,10 @@ async function scenarioTapAndData(browser) {
   check('(2) Settings shows the v2 marker, no banner left', /\(v2\)/.test(m) && (await page.locator('.update-banner').count()) === 0, m)
   const after = await snapshot(page)
   check('(3) settings, progress and saved session are byte-identical after the update; vocabulary sources unchanged', JSON.stringify(after.keys) === JSON.stringify(before.keys) && after.vocab === before.vocab && before.keys.every(Boolean))
-  const resumeVisible = await page.getByRole('button', { name: 'Resume review' }).count()
-  if (resumeVisible) await page.getByRole('button', { name: 'Resume review' }).first().click()
+  const resumeVisible = await page.getByRole('button', { name: 'Resume', exact: true }).count()
+  if (resumeVisible) await page.getByRole('button', { name: 'Resume', exact: true }).click()
   const resumed = await page.locator('#review-title').count() ? await page.locator('#review-title').innerText() : ''
-  check('(3) Resume review still works and shows the same prompt', resumed === promptText, `${promptText} -> ${resumed}`)
+  check('(3) Resume still works and shows the same prompt', resumed === promptText, `${promptText} -> ${resumed}`)
   await context.close()
 }
 
@@ -124,7 +124,7 @@ async function scenarioLaunchApply(browser) {
 async function scenarioReviewOpen(browser) {
   const { context, page } = await install(browser, 'v1')
   const nc = counter(page)
-  await page.getByRole('button', { name: 'Begin review' }).first().click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   const title = await page.locator('#review-title').innerText()
   await page.evaluate(() => { window.__tab = 'review-tab' })
   served = builds.v3
@@ -190,7 +190,7 @@ async function scenarioMultiTab(browser) {
   const { context, page: a } = await install(browser, 'v1')
   const b = await context.newPage()
   await b.goto(BASE)
-  await b.waitForSelector('text=Begin review')
+  await b.waitForSelector('.start-action')
   const na = counter(a), nb = counter(b)
   await b.evaluate(() => { window.__tab = 'tab-b' })
   served = builds.v2
@@ -240,32 +240,32 @@ async function scenarioLayout(browser) {
       await page.emulateMedia({ colorScheme: scheme })
       await nav(page, 'Settings').click()
       await page.getByLabel(appearance[0].toUpperCase() + appearance.slice(1), { exact: true }).check()
-      await nav(page, 'Exercises').click()
+      await nav(page, 'Study').click()
       const tagBase = `${w}x${h}-${appearance}${appearance === 'system' ? '-os-' + scheme : ''}`
       const ex = await assertLayout(`${tagBase} exercises`); noteOnlyInReview = noteOnlyInReview && !ex.note
       await shot(`${tagBase}-exercises`)
       // multiple-choice review
-      await page.locator('select[aria-label="Challenge level"]').selectOption('multiple-choice')
-      await page.getByRole('button', { name: 'Begin review' }).first().click()
+      await page.getByRole('radio', { name: 'Choices' }).check()
+      await page.getByRole('button', { name: 'Start', exact: true }).click()
       const mc = await assertLayout(`${tagBase} review-mc`); noteOnlyInReview = noteOnlyInReview && mc.note
       await shot(`${tagBase}-review-mc`)
       await page.locator('.choice').first().click()
       await page.locator('.feedback').waitFor()
       await assertLayout(`${tagBase} review-mc-feedback`)
-      await nav(page, 'Exercises').click()
+      await nav(page, 'Study').click()
       // typed review
-      await page.locator('select[aria-label="Challenge level"]').selectOption('strict-answer')
-      await page.getByRole('button', { name: 'Begin review' }).first().click()
+      await page.getByRole('radio', { name: 'Exact typing' }).check()
+      await page.getByRole('button', { name: 'Start', exact: true }).click()
       const ty = await assertLayout(`${tagBase} review-typed`); noteOnlyInReview = noteOnlyInReview && ty.note
       await shot(`${tagBase}-review-typed`)
       await page.locator('#typed-answer').fill('x')
       await page.getByRole('button', { name: 'Submit answer' }).click()
       await page.locator('.feedback').waitFor()
       await assertLayout(`${tagBase} review-typed-feedback`)
-      await nav(page, 'Exercises').click()
+      await nav(page, 'Study').click()
     }
   }
-  check('banner layout at 360x740, 393x852, 412x915 x light/dark/system(light,dark) x Exercises/Review(mc,typed,feedback): in flow under the header, no overlap with Submit/Next/inputs/choices, Update button >= 44x44, no horizontal overflow', failures === 0, `${combos} states checked, ${failures} problems; screenshots in ${SHOTS}`)
+  check('banner layout at 360x740, 393x852, 412x915 x light/dark/system(light,dark) x Study/Review(mc,typed,feedback): in flow under the header, no overlap with Submit/Next/inputs/choices, Update button >= 44x44, no horizontal overflow', failures === 0, `${combos} states checked, ${failures} problems; screenshots in ${SHOTS}`)
   check('the in-review note appears only while a review is on screen', noteOnlyInReview)
   await context.close()
 }

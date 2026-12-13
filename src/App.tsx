@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { evaluateAnswer } from './answerMatching'
-import { Exercises } from './components/Exercises'
 import { Review } from './components/Review'
 import { detectInstallEnvironment, useInstallPrompt } from './components/InstallHelp'
 import { Settings } from './components/Settings'
 import { Shell } from './components/Shell'
 import { Statistics } from './components/Statistics'
 import { Status } from './components/Status'
+import { Study } from './components/Study'
 import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
 import type { View } from './components/types'
 import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
-import { defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
-import { deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings } from './selection'
+import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings } from './selection'
 import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps {
@@ -33,7 +33,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const context = useMemo<ReviewContext>(() => ({ storage, now, random, createSessionId }), [storage, now, random, createSessionId])
   const [content, setContent] = useState<VocabularyLoadState>(initialVocabularyLoadState)
   const [settings, setSettings] = useState<LearnerSettings>(() => loadSettings(storage))
-  const [view, setView] = useState<View>('exercises')
+  const [view, setView] = useState<View>('study')
   const [active, setActive] = useState<ActiveReview>()
   const [answer, setAnswer] = useState('')
   const [hintSeen, setHintSeen] = useState(false)
@@ -77,7 +77,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     setActive(undefined)
     setAnswer('')
   }
-  const resetReview = () => { leaveReview(); setView('exercises') }
+  const resetReview = () => { leaveReview(); setView('study') }
   // Pressing the tab you are already on resumes the saved review, if there is one.
   const navigate = (nextView: Exclude<View, 'review'>) => {
     if (nextView === view && content.status !== 'loading' && content.status !== 'first-load-failure' && hasResumableReview(content.dataset.entries, context)) {
@@ -91,10 +91,10 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   if (content.status === 'loading' || content.status === 'first-load-failure') {
     const loading = content.status === 'loading'
     if (!loading && view === 'statistics') {
-      return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} banner={banner}><Statistics entries={undefined} storage={storage} exercises={() => navigate('exercises')} /></Shell>
+      return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner}><Statistics entries={undefined} storage={storage} exercises={() => navigate('study')} /></Shell>
     }
     return (
-      <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} banner={banner}>
+      <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner}>
         <Status
           title={loading ? 'Loading vocabulary' : 'Vocabulary unavailable'}
           detail={loading ? 'Preparing your available exercise selection.' : 'Vocabulary could not be loaded and no saved vocabulary is available. Please reconnect and try again.'}
@@ -109,6 +109,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const start = () => {
     if (!eligible.length) return
     const fresh = startActiveReview(eligible, settings, context)
+    if (fresh && settings.selectedChapters.length && !sameList(settings.lastChapters, settings.selectedChapters)) update(s => ({ ...s, lastChapters: s.selectedChapters }))
     setAnswer('')
     setActive(fresh)
     if (fresh) setView('review')
@@ -143,11 +144,11 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   }
 
   return (
-    <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} banner={banner}>
+    <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner}>
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
-      {view === 'exercises' && <Exercises settings={settings} options={options} count={eligible.length} update={update} start={start} canResume={view === 'exercises' && hasResumableReview(content.dataset.entries, context)} resume={resume} />}
-      {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('exercises')} />}
-      {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} />}
+      {view === 'study' && <Study settings={settings} options={options} entries={content.dataset.entries} count={eligible.length} update={update} start={start} resumable={hasResumableReview(content.dataset.entries, context) ? resumeSummary(storage, options) : undefined} resume={resume} />}
+      {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('study')} />}
+      {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}
       {view === 'review' && active && (
         <Review
           prompt={active.prompt}
@@ -167,5 +168,14 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   )
 }
 
-function sameSettings(a: LearnerSettings, b: LearnerSettings) { return a.challengeLevel === b.challengeLevel && a.promptDirectionPreference === b.promptDirectionPreference && a.appearancePreference === b.appearancePreference && a.formsPreset === b.formsPreset && a.hintPreference === b.hintPreference && a.selectedChapters.join('\0') === b.selectedChapters.join('\0') && a.selectedWordTypes.join('\0') === b.selectedWordTypes.join('\0') }
+const sameList = (a: readonly string[], b: readonly string[]) => a.join('\0') === b.join('\0')
+function sameSettings(a: LearnerSettings, b: LearnerSettings) { return JSON.stringify(a) === JSON.stringify(b) }
+
+/** What the saved review covers, for the Study screen's resume strip. */
+function resumeSummary(storage: StorageLike | undefined, options: ReturnType<typeof deriveVocabularyFilterOptions>): string {
+  const saved = loadSavedSession({}, storage)
+  if (!saved) return ''
+  const forms = saved.eligibleEntryIds.length
+  return `${describeChapters(saved.selection.selectedChapters, options)}, ${forms} ${forms === 1 ? 'form' : 'forms'}`
+}
 export { defaultLearnerSettings }

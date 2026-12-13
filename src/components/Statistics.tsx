@@ -81,7 +81,7 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
       </div>
       {failed && <p className="empty-state" role="alert">Progress could not be reset</p>}
       {empty ? (
-        <button className="primary-action" onClick={exercises}>Go to Exercises</button>
+        <button className="primary-action" onClick={exercises}>Go to Study</button>
       ) : (
         <>
           <p className="intro">First-attempt accuracy: correct answers out of all answered prompts.</p>

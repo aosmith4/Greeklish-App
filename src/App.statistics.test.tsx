@@ -2,6 +2,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
+import { chooseOption } from './test/ui'
 import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
 import { readVocabularyCache } from './vocabulary'
@@ -37,10 +38,7 @@ async function mount(storage: StorageLike, fetch: (url: string) => Promise<Respo
 const button = (container: HTMLElement, text: string) => Array.from(container.querySelectorAll('button')).find(item => item.textContent === text) as HTMLButtonElement | undefined
 const click = async (container: HTMLElement, text: string) => { const b = button(container, text); if (!b) throw new Error(`no button ${text}`); await act(async () => { b.click() }) }
 const escape = async () => { await act(async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) }) }
-const choose = async (container: HTMLElement, label: string, value: string) => {
-  const select = container.querySelector(`select[aria-label="${label}"]`) as HTMLSelectElement
-  await act(async () => { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })) })
-}
+const choose = chooseOption
 const type = async (container: HTMLElement, text: string) => {
   const input = container.querySelector('#typed-answer') as HTMLInputElement
   await act(async () => {
@@ -50,9 +48,9 @@ const type = async (container: HTMLElement, text: string) => {
 }
 const submit = async (container: HTMLElement) => { await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) }) }
 const startStrict = async (container: HTMLElement) => {
-  await choose(container, 'Challenge level', 'strict-answer')
-  await choose(container, 'Prompt direction', 'english-to-greek')
-  await click(container, 'Begin review')
+  await choose(container, 'Answer by', 'strict-answer')
+  await choose(container, 'Direction', 'english-to-greek')
+  await click(container, 'Start')
 }
 
 /** Entry IDs come from the cached vocabulary the app wrote on first load. */
@@ -76,8 +74,8 @@ test('with no progress, Statistics shows friendly copy and a route to Exercises'
   await click(container, 'Statistics')
   expect(container.textContent).toContain('No answers yet. Complete a review to see your accuracy here.')
   expect(button(container, 'Reset progress')).toBeUndefined()
-  await click(container, 'Go to Exercises')
-  expect(container.textContent).toContain('Choose what to practise')
+  await click(container, 'Go to Study')
+  expect(container.textContent).toContain('How to practise')
 })
 
 test('shows an unavailable state when the vocabulary cannot be loaded', async () => {
@@ -92,7 +90,7 @@ test('shows overall, chapter, word type and level numbers from saved progress', 
   const { container } = await mount(storage)
   await click(container, 'Statistics')
   expect(container.textContent).toContain('70% (7 of 10)')
-  expect(container.querySelector('[aria-label="By challenge level"]')!.textContent).toContain('Loose AnswerNo answers yet')
+  expect(container.querySelector('[aria-label="By challenge level"]')!.textContent).toContain('TypingNo answers yet')
   expect(container.querySelector('[aria-label="By chapter"]')!.textContent).toContain('Insufficient data')
 })
 
@@ -101,7 +99,7 @@ test('Statistics read saved progress each time they open', async () => {
   const { container } = await mount(storage)
   await click(container, 'Statistics')
   expect(container.textContent).toContain('No answers yet')
-  await click(container, 'Exercises')
+  await click(container, 'Study')
   saveProgress([record(1, ids[0], true)], storage) // an answer recorded elsewhere
   await click(container, 'Statistics')
   expect(container.textContent).toContain('Insufficient data (1 answered)')
@@ -175,9 +173,9 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
   await click(container, 'Settings')
   await click(container, 'Statistics')
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(saved)
-  await click(container, 'Exercises')
-  expect(button(container, 'Resume review')).toBeDefined()
-  await click(container, 'Resume review')
+  await click(container, 'Study')
+  expect(button(container, 'Resume')).toBeDefined()
+  await click(container, 'Resume')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
   expect(container.querySelector('.feedback')!.textContent).toBe(feedback)
   expect(loadProgress(storage)).toHaveLength(1)
@@ -188,12 +186,12 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
 test('Exercises tab keeps the session; Begin review replaces it; no Resume without a session', async () => {
   const storage = new MemoryStorage()
   const { container } = await mount(storage)
-  expect(button(container, 'Resume review')).toBeUndefined()
+  expect(button(container, 'Resume')).toBeUndefined()
   await startStrict(container)
   const first = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId
-  await click(container, 'Exercises')
-  expect(button(container, 'Resume review')).toBeDefined()
-  await click(container, 'Begin review')
+  await click(container, 'Study')
+  expect(button(container, 'Resume')).toBeDefined()
+  await click(container, 'Start')
   expect(JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId).not.toBe(first)
 })
 
@@ -202,9 +200,9 @@ test('a settings change after leaving a review does not stop Resume from working
   const { container } = await mount(storage)
   await startStrict(container)
   const prompt = container.querySelector('#review-title')!.textContent
-  await click(container, 'Exercises')
-  await choose(container, 'Challenge level', 'loose-answer')
-  await click(container, 'Resume review')
+  await click(container, 'Study')
+  await choose(container, 'Answer by', 'loose-answer')
+  await click(container, 'Resume')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
 })
 
@@ -212,7 +210,7 @@ test('Resume is hidden, and the invalid session removed, when the saved session 
   const storage = new MemoryStorage()
   storage.setItem(LOCAL_STATE_KEYS.savedSession, '{nope')
   const { container } = await mount(storage)
-  expect(button(container, 'Resume review')).toBeUndefined()
+  expect(button(container, 'Resume')).toBeUndefined()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
 
@@ -221,8 +219,8 @@ test('pressing the tab you are on resumes the saved review', async () => {
   const { container } = await mount(storage)
   await startStrict(container)
   const prompt = container.querySelector('#review-title')!.textContent
-  await click(container, 'Exercises')
-  await click(container, 'Exercises')
+  await click(container, 'Study')
+  await click(container, 'Study')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
   await click(container, 'Statistics')
   await click(container, 'Statistics')

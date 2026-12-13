@@ -2,6 +2,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, test } from 'vitest'
 import { App } from './App'
+import { chooseOption, toggleChapter } from './test/ui'
 import { LOCAL_STATE_KEYS, loadProgress, loadSettings, type StorageLike } from './localState'
 import { sourcesFromRows, vocabFetcher } from './test/vocabFixture'
 import { readVocabularyCache, type VocabularySources } from './vocabulary'
@@ -53,10 +54,7 @@ async function mount(storage: StorageLike, fetcher: Fetcher = ok(rows3), seed?: 
 const unmount = async ({ root }: { root: Root }) => { await act(async () => { root.unmount() }) }
 const button = (container: HTMLElement, text: string) => Array.from(container.querySelectorAll('button')).find(item => item.textContent === text) as HTMLButtonElement | undefined
 const click = async (container: HTMLElement, text: string) => { const b = button(container, text); if (!b) throw new Error(`no button ${text}`); await act(async () => { b.click() }) }
-const choose = async (container: HTMLElement, label: string, value: string) => {
-  const select = container.querySelector(`select[aria-label="${label}"]`) as HTMLSelectElement
-  await act(async () => { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })) })
-}
+const choose = chooseOption
 const type = async (container: HTMLElement, text: string) => {
   const input = container.querySelector('#typed-answer') as HTMLInputElement
   await act(async () => {
@@ -65,14 +63,11 @@ const type = async (container: HTMLElement, text: string) => {
   })
 }
 const submit = async (container: HTMLElement) => { await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) }) }
-const toggleFilter = async (container: HTMLElement, label: string) => {
-  const box = Array.from(container.querySelectorAll('label.check-option')).find(item => item.textContent === label)!.querySelector('input')!
-  await act(async () => { box.click() })
-}
+const toggleFilter = toggleChapter
 const startStrict = async (container: HTMLElement) => {
-  await choose(container, 'Challenge level', 'strict-answer')
-  await choose(container, 'Prompt direction', 'english-to-greek')
-  await click(container, 'Begin review')
+  await choose(container, 'Answer by', 'strict-answer')
+  await choose(container, 'Direction', 'english-to-greek')
+  await click(container, 'Start')
 }
 const title = (container: HTMLElement) => container.querySelector('#review-title')?.textContent
 const savedSession = (storage: MemoryStorage) => JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value
@@ -84,7 +79,7 @@ test('valid network data replaces an older cached vocabulary and is used immedia
   const storage = new MemoryStorage()
   await unmount(await mount(storage, ok([hello])))
   const second = await mount(storage, ok(rows3))
-  expect(second.container.textContent).toContain('3 eligible entries')
+  expect(second.container.textContent).toContain('3 prompts')
   expect(new Set(readVocabularyCache(storage)!.entries.map(e => e.wordId)).size).toBe(3)
   await click(second.container, 'Settings')
   expect(second.container.textContent).toContain('Vocabulary is current.')
@@ -148,12 +143,12 @@ test('added rows become selectable after a valid refresh but never join a restor
   expect(title(second.container)).toBe(prompt)
   expect(savedSession(storage).eligibleEntryIds).toEqual(sessionBefore.eligibleEntryIds)
   expect(savedSession(storage).queue).toEqual(sessionBefore.queue)
-  await click(second.container, 'Exercises')
-  expect(second.container.textContent).toContain('4 eligible entries')
+  await click(second.container, 'Study')
+  expect(second.container.textContent).toContain('4 prompts')
   expect(second.container.textContent).toContain('Four') // new chapter filter
   await toggleFilter(second.container, 'Four')
-  expect(second.container.textContent).toContain('1 eligible entry')
-  await click(second.container, 'Begin review') // a new session can include the new row
+  expect(second.container.textContent).toContain('1 prompt')
+  await click(second.container, 'Start') // a new session can include the new row
   expect(JSON.stringify(savedSession(storage).eligibleEntryIds)).toContain('water')
 })
 
@@ -173,14 +168,14 @@ test('an edited word keeps its id and progress; a removed word loses its progres
   const ids = readVocabularyCache(storage)!.entries.map(e => e.id)
   expect(ids).toEqual(['hello', 'book:nom.sg.n', 'book:nom.pl.n', 'book:acc.sg.n', 'book:acc.pl.n', 'book:gen.sg.n', 'book:gen.pl.n', 'book:voc.sg.n', 'book:voc.pl.n'])
   expect(loadProgress(storage).map(r => r.entryId)).toEqual(answeredIds.filter(id => id !== 'run'))
-  expect(second.container.textContent).toContain('Choose what to practise') // the session used 'run', so it is discarded
+  expect(second.container.textContent).toContain('How to practise') // the session used 'run', so it is discarded
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
 
 test('a compatible saved session survives a content refresh intact, even with a different random source', async () => {
   const storage = new MemoryStorage()
   const first = await mount(storage)
-  await click(first.container, 'Begin review')
+  await click(first.container, 'Start')
   const choices = Array.from(first.container.querySelectorAll('.choice')).map(c => c.textContent)
   const prompt = title(first.container)
   const sessionBefore = savedSession(storage)
@@ -197,21 +192,21 @@ test('launch restore keeps a session after the filter or level changed (path B)'
   const first = await mount(storage)
   await startStrict(first.container)
   const prompt = title(first.container)
-  await click(first.container, 'Exercises')
+  await click(first.container, 'Study')
   await toggleFilter(first.container, 'One')
-  await choose(first.container, 'Challenge level', 'loose-answer')
+  await choose(first.container, 'Answer by', 'loose-answer')
   // Resume without a reload ignores the changed settings.
-  await click(first.container, 'Resume review')
+  await click(first.container, 'Resume')
   expect(title(first.container)).toBe(prompt)
-  await click(first.container, 'Exercises')
+  await click(first.container, 'Study')
   await unmount(first)
   expect(loadSettings(storage).selectedChapters).toEqual(['one'])
 
   const second = await mount(storage, ok(rows3), 0.3)
   expect(title(second.container)).toBe(prompt) // launch still opens the review view
-  await click(second.container, 'Exercises')
-  expect(button(second.container, 'Resume review')).toBeDefined()
-  await click(second.container, 'Resume review')
+  await click(second.container, 'Study')
+  expect(button(second.container, 'Resume')).toBeDefined()
+  await click(second.container, 'Resume')
   expect(title(second.container)).toBe(prompt)
 })
 
@@ -227,8 +222,8 @@ test('end-to-end: wrong answer → reload → resume → continue → statistics
   const second = await mount(storage, ok(rows3), 0.77)
   expect(title(second.container)).toBe(prompt)
   expect(second.container.textContent).toContain('Next') // feedback restored
-  await click(second.container, 'Exercises')
-  await click(second.container, 'Resume review')
+  await click(second.container, 'Study')
+  await click(second.container, 'Resume')
   expect(title(second.container)).toBe(prompt)
   await click(second.container, 'Next')
   expect(title(second.container)).toBeTruthy()
@@ -246,6 +241,6 @@ test('end-to-end: wrong answer → reload → resume → continue → statistics
   expect(storage.getItem(CACHE)).toBe(cache)
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(session)
   expect(storage.getItem(LOCAL_STATE_KEYS.settings)).toBe(settings)
-  await click(second.container, 'Go to Exercises')
-  expect(button(second.container, 'Resume review')).toBeDefined()
+  await click(second.container, 'Go to Study')
+  expect(button(second.container, 'Resume')).toBeDefined()
 })

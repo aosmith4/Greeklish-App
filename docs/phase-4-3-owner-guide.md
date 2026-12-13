@@ -53,7 +53,7 @@ scripts/make-test-vocab.sh edited      # new chapter "99,Edited Row"; άντρα
 scripts/make-test-vocab.sh malformed   # the edited folder plus one words.csv row with a missing field -> .test-deploy/vocab/malformed/
 ```
 
-The edited chapter is deliberate: a new "Edited Row" checkbox appears in Exercises, and selecting only it with Forms set to Dictionary gives exactly one entry (`man` / `άντρας`), which also makes the Greek keyboard tests (group f) deterministic.
+The edited chapter is deliberate: a new "99" tile (Edited Row) appears on the Study screen, and choosing only it with Forms set to Dictionary gives exactly one entry (`man` / `άντρας`), which also makes the Greek keyboard tests (group f) deterministic.
 
 ### 1.3 Push a build (git commands tested against a local bare repository; the GitHub push itself is untestable here)
 

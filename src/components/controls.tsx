@@ -1,12 +1,22 @@
-export function Group({ title, options, selected, toggle, label = value => value }: { title: string; options: readonly string[]; selected: readonly string[]; toggle: (value: string) => void; label?: (value: string) => string }) {
+import type { ReactNode } from 'react'
+
+/** One choice out of a few, as native radios styled as a segmented control. */
+export function Segmented<T extends string>({ legend, name, value, options, change, hideLegend = false }: {
+  legend: string
+  name: string
+  value: T
+  options: readonly { value: T; label: string }[]
+  change: (value: T) => void
+  hideLegend?: boolean
+}) {
   return (
-    <fieldset className="option-group">
-      <legend>{title}</legend>
-      <div className="option-list">
+    <fieldset className="segmented">
+      <legend className={hideLegend ? 'visually-hidden' : 'field-caption'}>{legend}</legend>
+      <div className="segments">
         {options.map(option => (
-          <label className="check-option" key={option}>
-            <input type="checkbox" checked={selected.includes(option)} onChange={() => toggle(option)} />
-            {label(option)}
+          <label className="segment" key={option.value}>
+            <input type="radio" name={name} value={option.value} checked={value === option.value} onChange={() => change(option.value)} />
+            <span>{option.label}</span>
           </label>
         ))}
       </div>
@@ -14,14 +24,30 @@ export function Group({ title, options, selected, toggle, label = value => value
   )
 }
 
-export function Select({ label, value, options, change }: { label: string; value: string; options: readonly { value: string; label: string }[]; change: (value: string) => void }) {
+/** Toggle chips with an "All" chip that is on when nothing is chosen. */
+export function ChipGroup({ label, options, selected, toggle, clear, count, labelOf = value => value, lang }: {
+  label: string
+  options: readonly string[]
+  selected: readonly string[]
+  toggle: (value: string) => void
+  clear: () => void
+  count?: (value: string) => number | undefined
+  labelOf?: (value: string) => ReactNode
+  lang?: string
+}) {
   return (
-    <label className="field-label">
-      {label}
-      <select aria-label={label} value={value} onChange={e => change(e.target.value)}>
-        {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-    </label>
+    <div className="chips" role="group" aria-label={label}>
+      <button type="button" className="chip" aria-pressed={selected.length === 0} onClick={clear}>All</button>
+      {options.map(option => {
+        const n = count?.(option)
+        return (
+          <button type="button" className="chip" key={option} aria-pressed={selected.includes(option)} onClick={() => toggle(option)} lang={lang}>
+            {labelOf(option)}
+            {n !== undefined && <small>{n}</small>}
+          </button>
+        )
+      })}
+    </div>
   )
 }
 

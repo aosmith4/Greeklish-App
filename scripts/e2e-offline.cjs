@@ -25,7 +25,7 @@ async function waitForServer() {
 }
 
 async function startReview(page) {
-  await page.getByRole('button', { name: 'Begin review' }).first().click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   const typed = page.locator('form input')
   if (await typed.count()) {
     await typed.first().fill('test')
@@ -49,7 +49,7 @@ async function startReview(page) {
     await page.goto(BASE)
     await page.evaluate(() => navigator.serviceWorker.ready)
     await page.reload()
-    await page.waitForSelector('text=Begin review')
+    await page.waitForSelector('.start-action')
     check('(a) service worker controls the page', await page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
     const online = await cacheLength(page)
     check('vocabulary cached after online load', online > 0, `${online} entries`)
@@ -57,9 +57,9 @@ async function startReview(page) {
     // (b) offline reload: shell + vocabulary + study
     await context.setOffline(true)
     await page.reload()
-    await page.waitForSelector('text=Begin review')
+    await page.waitForSelector('.start-action')
     check('(b) offline reload shows shell', await page.locator('nav').count() === 1)
-    check('(b) offline reload shows vocabulary (from cache)', /eligible/i.test(await page.locator('main').innerText()) && !/unavailable/i.test(await page.locator('main').innerText()) && await cacheLength(page) === online)
+    check('(b) offline reload shows vocabulary (from cache)', /\d+ prompts/.test(await page.locator('main').innerText()) && !/unavailable/i.test(await page.locator('main').innerText()) && await cacheLength(page) === online)
     check('(b) review starts and an answer submits offline', await startReview(page))
 
     // (c) deep path offline returns the shell
@@ -71,7 +71,7 @@ async function startReview(page) {
     // Precached vocabulary is the fallback when offline and nothing is saved.
     await page.evaluate(() => localStorage.clear())
     await page.goto(BASE)
-    await page.waitForSelector('text=Begin review')
+    await page.waitForSelector('.start-action')
     check('offline with empty storage falls back to the precached vocabulary', await cacheLength(page) === online)
     await context.setOffline(false)
 
@@ -82,7 +82,7 @@ async function startReview(page) {
     cells[2] = 'άνδρας'
     fs.writeFileSync(CSV_FILE, [lines[0], cells.join(','), ...lines.slice(2)].join('\n'))
     await page.reload()
-    await page.waitForSelector('text=Begin review')
+    await page.waitForSelector('.start-action')
     const edited = await page.evaluate(() => JSON.parse(localStorage.getItem('greek-learning-app.vocabulary-cache.v2')).sources['forms.csv'])
     check('online launch picks up an edited forms.csv without a service worker update', edited.split('\n')[1].split(',')[2] === 'άνδρας' && await cacheLength(page) === online)
     fs.writeFileSync(CSV_FILE, original)

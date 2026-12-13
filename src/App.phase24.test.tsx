@@ -2,7 +2,8 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { loadSettings, saveSettings, type StorageLike } from './localState'
+import { chooseOption } from './test/ui'
+import { defaultLearnerSettings, loadSettings, saveSettings, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -27,12 +28,11 @@ async function renderApp(storage = new MemoryStorage(), rows = threeEntries, fet
 }
 
 async function select(container: HTMLElement, index: number, value: string) {
-  const control = container.querySelectorAll('select')[index] as HTMLSelectElement
-  await act(async () => { control.value = value; control.dispatchEvent(new Event('change', { bubbles: true })) })
+  await chooseOption(container, ['Answer by', 'Direction'][index], value)
 }
 
 async function begin(container: HTMLElement) {
-  await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Begin review') as HTMLButtonElement).click() })
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Start') as HTMLButtonElement).click() })
 }
 
 async function typeAnswer(input: HTMLInputElement, value: string) {
@@ -68,7 +68,7 @@ test('beginning again and primary navigation discard review state without changi
   await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Settings') as HTMLButtonElement).click() })
   expect(container.textContent).toContain('Vocabulary status')
   expect(container.querySelector('#typed-answer')).toBeNull()
-  await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Exercises') as HTMLButtonElement).click() })
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Study') as HTMLButtonElement).click() })
   await begin(container)
   expect((container.querySelector('#typed-answer') as HTMLInputElement).value).toBe('')
   expect(container.textContent).not.toContain('Expected answer:')
@@ -141,7 +141,7 @@ test('appearance preferences persist across remounts, including system under lig
   const originalMatchMedia = window.matchMedia
   for (const matches of [false, true]) {
     window.matchMedia = ((query: string) => ({ matches: query === '(prefers-color-scheme: dark)' && matches, media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false })) as typeof window.matchMedia
-    saveSettings({ selectedChapters: [], selectedWordTypes: [], challengeLevel: 'multiple-choice', promptDirectionPreference: 'random', appearancePreference: 'system', formsPreset: 'dictionary', hintPreference: 'always' }, storage)
+    saveSettings({ ...defaultLearnerSettings, selectedChapters: [], selectedWordTypes: [], challengeLevel: 'multiple-choice', promptDirectionPreference: 'random', appearancePreference: 'system', formsPreset: 'dictionary', hintPreference: 'always' }, storage)
     const { root, container } = await renderApp(storage)
     expect(container.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('system')
     await act(async () => { root.unmount() })

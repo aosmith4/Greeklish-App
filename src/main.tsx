@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './fonts.css'
 import './styles.css'
-import './responsive.css'
 import { App } from './App'
 import { launchApp } from './launch'
 import { getDefaultPwaUpdate } from './pwaUpdate'

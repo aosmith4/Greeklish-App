@@ -59,8 +59,8 @@ export function InstallHelp({ environment, promptEvent, onPromptUsed }: InstallH
         ? <p>Add it to your home screen to open it like an app, even offline.</p>
         : <p>To install on iPhone or iPad in Safari: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p>}
       <div className="install-actions">
-        {showAndroid && <button type="button" className="nav-button" onClick={() => void install()}>Install app</button>}
-        <button type="button" className="nav-button" onClick={() => setDismissed(true)}>Dismiss</button>
+        {showAndroid && <button type="button" className="small-action" onClick={() => void install()}>Install app</button>}
+        <button type="button" className="small-action" onClick={() => setDismissed(true)}>Dismiss</button>
       </div>
     </aside>
   )

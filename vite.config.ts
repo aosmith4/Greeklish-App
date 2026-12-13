@@ -14,6 +14,6 @@ export default defineConfig({
     manifest: false,
     registerType: 'prompt',
     injectRegister: false,
-    workbox: { clientsClaim: true, globPatterns: ['**/*.{css,html,js,svg,png,webmanifest,csv}'] },
+    workbox: { clientsClaim: true, globPatterns: ['**/*.{css,html,js,svg,png,webmanifest,csv,woff2}'] },
   })],
 })

@@ -1,23 +1,49 @@
-import type { ChallengeLevel, FormsPreset, HintPreference, PromptDirectionPreference } from '../localState'
+import type { ChallengeLevel, CustomFormFeature, FormsPreset, HintPreference, PalettePreference, PromptDirectionPreference } from '../localState'
 
-export type View = 'exercises' | 'statistics' | 'settings' | 'review'
+export type View = 'study' | 'statistics' | 'settings' | 'review'
 export type Feedback = { correct: boolean; selected?: string }
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [
-  { value: 'multiple-choice', label: 'Multiple Choice' },
-  { value: 'loose-answer', label: 'Loose Answer' },
-  { value: 'strict-answer', label: 'Strict Answer' },
+  { value: 'multiple-choice', label: 'Choices' },
+  { value: 'loose-answer', label: 'Typing' },
+  { value: 'strict-answer', label: 'Exact typing' },
 ]
 
+export const levelNotes: Record<ChallengeLevel, string> = {
+  'multiple-choice': 'Pick the answer from three choices.',
+  'loose-answer': 'Type the answer. Accents, punctuation and same-sounding vowels (ι, η, υ, ει, οι) are forgiven.',
+  'strict-answer': 'Type the answer exactly: every accent and letter counts, capitals do not.',
+}
+
 export const formsPresets: readonly { value: FormsPreset; label: string }[] = [
-  { value: 'dictionary', label: 'Dictionary form' },
-  { value: 'common', label: 'Common forms' },
-  { value: 'all', label: 'All forms' },
+  { value: 'dictionary', label: 'Dictionary' },
+  { value: 'common', label: 'Common' },
+  { value: 'all', label: 'All' },
+  { value: 'custom', label: 'Custom' },
 ]
+
+/** Lower-case names for the Start bar summary. */
+export const formsPresetSummary: Record<FormsPreset, string> = {
+  dictionary: 'dictionary form',
+  common: 'common forms',
+  all: 'all forms',
+  custom: 'custom forms',
+}
 
 export const hintPreferences: readonly { value: HintPreference; label: string }[] = [
   { value: 'always', label: 'Always show' },
   { value: 'tap', label: 'Show on tap' },
+]
+
+export const palettes: readonly { value: PalettePreference; label: string }[] = [
+  { value: 'blue', label: 'Dusty blue' },
+  { value: 'sand', label: 'Warm sand' },
+]
+
+export const directions: readonly { value: PromptDirectionPreference; label: string }[] = [
+  { value: 'english-to-greek', label: 'To Greek' },
+  { value: 'greek-to-english', label: 'To English' },
+  { value: 'random', label: 'Mixed' },
 ]
 
 const WORD_TYPE_LABELS: Record<string, string> = {
@@ -27,8 +53,17 @@ const WORD_TYPE_LABELS: Record<string, string> = {
 
 export const wordTypeLabel = (pos: string) => WORD_TYPE_LABELS[pos] ?? pos
 
-export const directions: readonly { value: PromptDirectionPreference; label: string }[] = [
-  { value: 'english-to-greek', label: 'English to Greek' },
-  { value: 'greek-to-english', label: 'Greek to English' },
-  { value: 'random', label: 'Random' },
-]
+/** "at-the-cafe" → "At the cafe". */
+export const tagLabel = (tag: string) => tag.charAt(0).toUpperCase() + tag.slice(1).replace(/-/g, ' ')
+
+export const customGroupLabels: Record<CustomFormFeature, string> = {
+  case: 'Case', number: 'Number', gender: 'Gender', tense: 'Tense', person: 'Person', emphasis: 'Pronoun form',
+}
+
+const CUSTOM_VALUE_LABELS: Record<string, string> = {
+  nom: 'Nominative', acc: 'Accusative', gen: 'Genitive', voc: 'Vocative', sg: 'Singular', pl: 'Plural',
+  m: 'Masculine', f: 'Feminine', n: 'Neuter', present: 'Present', past: 'Past', future: 'Future',
+  1: '1st', 2: '2nd', 3: '3rd', strong: 'Strong', weak: 'Weak',
+}
+
+export const customValueLabel = (value: string) => CUSTOM_VALUE_LABELS[value] ?? value

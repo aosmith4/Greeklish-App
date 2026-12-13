@@ -54,7 +54,9 @@ async function launch(context, old) {
   await page.waitForSelector('nav')
   return page
 }
-const settingsText = async (page) => { await nav(page, 'Settings').click(); await page.waitForSelector('text=/Vocabulary (is|status)|Using saved|not available/'); const t = await page.locator('main').innerText(); await nav(page, 'Exercises').click(); return t }
+// The 4.1 build calls the first tab Exercises; current builds call it Study.
+const STUDY = /^(Study|Exercises)$/
+const settingsText = async (page) => { await nav(page, 'Settings').click(); await page.waitForSelector('text=/Vocabulary (is|status)|Using saved|not available/'); const t = await page.locator('main').innerText(); await nav(page, STUDY).click(); return t }
 /** Runs a guide snippet and returns what it printed with console.log. */
 async function runSnippet(page, name) {
   const lines = []
@@ -79,8 +81,9 @@ async function scenarioSequence(browser) {
   check('t1: edited chapter is absent', (await page.getByLabel('Edited Row').count()) === 0)
 
   // Console snippets from the guide, run against a page that has a cache, progress and a saved session.
-  await page.locator('select[aria-label="Challenge level"]').selectOption('multiple-choice')
-  await page.getByRole('button', { name: 'Begin review' }).first().click()
+  await page.getByRole('radio', { name: 'Choices' }).check()
+  await page.getByRole('radio', { name: 'To English' }).check() // a change, so settings are written
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.locator('.choice').first().click()
   await page.locator('.feedback').waitFor()
   const snap = await runSnippet(page, 'snapshot')
@@ -89,13 +92,13 @@ async function scenarioSequence(browser) {
   check('snippet:sw-state reports an active, controlling worker', /"active":"activated"/.test(sw) && /"controlled":true/.test(sw), sw)
   const persisted = await runSnippet(page, 'persisted')
   check('snippet:persisted returns a boolean and a quota estimate', /persisted: (true|false)/.test(persisted) && /usage/.test(persisted), persisted)
-  await nav(page, 'Exercises').click()
+  await nav(page, 'Study').click()
   const before = await snapshot(page)
 
   // t3: edited vocabulary + new build.
   served = sites.t3
   page = await launch(context, page)
-  await nav(page, 'Exercises').click() // a saved review reopens on launch
+  await nav(page, 'Study').click() // a saved review reopens on launch
   check('t3: edited row reaches the returning user (new chapter "Edited Row" appears)', (await page.getByLabel('Edited Row').count()) === 1)
   const exp = await runSnippet(page, 'export')
   check('snippet:export prints the three user-data keys as JSON', (() => { try { const j = JSON.parse(exp); return ['settings', 'progress', 'session'].every((k) => typeof j[k] === 'string') } catch { return false } })())
@@ -110,10 +113,10 @@ async function scenarioSequence(browser) {
   page = await launch(context, page)
   const s4 = await settingsText(page)
   check('t4: Settings says it is using saved vocabulary because the file is invalid', /Using saved vocabulary because the latest vocabulary files are invalid/.test(s4), (s4.match(/Using saved[^\n]*/) || s4.match(/Vocabulary[^\n]*/) || [''])[0])
-  check('t4: last valid cache kept (chapter 99 still listed) and study still starts', (await page.getByLabel('Edited Row').count()) === 1 && await page.getByRole('button', { name: 'Begin review' }).first().isEnabled())
-  await page.getByRole('button', { name: 'Begin review' }).first().click()
+  check('t4: last valid cache kept (chapter 99 still listed) and study still starts', (await page.getByLabel('Edited Row').count()) === 1 && await page.getByRole('button', { name: 'Start', exact: true }).isEnabled())
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   check('t4: a review prompt is on screen', (await page.locator('#review-title').count()) === 1)
-  await nav(page, 'Exercises').click()
+  await nav(page, 'Study').click()
 
   // t5: valid vocabulary again: status returns to current.
   served = sites.t5
@@ -139,7 +142,7 @@ async function scenarioUpgrade(browser) {
   await page.getByRole('button', { name: 'Begin review' }).first().click()
   await page.locator('.choice').first().click()
   await page.locator('.feedback').waitFor()
-  await nav(page, 'Exercises').click()
+  await nav(page, STUDY).click()
   check('t0: progress and a saved session exist before the upgrade', (await snapshot(page)).every(Boolean))
   served = sites.t1
   let upgraded = false
@@ -153,8 +156,8 @@ async function scenarioUpgrade(browser) {
   const progress = after[1] === null ? [] : JSON.parse(after[1]).value
   check('upgrade: settings keep their meaning (prompt direction still Greek to English)', after[0] !== null && JSON.parse(after[0]).value.promptDirectionPreference === 'greek-to-english', after[0])
   check('upgrade: progress from the old ids is reset once', Array.isArray(progress) && progress.length === 0, after[1])
-  check('upgrade: the old saved session is discarded and the old cache key removed', (await page.getByRole('button', { name: 'Resume review' }).count()) === 0 && after[3] === null)
-  check('upgrade: study still starts on the new vocabulary', await page.getByRole('button', { name: 'Begin review' }).first().isEnabled())
+  check('upgrade: the old saved session is discarded and the old cache key removed', (await page.getByRole('button', { name: 'Resume', exact: true }).count()) === 0 && after[3] === null)
+  check('upgrade: study still starts on the new vocabulary', await page.getByRole('button', { name: 'Start', exact: true }).isEnabled())
   await context.close()
 }
 

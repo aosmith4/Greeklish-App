@@ -1,6 +1,6 @@
 # Vocabulary data model
 
-Status: data files, validator and CI check are in place (`public/vocab/`, `src/vocab/`, `npm run check-vocab`). The app reads these files: one review entry per form, grammar hints with the ambiguity rule, the Forms setting (Dictionary / Common / All; Custom comes with the Study screen) and the hint setting. This design replaced the single `public/Greek Vocab.csv` (one row per form, grammar packed into a free-text `Form_Label`) and the Google Sheets + Gemini script that produced it.
+Status: data files, validator and CI check are in place (`public/vocab/`, `src/vocab/`, `npm run check-vocab`). The app reads these files: one review entry per form, grammar hints with the ambiguity rule, the Study screen's Forms choice (Dictionary / Common / All / Custom), tags, and the hint setting. This design replaced the single `public/Greek Vocab.csv` (one row per form, grammar packed into a free-text `Form_Label`) and the Google Sheets + Gemini script that produced it.
 
 This document records decisions. When implementation forces a change, update this file in the same commit.
 
@@ -121,7 +121,9 @@ Selection dimensions: chapters, tags, part of speech, and a Forms control:
 | All forms | everything in the paradigm, including vocative | everything in the paradigm |
 | Custom | choose cases, numbers, genders | choose tenses, persons, numbers |
 
-The Study screen layout itself is designed separately.
+Custom lists only the grammar groups (case, number, gender, tense, person, pronoun form) that occur in the chosen chapters, word types and tags. An empty group allows every value. A form must have at least one of the groups that has a choice, and match every one it has: choosing Genitive and Past gives genitive nouns and adjectives and past verbs, and leaves out adverbs and other words with neither.
+
+The Study screen shows these in this order: Chapters, Forms, Words, Tags, then How to practise. Activities other than vocabulary practice (accents, declension and the like, still to be planned) will be chosen under How to practise.
 
 ## Hints and ambiguity
 
@@ -182,4 +184,4 @@ Done: the 425 rows became 3 chapters, 105 words and 506 forms, and the old file 
 
 ## Open questions
 
-- Study screen layout (next design step).
+- Activities beyond vocabulary: accents, missing letters, declension, agreement, fill in the blank (planning next).

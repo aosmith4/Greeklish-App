@@ -29,6 +29,7 @@ class MemoryStorage implements StorageLike {
 }
 
 const settings: LearnerSettings = {
+  ...defaultLearnerSettings,
   selectedChapters: ['1 - Welcome'], selectedWordTypes: ['noun'], challengeLevel: 'strict-answer', promptDirectionPreference: 'greek-to-english', appearancePreference: 'dark', formsPreset: 'common', hintPreference: 'tap',
 }
 const selection: SavedSessionSelection = { ...settings }
@@ -83,6 +84,25 @@ describe('local learner state', () => {
     expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
     expect(loadProgress(storage)).toEqual([])
     expect(loadSavedSession({}, storage)).toEqual(session())
+  })
+
+  test('completes settings saved before the palette, tags, custom forms and last chapters existed', () => {
+    const storage = new MemoryStorage()
+    const older: Partial<LearnerSettings> = { ...settings }
+    for (const key of ['palettePreference', 'selectedTags', 'customForms', 'lastChapters'] as const) delete older[key]
+    storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: older }))
+    expect(loadSettings(storage)).toEqual({ ...older, palettePreference: 'blue', selectedTags: [], customForms: {}, lastChapters: [] })
+    const custom = { ...settings, palettePreference: 'sand' as const, formsPreset: 'custom' as const, customForms: { case: ['gen'], tense: ['past', 'future'] } }
+    saveSettings(custom, storage)
+    expect(loadSettings(storage)).toEqual(custom)
+  })
+
+  test('rejects custom forms with an unknown group or value', () => {
+    const storage = new MemoryStorage()
+    for (const customForms of [{ mood: ['ind'] }, { case: ['dative'] }, { case: 'gen' }]) {
+      storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...settings, customForms } }))
+      expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+    }
   })
 
   test('rejects invalid settings enums and progress counter invariants', () => {

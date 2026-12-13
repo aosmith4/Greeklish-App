@@ -7,5 +7,5 @@ test('renders the app root', async () => {
   container.id = 'root'
   document.body.append(container)
   await act(async () => { await import('./main') })
-  expect(document.querySelector('nav')?.textContent).toContain('Exercises')
+  expect(document.querySelector('nav')?.textContent).toContain('Study')
 })

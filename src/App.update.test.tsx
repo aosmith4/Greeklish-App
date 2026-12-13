@@ -2,6 +2,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
+import { chooseOption } from './test/ui'
 import { REVIEW_UPDATE_NOTE } from './components/UpdateBanner'
 import { LOCAL_STATE_KEYS, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
@@ -82,7 +83,7 @@ describe('update-ready banner', () => {
     try {
       const fake = createFakeUpdate()
       const { container } = await mount(new MemoryStorage(), fake)
-      await click(container, 'Begin review')
+      await click(container, 'Start')
       expect(container.querySelector('#review-title')).not.toBeNull()
       await act(async () => { fake.reportWaiting() })
       await act(async () => { await vi.advanceTimersByTimeAsync(10 * 60 * 1000) })
@@ -119,16 +120,16 @@ describe('update-ready banner', () => {
     expect(container.textContent).not.toContain(REVIEW_UPDATE_NOTE)
     await click(container, 'Statistics')
     expect(container.textContent).not.toContain(REVIEW_UPDATE_NOTE)
-    await click(container, 'Exercises')
-    await click(container, 'Begin review')
+    await click(container, 'Study')
+    await click(container, 'Start')
     expect(container.textContent).toContain(REVIEW_UPDATE_NOTE)
-    await click(container, 'Exercises')
+    await click(container, 'Study')
     expect(container.textContent).not.toContain(REVIEW_UPDATE_NOTE)
   })
 
   test('the banner CSS is in normal flow (no fixed/sticky) and enforces 44px targets', async () => {
     const { readFileSync } = await import('node:fs')
-    const css = readFileSync('src/responsive.css', 'utf8')
+    const css = readFileSync('src/styles.css', 'utf8')
     const rules = css.match(/\.update-[a-z-]+[^{]*\{[^}]*\}/g)!.join('\n')
     expect(rules).not.toMatch(/position\s*:\s*(fixed|sticky|absolute)/)
     expect(rules).toMatch(/\.update-button\s*\{[^}]*min-height:\s*44px/)
@@ -139,9 +140,8 @@ describe('update-ready banner', () => {
   test('(g) an update cycle (fake update, then remount) leaves settings, progress, saved session and vocabulary cache byte-identical', async () => {
     const storage = new MemoryStorage()
     const first = await mount(storage, createFakeUpdate())
-    const direction = first.container.querySelector('select[aria-label="Prompt direction"]') as HTMLSelectElement
-    await act(async () => { direction.value = 'greek-to-english'; direction.dispatchEvent(new Event('change', { bubbles: true })) }) // writes settings
-    await click(first.container, 'Begin review')
+    await chooseOption(first.container, 'Direction', 'greek-to-english') // writes settings
+    await click(first.container, 'Start')
     await act(async () => { (first.container.querySelector('.choice') as HTMLButtonElement).click() }) // records one progress row, saves the session
     const keys = [LOCAL_STATE_KEYS.settings, LOCAL_STATE_KEYS.progress, LOCAL_STATE_KEYS.savedSession, CACHE]
     const snapshot = () => keys.map(key => storage.getItem(key))

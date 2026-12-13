@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest'
 import { testEntry } from './test/vocabFixture'
 import type { PartOfSpeech } from './vocab/grammar'
 import { buildVocabularyEntries, type VocabularyEntry, type VocabularySources } from './vocabulary'
-import { deriveVocabularyFilterOptions, filterEligibleEntries, reconcileVocabularySelection } from './selection'
+import { countStudyOptions, describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, matchesCustomForms, reconcileVocabularySelection } from './selection'
 
 const entry = (chapter: string, pos: PartOfSpeech, overrides: Partial<VocabularyEntry> = {}): VocabularyEntry =>
   testEntry(`${chapter}-${pos}${overrides.isDictionaryForm === false ? '-form' : ''}`, { chapter, chapterTitle: chapter.toUpperCase(), pos, ...overrides })
@@ -56,9 +56,50 @@ describe('dynamic vocabulary filters', () => {
 
   test('reconciles only stale saved choices after a vocabulary refresh', () => {
     const result = reconcileVocabularySelection(
-      { selectedChapters: ['removed', '1'], selectedWordTypes: ['removed', 'noun'] },
-      { chapters: ['1', '2'], chapterTitles: new Map(), wordTypes: ['noun', 'verb'] },
+      { selectedChapters: ['removed', '1'], selectedWordTypes: ['removed', 'noun'], selectedTags: ['gone', 'cafe'] },
+      { chapters: ['1', '2'], chapterTitles: new Map(), wordTypes: ['noun', 'verb'], tags: ['cafe'] },
     )
-    expect(result).toEqual({ selectedChapters: ['1'], selectedWordTypes: ['noun'] })
+    expect(result).toEqual({ selectedChapters: ['1'], selectedWordTypes: ['noun'], selectedTags: ['cafe'] })
+  })
+
+  test('tags narrow to words with any chosen tag', () => {
+    const cafe = entry('1', 'noun', { id: 'a', tags: ['cafe'] })
+    const travel = entry('1', 'noun', { id: 'b', tags: ['travel', 'cafe'] })
+    const none = entry('1', 'noun', { id: 'c' })
+    expect(filterEligibleEntries([cafe, travel, none], { selectedChapters: [], selectedWordTypes: [], selectedTags: ['travel'] })).toEqual([travel])
+    expect(filterEligibleEntries([cafe, travel, none], { selectedChapters: [], selectedWordTypes: [], selectedTags: [] })).toHaveLength(3)
+  })
+
+  test('custom forms match the chosen grammar and leave out words with none of it', () => {
+    const genPl = entry('1', 'noun', { id: 'g', features: { case: 'gen', number: 'pl', gender: 'm' } })
+    const accSg = entry('1', 'noun', { id: 'a', features: { case: 'acc', number: 'sg', gender: 'm' } })
+    const past = entry('1', 'verb', { id: 'p', features: { tense: 'past', person: '1', number: 'sg' } })
+    const present = entry('1', 'verb', { id: 'r', features: { tense: 'present', person: '1', number: 'sg' } })
+    const adverb = entry('1', 'adverb', { id: 'x' })
+    const custom = { case: ['gen'], tense: ['past'] }
+    expect([genPl, accSg, past, present, adverb].filter(e => matchesCustomForms(e, custom))).toEqual([genPl, past])
+    expect([genPl, accSg, past, present, adverb].filter(e => matchesCustomForms(e, { number: ['pl'] }))).toEqual([genPl])
+    expect([genPl, adverb].filter(e => matchesCustomForms(e, {}))).toEqual([genPl, adverb])
+    expect(filterEligibleEntries([genPl, accSg], { selectedChapters: [], selectedWordTypes: [], formsPreset: 'custom', customForms: { case: ['acc'] } })).toEqual([accSg])
+  })
+
+  test('counts words per chapter, per word type within the chosen chapters, and the grammar groups in scope', () => {
+    const entries = published()
+    const counts = countStudyOptions(entries, { selectedChapters: ['1'], selectedWordTypes: ['verb'] })
+    const wordsIn = (chapter: string) => new Set(entries.filter(e => e.chapter === chapter).map(e => e.wordId)).size
+    expect(counts.chapters.get('1')).toBe(wordsIn('1'))
+    expect(counts.chapters.get('numbers')).toBe(wordsIn('numbers'))
+    expect(counts.wordTypes.get('noun')).toBe(new Set(entries.filter(e => e.chapter === '1' && e.pos === 'noun').map(e => e.wordId)).size)
+    expect(counts.customGroups.map(g => g.feature)).toEqual(['number', 'tense', 'person'])
+    expect(counts.customGroups.find(g => g.feature === 'tense')?.values).toEqual(['present', 'past', 'future'])
+  })
+
+  test('describes chosen chapters as ranges, then named chapters', () => {
+    const options = { chapters: ['1', '2', '3', '5', '7', '8', 'numbers'], chapterTitles: new Map([['numbers', 'Numbers']]), wordTypes: [], tags: [] }
+    expect(describeChapters([], options)).toBe('All chapters')
+    expect(describeChapters(['2'], options)).toBe('Chapter 2')
+    expect(describeChapters(['1', '2', '3', '5', '7', '8'], options)).toBe('Chapters 1–3, 5, 7, 8')
+    expect(describeChapters(['numbers', '2'], options)).toBe('Chapter 2 and Numbers')
+    expect(describeChapters(['numbers'], options)).toBe('Numbers')
   })
 })
