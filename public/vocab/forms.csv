@@ -2057,22 +2057,22 @@ ypallilos-f,υπάλληλοι,,nom,pl,f,,,,,,employees
 ypallilos-f,υπαλλήλους,,acc,pl,f,,,,,,employees
 ypallilos-f,υπαλλήλων,,gen,pl,f,,,,,,of the employees
 ypallilos-f,υπάλληλοι,,voc,pl,f,,,,,,employees!
-farmakopoios,φαρμακοποιός,,nom,sg,m,,,,,,pharmacist
-farmakopoios,φαρμακοποιό,,acc,sg,m,,,,,,pharmacist
-farmakopoios,φαρμακοποιού,,gen,sg,m,,,,,,of the pharmacist
-farmakopoios,φαρμακοποιέ,,voc,sg,m,,,,,,pharmacist!
-farmakopoios,φαρμακοποιοί,,nom,pl,m,,,,,,pharmacists
-farmakopoios,φαρμακοποιούς,,acc,pl,m,,,,,,pharmacists
-farmakopoios,φαρμακοποιών,,gen,pl,m,,,,,,of the pharmacists
-farmakopoios,φαρμακοποιοί,,voc,pl,m,,,,,,pharmacists!
-farmakopoios-f,φαρμακοποιός,,nom,sg,f,,,,,,pharmacist
-farmakopoios-f,φαρμακοποιό,,acc,sg,f,,,,,,pharmacist
-farmakopoios-f,φαρμακοποιού,,gen,sg,f,,,,,,of the pharmacist
-farmakopoios-f,φαρμακοποιέ,,voc,sg,f,,,,,,pharmacist!
-farmakopoios-f,φαρμακοποιοί,,nom,pl,f,,,,,,pharmacists
-farmakopoios-f,φαρμακοποιούς,,acc,pl,f,,,,,,pharmacists
-farmakopoios-f,φαρμακοποιών,,gen,pl,f,,,,,,of the pharmacists
-farmakopoios-f,φαρμακοποιοί,,voc,pl,f,,,,,,pharmacists!
+farmakopoios,φαρμακοποιός,,nom,sg,m,,,,,,"pharmacist, chemist"
+farmakopoios,φαρμακοποιό,,acc,sg,m,,,,,,"pharmacist, chemist"
+farmakopoios,φαρμακοποιού,,gen,sg,m,,,,,,"of the pharmacist, chemist"
+farmakopoios,φαρμακοποιέ,,voc,sg,m,,,,,,"pharmacist, chemist!"
+farmakopoios,φαρμακοποιοί,,nom,pl,m,,,,,,"pharmacists, chemists"
+farmakopoios,φαρμακοποιούς,,acc,pl,m,,,,,,"pharmacists, chemists"
+farmakopoios,φαρμακοποιών,,gen,pl,m,,,,,,"of the pharmacists, chemists"
+farmakopoios,φαρμακοποιοί,,voc,pl,m,,,,,,"pharmacists, chemists!"
+farmakopoios-f,φαρμακοποιός,,nom,sg,f,,,,,,"pharmacist, chemist"
+farmakopoios-f,φαρμακοποιό,,acc,sg,f,,,,,,"pharmacist, chemist"
+farmakopoios-f,φαρμακοποιού,,gen,sg,f,,,,,,"of the pharmacist, chemist"
+farmakopoios-f,φαρμακοποιέ,,voc,sg,f,,,,,,"pharmacist, chemist!"
+farmakopoios-f,φαρμακοποιοί,,nom,pl,f,,,,,,"pharmacists, chemists"
+farmakopoios-f,φαρμακοποιούς,,acc,pl,f,,,,,,"pharmacists, chemists"
+farmakopoios-f,φαρμακοποιών,,gen,pl,f,,,,,,"of the pharmacists, chemists"
+farmakopoios-f,φαρμακοποιοί,,voc,pl,f,,,,,,"pharmacists, chemists!"
 filologos,φιλόλογος,,nom,sg,m,,,,,,"philologist, Greek teacher"
 filologos,φιλόλογο,,acc,sg,m,,,,,,"philologist, Greek teacher"
 filologos,φιλολόγου,,gen,sg,m,,,,,,"of the philologist, Greek teacher"
@@ -3742,14 +3742,14 @@ chelona,χελώνες,,nom,pl,f,,,,,,turtles
 chelona,χελώνες,,acc,pl,f,,,,,,turtles
 chelona,χελωνών,,gen,pl,f,,,,,,of the turtles
 chelona,χελώνες,,voc,pl,f,,,,,,turtles!
-kafeteria,καφετέρια,,nom,sg,f,,,,,,coffee shop
-kafeteria,καφετέρια,,acc,sg,f,,,,,,coffee shop
-kafeteria,καφετέριας,,gen,sg,f,,,,,,of the coffee shop
-kafeteria,καφετέρια,,voc,sg,f,,,,,,coffee shop!
-kafeteria,καφετέριες,,nom,pl,f,,,,,,coffee shops
-kafeteria,καφετέριες,,acc,pl,f,,,,,,coffee shops
-kafeteria,καφετεριών,,gen,pl,f,,,,,,of the coffee shops
-kafeteria,καφετέριες,,voc,pl,f,,,,,,coffee shops!
+kafeteria,καφετέρια,,nom,sg,f,,,,,,"café, cafeteria"
+kafeteria,καφετέρια,,acc,sg,f,,,,,,"café, cafeteria"
+kafeteria,καφετέριας,,gen,sg,f,,,,,,"of the café, cafeteria"
+kafeteria,καφετέρια,,voc,sg,f,,,,,,"café, cafeteria!"
+kafeteria,καφετέριες,,nom,pl,f,,,,,,"cafés, cafeterias"
+kafeteria,καφετέριες,,acc,pl,f,,,,,,"cafés, cafeterias"
+kafeteria,καφετεριών,,gen,pl,f,,,,,,"of the cafés, cafeterias"
+kafeteria,καφετέριες,,voc,pl,f,,,,,,"cafés, cafeterias!"
 prova,πρόβα,,nom,sg,f,,,,,,rehearsal
 prova,πρόβα,,acc,sg,f,,,,,,rehearsal
 prova,πρόβας,,gen,sg,f,,,,,,of the rehearsal
@@ -4115,7 +4115,7 @@ zografizo,θα ζωγραφίσουν,θα ζωγραφίσουνε,,pl,,future,
 genika,γενικά,,,,,,,,,,generally
 epitelous,επιτέλους,,,,,,,,,,"at last, finally"
 synecheia,συνέχεια,,,,,,,,,,continuously
-anamesa,ανάμεσα,,,,,,,,,,between
+anamesa,ανάμεσα,,,,,,,,,,"between, among"
 pote-adverb,ποτέ,,,,,,,,,,never
 idi,ήδη,,,,,,,,,,already
 sychna,συχνά,,,,,,,,,,often
@@ -4138,3 +4138,660 @@ tou-stelno,του στέλνω,,,,,,,,,,I send him
 se-filo,σε φιλώ,,,,,,,,,,I kiss you
 se-poion,σε ποιον;,,,,,,,,,,to whom?
 me-poion,με ποιον;,,,,,,,,,,with whom?
+ilektrologos,ηλεκτρολόγος,,nom,sg,m,,,,,,electrician
+ilektrologos,ηλεκτρολόγο,,acc,sg,m,,,,,,electrician
+ilektrologos,ηλεκτρολόγου,,gen,sg,m,,,,,,of the electrician
+ilektrologos,ηλεκτρολόγε,,voc,sg,m,,,,,,electrician!
+ilektrologos,ηλεκτρολόγοι,,nom,pl,m,,,,,,electricians
+ilektrologos,ηλεκτρολόγους,,acc,pl,m,,,,,,electricians
+ilektrologos,ηλεκτρολόγων,,gen,pl,m,,,,,,of the electricians
+ilektrologos,ηλεκτρολόγοι,,voc,pl,m,,,,,,electricians!
+katastimatarchis,καταστηματάρχης,,nom,sg,m,,,,,,shop owner
+katastimatarchis,καταστηματάρχη,,acc,sg,m,,,,,,shop owner
+katastimatarchis,καταστηματάρχη,,gen,sg,m,,,,,,of the shop owner
+katastimatarchis,καταστηματάρχη,,voc,sg,m,,,,,,shop owner!
+katastimatarchis,καταστηματάρχες,,nom,pl,m,,,,,,shop owners
+katastimatarchis,καταστηματάρχες,,acc,pl,m,,,,,,shop owners
+katastimatarchis,καταστηματαρχών,,gen,pl,m,,,,,,of the shop owners
+katastimatarchis,καταστηματάρχες,,voc,pl,m,,,,,,shop owners!
+papas,παπάς,,nom,sg,m,,,,,,priest
+papas,παπά,,acc,sg,m,,,,,,priest
+papas,παπά,,gen,sg,m,,,,,,of the priest
+papas,παπά,,voc,sg,m,,,,,,priest!
+papas,παπάδες,,nom,pl,m,,,,,,priests
+papas,παπάδες,,acc,pl,m,,,,,,priests
+papas,παπάδων,,gen,pl,m,,,,,,of the priests
+papas,παπάδες,,voc,pl,m,,,,,,priests!
+astynomikos,αστυνομικός,,nom,sg,m,,,,,,police officer
+astynomikos,αστυνομικό,,acc,sg,m,,,,,,police officer
+astynomikos,αστυνομικού,,gen,sg,m,,,,,,of the police officer
+astynomikos,αστυνομικέ,,voc,sg,m,,,,,,police officer!
+astynomikos,αστυνομικοί,,nom,pl,m,,,,,,police officers
+astynomikos,αστυνομικούς,,acc,pl,m,,,,,,police officers
+astynomikos,αστυνομικών,,gen,pl,m,,,,,,of the police officers
+astynomikos,αστυνομικοί,,voc,pl,m,,,,,,police officers!
+dimarchos,δήμαρχος,,nom,sg,m,,,,,,mayor
+dimarchos,δήμαρχο,,acc,sg,m,,,,,,mayor
+dimarchos,δημάρχου,,gen,sg,m,,,,,,of the mayor
+dimarchos,δήμαρχε,,voc,sg,m,,,,,,mayor!
+dimarchos,δήμαρχοι,,nom,pl,m,,,,,,mayors
+dimarchos,δημάρχους,,acc,pl,m,,,,,,mayors
+dimarchos,δημάρχων,,gen,pl,m,,,,,,of the mayors
+dimarchos,δήμαρχοι,,voc,pl,m,,,,,,mayors!
+astynomikos-f,αστυνομικός,,nom,sg,f,,,,,,police officer
+astynomikos-f,αστυνομικό,,acc,sg,f,,,,,,police officer
+astynomikos-f,αστυνομικού,,gen,sg,f,,,,,,of the police officer
+astynomikos-f,αστυνομικέ,,voc,sg,f,,,,,,police officer!
+astynomikos-f,αστυνομικοί,,nom,pl,f,,,,,,police officers
+astynomikos-f,αστυνομικούς,,acc,pl,f,,,,,,police officers
+astynomikos-f,αστυνομικών,,gen,pl,f,,,,,,of the police officers
+astynomikos-f,αστυνομικοί,,voc,pl,f,,,,,,police officers!
+dimarchos-f,δήμαρχος,,nom,sg,f,,,,,,mayor
+dimarchos-f,δήμαρχο,,acc,sg,f,,,,,,mayor
+dimarchos-f,δημάρχου,,gen,sg,f,,,,,,of the mayor
+dimarchos-f,δήμαρχε,,voc,sg,f,,,,,,mayor!
+dimarchos-f,δήμαρχοι,,nom,pl,f,,,,,,mayors
+dimarchos-f,δημάρχους,,acc,pl,f,,,,,,mayors
+dimarchos-f,δημάρχων,,gen,pl,f,,,,,,of the mayors
+dimarchos-f,δήμαρχοι,,voc,pl,f,,,,,,mayors!
+tachydromos,ταχυδρόμος,,nom,sg,m,,,,,,postman
+tachydromos,ταχυδρόμο,,acc,sg,m,,,,,,postman
+tachydromos,ταχυδρόμου,,gen,sg,m,,,,,,of the postman
+tachydromos,ταχυδρόμε,,voc,sg,m,,,,,,postman!
+tachydromos,ταχυδρόμοι,,nom,pl,m,,,,,,postmen
+tachydromos,ταχυδρόμους,,acc,pl,m,,,,,,postmen
+tachydromos,ταχυδρόμων,,gen,pl,m,,,,,,of the postmen
+tachydromos,ταχυδρόμοι,,voc,pl,m,,,,,,postmen!
+tachydromos-f,ταχυδρόμος,,nom,sg,f,,,,,,postwoman
+tachydromos-f,ταχυδρόμο,,acc,sg,f,,,,,,postwoman
+tachydromos-f,ταχυδρόμου,,gen,sg,f,,,,,,of the postwoman
+tachydromos-f,ταχυδρόμε,,voc,sg,f,,,,,,postwoman!
+tachydromos-f,ταχυδρόμοι,,nom,pl,f,,,,,,postwomen
+tachydromos-f,ταχυδρόμους,,acc,pl,f,,,,,,postwomen
+tachydromos-f,ταχυδρόμων,,gen,pl,f,,,,,,of the postwomen
+tachydromos-f,ταχυδρόμοι,,voc,pl,f,,,,,,postwomen!
+anthopolis,ανθοπώλης,,nom,sg,m,,,,,,florist
+anthopolis,ανθοπώλη,,acc,sg,m,,,,,,florist
+anthopolis,ανθοπώλη,,gen,sg,m,,,,,,of the florist
+anthopolis,ανθοπώλη,,voc,sg,m,,,,,,florist!
+anthopolis,ανθοπώλες,,nom,pl,m,,,,,,florists
+anthopolis,ανθοπώλες,,acc,pl,m,,,,,,florists
+anthopolis,ανθοπωλών,,gen,pl,m,,,,,,of the florists
+anthopolis,ανθοπώλες,,voc,pl,m,,,,,,florists!
+anthopolissa,ανθοπώλισσα,,nom,sg,f,,,,,,florist
+anthopolissa,ανθοπώλισσα,,acc,sg,f,,,,,,florist
+anthopolissa,ανθοπώλισσας,,gen,sg,f,,,,,,of the florist
+anthopolissa,ανθοπώλισσα,,voc,sg,f,,,,,,florist!
+anthopolissa,ανθοπώλισσες,,nom,pl,f,,,,,,florists
+anthopolissa,ανθοπώλισσες,,acc,pl,f,,,,,,florists
+anthopolissa,ανθοπωλισσών,,gen,pl,f,,,,,,of the florists
+anthopolissa,ανθοπώλισσες,,voc,pl,f,,,,,,florists!
+vivliopolis,βιβλιοπώλης,,nom,sg,m,,,,,,bookseller
+vivliopolis,βιβλιοπώλη,,acc,sg,m,,,,,,bookseller
+vivliopolis,βιβλιοπώλη,,gen,sg,m,,,,,,of the bookseller
+vivliopolis,βιβλιοπώλη,,voc,sg,m,,,,,,bookseller!
+vivliopolis,βιβλιοπώλες,,nom,pl,m,,,,,,booksellers
+vivliopolis,βιβλιοπώλες,,acc,pl,m,,,,,,booksellers
+vivliopolis,βιβλιοπωλών,,gen,pl,m,,,,,,of the booksellers
+vivliopolis,βιβλιοπώλες,,voc,pl,m,,,,,,booksellers!
+vivliopolissa,βιβλιοπώλισσα,,nom,sg,f,,,,,,bookseller
+vivliopolissa,βιβλιοπώλισσα,,acc,sg,f,,,,,,bookseller
+vivliopolissa,βιβλιοπώλισσας,,gen,sg,f,,,,,,of the bookseller
+vivliopolissa,βιβλιοπώλισσα,,voc,sg,f,,,,,,bookseller!
+vivliopolissa,βιβλιοπώλισσες,,nom,pl,f,,,,,,booksellers
+vivliopolissa,βιβλιοπώλισσες,,acc,pl,f,,,,,,booksellers
+vivliopolissa,βιβλιοπωλισσών,,gen,pl,f,,,,,,of the booksellers
+vivliopolissa,βιβλιοπώλισσες,,voc,pl,f,,,,,,booksellers!
+zacharoplastis,ζαχαροπλάστης,,nom,sg,m,,,,,,pastry cook
+zacharoplastis,ζαχαροπλάστη,,acc,sg,m,,,,,,pastry cook
+zacharoplastis,ζαχαροπλάστη,,gen,sg,m,,,,,,of the pastry cook
+zacharoplastis,ζαχαροπλάστη,,voc,sg,m,,,,,,pastry cook!
+zacharoplastis,ζαχαροπλάστες,,nom,pl,m,,,,,,pastry cooks
+zacharoplastis,ζαχαροπλάστες,,acc,pl,m,,,,,,pastry cooks
+zacharoplastis,ζαχαροπλαστών,,gen,pl,m,,,,,,of the pastry cooks
+zacharoplastis,ζαχαροπλάστες,,voc,pl,m,,,,,,pastry cooks!
+zacharoplastria,ζαχαροπλάστρια,,nom,sg,f,,,,,,pastry cook
+zacharoplastria,ζαχαροπλάστρια,,acc,sg,f,,,,,,pastry cook
+zacharoplastria,ζαχαροπλάστριας,,gen,sg,f,,,,,,of the pastry cook
+zacharoplastria,ζαχαροπλάστρια,,voc,sg,f,,,,,,pastry cook!
+zacharoplastria,ζαχαροπλάστριες,,nom,pl,f,,,,,,pastry cooks
+zacharoplastria,ζαχαροπλάστριες,,acc,pl,f,,,,,,pastry cooks
+zacharoplastria,ζαχαροπλαστριών,,gen,pl,f,,,,,,of the pastry cooks
+zacharoplastria,ζαχαροπλάστριες,,voc,pl,f,,,,,,pastry cooks!
+kreopolis,κρεοπώλης,,nom,sg,m,,,,,,butcher
+kreopolis,κρεοπώλη,,acc,sg,m,,,,,,butcher
+kreopolis,κρεοπώλη,,gen,sg,m,,,,,,of the butcher
+kreopolis,κρεοπώλη,,voc,sg,m,,,,,,butcher!
+kreopolis,κρεοπώλες,,nom,pl,m,,,,,,butchers
+kreopolis,κρεοπώλες,,acc,pl,m,,,,,,butchers
+kreopolis,κρεοπωλών,,gen,pl,m,,,,,,of the butchers
+kreopolis,κρεοπώλες,,voc,pl,m,,,,,,butchers!
+kreopolissa,κρεοπώλισσα,,nom,sg,f,,,,,,butcher
+kreopolissa,κρεοπώλισσα,,acc,sg,f,,,,,,butcher
+kreopolissa,κρεοπώλισσας,,gen,sg,f,,,,,,of the butcher
+kreopolissa,κρεοπώλισσα,,voc,sg,f,,,,,,butcher!
+kreopolissa,κρεοπώλισσες,,nom,pl,f,,,,,,butchers
+kreopolissa,κρεοπώλισσες,,acc,pl,f,,,,,,butchers
+kreopolissa,κρεοπωλισσών,,gen,pl,f,,,,,,of the butchers
+kreopolissa,κρεοπώλισσες,,voc,pl,f,,,,,,butchers!
+chasapis,χασάπης,,nom,sg,m,,,,,,butcher
+chasapis,χασάπη,,acc,sg,m,,,,,,butcher
+chasapis,χασάπη,,gen,sg,m,,,,,,of the butcher
+chasapis,χασάπη,,voc,sg,m,,,,,,butcher!
+chasapis,χασάπηδες,,nom,pl,m,,,,,,butchers
+chasapis,χασάπηδες,,acc,pl,m,,,,,,butchers
+chasapis,χασάπηδων,,gen,pl,m,,,,,,of the butchers
+chasapis,χασάπηδες,,voc,pl,m,,,,,,butchers!
+manavis,μανάβης,,nom,sg,m,,,,,,greengrocer
+manavis,μανάβη,,acc,sg,m,,,,,,greengrocer
+manavis,μανάβη,,gen,sg,m,,,,,,of the greengrocer
+manavis,μανάβη,,voc,sg,m,,,,,,greengrocer!
+manavis,μανάβηδες,,nom,pl,m,,,,,,greengrocers
+manavis,μανάβηδες,,acc,pl,m,,,,,,greengrocers
+manavis,μανάβηδων,,gen,pl,m,,,,,,of the greengrocers
+manavis,μανάβηδες,,voc,pl,m,,,,,,greengrocers!
+manavissa,μανάβισσα,,nom,sg,f,,,,,,greengrocer
+manavissa,μανάβισσα,,acc,sg,f,,,,,,greengrocer
+manavissa,μανάβισσας,,gen,sg,f,,,,,,of the greengrocer
+manavissa,μανάβισσα,,voc,sg,f,,,,,,greengrocer!
+manavissa,μανάβισσες,,nom,pl,f,,,,,,greengrocers
+manavissa,μανάβισσες,,acc,pl,f,,,,,,greengrocers
+manavissa,μαναβισσών,,gen,pl,f,,,,,,of the greengrocers
+manavissa,μανάβισσες,,voc,pl,f,,,,,,greengrocers!
+fournaris,φούρναρης,,nom,sg,m,,,,,,baker
+fournaris,φούρναρη,,acc,sg,m,,,,,,baker
+fournaris,φούρναρη,,gen,sg,m,,,,,,of the baker
+fournaris,φούρναρη,,voc,sg,m,,,,,,baker!
+fournaris,φούρναρηδες,,nom,pl,m,,,,,,bakers
+fournaris,φούρναρηδες,,acc,pl,m,,,,,,bakers
+fournaris,φούρναρηδων,,gen,pl,m,,,,,,of the bakers
+fournaris,φούρναρηδες,,voc,pl,m,,,,,,bakers!
+fournarissa,φουρνάρισσα,,nom,sg,f,,,,,,baker
+fournarissa,φουρνάρισσα,,acc,sg,f,,,,,,baker
+fournarissa,φουρνάρισσας,,gen,sg,f,,,,,,of the baker
+fournarissa,φουρνάρισσα,,voc,sg,f,,,,,,baker!
+fournarissa,φουρνάρισσες,,nom,pl,f,,,,,,bakers
+fournarissa,φουρνάρισσες,,acc,pl,f,,,,,,bakers
+fournarissa,φουρναρισσών,,gen,pl,f,,,,,,of the bakers
+fournarissa,φουρνάρισσες,,voc,pl,f,,,,,,bakers!
+peripteras,περιπτεράς,,nom,sg,m,,,,,,kiosk owner
+peripteras,περιπτερά,,acc,sg,m,,,,,,kiosk owner
+peripteras,περιπτερά,,gen,sg,m,,,,,,of the kiosk owner
+peripteras,περιπτερά,,voc,sg,m,,,,,,kiosk owner!
+peripteras,περιπτεράδες,,nom,pl,m,,,,,,kiosk owners
+peripteras,περιπτεράδες,,acc,pl,m,,,,,,kiosk owners
+peripteras,περιπτεράδων,,gen,pl,m,,,,,,of the kiosk owners
+peripteras,περιπτεράδες,,voc,pl,m,,,,,,kiosk owners!
+peripterou,περιπτερού,,nom,sg,f,,,,,,kiosk owner
+peripterou,περιπτερού,,acc,sg,f,,,,,,kiosk owner
+peripterou,περιπτερούς,,gen,sg,f,,,,,,of the kiosk owner
+peripterou,περιπτερού,,voc,sg,f,,,,,,kiosk owner!
+peripterou,περιπτερούδες,,nom,pl,f,,,,,,kiosk owners
+peripterou,περιπτερούδες,,acc,pl,f,,,,,,kiosk owners
+peripterou,περιπτερούδων,,gen,pl,f,,,,,,of the kiosk owners
+peripterou,περιπτερούδες,,voc,pl,f,,,,,,kiosk owners!
+nomos,νομός,,nom,sg,m,,,,,,county
+nomos,νομό,,acc,sg,m,,,,,,county
+nomos,νομού,,gen,sg,m,,,,,,of the county
+nomos,νομέ,,voc,sg,m,,,,,,county!
+nomos,νομοί,,nom,pl,m,,,,,,counties
+nomos,νομούς,,acc,pl,m,,,,,,counties
+nomos,νομών,,gen,pl,m,,,,,,of the counties
+nomos,νομοί,,voc,pl,m,,,,,,counties!
+avli,αυλή,,nom,sg,f,,,,,,yard
+avli,αυλή,,acc,sg,f,,,,,,yard
+avli,αυλής,,gen,sg,f,,,,,,of the yard
+avli,αυλή,,voc,sg,f,,,,,,yard!
+avli,αυλές,,nom,pl,f,,,,,,yards
+avli,αυλές,,acc,pl,f,,,,,,yards
+avli,αυλών,,gen,pl,f,,,,,,of the yards
+avli,αυλές,,voc,pl,f,,,,,,yards!
+vivliothiki,βιβλιοθήκη,,nom,sg,f,,,,,,library
+vivliothiki,βιβλιοθήκη,,acc,sg,f,,,,,,library
+vivliothiki,βιβλιοθήκης,,gen,sg,f,,,,,,of the library
+vivliothiki,βιβλιοθήκη,,voc,sg,f,,,,,,library!
+vivliothiki,βιβλιοθήκες,,nom,pl,f,,,,,,libraries
+vivliothiki,βιβλιοθήκες,,acc,pl,f,,,,,,libraries
+vivliothiki,βιβλιοθηκών,,gen,pl,f,,,,,,of the libraries
+vivliothiki,βιβλιοθήκες,,voc,pl,f,,,,,,libraries!
+karamela,καραμέλα,,nom,sg,f,,,,,,candy
+karamela,καραμέλα,,acc,sg,f,,,,,,candy
+karamela,καραμέλας,,gen,sg,f,,,,,,of the candy
+karamela,καραμέλα,,voc,sg,f,,,,,,candy!
+karamela,καραμέλες,,nom,pl,f,,,,,,candies
+karamela,καραμέλες,,acc,pl,f,,,,,,candies
+karamela,καραμελών,,gen,pl,f,,,,,,of the candies
+karamela,καραμέλες,,voc,pl,f,,,,,,candies!
+lexi,λέξη,,nom,sg,f,,,,,,word
+lexi,λέξη,,acc,sg,f,,,,,,word
+lexi,λέξης,,gen,sg,f,,,,,,of the word
+lexi,λέξη,,voc,sg,f,,,,,,word!
+lexi,λέξεις,,nom,pl,f,,,,,,words
+lexi,λέξεις,,acc,pl,f,,,,,,words
+lexi,λέξεων,,gen,pl,f,,,,,,of the words
+lexi,λέξεις,,voc,pl,f,,,,,,words!
+periochi,περιοχή,,nom,sg,f,,,,,,area
+periochi,περιοχή,,acc,sg,f,,,,,,area
+periochi,περιοχής,,gen,sg,f,,,,,,of the area
+periochi,περιοχή,,voc,sg,f,,,,,,area!
+periochi,περιοχές,,nom,pl,f,,,,,,areas
+periochi,περιοχές,,acc,pl,f,,,,,,areas
+periochi,περιοχών,,gen,pl,f,,,,,,of the areas
+periochi,περιοχές,,voc,pl,f,,,,,,areas!
+piperia,πιπεριά,,nom,sg,f,,,,,,pepper
+piperia,πιπεριά,,acc,sg,f,,,,,,pepper
+piperia,πιπεριάς,,gen,sg,f,,,,,,of the pepper
+piperia,πιπεριά,,voc,sg,f,,,,,,pepper!
+piperia,πιπεριές,,nom,pl,f,,,,,,peppers
+piperia,πιπεριές,,acc,pl,f,,,,,,peppers
+piperia,πιπεριών,,gen,pl,f,,,,,,of the peppers
+piperia,πιπεριές,,voc,pl,f,,,,,,peppers!
+syngnomi,συγγνώμη,συγνώμη,nom,sg,f,,,,,,apology
+syngnomi,συγγνώμη,συγνώμη,acc,sg,f,,,,,,apology
+syngnomi,συγγνώμης,συγνώμης,gen,sg,f,,,,,,of the apology
+syngnomi,συγγνώμη,συγνώμη,voc,sg,f,,,,,,apology!
+syngnomi,συγγνώμες,συγνώμες,nom,pl,f,,,,,,apologies
+syngnomi,συγγνώμες,συγνώμες,acc,pl,f,,,,,,apologies
+syngnomi,συγγνωμών,συγνωμών,gen,pl,f,,,,,,of the apologies
+syngnomi,συγγνώμες,συγνώμες,voc,pl,f,,,,,,apologies!
+toulipa,τουλίπα,,nom,sg,f,,,,,,tulip
+toulipa,τουλίπα,,acc,sg,f,,,,,,tulip
+toulipa,τουλίπας,,gen,sg,f,,,,,,of the tulip
+toulipa,τουλίπα,,voc,sg,f,,,,,,tulip!
+toulipa,τουλίπες,,nom,pl,f,,,,,,tulips
+toulipa,τουλίπες,,acc,pl,f,,,,,,tulips
+toulipa,τουλιπών,,gen,pl,f,,,,,,of the tulips
+toulipa,τουλίπες,,voc,pl,f,,,,,,tulips!
+astynomia,αστυνομία,,nom,sg,f,,,,,,police
+astynomia,αστυνομία,,acc,sg,f,,,,,,police
+astynomia,αστυνομίας,,gen,sg,f,,,,,,of the police
+astynomia,αστυνομία,,voc,sg,f,,,,,,police!
+astynomia,αστυνομίες,,nom,pl,f,,,,,,police forces
+astynomia,αστυνομίες,,acc,pl,f,,,,,,police forces
+astynomia,αστυνομιών,,gen,pl,f,,,,,,of the police forces
+astynomia,αστυνομίες,,voc,pl,f,,,,,,police forces!
+ekklisia,εκκλησία,,nom,sg,f,,,,,,church
+ekklisia,εκκλησία,,acc,sg,f,,,,,,church
+ekklisia,εκκλησίας,,gen,sg,f,,,,,,of the church
+ekklisia,εκκλησία,,voc,sg,f,,,,,,church!
+ekklisia,εκκλησίες,,nom,pl,f,,,,,,churches
+ekklisia,εκκλησίες,,acc,pl,f,,,,,,churches
+ekklisia,εκκλησιών,,gen,pl,f,,,,,,of the churches
+ekklisia,εκκλησίες,,voc,pl,f,,,,,,churches!
+paidiki-chara,παιδική χαρά,,nom,sg,f,,,,,,playground
+paidiki-chara,παιδική χαρά,,acc,sg,f,,,,,,playground
+paidiki-chara,παιδικής χαράς,,gen,sg,f,,,,,,of the playground
+paidiki-chara,παιδική χαρά,,voc,sg,f,,,,,,playground!
+paidiki-chara,παιδικές χαρές,,nom,pl,f,,,,,,playgrounds
+paidiki-chara,παιδικές χαρές,,acc,pl,f,,,,,,playgrounds
+paidiki-chara,παιδικών χαρών,,gen,pl,f,,,,,,of the playgrounds
+paidiki-chara,παιδικές χαρές,,voc,pl,f,,,,,,playgrounds!
+taverna,ταβέρνα,,nom,sg,f,,,,,,tavern
+taverna,ταβέρνα,,acc,sg,f,,,,,,tavern
+taverna,ταβέρνας,,gen,sg,f,,,,,,of the tavern
+taverna,ταβέρνα,,voc,sg,f,,,,,,tavern!
+taverna,ταβέρνες,,nom,pl,f,,,,,,taverns
+taverna,ταβέρνες,,acc,pl,f,,,,,,taverns
+taverna,ταβερνών,,gen,pl,f,,,,,,of the taverns
+taverna,ταβέρνες,,voc,pl,f,,,,,,taverns!
+stasi,στάση,,nom,sg,f,,,,,,bus stop
+stasi,στάση,,acc,sg,f,,,,,,bus stop
+stasi,στάσης,,gen,sg,f,,,,,,of the bus stop
+stasi,στάση,,voc,sg,f,,,,,,bus stop!
+stasi,στάσεις,,nom,pl,f,,,,,,bus stops
+stasi,στάσεις,,acc,pl,f,,,,,,bus stops
+stasi,στάσεων,,gen,pl,f,,,,,,of the bus stops
+stasi,στάσεις,,voc,pl,f,,,,,,bus stops!
+dialeimma,διάλειμμα,,nom,sg,n,,,,,,break
+dialeimma,διάλειμμα,,acc,sg,n,,,,,,break
+dialeimma,διαλείμματος,,gen,sg,n,,,,,,of the break
+dialeimma,διάλειμμα,,voc,sg,n,,,,,,break!
+dialeimma,διαλείμματα,,nom,pl,n,,,,,,breaks
+dialeimma,διαλείμματα,,acc,pl,n,,,,,,breaks
+dialeimma,διαλειμμάτων,,gen,pl,n,,,,,,of the breaks
+dialeimma,διαλείμματα,,voc,pl,n,,,,,,breaks!
+katastima,κατάστημα,,nom,sg,n,,,,,,shop
+katastima,κατάστημα,,acc,sg,n,,,,,,shop
+katastima,καταστήματος,,gen,sg,n,,,,,,of the shop
+katastima,κατάστημα,,voc,sg,n,,,,,,shop!
+katastima,καταστήματα,,nom,pl,n,,,,,,shops
+katastima,καταστήματα,,acc,pl,n,,,,,,shops
+katastima,καταστημάτων,,gen,pl,n,,,,,,of the shops
+katastima,καταστήματα,,voc,pl,n,,,,,,shops!
+lexiko,λεξικό,,nom,sg,n,,,,,,dictionary
+lexiko,λεξικό,,acc,sg,n,,,,,,dictionary
+lexiko,λεξικού,,gen,sg,n,,,,,,of the dictionary
+lexiko,λεξικό,,voc,sg,n,,,,,,dictionary!
+lexiko,λεξικά,,nom,pl,n,,,,,,dictionaries
+lexiko,λεξικά,,acc,pl,n,,,,,,dictionaries
+lexiko,λεξικών,,gen,pl,n,,,,,,of the dictionaries
+lexiko,λεξικά,,voc,pl,n,,,,,,dictionaries!
+lepto,λεπτό,,nom,sg,n,,,,,,minute
+lepto,λεπτό,,acc,sg,n,,,,,,minute
+lepto,λεπτού,,gen,sg,n,,,,,,of the minute
+lepto,λεπτό,,voc,sg,n,,,,,,minute!
+lepto,λεπτά,,nom,pl,n,,,,,,minutes
+lepto,λεπτά,,acc,pl,n,,,,,,minutes
+lepto,λεπτών,,gen,pl,n,,,,,,of the minutes
+lepto,λεπτά,,voc,pl,n,,,,,,minutes!
+lychnari,λυχνάρι,,nom,sg,n,,,,,,oil lamp
+lychnari,λυχνάρι,,acc,sg,n,,,,,,oil lamp
+lychnari,λυχναριού,,gen,sg,n,,,,,,of the oil lamp
+lychnari,λυχνάρι,,voc,sg,n,,,,,,oil lamp!
+lychnari,λυχνάρια,,nom,pl,n,,,,,,oil lamps
+lychnari,λυχνάρια,,acc,pl,n,,,,,,oil lamps
+lychnari,λυχναριών,,gen,pl,n,,,,,,of the oil lamps
+lychnari,λυχνάρια,,voc,pl,n,,,,,,oil lamps!
+mpriki,μπρίκι,,nom,sg,n,,,,,,coffee-pot
+mpriki,μπρίκι,,acc,sg,n,,,,,,coffee-pot
+mpriki,μπρικιού,,gen,sg,n,,,,,,of the coffee-pot
+mpriki,μπρίκι,,voc,sg,n,,,,,,coffee-pot!
+mpriki,μπρίκια,,nom,pl,n,,,,,,coffee-pots
+mpriki,μπρίκια,,acc,pl,n,,,,,,coffee-pots
+mpriki,μπρικιών,,gen,pl,n,,,,,,of the coffee-pots
+mpriki,μπρίκια,,voc,pl,n,,,,,,coffee-pots!
+rafi,ράφι,,nom,sg,n,,,,,,shelf
+rafi,ράφι,,acc,sg,n,,,,,,shelf
+rafi,ραφιού,,gen,sg,n,,,,,,of the shelf
+rafi,ράφι,,voc,sg,n,,,,,,shelf!
+rafi,ράφια,,nom,pl,n,,,,,,shelves
+rafi,ράφια,,acc,pl,n,,,,,,shelves
+rafi,ραφιών,,gen,pl,n,,,,,,of the shelves
+rafi,ράφια,,voc,pl,n,,,,,,shelves!
+taxidi,ταξίδι,,nom,sg,n,,,,,,"journey, trip"
+taxidi,ταξίδι,,acc,sg,n,,,,,,"journey, trip"
+taxidi,ταξιδιού,,gen,sg,n,,,,,,"of the journey, trip"
+taxidi,ταξίδι,,voc,sg,n,,,,,,"journey, trip!"
+taxidi,ταξίδια,,nom,pl,n,,,,,,"journeys, trips"
+taxidi,ταξίδια,,acc,pl,n,,,,,,"journeys, trips"
+taxidi,ταξιδιών,,gen,pl,n,,,,,,"of the journeys, trips"
+taxidi,ταξίδια,,voc,pl,n,,,,,,"journeys, trips!"
+tetradio,τετράδιο,,nom,sg,n,,,,,,notebook
+tetradio,τετράδιο,,acc,sg,n,,,,,,notebook
+tetradio,τετραδίου,,gen,sg,n,,,,,,of the notebook
+tetradio,τετράδιο,,voc,sg,n,,,,,,notebook!
+tetradio,τετράδια,,nom,pl,n,,,,,,notebooks
+tetradio,τετράδια,,acc,pl,n,,,,,,notebooks
+tetradio,τετραδίων,,gen,pl,n,,,,,,of the notebooks
+tetradio,τετράδια,,voc,pl,n,,,,,,notebooks!
+trapezi,τραπέζι,,nom,sg,n,,,,,,table
+trapezi,τραπέζι,,acc,sg,n,,,,,,table
+trapezi,τραπεζιού,,gen,sg,n,,,,,,of the table
+trapezi,τραπέζι,,voc,sg,n,,,,,,table!
+trapezi,τραπέζια,,nom,pl,n,,,,,,tables
+trapezi,τραπέζια,,acc,pl,n,,,,,,tables
+trapezi,τραπεζιών,,gen,pl,n,,,,,,of the tables
+trapezi,τραπέζια,,voc,pl,n,,,,,,tables!
+fthinoporo,φθινόπωρο,,nom,sg,n,,,,,,autumn
+fthinoporo,φθινόπωρο,,acc,sg,n,,,,,,autumn
+fthinoporo,φθινοπώρου,,gen,sg,n,,,,,,of the autumn
+fthinoporo,φθινόπωρο,,voc,sg,n,,,,,,autumn!
+fthinoporo,φθινόπωρα,,nom,pl,n,,,,,,autumns
+fthinoporo,φθινόπωρα,,acc,pl,n,,,,,,autumns
+fthinoporo,φθινοπώρων,,gen,pl,n,,,,,,of the autumns
+fthinoporo,φθινόπωρα,,voc,pl,n,,,,,,autumns!
+dimarcheio,δημαρχείο,,nom,sg,n,,,,,,town hall
+dimarcheio,δημαρχείο,,acc,sg,n,,,,,,town hall
+dimarcheio,δημαρχείου,,gen,sg,n,,,,,,of the town hall
+dimarcheio,δημαρχείο,,voc,sg,n,,,,,,town hall!
+dimarcheio,δημαρχεία,,nom,pl,n,,,,,,town halls
+dimarcheio,δημαρχεία,,acc,pl,n,,,,,,town halls
+dimarcheio,δημαρχείων,,gen,pl,n,,,,,,of the town halls
+dimarcheio,δημαρχεία,,voc,pl,n,,,,,,town halls!
+emporiko-kentro,εμπορικό κέντρο,,nom,sg,n,,,,,,"shopping centre, mall"
+emporiko-kentro,εμπορικό κέντρο,,acc,sg,n,,,,,,"shopping centre, mall"
+emporiko-kentro,εμπορικού κέντρου,,gen,sg,n,,,,,,"of the shopping centre, mall"
+emporiko-kentro,εμπορικό κέντρο,,voc,sg,n,,,,,,"shopping centre, mall!"
+emporiko-kentro,εμπορικά κέντρα,,nom,pl,n,,,,,,"shopping centres, malls"
+emporiko-kentro,εμπορικά κέντρα,,acc,pl,n,,,,,,"shopping centres, malls"
+emporiko-kentro,εμπορικών κέντρων,,gen,pl,n,,,,,,"of the shopping centres, malls"
+emporiko-kentro,εμπορικά κέντρα,,voc,pl,n,,,,,,"shopping centres, malls!"
+kafeneio,καφενείο,,nom,sg,n,,,,,,coffee shop
+kafeneio,καφενείο,,acc,sg,n,,,,,,coffee shop
+kafeneio,καφενείου,,gen,sg,n,,,,,,of the coffee shop
+kafeneio,καφενείο,,voc,sg,n,,,,,,coffee shop!
+kafeneio,καφενεία,,nom,pl,n,,,,,,coffee shops
+kafeneio,καφενεία,,acc,pl,n,,,,,,coffee shops
+kafeneio,καφενείων,,gen,pl,n,,,,,,of the coffee shops
+kafeneio,καφενεία,,voc,pl,n,,,,,,coffee shops!
+kommotirio,κομμωτήριο,,nom,sg,n,,,,,,hairdresser's
+kommotirio,κομμωτήριο,,acc,sg,n,,,,,,hairdresser's
+kommotirio,κομμωτηρίου,,gen,sg,n,,,,,,of the hairdresser's
+kommotirio,κομμωτήριο,,voc,sg,n,,,,,,hairdresser's!
+kommotirio,κομμωτήρια,,nom,pl,n,,,,,,hairdressers'
+kommotirio,κομμωτήρια,,acc,pl,n,,,,,,hairdressers'
+kommotirio,κομμωτηρίων,,gen,pl,n,,,,,,of the hairdressers'
+kommotirio,κομμωτήρια,,voc,pl,n,,,,,,hairdressers'!
+parko,πάρκο,,nom,sg,n,,,,,,park
+parko,πάρκο,,acc,sg,n,,,,,,park
+parko,πάρκου,,gen,sg,n,,,,,,of the park
+parko,πάρκο,,voc,sg,n,,,,,,park!
+parko,πάρκα,,nom,pl,n,,,,,,parks
+parko,πάρκα,,acc,pl,n,,,,,,parks
+parko,πάρκων,,gen,pl,n,,,,,,of the parks
+parko,πάρκα,,voc,pl,n,,,,,,parks!
+anthopoleio,ανθοπωλείο,,nom,sg,n,,,,,,flower shop
+anthopoleio,ανθοπωλείο,,acc,sg,n,,,,,,flower shop
+anthopoleio,ανθοπωλείου,,gen,sg,n,,,,,,of the flower shop
+anthopoleio,ανθοπωλείο,,voc,sg,n,,,,,,flower shop!
+anthopoleio,ανθοπωλεία,,nom,pl,n,,,,,,flower shops
+anthopoleio,ανθοπωλεία,,acc,pl,n,,,,,,flower shops
+anthopoleio,ανθοπωλείων,,gen,pl,n,,,,,,of the flower shops
+anthopoleio,ανθοπωλεία,,voc,pl,n,,,,,,flower shops!
+zacharoplasteio,ζαχαροπλαστείο,,nom,sg,n,,,,,,pastry shop
+zacharoplasteio,ζαχαροπλαστείο,,acc,sg,n,,,,,,pastry shop
+zacharoplasteio,ζαχαροπλαστείου,,gen,sg,n,,,,,,of the pastry shop
+zacharoplasteio,ζαχαροπλαστείο,,voc,sg,n,,,,,,pastry shop!
+zacharoplasteio,ζαχαροπλαστεία,,nom,pl,n,,,,,,pastry shops
+zacharoplasteio,ζαχαροπλαστεία,,acc,pl,n,,,,,,pastry shops
+zacharoplasteio,ζαχαροπλαστείων,,gen,pl,n,,,,,,of the pastry shops
+zacharoplasteio,ζαχαροπλαστεία,,voc,pl,n,,,,,,pastry shops!
+katharistirio,καθαριστήριο,,nom,sg,n,,,,,,dry cleaner's
+katharistirio,καθαριστήριο,,acc,sg,n,,,,,,dry cleaner's
+katharistirio,καθαριστηρίου,,gen,sg,n,,,,,,of the dry cleaner's
+katharistirio,καθαριστήριο,,voc,sg,n,,,,,,dry cleaner's!
+katharistirio,καθαριστήρια,,nom,pl,n,,,,,,dry cleaners'
+katharistirio,καθαριστήρια,,acc,pl,n,,,,,,dry cleaners'
+katharistirio,καθαριστηρίων,,gen,pl,n,,,,,,of the dry cleaners'
+katharistirio,καθαριστήρια,,voc,pl,n,,,,,,dry cleaners'!
+manaviko,μανάβικο,,nom,sg,n,,,,,,greengrocer's
+manaviko,μανάβικο,,acc,sg,n,,,,,,greengrocer's
+manaviko,μανάβικου,,gen,sg,n,,,,,,of the greengrocer's
+manaviko,μανάβικο,,voc,sg,n,,,,,,greengrocer's!
+manaviko,μανάβικα,,nom,pl,n,,,,,,greengrocers'
+manaviko,μανάβικα,,acc,pl,n,,,,,,greengrocers'
+manaviko,μανάβικων,,gen,pl,n,,,,,,of the greengrocers'
+manaviko,μανάβικα,,voc,pl,n,,,,,,greengrocers'!
+periptero,περίπτερο,,nom,sg,n,,,,,,kiosk
+periptero,περίπτερο,,acc,sg,n,,,,,,kiosk
+periptero,περιπτέρου,,gen,sg,n,,,,,,of the kiosk
+periptero,περίπτερο,,voc,sg,n,,,,,,kiosk!
+periptero,περίπτερα,,nom,pl,n,,,,,,kiosks
+periptero,περίπτερα,,acc,pl,n,,,,,,kiosks
+periptero,περιπτέρων,,gen,pl,n,,,,,,of the kiosks
+periptero,περίπτερα,,voc,pl,n,,,,,,kiosks!
+chartopoleio,χαρτοπωλείο,,nom,sg,n,,,,,,stationery shop
+chartopoleio,χαρτοπωλείο,,acc,sg,n,,,,,,stationery shop
+chartopoleio,χαρτοπωλείου,,gen,sg,n,,,,,,of the stationery shop
+chartopoleio,χαρτοπωλείο,,voc,sg,n,,,,,,stationery shop!
+chartopoleio,χαρτοπωλεία,,nom,pl,n,,,,,,stationery shops
+chartopoleio,χαρτοπωλεία,,acc,pl,n,,,,,,stationery shops
+chartopoleio,χαρτοπωλείων,,gen,pl,n,,,,,,of the stationery shops
+chartopoleio,χαρτοπωλεία,,voc,pl,n,,,,,,stationery shops!
+chasapiko,χασάπικο,,nom,sg,n,,,,,,butcher's
+chasapiko,χασάπικο,,acc,sg,n,,,,,,butcher's
+chasapiko,χασάπικου,,gen,sg,n,,,,,,of the butcher's
+chasapiko,χασάπικο,,voc,sg,n,,,,,,butcher's!
+chasapiko,χασάπικα,,nom,pl,n,,,,,,butchers'
+chasapiko,χασάπικα,,acc,pl,n,,,,,,butchers'
+chasapiko,χασάπικων,,gen,pl,n,,,,,,of the butchers'
+chasapiko,χασάπικα,,voc,pl,n,,,,,,butchers'!
+kreopoleio,κρεοπωλείο,,nom,sg,n,,,,,,butcher's
+kreopoleio,κρεοπωλείο,,acc,sg,n,,,,,,butcher's
+kreopoleio,κρεοπωλείου,,gen,sg,n,,,,,,of the butcher's
+kreopoleio,κρεοπωλείο,,voc,sg,n,,,,,,butcher's!
+kreopoleio,κρεοπωλεία,,nom,pl,n,,,,,,butchers'
+kreopoleio,κρεοπωλεία,,acc,pl,n,,,,,,butchers'
+kreopoleio,κρεοπωλείων,,gen,pl,n,,,,,,of the butchers'
+kreopoleio,κρεοπωλεία,,voc,pl,n,,,,,,butchers'!
+psaradiko,ψαράδικο,,nom,sg,n,,,,,,fish market
+psaradiko,ψαράδικο,,acc,sg,n,,,,,,fish market
+psaradiko,ψαράδικου,,gen,sg,n,,,,,,of the fish market
+psaradiko,ψαράδικο,,voc,sg,n,,,,,,fish market!
+psaradiko,ψαράδικα,,nom,pl,n,,,,,,fish markets
+psaradiko,ψαράδικα,,acc,pl,n,,,,,,fish markets
+psaradiko,ψαράδικων,,gen,pl,n,,,,,,of the fish markets
+psaradiko,ψαράδικα,,voc,pl,n,,,,,,fish markets!
+ichthyopoleio,ιχθυοπωλείο,,nom,sg,n,,,,,,fish market
+ichthyopoleio,ιχθυοπωλείο,,acc,sg,n,,,,,,fish market
+ichthyopoleio,ιχθυοπωλείου,,gen,sg,n,,,,,,of the fish market
+ichthyopoleio,ιχθυοπωλείο,,voc,sg,n,,,,,,fish market!
+ichthyopoleio,ιχθυοπωλεία,,nom,pl,n,,,,,,fish markets
+ichthyopoleio,ιχθυοπωλεία,,acc,pl,n,,,,,,fish markets
+ichthyopoleio,ιχθυοπωλείων,,gen,pl,n,,,,,,of the fish markets
+ichthyopoleio,ιχθυοπωλεία,,voc,pl,n,,,,,,fish markets!
+dimotikos,δημοτικός,,nom,sg,m,,,,,,municipal
+dimotikos,δημοτικό,,acc,sg,m,,,,,,municipal
+dimotikos,δημοτικού,,gen,sg,m,,,,,,of the municipal
+dimotikos,δημοτικέ,,voc,sg,m,,,,,,municipal!
+dimotikos,δημοτική,,nom,sg,f,,,,,,municipal
+dimotikos,δημοτική,,acc,sg,f,,,,,,municipal
+dimotikos,δημοτικής,,gen,sg,f,,,,,,of the municipal
+dimotikos,δημοτική,,voc,sg,f,,,,,,municipal!
+dimotikos,δημοτικό,,nom,sg,n,,,,,,municipal
+dimotikos,δημοτικό,,acc,sg,n,,,,,,municipal
+dimotikos,δημοτικού,,gen,sg,n,,,,,,of the municipal
+dimotikos,δημοτικό,,voc,sg,n,,,,,,municipal!
+dimotikos,δημοτικοί,,nom,pl,m,,,,,,municipal
+dimotikos,δημοτικούς,,acc,pl,m,,,,,,municipal
+dimotikos,δημοτικών,,gen,pl,m,,,,,,of the municipal
+dimotikos,δημοτικοί,,voc,pl,m,,,,,,municipal!
+dimotikos,δημοτικές,,nom,pl,f,,,,,,municipal
+dimotikos,δημοτικές,,acc,pl,f,,,,,,municipal
+dimotikos,δημοτικών,,gen,pl,f,,,,,,of the municipal
+dimotikos,δημοτικές,,voc,pl,f,,,,,,municipal!
+dimotikos,δημοτικά,,nom,pl,n,,,,,,municipal
+dimotikos,δημοτικά,,acc,pl,n,,,,,,municipal
+dimotikos,δημοτικών,,gen,pl,n,,,,,,of the municipal
+dimotikos,δημοτικά,,voc,pl,n,,,,,,municipal!
+agios,άγιος,,nom,sg,m,,,,,,"saint, holy"
+agios,άγιο,,acc,sg,m,,,,,,"saint, holy"
+agios,αγίου,,gen,sg,m,,,,,,"of the saint, holy"
+agios,άγιε,,voc,sg,m,,,,,,"saint, holy!"
+agios,αγία,,nom,sg,f,,,,,,"saint, holy"
+agios,αγία,,acc,sg,f,,,,,,"saint, holy"
+agios,αγίας,,gen,sg,f,,,,,,"of the saint, holy"
+agios,αγία,,voc,sg,f,,,,,,"saint, holy!"
+agios,άγιο,,nom,sg,n,,,,,,"saint, holy"
+agios,άγιο,,acc,sg,n,,,,,,"saint, holy"
+agios,αγίου,,gen,sg,n,,,,,,"of the saint, holy"
+agios,άγιο,,voc,sg,n,,,,,,"saint, holy!"
+agios,άγιοι,,nom,pl,m,,,,,,"saint, holy"
+agios,αγίους,,acc,pl,m,,,,,,"saint, holy"
+agios,αγίων,,gen,pl,m,,,,,,"of the saint, holy"
+agios,άγιοι,,voc,pl,m,,,,,,"saint, holy!"
+agios,αγίες,,nom,pl,f,,,,,,"saint, holy"
+agios,αγίες,,acc,pl,f,,,,,,"saint, holy"
+agios,αγίων,,gen,pl,f,,,,,,"of the saint, holy"
+agios,αγίες,,voc,pl,f,,,,,,"saint, holy!"
+agios,άγια,,nom,pl,n,,,,,,"saint, holy"
+agios,άγια,,acc,pl,n,,,,,,"saint, holy"
+agios,αγίων,,gen,pl,n,,,,,,"of the saint, holy"
+agios,άγια,,voc,pl,n,,,,,,"saint, holy!"
+kanenas,κανένας,κανείς,nom,sg,m,,,,,,no one
+kanenas,κανέναν,κανένα,acc,sg,m,,,,,,no one
+kanenas,κανενός,,gen,sg,m,,,,,,of no one
+kanenas,καμία,καμιά,nom,sg,f,,,,,,no one
+kanenas,καμία,καμιά,acc,sg,f,,,,,,no one
+kanenas,καμίας,καμιάς,gen,sg,f,,,,,,of no one
+kanenas,κανένα,,nom,sg,n,,,,,,none
+kanenas,κανένα,,acc,sg,n,,,,,,none
+kanenas,κανενός,,gen,sg,n,,,,,,of none
+vrisko,βρίσκω,,,sg,,present,active,ind,1,,I find
+vrisko,βρίσκεις,,,sg,,present,active,ind,2,,you find
+vrisko,βρίσκει,,,sg,,present,active,ind,3,,he/she/it finds
+vrisko,βρίσκουμε,,,pl,,present,active,ind,1,,we find
+vrisko,βρίσκετε,,,pl,,present,active,ind,2,,you find
+vrisko,βρίσκουν,βρίσκουνε,,pl,,present,active,ind,3,,they find
+vrisko,βρήκα,,,sg,,past,active,ind,1,,I found
+vrisko,βρήκες,,,sg,,past,active,ind,2,,you found
+vrisko,βρήκε,,,sg,,past,active,ind,3,,he/she/it found
+vrisko,βρήκαμε,,,pl,,past,active,ind,1,,we found
+vrisko,βρήκατε,,,pl,,past,active,ind,2,,you found
+vrisko,βρήκαν,βρήκανε,,pl,,past,active,ind,3,,they found
+vrisko,θα βρω,,,sg,,future,active,ind,1,,I will find
+vrisko,θα βρεις,,,sg,,future,active,ind,2,,you will find
+vrisko,θα βρει,,,sg,,future,active,ind,3,,he/she/it will find
+vrisko,θα βρούμε,,,pl,,future,active,ind,1,,we will find
+vrisko,θα βρείτε,,,pl,,future,active,ind,2,,you will find
+vrisko,θα βρουν,θα βρούνε,,pl,,future,active,ind,3,,they will find
+thelo,θέλω,,,sg,,present,active,ind,1,,I want
+thelo,θέλεις,,,sg,,present,active,ind,2,,you want
+thelo,θέλει,,,sg,,present,active,ind,3,,he/she/it wants
+thelo,θέλουμε,,,pl,,present,active,ind,1,,we want
+thelo,θέλετε,,,pl,,present,active,ind,2,,you want
+thelo,θέλουν,θέλουνε,,pl,,present,active,ind,3,,they want
+thelo,ήθελα,θέλησα,,sg,,past,active,ind,1,,I wanted
+thelo,ήθελες,θέλησες,,sg,,past,active,ind,2,,you wanted
+thelo,ήθελε,θέλησε,,sg,,past,active,ind,3,,he/she/it wanted
+thelo,θέλαμε,θελήσαμε,,pl,,past,active,ind,1,,we wanted
+thelo,θέλατε,θελήσατε,,pl,,past,active,ind,2,,you wanted
+thelo,ήθελαν,θέλανε;θέλησαν,,pl,,past,active,ind,3,,they wanted
+thelo,θα θέλω,θα θελήσω,,sg,,future,active,ind,1,,I will want
+thelo,θα θέλεις,θα θελήσεις,,sg,,future,active,ind,2,,you will want
+thelo,θα θέλει,θα θελήσει,,sg,,future,active,ind,3,,he/she/it will want
+thelo,θα θέλουμε,θα θελήσουμε,,pl,,future,active,ind,1,,we will want
+thelo,θα θέλετε,θα θελήσετε,,pl,,future,active,ind,2,,you will want
+thelo,θα θέλουν,θα θέλουνε;θα θελήσουν,,pl,,future,active,ind,3,,they will want
+yparcho,υπάρχω,,,sg,,present,active,ind,1,,I exist
+yparcho,υπάρχεις,,,sg,,present,active,ind,2,,you exist
+yparcho,υπάρχει,,,sg,,present,active,ind,3,,he/she/it exists
+yparcho,υπάρχουμε,,,pl,,present,active,ind,1,,we exist
+yparcho,υπάρχετε,,,pl,,present,active,ind,2,,you exist
+yparcho,υπάρχουν,υπάρχουνε,,pl,,present,active,ind,3,,they exist
+yparcho,υπήρχα,υπήρξα,,sg,,past,active,ind,1,,I existed
+yparcho,υπήρχες,υπήρξες,,sg,,past,active,ind,2,,you existed
+yparcho,υπήρχε,υπήρξε,,sg,,past,active,ind,3,,he/she/it existed
+yparcho,υπήρχαμε,υπήρξαμε,,pl,,past,active,ind,1,,we existed
+yparcho,υπήρχατε,υπήρξατε,,pl,,past,active,ind,2,,you existed
+yparcho,υπήρχαν,υπήρξαν,,pl,,past,active,ind,3,,they existed
+yparcho,θα υπάρχω,θα υπάρξω,,sg,,future,active,ind,1,,I will exist
+yparcho,θα υπάρχεις,θα υπάρξεις,,sg,,future,active,ind,2,,you will exist
+yparcho,θα υπάρχει,θα υπάρξει,,sg,,future,active,ind,3,,he/she/it will exist
+yparcho,θα υπάρχουμε,θα υπάρξουμε,,pl,,future,active,ind,1,,we will exist
+yparcho,θα υπάρχετε,θα υπάρξετε,,pl,,future,active,ind,2,,you will exist
+yparcho,θα υπάρχουν,θα υπάρξουν,,pl,,future,active,ind,3,,they will exist
+psachno,ψάχνω,,,sg,,present,active,ind,1,,I search
+psachno,ψάχνεις,,,sg,,present,active,ind,2,,you search
+psachno,ψάχνει,,,sg,,present,active,ind,3,,he/she/it searches
+psachno,ψάχνουμε,,,pl,,present,active,ind,1,,we search
+psachno,ψάχνετε,,,pl,,present,active,ind,2,,you search
+psachno,ψάχνουν,ψάχνουνε,,pl,,present,active,ind,3,,they search
+psachno,έψαξα,,,sg,,past,active,ind,1,,I searched
+psachno,έψαξες,,,sg,,past,active,ind,2,,you searched
+psachno,έψαξε,,,sg,,past,active,ind,3,,he/she/it searched
+psachno,ψάξαμε,,,pl,,past,active,ind,1,,we searched
+psachno,ψάξατε,,,pl,,past,active,ind,2,,you searched
+psachno,έψαξαν,ψάξανε,,pl,,past,active,ind,3,,they searched
+psachno,θα ψάξω,,,sg,,future,active,ind,1,,I will search
+psachno,θα ψάξεις,,,sg,,future,active,ind,2,,you will search
+psachno,θα ψάξει,,,sg,,future,active,ind,3,,he/she/it will search
+psachno,θα ψάξουμε,,,pl,,future,active,ind,1,,we will search
+psachno,θα ψάξετε,,,pl,,future,active,ind,2,,you will search
+psachno,θα ψάξουν,θα ψάξουνε,,pl,,future,active,ind,3,,they will search
+apenanti,απέναντι,,,,,,,,,,opposite
+vevaia,βέβαια,,,,,,,,,,"certainly, sure"
+epano,επάνω,πάνω,,,,,,,,,"above, on, over"
+exo,έξω,,,,,,,,,,outside
+kato,κάτω,,,,,,,,,,down
+mesa,μέσα,,,,,,,,,,"in, inside"
+mprosta,μπροστά,,,,,,,,,,in front
+piso,πίσω,,,,,,,,,,behind
+os,ως,έως,,,,,,,,,until
+ki-allo-ena,κι άλλο ένα,,,,,,,,,,another one
+proi-proi,πρωί πρωί,,,,,,,,,,early in the morning
+syngnomi-expression,συγγνώμη,,,,,,,,,,"I am sorry, excuse me"
+tha-ithela,θα ήθελα,,,,,,,,,,I would like
+tha-thelate,θα θέλατε...;,,,,,,,,,,would you like…?
+yparchei,υπάρχει,,,,,,,,,,there is
+chm,χμ!,,,,,,,,,,hmm!

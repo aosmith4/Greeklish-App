@@ -288,8 +288,8 @@ ydravlikos,υδραυλικός,plumber,male,noun,m,,6,professions
 ydravlikos-f,υδραυλικός,plumber,female,noun,f,,6,professions
 ypallilos,υπάλληλος,employee,male,noun,m,,6,professions
 ypallilos-f,υπάλληλος,employee,female,noun,f,,6,professions
-farmakopoios,φαρμακοποιός,pharmacist,male,noun,m,,6,professions
-farmakopoios-f,φαρμακοποιός,pharmacist,female,noun,f,,6,professions
+farmakopoios,φαρμακοποιός,"pharmacist, chemist",male,noun,m,,6,professions
+farmakopoios-f,φαρμακοποιός,"pharmacist, chemist",female,noun,f,,6,professions
 filologos,φιλόλογος,"philologist, Greek teacher",male,noun,m,,6,professions
 filologos-f,φιλόλογος,"philologist, Greek teacher",female,noun,f,,6,professions
 fotografos,φωτογράφος,photographer,male,noun,m,,6,professions
@@ -517,7 +517,7 @@ elia,ελιά,"olive tree, olive",,noun,f,,review-1,
 karta,κάρτα,"postcard, card",,noun,f,,review-1,
 fotografia,φωτογραφία,photograph,,noun,f,,review-1,
 chelona,χελώνα,turtle,,noun,f,,review-1,
-kafeteria,καφετέρια,coffee shop,,noun,f,,review-1,
+kafeteria,καφετέρια,"café, cafeteria",,noun,f,,review-1,
 prova,πρόβα,rehearsal,,noun,f,,review-1,
 techni,τέχνη,art,,noun,f,,review-1,
 geitonia,γειτονιά,neighbourhood,,noun,f,,review-1,
@@ -555,7 +555,7 @@ zografizo,ζωγραφίζω,to paint,,verb,,,review-1,
 genika,γενικά,generally,,adverb,,,review-1,
 epitelous,επιτέλους,"at last, finally",,adverb,,,review-1,
 synecheia,συνέχεια,continuously,,adverb,,,review-1,
-anamesa,ανάμεσα,between,,adverb,,,review-1,
+anamesa,ανάμεσα,"between, among",,adverb,,,review-1,
 pote-adverb,ποτέ,never,,adverb,,,review-1,
 idi,ήδη,already,,adverb,,,review-1,
 sychna,συχνά,often,,adverb,,,review-1,
@@ -578,3 +578,90 @@ tou-stelno,του στέλνω,I send him,,expression,,,review-1,
 se-filo,σε φιλώ,I kiss you,,expression,,,review-1,
 se-poion,σε ποιον;,to whom?,,expression,,,review-1,
 me-poion,με ποιον;,with whom?,,expression,,,review-1,
+ilektrologos,ηλεκτρολόγος,electrician,,noun,m,,9,professions
+katastimatarchis,καταστηματάρχης,shop owner,,noun,m,,9,professions
+papas,παπάς,priest,,noun,m,,9,professions
+astynomikos,αστυνομικός,police officer,male,noun,m,,9,professions
+dimarchos,δήμαρχος,mayor,male,noun,m,,9,professions
+astynomikos-f,αστυνομικός,police officer,female,noun,f,,9,professions
+dimarchos-f,δήμαρχος,mayor,female,noun,f,,9,professions
+tachydromos,ταχυδρόμος,postman,,noun,m,,9,professions
+tachydromos-f,ταχυδρόμος,postwoman,,noun,f,,9,professions
+anthopolis,ανθοπώλης,florist,male,noun,m,,9,professions
+anthopolissa,ανθοπώλισσα,florist,female,noun,f,,9,professions
+vivliopolis,βιβλιοπώλης,bookseller,male,noun,m,,9,professions
+vivliopolissa,βιβλιοπώλισσα,bookseller,female,noun,f,,9,professions
+zacharoplastis,ζαχαροπλάστης,pastry cook,male,noun,m,,9,professions
+zacharoplastria,ζαχαροπλάστρια,pastry cook,female,noun,f,,9,professions
+kreopolis,κρεοπώλης,butcher,"male, formal",noun,m,,9,professions
+kreopolissa,κρεοπώλισσα,butcher,"female, formal",noun,f,,9,professions
+chasapis,χασάπης,butcher,male,noun,m,,9,professions
+manavis,μανάβης,greengrocer,male,noun,m,,9,professions
+manavissa,μανάβισσα,greengrocer,female,noun,f,,9,professions
+fournaris,φούρναρης,baker,male,noun,m,,9,professions
+fournarissa,φουρνάρισσα,baker,female,noun,f,,9,professions
+peripteras,περιπτεράς,kiosk owner,male,noun,m,,9,professions
+peripterou,περιπτερού,kiosk owner,female,noun,f,,9,professions
+nomos,νομός,county,,noun,m,,9,
+avli,αυλή,yard,,noun,f,,9,
+vivliothiki,βιβλιοθήκη,library,,noun,f,,9,in-the-city
+karamela,καραμέλα,candy,,noun,f,,9,
+lexi,λέξη,word,,noun,f,,9,
+periochi,περιοχή,area,,noun,f,,9,
+piperia,πιπεριά,pepper,,noun,f,,9,
+syngnomi,συγγνώμη,apology,,noun,f,,9,
+toulipa,τουλίπα,tulip,,noun,f,,9,
+astynomia,αστυνομία,police,,noun,f,,9,in-the-city
+ekklisia,εκκλησία,church,,noun,f,,9,in-the-city
+paidiki-chara,παιδική χαρά,playground,,noun,f,,9,in-the-city
+taverna,ταβέρνα,tavern,,noun,f,,9,in-the-city
+stasi,στάση,bus stop,,noun,f,,9,in-the-city
+dialeimma,διάλειμμα,break,,noun,n,,9,
+katastima,κατάστημα,shop,,noun,n,,9,shops
+lexiko,λεξικό,dictionary,,noun,n,,9,
+lepto,λεπτό,minute,,noun,n,,9,
+lychnari,λυχνάρι,oil lamp,,noun,n,,9,
+mpriki,μπρίκι,coffee-pot,,noun,n,,9,
+rafi,ράφι,shelf,,noun,n,,9,
+taxidi,ταξίδι,"journey, trip",,noun,n,,9,
+tetradio,τετράδιο,notebook,,noun,n,,9,
+trapezi,τραπέζι,table,,noun,n,,9,
+fthinoporo,φθινόπωρο,autumn,,noun,n,,9,
+dimarcheio,δημαρχείο,town hall,,noun,n,,9,in-the-city
+emporiko-kentro,εμπορικό κέντρο,"shopping centre, mall",,noun,n,,9,in-the-city
+kafeneio,καφενείο,coffee shop,,noun,n,,9,in-the-city
+kommotirio,κομμωτήριο,hairdresser's,,noun,n,,9,in-the-city
+parko,πάρκο,park,,noun,n,,9,in-the-city
+anthopoleio,ανθοπωλείο,flower shop,,noun,n,,9,shops
+zacharoplasteio,ζαχαροπλαστείο,pastry shop,,noun,n,,9,shops
+katharistirio,καθαριστήριο,dry cleaner's,,noun,n,,9,shops
+manaviko,μανάβικο,greengrocer's,,noun,n,,9,shops
+periptero,περίπτερο,kiosk,,noun,n,,9,shops
+chartopoleio,χαρτοπωλείο,stationery shop,,noun,n,,9,shops
+chasapiko,χασάπικο,butcher's,,noun,n,,9,shops
+kreopoleio,κρεοπωλείο,butcher's,formal,noun,n,,9,shops
+psaradiko,ψαράδικο,fish market,,noun,n,,9,shops
+ichthyopoleio,ιχθυοπωλείο,fish market,formal,noun,n,,9,shops
+dimotikos,δημοτικός,municipal,,adjective,,,9,
+agios,άγιος,"saint, holy",,adjective,,,9,
+kanenas,κανένα,"no one, none, any",,pronoun,,number-sg,9,
+vrisko,βρίσκω,to find,,verb,,,9,
+thelo,θέλω,to want,,verb,,,9,
+yparcho,υπάρχω,to exist,,verb,,,9,
+psachno,ψάχνω,to search,,verb,,,9,
+apenanti,απέναντι,opposite,,adverb,,,9,
+vevaia,βέβαια,"certainly, sure",,adverb,,,9,
+epano,επάνω,"above, on, over",,adverb,,,9,
+exo,έξω,outside,,adverb,,,9,
+kato,κάτω,down,,adverb,,,9,
+mesa,μέσα,"in, inside",,adverb,,,9,
+mprosta,μπροστά,in front,,adverb,,,9,
+piso,πίσω,behind,,adverb,,,9,
+os,ως,until,,conjunction,,,9,
+ki-allo-ena,κι άλλο ένα,another one,,expression,,,9,
+proi-proi,πρωί πρωί,early in the morning,,expression,,,9,
+syngnomi-expression,συγγνώμη,"I am sorry, excuse me",,expression,,,9,
+tha-ithela,θα ήθελα,I would like,,expression,,,9,
+tha-thelate,θα θέλατε...;,would you like…?,,expression,,,9,
+yparchei,υπάρχει,there is,,expression,,,9,
+chm,χμ!,hmm!,,interjection,,,9,
