@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { evaluateAnswer } from './answerMatching'
+import { ArticlesReview } from './components/ArticlesReview'
 import { Review } from './components/Review'
 import { detectInstallEnvironment, useInstallPrompt } from './components/InstallHelp'
 import { Settings } from './components/Settings'
@@ -10,7 +11,7 @@ import { Study } from './components/Study'
 import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
 import type { View } from './components/types'
-import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { activityEntries, advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
 import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings, type VocabularyFilterOptions } from './selection'
@@ -48,7 +49,8 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const entries = content.status === 'loading' || content.status === 'first-load-failure' ? undefined : content.dataset.entries
   // The vocabulary and settings are replaced, never edited in place, so these recount on every change.
   const options = useMemo(() => entries && deriveVocabularyFilterOptions(entries), [entries])
-  const eligible = useMemo(() => entries ? filterEligibleEntries(entries, settings) : [], [entries, settings])
+  // The forms the next review would practise: the Study choices, narrowed to what the chosen activity can use.
+  const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings.activity) : [], [entries, settings])
 
   useEffect(() => {
     let mounted = true
@@ -116,7 +118,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
 
   const start = () => {
     if (!eligible.length) return
-    const fresh = startActiveReview(eligible, settings, context)
+    const fresh = startActiveReview(eligible, settings, context, entries)
     // A start that finds no prompt clears the saved review.
     if (!fresh) setResumable(undefined)
     if (fresh && settings.selectedChapters.length && !sameList(settings.lastChapters, settings.selectedChapters)) update(s => ({ ...s, lastChapters: s.selectedChapters }))
@@ -161,7 +163,10 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
       {view === 'study' && <Study settings={settings} options={options} entries={entries} count={eligible.length} update={update} start={start} resumable={resumable} resume={resume} />}
       {view === 'statistics' && <Statistics entries={entries} storage={storage} exercises={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}
-      {view === 'review' && active && (
+      {view === 'review' && active && active.prompt.activity === 'articles' && (
+        <ArticlesReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
+      )}
+      {view === 'review' && active && active.prompt.activity !== 'articles' && (
         <Review
           prompt={active.prompt}
           feedback={active.feedback}
@@ -189,6 +194,7 @@ function savedReviewSummary(entries: readonly VocabularyEntry[], options: Vocabu
   const saved = loadSavedSession({}, context.storage)
   if (!saved) return undefined
   const forms = saved.eligibleEntryIds.length
-  return `${describeChapters(saved.selection.selectedChapters, options)}, ${forms} ${forms === 1 ? 'form' : 'forms'}`
+  const activity = saved.selection.activity === 'articles' ? 'Articles & pronouns: ' : ''
+  return `${activity}${describeChapters(saved.selection.selectedChapters, options)}, ${forms} ${forms === 1 ? 'form' : 'forms'}`
 }
 export { defaultLearnerSettings }

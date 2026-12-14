@@ -111,7 +111,7 @@ describe('review session snapshot and hydration', () => {
     const session = createReviewSession({ ...options(), random: countingRandom().random })
     next(session)
     const snapshot = session.snapshot()
-    expect(snapshot.version).toBe(3)
+    expect(snapshot.version).toBe(4)
     expect([...snapshot.normalCycle].sort()).toEqual([0, 1, 2, 3, 4, 5])
     expect(JSON.stringify(snapshot)).not.toContain('normalCycleIds')
   })
@@ -124,6 +124,72 @@ describe('review session snapshot and hydration', () => {
     const legacy = { ...rest, version: 2, normalCycleIds: normalCycle.map((position: number) => pool[position].id) }
     const restored = hydrateReviewSession(options(), legacy)
     expect(restored?.session.snapshot()).toEqual(session.snapshot())
+  })
+
+  it('restores a review saved before activities existed (version 3) as recall', () => {
+    const session = createReviewSession({ ...options(), random: countingRandom().random })
+    advance(session, 3)
+    next(session)
+    const { activity, ...rest } = roundTrip(session.snapshot()) as Record<string, any>
+    expect(activity).toBe('recall')
+    const restored = hydrateReviewSession(options(), { ...rest, version: 3 })
+    expect(restored?.session.snapshot()).toEqual(session.snapshot())
+    expect(hydrateReviewSession(options({ activity: 'articles' }), { ...rest, version: 3 })).toBeUndefined()
+  })
+
+  it('rejects a snapshot saved for another activity', () => {
+    const session = createReviewSession({ ...options(), random: countingRandom().random })
+    next(session)
+    expect(hydrateReviewSession(options({ activity: 'articles' }), roundTrip(session.snapshot()))).toBeUndefined()
+  })
+
+  describe('Articles', () => {
+    const noun = (id: string, greek: string, features: VocabularyEntry['features']) => testEntry(id, { wordId: id.split(':')[0], greek, pos: 'noun', features, isDictionaryForm: false })
+    const articlePool = [
+      noun('gata:nom.sg.f', 'γάτα', { case: 'nom', number: 'sg', gender: 'f' }),
+      noun('gata:gen.sg.f', 'γάτας', { case: 'gen', number: 'sg', gender: 'f' }),
+      noun('filos:acc.pl.m', 'φίλους', { case: 'acc', number: 'pl', gender: 'm' }),
+      noun('filos:gen.pl.m', 'φίλων', { case: 'gen', number: 'pl', gender: 'm' }),
+    ]
+    const sameSpelling = noun('gata:acc.sg.f', 'γάτα', { case: 'acc', number: 'sg', gender: 'f' })
+    const articleOptions = (): ReviewSessionOptions => ({
+      eligibleEntries: articlePool, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', activity: 'articles',
+      wordForms: (wordId) => [...articlePool, sameSpelling].filter((entry) => entry.wordId === wordId),
+    })
+
+    it('builds tap prompts with fixed rows and every fitting article', () => {
+      const session = createReviewSession({ ...articleOptions(), random: countingRandom().random })
+      const prompts = Array.from({ length: 4 }, () => next(session))
+      const gata = prompts.find((prompt) => prompt.entry.id === 'gata:nom.sg.f')!
+      expect(gata).toMatchObject({ activity: 'articles', promptText: 'γάτα', acceptedAnswers: ['η', 'την'], challengeLevel: 'multiple-choice', hintRequired: false })
+      expect(gata.multipleChoice).toBeUndefined()
+      expect(gata.hint).toBeUndefined()
+      expect(gata.answerRows!.flatMap((row) => row.buttons)).toHaveLength(12)
+      expect(prompts.every((prompt) => prompt.direction === 'english-to-greek')).toBe(true)
+    })
+
+    it('restores an Articles prompt exactly and saves the activity', () => {
+      const source = countingRandom()
+      const session = createReviewSession({ ...articleOptions(), random: source.random })
+      advance(session, 5)
+      const shown = next(session)
+      const snapshot = roundTrip(session.snapshot()) as Record<string, any>
+      expect(snapshot.activity).toBe('articles')
+      const restored = hydrateReviewSession({ ...articleOptions(), random: countingRandom(source.position()).random }, snapshot)
+      expect(restored?.currentPrompt).toEqual(shown)
+      expect(restored?.session.snapshot()).toEqual(session.snapshot())
+      expect(hydrateReviewSession(options({ eligibleEntries: articlePool }), snapshot)).toBeUndefined()
+    })
+
+    it('rejects a saved Articles prompt that disagrees with its entry', () => {
+      const session = createReviewSession({ ...articleOptions(), random: countingRandom().random })
+      next(session)
+      for (const mutate of [(s: any) => { s.currentPrompt.expectedAnswer = 'το' }, (s: any) => { s.currentPrompt.challengeLevel = 'loose-answer' }, (s: any) => { s.currentPrompt.multipleChoice = { status: 'unavailable', reason: 'insufficient-distinct-options' } }]) {
+        const snapshot = roundTrip(session.snapshot()) as Record<string, any>
+        mutate(snapshot)
+        expect(hydrateReviewSession(articleOptions(), snapshot)).toBeUndefined()
+      }
+    })
   })
 
   it('stores a compact direction history that does not grow with the session', () => {

@@ -15,7 +15,9 @@ import {
   type SavedSessionSelection,
   type StorageLike,
 } from './localState'
-import { createReviewSession, hydrateReviewSession, type RandomSource, type ReviewPrompt, type ReviewSession } from './reviewEngine'
+import { articlesPool, wordFormsLookup } from './articles'
+import { createReviewSession, hydrateReviewSession, type RandomSource, type ReviewPrompt, type ReviewSession, type ReviewSessionOptions } from './reviewEngine'
+import type { Activity } from './localState'
 import type { VocabularyEntry } from './vocabulary'
 
 export type ReviewFeedback = SavedFeedback
@@ -47,13 +49,34 @@ export function selectionOf(settings: LearnerSettings): SavedSessionSelection {
     selectedWordTypes: settings.selectedWordTypes,
     challengeLevel: settings.challengeLevel,
     promptDirectionPreference: settings.promptDirectionPreference,
+    activity: settings.activity,
   }
 }
 
-/** Starts a new session. It replaces the saved session, and keeps settings and progress. */
-export function startActiveReview(eligible: readonly VocabularyEntry[], settings: LearnerSettings, context: ReviewContext): ActiveReview | undefined {
+/** The forms a review of this activity practises, out of the forms the Study choices select. */
+export function activityEntries(eligible: readonly VocabularyEntry[], activity: Activity): readonly VocabularyEntry[] {
+  return activity === 'articles' ? articlesPool(eligible) : eligible
+}
+
+/**
+ * Engine options for a saved selection. Articles is always answered by tapping, in Greek, whatever the
+ * Answer by and Direction settings say: those stay saved for Meaning.
+ */
+function sessionOptions(eligibleEntries: readonly VocabularyEntry[], selection: SavedSessionSelection, random: RandomSource | undefined, allEntries: readonly VocabularyEntry[]): ReviewSessionOptions {
+  const activity = selection.activity ?? 'recall'
+  return activity === 'articles'
+    ? { eligibleEntries, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries) }
+    : { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference, random, activity }
+}
+
+/**
+ * Starts a new session over `eligible`, the forms of the chosen activity (see `activityEntries`). `allEntries` is
+ * the whole vocabulary, which Articles uses to accept every article that fits a spelling. It replaces the saved
+ * session, and keeps settings and progress.
+ */
+export function startActiveReview(eligible: readonly VocabularyEntry[], settings: LearnerSettings, context: ReviewContext, allEntries: readonly VocabularyEntry[] = eligible): ActiveReview | undefined {
   const selection = selectionOf(settings)
-  const session = createReviewSession({ eligibleEntries: eligible, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference, random: context.random })
+  const session = createReviewSession(sessionOptions(eligible, selection, context.random, allEntries))
   const first = session.nextPrompt()
   if (first.status !== 'ready') {
     clearSavedSession(context.storage)
@@ -89,6 +112,7 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
     challengeLevel: prompt.challengeLevel,
     direction: prompt.direction,
     source: prompt.source,
+    ...(prompt.activity === 'recall' ? {} : { activity: prompt.activity }),
   }, context.storage)
   active.session.recordAnswer(prompt, answer.correct ? 'correct' : 'incorrect')
   const answered: ActiveReview = { ...active, feedback: { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) } }
@@ -135,7 +159,7 @@ function tryRestore(entries: readonly VocabularyEntry[], context: ReviewContext)
   // The saved queue is restored for the saved entry IDs. New CSV rows do not change it.
   const eligible = saved.eligibleEntryIds.map((id) => byId.get(id)).filter((entry): entry is VocabularyEntry => entry !== undefined)
   const restored = eligible.length === saved.eligibleEntryIds.length
-    ? hydrateReviewSession({ eligibleEntries: eligible, challengeLevel: saved.selection.challengeLevel, promptDirectionPreference: saved.selection.promptDirectionPreference, random: context.random }, saved.queue)
+    ? hydrateReviewSession(sessionOptions(eligible, saved.selection, context.random, entries), saved.queue)
     : undefined
   if (!restored?.currentPrompt || !feedbackMatches(restored.currentPrompt, restored.currentPromptRecorded, saved.feedback)) return undefined
   return {
@@ -152,6 +176,10 @@ function tryRestore(entries: readonly VocabularyEntry[], context: ReviewContext)
 function feedbackMatches(prompt: ReviewPrompt, recorded: boolean, feedback: SavedFeedback | undefined): boolean {
   if (!feedback) return !recorded
   if (!recorded) return false
+  if (prompt.activity === 'articles') {
+    const button = prompt.answerRows?.flatMap((row) => row.buttons).find((item) => item.value === feedback.selected)
+    return button !== undefined && prompt.acceptedAnswers.includes(button.value) === feedback.correct
+  }
   if (feedback.selected === undefined) return prompt.challengeLevel !== 'multiple-choice'
   if (prompt.challengeLevel !== 'multiple-choice' || prompt.multipleChoice?.status !== 'available') return false
   const choice = prompt.multipleChoice.choices.find((item) => item.text === feedback.selected)

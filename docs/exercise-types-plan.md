@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: planning; the learner's priorities are recorded under Decisions. Nothing here is built yet. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: step 1 (Articles and pronouns, and the activity plumbing) is built; later steps are planned. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 ## Where the app is today
 
@@ -86,7 +86,7 @@ Answers from the learner, 14 December 2026:
 
 | Step | Contents | Priority it serves |
 |---|---|---|
-| 1 | Activity plumbing (changes 1–5) + **A1 Articles and pronouns** | Matching articles and pronouns. Also the smallest exercise that proves the plumbing, snapshot migration and stats. |
+| 1 (done) | Activity plumbing (changes 1–5) + **A1 Articles and pronouns** | Matching articles and pronouns. Also the smallest exercise that proves the plumbing, snapshot migration and stats. |
 | 2 | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
 | 3 | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 | **A6 Agreement** | Declining and articles together, on top of step 2. |
@@ -95,6 +95,13 @@ Answers from the learner, 14 December 2026:
 | later | A9 Table, A10 Listening, B1–B4 | Future improvements, or waiting on content. |
 
 ## Step 1 in detail
+
+Built as described below, in `src/articles.ts` (which forms, which buttons, which answers count), `src/components/ArticlesReview.tsx`, and the activity setting in `src/localState.ts`, `src/reviewEngine.ts` and `src/activeReview.ts`. Details settled while building:
+
+- Forms of one word spelled alike look the same on screen, so a review keeps only the first (γυναίκα once, for nom. and acc. sg.); its progress is recorded against that form.
+- The buttons depend on the review's forms, not the prompt: three (ο η το) when every noun is a nominative singular, five when plural-only nouns such as ρέστα join them, otherwise all twelve.
+- Readings that share an answer are named together in feedback: "το σέρφινγκ, nom. sg. or acc. sg.".
+- A verb spelled alike in two persons (είναι, 3rd sg. and pl.) accepts both pronouns.
 
 ### Articles and pronouns (A1)
 

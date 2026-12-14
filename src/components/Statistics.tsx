@@ -3,7 +3,7 @@ import { loadProgress, resetProgress, type ProgressTotals, type StorageLike } fr
 import { deriveVocabularyFilterOptions } from '../selection'
 import { computeStatistics, formatAccuracy, type AccuracyGroup } from '../statistics'
 import type { VocabularyEntry } from '../vocabulary'
-import { directions, levels, wordTypeLabel } from './types'
+import { activities, directions, levels, wordTypeLabel } from './types'
 
 interface StatisticsProps {
   /** The current vocabulary entries, or `undefined` when no vocabulary is available. */
@@ -13,6 +13,7 @@ interface StatisticsProps {
 }
 
 const levelLabel = (key: string) => levels.find(level => level.value === key)?.label ?? key
+const activityLabel = (key: string) => activities.find(activity => activity.value === key)?.label ?? key
 const directionLabel = (key: string) => directions.find(direction => direction.value === key)?.label ?? key
 
 /** Every number here is derived from progress read from storage when the view opens and after a reset. */
@@ -89,6 +90,8 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
           <Table title="Overall" groups={[stats.overall]} label={() => 'All answers'} />
           <Table title="By chapter" groups={stats.chapters} label={key => chapterTitles.get(key) ?? key} />
           <Table title="By word type" groups={stats.wordTypes} label={wordTypeLabel} />
+          <Table title="By activity" groups={stats.activities} label={activityLabel} />
+          <p className="note">Challenge level and direction count Meaning answers only.</p>
           <Table title="By challenge level" groups={stats.challengeLevels} label={levelLabel} />
           <Table title="By direction" groups={stats.directions} label={directionLabel} />
           {!confirming && <button ref={resetRef} className="secondary-action" onClick={() => { setFailed(false); setJustReset(false); setConfirming(true) }}>Reset progress</button>}
