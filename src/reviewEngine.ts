@@ -921,10 +921,13 @@ function isAmbiguous(entry: VocabularyEntry, eligibleEntries: readonly Vocabular
 }
 
 /**
- * Picks one correct answer and two unique wrong displayed answers. Other forms of the same word
- * come first, then words of the same part of speech, then the rest. An option that would also be
- * accepted for this prompt is never offered. When that leaves too few options, the explicit
- * unavailable result lets the UI choose a safe fallback.
+ * Picks one correct answer and two unique wrong displayed answers, so that choosing tests the meaning.
+ * Other words of the same part of speech with the same grammar label come first ("of the friends" is
+ * offered beside "of the beers", not beside "friends"), then other words of the same part of speech,
+ * then the rest. Forms of the prompt's own word come last: the article and grammar label would give
+ * them away, so they are used only when nothing else is left. An option that would also be accepted
+ * for this prompt is never offered. When that leaves too few options, the explicit unavailable result
+ * lets the UI choose a safe fallback.
  */
 export function createMultipleChoiceOptions(
   entry: VocabularyEntry,
@@ -935,14 +938,22 @@ export function createMultipleChoiceOptions(
 ): MultipleChoiceResult {
   const expectedAnswer = answerForDirection(entry, direction)
   const seen = new Set(acceptedAnswers.map(normalizeLooseAnswer))
-  const tiers: string[][] = [[], [], []]
+  const label = formLabel(entry.features, entry.pos)
+  // Each distinct displayed answer goes in the best tier any of its forms reaches: "squares" is both the nom. and
+  // the acc. pl. of a word, and must count as acc. pl. for an acc. pl. prompt, whichever form comes first.
+  const best = new Map<string, { answer: string; tier: number }>()
   for (const candidate of eligibleEntries) {
     const answer = answerForDirection(candidate, direction)
     const key = normalizeLooseAnswer(answer)
     if (seen.has(key)) continue
-    seen.add(key)
-    tiers[candidate.wordId === entry.wordId ? 0 : candidate.pos === entry.pos ? 1 : 2].push(answer)
+    const tier = candidate.wordId === entry.wordId ? 3
+      : candidate.pos !== entry.pos ? 2
+        : formLabel(candidate.features, candidate.pos) === label ? 0 : 1
+    const known = best.get(key)
+    if (!known || tier < known.tier) best.set(key, { answer, tier })
   }
+  const tiers: string[][] = [[], [], [], []]
+  for (const { answer, tier } of best.values()) tiers[tier].push(answer)
   const distractors = tiers.flatMap((tier) => shuffle(tier, random)).slice(0, 2)
 
   if (distractors.length !== 2) return { status: 'unavailable', reason: 'insufficient-distinct-options' }

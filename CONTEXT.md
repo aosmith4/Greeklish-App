@@ -67,7 +67,7 @@ A Greek spelling difference accepted in a loose answer because it belongs to a c
 _Avoid_: misspelling
 
 **Distractor**:
-A distinct incorrect answer option in a multiple-choice prompt, preferably drawn from the eligible vocabulary entries of the same word type.
+A distinct incorrect answer option in a multiple-choice prompt. In Meaning it is drawn from other words among the eligible vocabulary entries, preferably of the same word type and grammar label; forms of the prompt's own word are used only when nothing else is left.
 _Avoid_: wrong question
 
 **First-attempt accuracy**:
