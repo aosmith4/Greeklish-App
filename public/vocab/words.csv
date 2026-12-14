@@ -93,7 +93,7 @@ poios,ποιος,who?,,pronoun,,pronoun-gendered,2,
 avrio,αύριο,tomorrow,,adverb,,,2,
 malista,μάλιστα,sure,,adverb,,,2,
 pali,πάλι,again,,adverb,,,2,
-poly,πολύ,very,,adverb,,,2,
+poly,πολύ,"very, a lot",,adverb,,,2,
 fetos,φέτος,this year,,adverb,,,2,
 oraia,ωραία,"well, nice",,adverb,,,2,
 i,ή,or,,conjunction,,,2,
@@ -192,7 +192,7 @@ arga,αργά,late,,adverb,,,4,
 argotera,αργότερα,later,,adverb,,,4,
 ellinika,ελληνικά,in Greek,,adverb,,,4,
 entaxei,εντάξει,all right,,adverb,,,4,
-etsi,έτσι,like this,,adverb,,,4,
+etsi,έτσι,"like this, so",,adverb,,,4,
 kala,καλά,well,,adverb,,,4,
 meta,μετά,"after, then",,adverb,,,4,
 pio,πιο,more,,adverb,,,4,
@@ -288,8 +288,8 @@ ydravlikos,υδραυλικός,plumber,male,noun,m,,6,professions
 ydravlikos-f,υδραυλικός,plumber,female,noun,f,,6,professions
 ypallilos,υπάλληλος,employee,male,noun,m,,6,professions
 ypallilos-f,υπάλληλος,employee,female,noun,f,,6,professions
-farmakopoios,φαρμακοποιός,pharmacist,male,noun,m,,6,professions
-farmakopoios-f,φαρμακοποιός,pharmacist,female,noun,f,,6,professions
+farmakopoios,φαρμακοποιός,"pharmacist, chemist",male,noun,m,,6,professions
+farmakopoios-f,φαρμακοποιός,"pharmacist, chemist",female,noun,f,,6,professions
 filologos,φιλόλογος,"philologist, Greek teacher",male,noun,m,,6,professions
 filologos-f,φιλόλογος,"philologist, Greek teacher",female,noun,f,,6,professions
 fotografos,φωτογράφος,photographer,male,noun,m,,6,professions
@@ -360,7 +360,7 @@ omeleta,ομελέτα,omelette,,noun,f,,7,
 parea,παρέα,"company, group of friends",,noun,f,,7,
 pezoporia,πεζοπορία,hiking,,noun,f,noun-sg,7,sports
 salata,σαλάτα,salad,,noun,f,,7,
-tainia,ταινία,film,,noun,f,,7,
+tainia,ταινία,"film, movie",,noun,f,,7,
 tileorasi,τηλεόραση,television,,noun,f,,7,
 vivliopoleio,βιβλιοπωλείο,bookshop,,noun,n,,7,
 violi,βιολί,violin,,noun,n,,7,instruments
@@ -405,3 +405,263 @@ kano-pezoporia,κάνω πεζοπορία,I hike,,expression,,,7,
 pao-ekdromi,πάω εκδρομή,I go on a trip,,expression,,,7,
 pao-peripato,πάω περίπατο,I go for a walk,,expression,,,7,
 poso-kanei,πόσο κάνει;,how much does it cost?,,expression,,,7,
+skinothetis,σκηνοθέτης,director,male,noun,m,,8,professions
+tragoudistis,τραγουδιστής,singer,male,noun,m,,8,professions
+zografos,ζωγράφος,painter,male,noun,m,,8,professions
+mousikos,μουσικός,musician,male,noun,m,,8,professions
+titlos,τίτλος,title,,noun,m,,8,
+chiros,χήρος,widower,,noun,m,,8,
+choros,χορός,dance,,noun,m,,8,
+skinothetria,σκηνοθέτρια,director,female,noun,f,,8,professions
+tragoudistria,τραγουδίστρια,singer,female,noun,f,,8,professions
+zografos-f,ζωγράφος,painter,female,noun,f,,8,professions
+mousikos-f,μουσικός,musician,female,noun,f,,8,professions
+chira,χήρα,widow,,noun,f,,8,
+akropoli,Ακρόπολη,Acropolis,,noun,f,noun-sg,8,
+ascholia,ασχολία,occupation,,noun,f,,8,
+glossa,γλώσσα,language,,noun,f,,8,
+ekthesi,έκθεση,exhibition,,noun,f,,8,
+zoi,ζωή,life,,noun,f,,8,
+theatrologia,θεατρολογία,theatre studies,,noun,f,noun-sg,8,
+istioploia,ιστιοπλοΐα,sailing,,noun,f,noun-sg,8,sports
+istoria,ιστορία,history,,noun,f,,8,
+kori,κόρη,daughter,,noun,f,,8,
+logotechnia,λογοτεχνία,literature,"books, poetry",noun,f,,8,
+mageiriki,μαγειρική,cooking,,noun,f,noun-sg,8,hobbies
+moda,μόδα,fashion,,noun,f,noun-sg,8,
+mousiki-technologia,μουσική τεχνολογία,music technology,,noun,f,noun-sg,8,
+oikologia,οικολογία,ecology,,noun,f,noun-sg,8,
+plaka,Πλάκα,Plaka,area of Athens,noun,f,noun-sg,8,
+poiisi,ποίηση,poetry,,noun,f,noun-sg,8,
+tzaz,τζαζ,jazz,,noun,f,noun-sg,8,music
+gymnasio,γυμνάσιο,high school,ages 12–15,noun,n,,8,
+lykeio,λύκειο,"high school, lyceum",ages 15–18,noun,n,,8,
+diavasma,διάβασμα,reading,,noun,n,noun-sg,8,hobbies
+internet,ίντερνετ,internet,,noun,n,noun-sg,8,
+diadiktyo,διαδίκτυο,internet,formal,noun,n,noun-sg,8,
+kalokairi,καλοκαίρι,summer,,noun,n,,8,
+kolympi,κολύμπι,swimming,,noun,n,noun-sg,8,sports
+krasi,κρασί,wine,,noun,n,,8,
+ntizain,ντιζάιν,design,,noun,n,noun-sg,8,
+perpatima,περπάτημα,walking,,noun,n,noun-sg,8,hobbies
+profil,προφίλ,profile,,noun,n,,8,
+rantevou,ραντεβού,appointment,,noun,n,,8,
+rialiti,ριάλιτι,reality show,,noun,n,,8,
+rok,ροκ,rock,music,noun,n,noun-sg,8,music
+serfingk,σέρφινγκ,surfing,,noun,n,noun-sg,8,sports
+sinema,σινεμά,cinema,informal,noun,n,,8,
+spor,σπορ,sport,,noun,n,,8,sports
+strasvourgo,Στρασβούργο,Strasbourg,city,noun,n,noun-sg,8,
+chompi,χόμπι,hobby,,noun,n,,8,hobbies
+psarema,ψάρεμα,fishing,,noun,n,noun-sg,8,hobbies
+agapimenos,αγαπημένος,favourite,,adjective,,,8,
+arravoniasmenos,αρραβωνιασμένος,engaged,,adjective,,,8,
+diazevgmenos,διαζευγμένος,divorced,formal,adjective,,,8,
+chorismenos,χωρισμένος,divorced,separated,adjective,,,8,
+eleftheros,ελεύθερος,single,,adjective,,,8,
+erotevmenos,ερωτευμένος,in love,,adjective,,,8,
+agapao,αγαπάω,to love,,verb,,,8,
+latrevo,λατρεύω,to adore,,verb,,,8,
+mathaino,μαθαίνω,to learn,,verb,,,8,
+milao,μιλάω,to speak,,verb,,,8,
+arketa,αρκετά,"enough, quite a lot",,adverb,,,8,
+arketa-kala,αρκετά καλά,quite well,,adverb,,,8,
+idiaitera,ιδιαίτερα,particularly,,adverb,,,8,
+katholou,καθόλου,not at all,,adverb,,,8,
+ligo,λίγο,a little,,adverb,,,8,
+mazi,μαζί,together,,adverb,,,8,
+para-poly,πάρα πολύ,very much,,adverb,,,8,
+teleia,τέλεια,perfectly,,adverb,,,8,
+kato-apo,κάτω από,"under, below",,preposition,,invariable,8,
+mou-aresei,μου αρέσει,I like,,expression,,,8,
+to-latrevo,το λατρεύω,I adore it,,expression,,,8,
+anglika,αγγλικά,in English,,adverb,,,8,languages
+alvanika,αλβανικά,in Albanian,,adverb,,,8,languages
+gallika,γαλλικά,in French,,adverb,,,8,languages
+germanika,γερμανικά,in German,,adverb,,,8,languages
+ispanika,ισπανικά,in Spanish,,adverb,,,8,languages
+italika,ιταλικά,in Italian,,adverb,,,8,languages
+ollandika,ολλανδικά,in Dutch,,adverb,,,8,languages
+oukranika,ουκρανικά,in Ukrainian,,adverb,,,8,languages
+rosika,ρωσικά,in Russian,,adverb,,,8,languages
+tourkika,τουρκικά,in Turkish,,adverb,,,8,languages
+goneas,γονέας,parent,,noun,m,,review-1,family
+mpampas,μπαμπάς,dad,,noun,m,,review-1,family
+naos,ναός,temple,,noun,m,,review-1,
+pelatis,πελάτης,customer,male,noun,m,,review-1,
+diefthyntis,διευθυντής,headmaster,,noun,m,,review-1,professions
+servitoros,σερβιτόρος,waiter,,noun,m,,review-1,professions
+protagonistis,πρωταγωνιστής,leading actor,,noun,m,,review-1,professions
+synthetis,συνθέτης,composer,male,noun,m,,review-1,professions
+politikos,πολιτικός,politician,male,noun,m,,review-1,professions
+angeioplastis,αγγειοπλάστης,potter,,noun,m,,review-1,professions
+glyptis,γλύπτης,sculptor,,noun,m,,review-1,professions
+choreftis,χορευτής,dancer,male,noun,m,,review-1,professions
+syntaxiouchos,συνταξιούχος,retired,male,noun,m,,review-1,
+anthropos,άνθρωπος,"human being, man",,noun,m,,review-1,
+chairetismos,χαιρετισμός,greeting,,noun,m,,review-1,
+dromos,δρόμος,"street, road",,noun,m,,review-1,
+mama,μαμά,mum,,noun,f,,review-1,family
+adelfi,αδελφή,sister,,noun,f,,review-1,family
+pelatissa,πελάτισσα,customer,female,noun,f,,review-1,
+diefthyntria,διευθύντρια,headmistress,,noun,f,,review-1,professions
+servitora,σερβιτόρα,waitress,,noun,f,,review-1,professions
+protagonistria,πρωταγωνίστρια,leading actress,,noun,f,,review-1,professions
+synthetria,συνθέτρια,composer,female,noun,f,,review-1,professions
+politikos-f,πολιτικός,politician,female,noun,f,,review-1,professions
+chorevtria,χορεύτρια,dancer,female,noun,f,,review-1,professions
+syntaxiouchos-f,συνταξιούχος,retired,female,noun,f,,review-1,
+symmathitria,συμμαθήτρια,classmate,female,noun,f,,review-1,
+paralia,παραλία,beach,,noun,f,,review-1,
+elia,ελιά,"olive tree, olive",,noun,f,,review-1,
+karta,κάρτα,"postcard, card",,noun,f,,review-1,
+fotografia,φωτογραφία,photograph,,noun,f,,review-1,
+chelona,χελώνα,turtle,,noun,f,,review-1,
+kafeteria,καφετέρια,"café, cafeteria",,noun,f,,review-1,
+prova,πρόβα,rehearsal,,noun,f,,review-1,
+techni,τέχνη,art,,noun,f,,review-1,
+geitonia,γειτονιά,neighbourhood,,noun,f,,review-1,
+prosochi,προσοχή,attention,,noun,f,noun-sg,review-1,
+romaiki-agora,ρωμαϊκή αγορά,Roman agora,,noun,f,noun-sg,review-1,
+meil,μέιλ,e-mail,,noun,n,,review-1,
+fili-noun,φιλί,kiss,,noun,n,,review-1,
+filaki,φιλάκι,kiss,little kiss,noun,n,,review-1,
+domatio,δωμάτιο,room,,noun,n,,review-1,
+archeio,αρχείο,file,,noun,n,,review-1,
+ergo,έργο,work,"artwork, project",noun,n,,review-1,
+prosopo,πρόσωπο,person,,noun,n,,review-1,
+ergastirio,εργαστήριο,"workshop, laboratory",,noun,n,,review-1,
+arthro,άρθρο,article,,noun,n,,review-1,
+synedrio,συνέδριο,conference,,noun,n,,review-1,
+chtapodi,χταπόδι,octopus,,noun,n,,review-1,
+thema,θέμα,"topic, subject",,noun,n,,review-1,
+nomisma,νόμισμα,"coin, currency",,noun,n,,review-1,
+minyma,μήνυμα,message,,noun,n,,review-1,
+synkrotima,συγκρότημα,band,,noun,n,,review-1,music
+souper-market,σούπερ μάρκετ,supermarket,,noun,n,,review-1,
+vals,βαλς,waltz,,noun,n,noun-sg,review-1,dances
+mpreik-ntans,μπρέικ ντανς,break dance,,noun,n,noun-sg,review-1,dances
+tango,ταγκό,tango,,noun,n,noun-sg,review-1,dances
+flamenko,φλαμέγκο,flamenco,,noun,n,noun-sg,review-1,dances
+etoimos,έτοιμος,ready,,adjective,,,review-1,
+agapitos,αγαπητός,dear,,adjective,,,review-1,
+afstiros,αυστηρός,strict,,adjective,,,review-1,
+katapliktikos,καταπληκτικός,amazing,,adjective,,,review-1,
+allos,άλλος,"another, other",,pronoun,,pronoun-gendered,review-1,
+meletao,μελετάω,to study,"revise, read up",verb,,,review-1,
+stelno,στέλνω,to send,,verb,,,review-1,
+filo,φιλώ,to kiss,,verb,,,review-1,
+zografizo,ζωγραφίζω,to paint,,verb,,,review-1,
+genika,γενικά,generally,,adverb,,,review-1,
+epitelous,επιτέλους,"at last, finally",,adverb,,,review-1,
+synecheia,συνέχεια,continuously,,adverb,,,review-1,
+anamesa,ανάμεσα,"between, among",,adverb,,,review-1,
+pote-adverb,ποτέ,never,,adverb,,,review-1,
+idi,ήδη,already,,adverb,,,review-1,
+sychna,συχνά,often,,adverb,,,review-1,
+vevaios,βεβαίως,of course,,adverb,,,review-1,
+mipos,μήπως,maybe…?,,adverb,,,review-1,
+vasika,βασικά,basically,,adverb,,,review-1,
+en-to-metaxy,εν τω μεταξύ,"in the meantime, meanwhile",,adverb,,,review-1,
+persi,πέρσι,last year,,adverb,,,review-1,
+opos,όπως,such as,,conjunction,,,review-1,
+po-po,πω πω!,wow!,,interjection,,,review-1,
+oi-dyo,οι δύο,both,,expression,,,review-1,
+ti-krima,τι κρίμα!,what a pity!,,expression,,,review-1,
+ti-allo,τι άλλο;,what else?,,expression,,,review-1,
+pairno-fotografies,παίρνω φωτογραφίες,I take photos,,expression,,,review-1,
+odos-oneiron,οδός Ονείρων,Dream Street,,expression,,,review-1,
+kathe-pote,κάθε πότε;,how often?,,expression,,,review-1,
+stous-goneis-mou,στους γονείς μου,to my parents,,expression,,,review-1,
+sta-paidia,στα παιδιά,to the children,,expression,,,review-1,
+tou-stelno,του στέλνω,I send him,,expression,,,review-1,
+se-filo,σε φιλώ,I kiss you,,expression,,,review-1,
+se-poion,σε ποιον;,to whom?,,expression,,,review-1,
+me-poion,με ποιον;,with whom?,,expression,,,review-1,
+ilektrologos,ηλεκτρολόγος,electrician,,noun,m,,9,professions
+katastimatarchis,καταστηματάρχης,shop owner,,noun,m,,9,professions
+papas,παπάς,priest,,noun,m,,9,professions
+astynomikos,αστυνομικός,police officer,male,noun,m,,9,professions
+dimarchos,δήμαρχος,mayor,male,noun,m,,9,professions
+astynomikos-f,αστυνομικός,police officer,female,noun,f,,9,professions
+dimarchos-f,δήμαρχος,mayor,female,noun,f,,9,professions
+tachydromos,ταχυδρόμος,postman,,noun,m,,9,professions
+tachydromos-f,ταχυδρόμος,postwoman,,noun,f,,9,professions
+anthopolis,ανθοπώλης,florist,male,noun,m,,9,professions
+anthopolissa,ανθοπώλισσα,florist,female,noun,f,,9,professions
+vivliopolis,βιβλιοπώλης,bookseller,male,noun,m,,9,professions
+vivliopolissa,βιβλιοπώλισσα,bookseller,female,noun,f,,9,professions
+zacharoplastis,ζαχαροπλάστης,pastry cook,male,noun,m,,9,professions
+zacharoplastria,ζαχαροπλάστρια,pastry cook,female,noun,f,,9,professions
+kreopolis,κρεοπώλης,butcher,"male, formal",noun,m,,9,professions
+kreopolissa,κρεοπώλισσα,butcher,"female, formal",noun,f,,9,professions
+chasapis,χασάπης,butcher,male,noun,m,,9,professions
+manavis,μανάβης,greengrocer,male,noun,m,,9,professions
+manavissa,μανάβισσα,greengrocer,female,noun,f,,9,professions
+fournaris,φούρναρης,baker,male,noun,m,,9,professions
+fournarissa,φουρνάρισσα,baker,female,noun,f,,9,professions
+peripteras,περιπτεράς,kiosk owner,male,noun,m,,9,professions
+peripterou,περιπτερού,kiosk owner,female,noun,f,,9,professions
+nomos,νομός,county,,noun,m,,9,
+avli,αυλή,yard,,noun,f,,9,
+vivliothiki,βιβλιοθήκη,library,,noun,f,,9,in-the-city
+karamela,καραμέλα,candy,,noun,f,,9,
+lexi,λέξη,word,,noun,f,,9,
+periochi,περιοχή,area,,noun,f,,9,
+piperia,πιπεριά,pepper,,noun,f,,9,
+syngnomi,συγγνώμη,apology,,noun,f,,9,
+toulipa,τουλίπα,tulip,,noun,f,,9,
+astynomia,αστυνομία,police,,noun,f,,9,in-the-city
+ekklisia,εκκλησία,church,,noun,f,,9,in-the-city
+paidiki-chara,παιδική χαρά,playground,,noun,f,,9,in-the-city
+taverna,ταβέρνα,tavern,,noun,f,,9,in-the-city
+stasi,στάση,bus stop,,noun,f,,9,in-the-city
+dialeimma,διάλειμμα,break,,noun,n,,9,
+katastima,κατάστημα,shop,,noun,n,,9,shops
+lexiko,λεξικό,dictionary,,noun,n,,9,
+lepto,λεπτό,minute,,noun,n,,9,
+lychnari,λυχνάρι,oil lamp,,noun,n,,9,
+mpriki,μπρίκι,coffee-pot,,noun,n,,9,
+rafi,ράφι,shelf,,noun,n,,9,
+taxidi,ταξίδι,"journey, trip",,noun,n,,9,
+tetradio,τετράδιο,notebook,,noun,n,,9,
+trapezi,τραπέζι,table,,noun,n,,9,
+fthinoporo,φθινόπωρο,autumn,,noun,n,,9,
+dimarcheio,δημαρχείο,town hall,,noun,n,,9,in-the-city
+emporiko-kentro,εμπορικό κέντρο,"shopping centre, mall",,noun,n,,9,in-the-city
+kafeneio,καφενείο,coffee shop,,noun,n,,9,in-the-city
+kommotirio,κομμωτήριο,hairdresser's,,noun,n,,9,in-the-city
+parko,πάρκο,park,,noun,n,,9,in-the-city
+anthopoleio,ανθοπωλείο,flower shop,,noun,n,,9,shops
+zacharoplasteio,ζαχαροπλαστείο,pastry shop,,noun,n,,9,shops
+katharistirio,καθαριστήριο,dry cleaner's,,noun,n,,9,shops
+manaviko,μανάβικο,greengrocer's,,noun,n,,9,shops
+periptero,περίπτερο,kiosk,,noun,n,,9,shops
+chartopoleio,χαρτοπωλείο,stationery shop,,noun,n,,9,shops
+chasapiko,χασάπικο,butcher's,,noun,n,,9,shops
+kreopoleio,κρεοπωλείο,butcher's,formal,noun,n,,9,shops
+psaradiko,ψαράδικο,fish market,,noun,n,,9,shops
+ichthyopoleio,ιχθυοπωλείο,fish market,formal,noun,n,,9,shops
+dimotikos,δημοτικός,municipal,,adjective,,,9,
+agios,άγιος,"saint, holy",,adjective,,,9,
+kanenas,κανένα,"no one, none, any",,pronoun,,number-sg,9,
+vrisko,βρίσκω,to find,,verb,,,9,
+thelo,θέλω,to want,,verb,,,9,
+yparcho,υπάρχω,to exist,,verb,,,9,
+psachno,ψάχνω,to search,,verb,,,9,
+apenanti,απέναντι,opposite,,adverb,,,9,
+vevaia,βέβαια,"certainly, sure",,adverb,,,9,
+epano,επάνω,"above, on, over",,adverb,,,9,
+exo,έξω,outside,,adverb,,,9,
+kato,κάτω,down,,adverb,,,9,
+mesa,μέσα,"in, inside",,adverb,,,9,
+mprosta,μπροστά,in front,,adverb,,,9,
+piso,πίσω,behind,,adverb,,,9,
+os,ως,until,,conjunction,,,9,
+ki-allo-ena,κι άλλο ένα,another one,,expression,,,9,
+proi-proi,πρωί πρωί,early in the morning,,expression,,,9,
+syngnomi-expression,συγγνώμη,"I am sorry, excuse me",,expression,,,9,
+tha-ithela,θα ήθελα,I would like,,expression,,,9,
+tha-thelate,θα θέλατε...;,would you like…?,,expression,,,9,
+yparchei,υπάρχει,there is,,expression,,,9,
+chm,χμ!,hmm!,,interjection,,,9,
