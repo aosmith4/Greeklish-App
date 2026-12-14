@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { chooseOption } from './test/ui'
-import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
+import { LOCAL_STATE_KEYS, answeredCount, emptyProgress, progressFromAttempts, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -65,7 +65,7 @@ test('a remount restores the same unanswered typed prompt and ignores the typed 
   expect(second.container.querySelector('#review-title')!.textContent).toBe(promptText)
   expect((second.container.querySelector('#typed-answer') as HTMLInputElement).value).toBe('')
   expect(second.container.textContent).not.toContain('How to practise')
-  expect(loadProgress(storage)).toEqual([])
+  expect(loadProgress(storage)).toEqual(emptyProgress)
 })
 
 test('a remount restores a multiple-choice prompt with the same choices in the same order', async () => {
@@ -89,8 +89,8 @@ test('submitting records one progress record, and a remount after the answer kee
   await submit(first.container)
   expect(first.container.textContent).toContain('Not quite.')
   await submit(first.container)
-  expect(loadProgress(storage)).toHaveLength(1)
-  expect(loadProgress(storage)[0]).toMatchObject({ correct: false, challengeLevel: 'strict-answer', direction: 'english-to-greek', source: 'normal-cycle', recordedAt: '2026-02-03T04:05:06.000Z' })
+  expect(answeredCount(loadProgress(storage))).toBe(1)
+  expect(Object.values(loadProgress(storage).forms)).toEqual([{ counts: { sg: [1, 0] }, lastSeen: '2026-02-03T04:05:06.000Z', lastCorrect: false }])
   const expected = first.container.querySelector('.feedback')!.textContent
   await unmount(first)
 
@@ -98,16 +98,16 @@ test('submitting records one progress record, and a remount after the answer kee
   expect(second.container.querySelector('.feedback')!.textContent).toBe(expected)
   expect((second.container.querySelector('#typed-answer') as HTMLInputElement).disabled).toBe(true)
   expect(button(second.container, 'Submit answer').disabled).toBe(true)
-  expect(loadProgress(storage)).toHaveLength(1)
+  expect(answeredCount(loadProgress(storage))).toBe(1)
 
   await act(async () => { button(second.container, 'Next').click() })
   expect(second.container.querySelector('.feedback')).toBeNull()
-  expect(loadProgress(storage)).toHaveLength(1)
+  expect(answeredCount(loadProgress(storage))).toBe(1)
   await unmount(second)
 
   const third = await mount(storage)
   expect(third.container.querySelector('.feedback')).toBeNull()
-  expect(loadProgress(storage)).toHaveLength(1)
+  expect(answeredCount(loadProgress(storage))).toBe(1)
 })
 
 test('a missed prompt reappears as a new attempt with its own record', async () => {
@@ -119,9 +119,9 @@ test('a missed prompt reappears as a new attempt with its own record', async () 
   await act(async () => { button(container, 'Next').click() })
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
   await type(container, 'wrong again'); await submit(container)
-  const records = loadProgress(storage)
-  expect(records.map((record) => record.attemptId)).toEqual(['test-session-' + sequence + ':1', 'test-session-' + sequence + ':2'])
-  expect(records.map((record) => record.source)).toEqual(['normal-cycle', 'reintroduced'])
+  const progress = loadProgress(storage)
+  expect(Object.values(progress.forms).map((form) => form.counts)).toEqual([{ sg: [2, 0] }])
+  expect(progress.lastAttemptId).toBe('test-session-' + sequence + ':2')
 })
 
 test('leaving the review keeps the saved session, progress and settings', async () => {
@@ -131,7 +131,7 @@ test('leaving the review keeps the saved session, progress and settings', async 
   await type(first.container, 'wrong'); await submit(first.container)
   await act(async () => { button(first.container, 'Study').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
-  expect(loadProgress(storage)).toHaveLength(1)
+  expect(answeredCount(loadProgress(storage))).toBe(1)
   expect(loadSettings(storage)).toMatchObject({ challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
   await unmount(first)
   // Launch restores the kept session, as in Phase 3.2.
@@ -154,7 +154,7 @@ test('starting a new session replaces the saved session and keeps progress', asy
   const saved = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value
   expect(saved.sessionId).not.toBe(firstSession)
   expect(saved.feedback).toBeUndefined()
-  expect(loadProgress(storage)).toHaveLength(1)
+  expect(answeredCount(loadProgress(storage))).toBe(1)
 })
 
 test.each([
@@ -189,15 +189,15 @@ test('a vocabulary refresh keeps progress for unchanged entries and removes prog
   const ids = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.eligibleEntryIds as string[]
   await unmount(first)
   const record = (n: number, entryId: string): AttemptRecord => ({ attemptId: `old:${n}`, sessionId: 'old', entryId, recordedAt: '2026-01-01T00:00:00.000Z', correct: true, challengeLevel: 'strict-answer', direction: 'greek-to-english', source: 'normal-cycle' })
-  saveProgress([record(1, ids[0]), record(2, ids[1]), record(3, 'deleted-entry')], storage)
+  saveProgress(progressFromAttempts([record(1, ids[0]), record(2, ids[1]), record(3, 'deleted-entry')]), storage)
   storage.removeItem(LOCAL_STATE_KEYS.savedSession)
 
   await mount(storage)
-  expect(loadProgress(storage).map((item) => item.attemptId)).toEqual(['old:1', 'old:2'])
+  expect(Object.keys(loadProgress(storage).forms)).toEqual([ids[0], ids[1]])
   document.body.replaceChildren()
   await mount(storage, threeRows.slice(0, 1))
   // ids[0] is the first CSV row. Only it remains in the shorter vocabulary.
-  expect(loadProgress(storage).map((item) => item.attemptId)).toEqual(['old:1'])
+  expect(Object.keys(loadProgress(storage).forms)).toEqual([ids[0]])
 })
 
 test('review stays usable when storage fails on every read and write', async () => {
@@ -217,4 +217,24 @@ test('settings behavior is unchanged by session persistence', async () => {
   const { container } = await mount(storage)
   await startStrict(container)
   expect(loadSettings(storage)).toEqual({ ...original, challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
+})
+
+test('warns when an answer cannot be saved, and clears the warning once saving works again', async () => {
+  let full = false
+  const memory = new MemoryStorage()
+  const storage: StorageLike = {
+    getItem: (key) => memory.getItem(key),
+    removeItem: (key) => memory.removeItem(key),
+    setItem: (key, value) => { if (full && key !== LOCAL_STATE_KEYS.settings) throw new Error('QuotaExceededError'); memory.setItem(key, value) },
+  }
+  const { container } = await mount(storage)
+  await startStrict(container)
+  expect(container.querySelector('.save-warning')).toBeNull()
+  full = true
+  await type(container, 'wrong')
+  await submit(container)
+  expect(container.querySelector('[role="alert"].save-warning')!.textContent).toContain('can’t be saved on this device')
+  full = false
+  await act(async () => { button(container, 'Next').click() })
+  expect(container.querySelector('.save-warning')).toBeNull()
 })

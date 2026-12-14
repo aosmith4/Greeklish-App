@@ -30,13 +30,15 @@ export interface AppProps {
 export function App({ storage, loadOptions, now, random, createSessionId, pwaUpdate }: AppProps) {
   const updates = useMemo(() => pwaUpdate ?? getDefaultPwaUpdate(), [pwaUpdate])
   const updateState = useSyncExternalStore(updates.subscribe, updates.getState)
-  const context = useMemo<ReviewContext>(() => ({ storage, now, random, createSessionId }), [storage, now, random, createSessionId])
+  const context = useMemo<ReviewContext>(() => ({ storage, now, random, createSessionId, onSaved: ok => setSaveFailed(!ok) }), [storage, now, random, createSessionId])
   const [content, setContent] = useState<VocabularyLoadState>(initialVocabularyLoadState)
   const [settings, setSettings] = useState<LearnerSettings>(() => loadSettings(storage))
   const [view, setView] = useState<View>('study')
   const [active, setActive] = useState<ActiveReview>()
   const [answer, setAnswer] = useState('')
   const [hintSeen, setHintSeen] = useState(false)
+  // True while the latest save of progress or the review failed (storage full, private browsing, blocked).
+  const [saveFailed, setSaveFailed] = useState(false)
   const installPrompt = useInstallPrompt()
   const installEnvironment = useMemo(detectInstallEnvironment, [])
 
@@ -54,7 +56,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
         const entryIds = new Set(next.dataset.entries.map(entry => entry.id))
         const progress = loadProgress(storage)
         const retained = reconcileProgress(progress, entryIds)
-        if (retained.length !== progress.length) saveProgress(retained, storage)
+        if (Object.keys(retained.forms).length !== Object.keys(progress.forms).length) saveProgress(retained, storage)
         // A saved session is judged only by its own validity against this vocabulary; it carries its own selection.
         const restored = resumeActiveReview(next.dataset.entries, context)
         if (restored) { setActive(restored); setView('review') }
@@ -146,6 +148,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   return (
     <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner}>
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
+      {saveFailed && <p className="content-status save-warning" role="alert">Your answers can’t be saved on this device right now, so progress from here on may be lost. The phone may be low on storage, or this may be a private browsing window.</p>}
       {view === 'study' && <Study settings={settings} options={options} entries={content.dataset.entries} count={eligible.length} update={update} start={start} resumable={hasResumableReview(content.dataset.entries, context) ? resumeSummary(storage, options) : undefined} resume={resume} />}
       {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}

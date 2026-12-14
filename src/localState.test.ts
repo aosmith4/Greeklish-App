@@ -2,7 +2,11 @@ import { describe, expect, test } from 'vitest'
 import {
   LOCAL_STATE_KEYS,
   defaultLearnerSettings,
-  appendAttemptRecord,
+  addAttempt,
+  answeredCount,
+  emptyProgress,
+  progressFromAttempts,
+  recordAttempt,
   clearSavedSession,
   loadProgress,
   loadSavedSession,
@@ -15,7 +19,6 @@ import {
   sessionCompatibilityFingerprint,
   type LearnerSettings,
   type AttemptRecord,
-  type ProgressRecords,
   type SavedSession,
   type SavedSessionSelection,
   type StorageLike,
@@ -37,7 +40,7 @@ const attempt = (n: number, entryId = 'v1:one', correct = true): AttemptRecord =
   attemptId: `s1:${n}`, sessionId: 's1', entryId, recordedAt: '2026-01-01T00:00:00.000Z', correct,
   challengeLevel: 'strict-answer', direction: 'greek-to-english', source: 'normal-cycle',
 })
-const progress: ProgressRecords = [attempt(1), attempt(2, 'v1:two', false)]
+const progress = progressFromAttempts([attempt(1), attempt(2, 'v1:two', false)])
 const session = (): SavedSession => ({
   sessionId: 's1', eligibleEntryIds: ['v1:one', 'v1:two'], selection, queue: { any: 'engine data' },
   compatibilityFingerprint: sessionCompatibilityFingerprint(['v1:one', 'v1:two'], selection),
@@ -47,7 +50,7 @@ describe('local learner state', () => {
   test('provides sensible first-launch defaults', () => {
     const storage = new MemoryStorage()
     expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
-    expect(loadProgress(storage)).toEqual([])
+    expect(loadProgress(storage)).toEqual(emptyProgress)
     expect(loadSavedSession({}, storage)).toBeUndefined()
   })
 
@@ -66,10 +69,10 @@ describe('local learner state', () => {
     storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 0, value: settings }))
     expect(loadSettings(storage)).toEqual(settings)
     storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 99, value: progress }))
-    expect(loadProgress(storage)).toEqual([])
+    expect(loadProgress(storage)).toEqual(emptyProgress)
     // Version 1 was the earlier per-entry totals format. It is ignored, not misread.
     storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 1, value: { 'v1:one': { entryId: 'v1:one', attempts: 1, correctFirstAttempts: 1, incorrectFirstAttempts: 0 } } }))
-    expect(loadProgress(storage)).toEqual([])
+    expect(loadProgress(storage)).toEqual(emptyProgress)
     storage.setItem(LOCAL_STATE_KEYS.savedSession, JSON.stringify({ version: 1, value: session() }))
     expect(loadSavedSession({}, storage)).toBeUndefined()
   })
@@ -82,7 +85,7 @@ describe('local learner state', () => {
     storage.setItem(LOCAL_STATE_KEYS.settings, '{bad json')
     storage.setItem(LOCAL_STATE_KEYS.progress, '{bad json')
     expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
-    expect(loadProgress(storage)).toEqual([])
+    expect(loadProgress(storage)).toEqual(emptyProgress)
     expect(loadSavedSession({}, storage)).toEqual(session())
   })
 
@@ -110,8 +113,13 @@ describe('local learner state', () => {
     storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...settings, appearancePreference: 'neon' } }))
     storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 2, value: [{ ...attempt(1), challengeLevel: 'impossible' }, attempt(2), attempt(2), { ...attempt(3), recordedAt: 'yesterday' }, { ...attempt(4), attemptId: 'other:4' }] }))
     expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
-    // Invalid and duplicate records are dropped one by one. The valid record is kept.
-    expect(loadProgress(storage)).toEqual([attempt(2)])
+    // When an old answer log is converted, invalid and duplicate records are dropped one by one. The valid record is kept.
+    expect(loadProgress(storage)).toEqual(progressFromAttempts([attempt(2)]))
+    // Totals where more answers are correct than answered, or with an unknown mode, are not read.
+    for (const counts of [{ se: [1, 2] }, { xe: [1, 1] }, { se: [1.5, 1] }]) {
+      storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 3, value: { forms: { 'v1:one': { counts, lastSeen: '2026-01-01T00:00:00.000Z', lastCorrect: true } } } }))
+      expect(loadProgress(storage)).toEqual(emptyProgress)
+    }
   })
 
   test('clears only incompatible saved sessions', () => {
@@ -133,16 +141,16 @@ describe('local learner state', () => {
     saveSettings(settings, storage); saveProgress(progress, storage); saveSavedSession(session(), storage)
     storage.setItem('greek-learning-app.vocabulary-cache.v1', 'cached vocabulary')
     expect(resetProgress(storage)).toBe(true)
-    expect(loadProgress(storage)).toEqual([])
+    expect(loadProgress(storage)).toEqual(emptyProgress)
     expect(loadSettings(storage)).toEqual(settings)
     expect(loadSavedSession({}, storage)).toEqual(session())
     expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBe('cached vocabulary')
   })
 
   test('preserves retained IDs across refreshes and safely omits removed IDs during reconciliation', () => {
-    const retained = reconcileProgress([...progress, attempt(3, 'removed')], new Set(['v1:one', 'v1:two', 'v1:new']))
-    expect(retained).toEqual(progress)
-    expect(reconcileProgress(progress, new Set(['v1:one']))).toEqual([attempt(1)])
+    const retained = reconcileProgress(progressFromAttempts([attempt(1), attempt(2, 'v1:two', false), attempt(3, 'removed')]), new Set(['v1:one', 'v1:two', 'v1:new']))
+    expect(retained.forms).toEqual(progress.forms)
+    expect(reconcileProgress(progress, new Set(['v1:one'])).forms).toEqual(progressFromAttempts([attempt(1)]).forms)
   })
 
   test('returns safe results if storage is unavailable or I/O fails', () => {
@@ -150,21 +158,47 @@ describe('local learner state', () => {
     // In a non-browser runtime the module's browser-storage lookup returns undefined;
     // an I/O failure follows the same safe-default/failure-result contract.
     expect(loadSettings(broken)).toEqual(defaultLearnerSettings)
-    expect(loadProgress(broken)).toEqual([])
+    expect(loadProgress(broken)).toEqual(emptyProgress)
     expect(saveSettings(settings, broken)).toBe(false)
     expect(saveProgress(progress, broken)).toBe(false)
-    expect(appendAttemptRecord(attempt(1), broken)).toBe('failed')
+    expect(recordAttempt(attempt(1), broken)).toBe('failed')
     expect(clearSavedSession(broken)).toBe(false)
     expect(resetProgress(broken)).toBe(false)
   })
 
-  test('appends each attempt ID once and keeps earlier records', () => {
+  test('counts the latest attempt ID once and adds each answer to the totals', () => {
     const storage = new MemoryStorage()
-    expect(appendAttemptRecord(attempt(1), storage)).toBe('recorded')
-    expect(appendAttemptRecord(attempt(1, 'v1:one', false), storage)).toBe('duplicate')
-    expect(appendAttemptRecord(attempt(2), storage)).toBe('recorded')
-    expect(loadProgress(storage)).toEqual([attempt(1), attempt(2)])
-    expect(appendAttemptRecord({ ...attempt(3), attemptId: 'wrong-prefix:3' }, storage)).toBe('failed')
+    expect(recordAttempt(attempt(1), storage)).toBe('recorded')
+    expect(recordAttempt(attempt(1, 'v1:one', false), storage)).toBe('duplicate')
+    expect(recordAttempt(attempt(2), storage)).toBe('recorded')
+    expect(loadProgress(storage)).toEqual(progressFromAttempts([attempt(1), attempt(2)]))
+    expect(answeredCount(loadProgress(storage))).toBe(2)
+    expect(recordAttempt({ ...attempt(3), attemptId: 'wrong-prefix:3' }, storage)).toBe('failed')
+  })
+
+  test('keeps totals per answer mode and direction, and the latest answer', () => {
+    let totals = addAttempt(emptyProgress, attempt(1))
+    totals = addAttempt(totals, { ...attempt(2, 'v1:one', false), challengeLevel: 'multiple-choice', direction: 'english-to-greek', recordedAt: '2026-01-02T00:00:00.000Z' })
+    totals = addAttempt(totals, { ...attempt(3), recordedAt: '2026-01-03T00:00:00.000Z' })
+    expect(totals).toEqual({
+      forms: { 'v1:one': { counts: { se: [2, 2], mg: [1, 0] }, lastSeen: '2026-01-03T00:00:00.000Z', lastCorrect: true } },
+      lastAttemptId: 's1:3',
+    })
+  })
+
+  test('converts an answer log saved by an earlier version once, and keeps it if the new totals cannot be saved', () => {
+    const log = [attempt(1), attempt(2, 'v1:two', false)]
+    const storage = new MemoryStorage()
+    storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 2, value: log }))
+    expect(loadProgress(storage)).toEqual(progress)
+    expect(JSON.parse(storage.getItem(LOCAL_STATE_KEYS.progress)!)).toEqual({ version: 3, value: progress })
+
+    const full = new MemoryStorage()
+    const stored = JSON.stringify({ version: 2, value: log })
+    full.setItem(LOCAL_STATE_KEYS.progress, stored)
+    full.setItem = () => { throw new Error('quota') }
+    expect(loadProgress(full)).toEqual(progress)
+    expect(full.getItem(LOCAL_STATE_KEYS.progress)).toBe(stored)
   })
 
   test('clears only the saved session', () => {

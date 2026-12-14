@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, test } from 'vitest'
 import { App } from './App'
 import { chooseOption, toggleChapter } from './test/ui'
-import { LOCAL_STATE_KEYS, loadProgress, loadSettings, type StorageLike } from './localState'
+import { LOCAL_STATE_KEYS, answeredCount, emptyProgress, loadProgress, loadSettings, type StorageLike } from './localState'
 import { sourcesFromRows, vocabFetcher } from './test/vocabFixture'
 import { readVocabularyCache, type VocabularySources } from './vocabulary'
 
@@ -96,7 +96,7 @@ describe('a bad refresh keeps the cache, progress and saved session', () => {
       const cache = storage.getItem(CACHE)
       const progress = storage.getItem(LOCAL_STATE_KEYS.progress)
       const session = storage.getItem(LOCAL_STATE_KEYS.savedSession)
-      expect(loadProgress(storage)).toHaveLength(1)
+      expect(answeredCount(loadProgress(storage))).toBe(1)
 
       const second = await mount(storage, fetcher)
       expect(second.container.textContent).toContain('Using saved vocabulary because')
@@ -117,7 +117,7 @@ describe('a bad refresh keeps the cache, progress and saved session', () => {
     await unmount(first)
     const second = await mount(storage, bad['header-only CSV'])
     expect(second.container.textContent).toContain('the latest vocabulary files are invalid')
-    expect(loadProgress(storage)).toHaveLength(1)
+    expect(answeredCount(loadProgress(storage))).toBe(1)
     expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   })
 })
@@ -160,14 +160,14 @@ test('an edited word keeps its id and progress; a removed word loses its progres
   await click(first.container, 'Next')
   await answerWrong(first.container)
   await unmount(first)
-  const answeredIds = loadProgress(storage).map(r => r.entryId)
+  const answeredIds = Object.keys(loadProgress(storage).forms)
   expect(answeredIds).toHaveLength(2)
 
   // Ids come from words.csv, not the row's content: correcting the English keeps 'hello'. Removing 'run' drops it.
   const second = await mount(storage, ok([hello.replace(',hello,One', ',hi,One'), book]))
   const ids = readVocabularyCache(storage)!.entries.map(e => e.id)
   expect(ids).toEqual(['hello', 'book:nom.sg.n', 'book:nom.pl.n', 'book:acc.sg.n', 'book:acc.pl.n', 'book:gen.sg.n', 'book:gen.pl.n', 'book:voc.sg.n', 'book:voc.pl.n'])
-  expect(loadProgress(storage).map(r => r.entryId)).toEqual(answeredIds.filter(id => id !== 'run'))
+  expect(Object.keys(loadProgress(storage).forms)).toEqual(answeredIds.filter(id => id !== 'run'))
   expect(second.container.textContent).toContain('How to practise') // the session used 'run', so it is discarded
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
@@ -228,7 +228,7 @@ test('end-to-end: wrong answer → reload → resume → continue → statistics
   await click(second.container, 'Next')
   expect(title(second.container)).toBeTruthy()
   await answerWrong(second.container)
-  expect(loadProgress(storage)).toHaveLength(2)
+  expect(answeredCount(loadProgress(storage))).toBe(2)
 
   await click(second.container, 'Statistics')
   expect(second.container.textContent).toContain('Insufficient data')
@@ -237,7 +237,7 @@ test('end-to-end: wrong answer → reload → resume → continue → statistics
   const settings = storage.getItem(LOCAL_STATE_KEYS.settings)
   await click(second.container, 'Reset progress')
   await click(second.container, 'Delete progress')
-  expect(loadProgress(storage)).toEqual([])
+  expect(loadProgress(storage)).toEqual(emptyProgress)
   expect(storage.getItem(CACHE)).toBe(cache)
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(session)
   expect(storage.getItem(LOCAL_STATE_KEYS.settings)).toBe(settings)

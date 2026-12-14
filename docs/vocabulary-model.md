@@ -145,8 +145,8 @@ The Study screen shows these in this order: Chapters, Forms, Words, Tags, then H
 
 ## Progress
 
-- Progress records are per form ID.
-- Statistics also roll up per word, e.g. *φίλος: meaning 90% · forms 62%*, to show when a word is ready to move from dictionary form to all forms.
+- Progress is kept per form ID, as running totals for each answer mode and direction, with the time and result of the latest answer (see `src/localState.ts`).
+- Planned, not built: statistics that roll up per word, e.g. *φίλος: meaning 90% · forms 62%*, to show when a word is ready to move from dictionary form to all forms.
 - Moving from the current CSV resets progress once; old records are keyed to content hashes of the old rows.
 
 ## Adding vocabulary (workflow)

@@ -14,8 +14,10 @@ export const LOCAL_STATE_KEYS = {
  * Each stored record has its own schema version. Version 2 of progress and saved sessions
  * replaced the earlier per-entry totals and index-based queue. The app never wrote those
  * shapes, so a record with any other version is ignored and later overwritten.
+ * Version 3 of progress keeps running totals per form; a version 2 answer log is converted once.
  */
-const SCHEMA_VERSIONS = { settings: 1, progress: 2, savedSession: 2 } as const
+const SCHEMA_VERSIONS = { settings: 1, progress: 3, savedSession: 2 } as const
+const ANSWER_LOG_VERSION = 2
 
 export type ChallengeLevel = 'multiple-choice' | 'loose-answer' | 'strict-answer'
 export type PromptDirectionPreference = 'english-to-greek' | 'greek-to-english' | 'random'
@@ -68,7 +70,7 @@ type LaterSetting = (typeof LATER_SETTINGS)[number]
 export type AttemptSource = 'normal-cycle' | 'reintroduced'
 export type AttemptDirection = 'english-to-greek' | 'greek-to-english'
 
-/** One first attempt at one displayed prompt. The attempt ID makes writes idempotent. */
+/** One first attempt at one displayed prompt, as review reports it. Progress adds it to the form's running totals. */
 export interface AttemptRecord {
   /** Unique across sessions: `<sessionId>:<attempt number>`. */
   readonly attemptId: string
@@ -82,7 +84,37 @@ export interface AttemptRecord {
   readonly source: AttemptSource
 }
 
-export type ProgressRecords = readonly AttemptRecord[]
+/**
+ * Short keys for the totals of one answer mode in one direction, to keep stored progress small:
+ * the mode (m = Choices, l = Typing, s = Exact typing) then the answer language (g = Greek, e = English).
+ */
+export type TotalsKey = `${'m' | 'l' | 's'}${'g' | 'e'}`
+const LEVEL_CODES: Record<ChallengeLevel, 'm' | 'l' | 's'> = { 'multiple-choice': 'm', 'loose-answer': 'l', 'strict-answer': 's' }
+const DIRECTION_CODES: Record<AttemptDirection, 'g' | 'e'> = { 'english-to-greek': 'g', 'greek-to-english': 'e' }
+export const totalsKey = (level: ChallengeLevel, direction: AttemptDirection): TotalsKey => `${LEVEL_CODES[level]}${DIRECTION_CODES[direction]}`
+export const TOTALS_KEYS: readonly { readonly key: TotalsKey; readonly level: ChallengeLevel; readonly direction: AttemptDirection }[] =
+  (['multiple-choice', 'loose-answer', 'strict-answer'] as const).flatMap((level) => (['english-to-greek', 'greek-to-english'] as const).map((direction) => ({ key: totalsKey(level, direction), level, direction })))
+
+/** Running totals for one form. Size depends on how many forms were practised, never on how often. */
+export interface FormProgress {
+  /** [answered, correct] first attempts per answer mode and direction; a missing key means none. */
+  readonly counts: Readonly<Partial<Record<TotalsKey, readonly [answered: number, correct: number]>>>
+  /** ISO-8601 UTC time of the latest answer, and whether it was correct (for later spaced repetition). */
+  readonly lastSeen: string
+  readonly lastCorrect: boolean
+}
+
+export interface ProgressTotals {
+  /** Totals per form ID. */
+  readonly forms: Readonly<Record<string, FormProgress>>
+  /**
+   * The attempt ID of the latest recorded answer. If the app stops after recording an answer but before saving
+   * the review, the restored prompt is answered again with the same attempt ID, and this stops a second count.
+   */
+  readonly lastAttemptId?: string
+}
+
+export const emptyProgress: ProgressTotals = { forms: {} }
 
 export interface SavedSessionSelection {
   readonly selectedChapters: readonly string[]
@@ -140,31 +172,107 @@ export function loadSettings(storage = getBrowserStorage()): LearnerSettings {
   return value ? { ...defaultLearnerSettings, ...value } : defaultLearnerSettings
 }
 
-export function saveProgress(progress: ProgressRecords, storage = getBrowserStorage()): boolean {
-  return writeRecord(LOCAL_STATE_KEYS.progress, SCHEMA_VERSIONS.progress, progress.filter(isAttemptRecord), storage)
-}
+/**
+ * The last progress read or written, per storage, with the exact text stored. Reading the same text again
+ * returns it without parsing and checking every form, which keeps saving an answer quick when many forms
+ * have been practised. Progress objects are never changed in place, so sharing one is safe.
+ */
+const progressCache = new WeakMap<StorageLike, { readonly serialized: string; readonly value: ProgressTotals }>()
 
-/** Keeps valid records and drops the rest, so one bad record never hides the others. */
-export function loadProgress(storage = getBrowserStorage()): ProgressRecords {
-  const value = readRecord(LOCAL_STATE_KEYS.progress, SCHEMA_VERSIONS.progress, Array.isArray, storage)
-  return value ? uniqueByAttemptId(value.filter(isAttemptRecord)) : []
+export function saveProgress(progress: ProgressTotals, storage = getBrowserStorage()): boolean {
+  // Only the outer shape is checked here: the app builds totals itself, and every read checks them in full.
+  if (!storage || !isRecord(progress) || !isRecord(progress.forms)) return false
+  try {
+    const serialized = JSON.stringify({ version: SCHEMA_VERSIONS.progress, value: progress } satisfies VersionedRecord<ProgressTotals>)
+    storage.setItem(LOCAL_STATE_KEYS.progress, serialized)
+    progressCache.set(storage, { serialized, value: progress })
+    return true
+  } catch {
+    return false
+  }
 }
 
 /**
- * Adds one record unless a record with the same attempt ID exists. This is the only
- * write path that review uses, so a repeated submit can never count twice.
- * Returns `recorded`, `duplicate`, or `failed` when storage cannot be written.
+ * Reads the running totals. An answer log saved by an earlier version is converted to totals and saved
+ * in the new form; if that save fails the log is left as it was, and is converted again next time.
  */
-export function appendAttemptRecord(record: AttemptRecord, storage = getBrowserStorage()): 'recorded' | 'duplicate' | 'failed' {
-  if (!isAttemptRecord(record)) return 'failed'
-  const existing = loadProgress(storage)
-  if (existing.some((item) => item.attemptId === record.attemptId)) return 'duplicate'
-  return saveProgress([...existing, record], storage) ? 'recorded' : 'failed'
+export function loadProgress(storage = getBrowserStorage()): ProgressTotals {
+  if (!storage) return emptyProgress
+  let serialized: string | null
+  try {
+    serialized = storage.getItem(LOCAL_STATE_KEYS.progress)
+  } catch {
+    return emptyProgress
+  }
+  if (!serialized) return emptyProgress
+  const cached = progressCache.get(storage)
+  if (cached?.serialized === serialized) return cached.value
+  let stored: Partial<VersionedRecord<unknown>>
+  try {
+    stored = JSON.parse(serialized) as Partial<VersionedRecord<unknown>>
+  } catch {
+    return emptyProgress
+  }
+  if (!isRecord(stored)) return emptyProgress
+  // Version 0 is read like the current version (see readRecord).
+  if ((stored.version === SCHEMA_VERSIONS.progress || stored.version === 0) && isProgressTotals(stored.value)) {
+    progressCache.set(storage, { serialized, value: stored.value })
+    return stored.value
+  }
+  if (stored.version !== ANSWER_LOG_VERSION || !Array.isArray(stored.value)) return emptyProgress
+  const converted = progressFromAttempts(uniqueByAttemptId(stored.value.filter(isAttemptRecord)))
+  saveProgress(converted, storage)
+  return converted
 }
 
-/** Returns only records that correspond to entries in the current vocabulary dataset. */
-export function reconcileProgress(progress: ProgressRecords, validEntryIds: ReadonlySet<string>): ProgressRecords {
-  return progress.filter((record) => validEntryIds.has(record.entryId))
+/** Adds one answer to a form's totals. Pure: the caller decides whether to save the result. */
+export function addAttempt(progress: ProgressTotals, record: AttemptRecord): ProgressTotals {
+  return { forms: { ...progress.forms, [record.entryId]: withAttempt(progress.forms[record.entryId], record) }, lastAttemptId: record.attemptId }
+}
+
+/** One form's totals with one more answer. */
+function withAttempt(current: FormProgress | undefined, record: AttemptRecord): FormProgress {
+  const key = totalsKey(record.challengeLevel, record.direction)
+  const [answered, correct] = current?.counts[key] ?? [0, 0]
+  const later = !current || record.recordedAt >= current.lastSeen
+  return {
+    counts: { ...current?.counts, [key]: [answered + 1, correct + (record.correct ? 1 : 0)] },
+    lastSeen: later ? record.recordedAt : current.lastSeen,
+    lastCorrect: later ? record.correct : current.lastCorrect,
+  }
+}
+
+/** Totals for a list of answers, oldest first. Used to convert the earlier answer log; linear in its length. */
+export function progressFromAttempts(records: readonly AttemptRecord[]): ProgressTotals {
+  const sorted = [...records].sort((first, second) => first.recordedAt.localeCompare(second.recordedAt))
+  const forms: Record<string, FormProgress> = {}
+  for (const record of sorted) forms[record.entryId] = withAttempt(forms[record.entryId], record)
+  const last = sorted.at(-1)
+  return last ? { forms, lastAttemptId: last.attemptId } : { forms }
+}
+
+/**
+ * Adds one answer to the saved totals, unless it is the answer recorded last (see `lastAttemptId`).
+ * This is the only write path that review uses, so a repeated submit can never count twice.
+ * Returns `recorded`, `duplicate`, or `failed` when storage cannot be written.
+ */
+export function recordAttempt(record: AttemptRecord, storage = getBrowserStorage()): 'recorded' | 'duplicate' | 'failed' {
+  if (!isAttemptRecord(record)) return 'failed'
+  const existing = loadProgress(storage)
+  if (existing.lastAttemptId === record.attemptId) return 'duplicate'
+  return saveProgress(addAttempt(existing, record), storage) ? 'recorded' : 'failed'
+}
+
+/** Keeps only the forms that are in the current vocabulary dataset. */
+export function reconcileProgress(progress: ProgressTotals, validEntryIds: ReadonlySet<string>): ProgressTotals {
+  const forms = Object.fromEntries(Object.entries(progress.forms).filter(([entryId]) => validEntryIds.has(entryId)))
+  return { ...progress, forms }
+}
+
+/** The number of first attempts recorded, over every form, mode and direction. */
+export function answeredCount(progress: ProgressTotals, entryId?: string): number {
+  const forms = entryId ? [progress.forms[entryId]].filter(Boolean) : Object.values(progress.forms)
+  return forms.reduce((sum, form) => sum + Object.values(form.counts).reduce((n, pair) => n + (pair?.[0] ?? 0), 0), 0)
 }
 
 /** Removes performance history only; settings, snapshots, and vocabulary cache are untouched. */
@@ -278,6 +386,18 @@ function isAttemptRecord(value: unknown): value is AttemptRecord {
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
     && isOneOf(value.direction, ['english-to-greek', 'greek-to-english'])
     && isOneOf(value.source, ['normal-cycle', 'reintroduced'])
+}
+
+function isProgressTotals(value: unknown): value is ProgressTotals {
+  if (!isRecord(value) || !isRecord(value.forms)) return false
+  if (value.lastAttemptId !== undefined && !isNonEmptyString(value.lastAttemptId)) return false
+  const keys = new Set<string>(TOTALS_KEYS.map(({ key }) => key))
+  return Object.values(value.forms).every((form) => isRecord(form)
+    && isRecord(form.counts)
+    && Object.entries(form.counts).every(([key, pair]) => keys.has(key) && Array.isArray(pair) && pair.length === 2
+      && Number.isSafeInteger(pair[0]) && Number.isSafeInteger(pair[1]) && pair[1] >= 0 && pair[1] <= pair[0])
+    && isUtcTimestamp(form.lastSeen)
+    && typeof form.lastCorrect === 'boolean')
 }
 
 function uniqueByAttemptId(records: readonly AttemptRecord[]): readonly AttemptRecord[] {

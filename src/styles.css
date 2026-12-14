@@ -121,6 +121,7 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 /* ---------- Surfaces ---------- */
 .card { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--shadow); padding: 1.25rem; }
 .content-status, .update-banner { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 12px; line-height: 1.45; margin: 0 auto 1rem; padding: .75rem 1rem; overflow-wrap: anywhere; }
+.save-warning { border-left-color: var(--danger); }
 
 /* Update banner: in normal flow under the header, never fixed or overlaid. */
 .update-banner { align-items: center; display: flex; flex-wrap: wrap; gap: .5rem .75rem; justify-content: space-between; }

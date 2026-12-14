@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { loadProgress, resetProgress, type ProgressRecords, type StorageLike } from '../localState'
+import { loadProgress, resetProgress, type ProgressTotals, type StorageLike } from '../localState'
 import { deriveVocabularyFilterOptions } from '../selection'
 import { computeStatistics, formatAccuracy, type AccuracyGroup } from '../statistics'
 import type { VocabularyEntry } from '../vocabulary'
-import { levels, wordTypeLabel } from './types'
+import { directions, levels, wordTypeLabel } from './types'
 
 interface StatisticsProps {
   /** The current vocabulary entries, or `undefined` when no vocabulary is available. */
@@ -13,10 +13,11 @@ interface StatisticsProps {
 }
 
 const levelLabel = (key: string) => levels.find(level => level.value === key)?.label ?? key
+const directionLabel = (key: string) => directions.find(direction => direction.value === key)?.label ?? key
 
 /** Every number here is derived from progress read from storage when the view opens and after a reset. */
 export function Statistics({ entries, storage, exercises }: StatisticsProps) {
-  const [records, setRecords] = useState<ProgressRecords>(() => loadProgress(storage))
+  const [progress, setProgress] = useState<ProgressTotals>(() => loadProgress(storage))
   const [confirming, setConfirming] = useState(false)
   const [failed, setFailed] = useState(false)
   const [justReset, setJustReset] = useState(false)
@@ -28,12 +29,12 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
     const byId = new Map(entries.map(entry => [entry.id, entry]))
     const options = deriveVocabularyFilterOptions(entries)
     return computeStatistics({
-      records,
+      progress,
       lookup: id => { const entry = byId.get(id); return entry && { chapter: entry.chapter, wordType: entry.pos } },
       chapterOrder: options.chapters,
       wordTypeOrder: options.wordTypes,
     })
-  }, [entries, records])
+  }, [entries, progress])
   const chapterTitles = useMemo(() => entries ? deriveVocabularyFilterOptions(entries).chapterTitles : new Map<string, string>(), [entries])
 
   const cancel = () => { setConfirming(false); resetRef.current?.focus() }
@@ -51,7 +52,7 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
     if (resetProgress(storage)) {
       setFailed(false)
       setJustReset(true)
-      setRecords(loadProgress(storage))
+      setProgress(loadProgress(storage))
     } else {
       setFailed(true)
     }
@@ -89,11 +90,12 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
           <Table title="By chapter" groups={stats.chapters} label={key => chapterTitles.get(key) ?? key} />
           <Table title="By word type" groups={stats.wordTypes} label={wordTypeLabel} />
           <Table title="By challenge level" groups={stats.challengeLevels} label={levelLabel} />
+          <Table title="By direction" groups={stats.directions} label={directionLabel} />
           {!confirming && <button ref={resetRef} className="secondary-action" onClick={() => { setFailed(false); setJustReset(false); setConfirming(true) }}>Reset progress</button>}
           {confirming && (
             <section className="confirm-panel" role="alertdialog" aria-labelledby="reset-title" aria-describedby="reset-detail">
               <h3 id="reset-title">Delete all progress?</h3>
-              <p id="reset-detail">This permanently deletes every saved answer and all statistics on this device. It keeps your settings, exercise selection, appearance, any review you can resume, and the saved vocabulary.</p>
+              <p id="reset-detail">This permanently deletes all saved progress and statistics on this device. It keeps your settings, exercise selection, appearance, any review you can resume, and the saved vocabulary.</p>
               <div className="action-row">
                 <button ref={cancelRef} className="secondary-action" onClick={cancel}>Cancel</button>
                 <button className="danger-action" onClick={confirmReset}>Delete progress</button>
