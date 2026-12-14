@@ -276,6 +276,13 @@ input[type="text"], input:not([type]), #typed-answer, select {
 /* Articles & pronouns: fixed rows of answer buttons that keep their places for a whole review. */
 .articles-question { color: var(--ink-soft); margin: 0 0 1rem; }
 .form-instruction { color: var(--ink-soft); margin: -.75rem 0 1rem; }
+/* Accent: the word itself is the control; its syllables are buttons in place, close enough to read as one word. */
+.accent-word { line-height: 1.6; }
+.syllables { display: inline-flex; flex-wrap: wrap; gap: .12em; vertical-align: baseline; }
+.syllable { background: var(--card); border: 1px solid var(--rule-strong); border-radius: 10px; color: inherit; font: inherit; line-height: 1.15; min-height: 44px; min-width: 44px; padding: .08em .2em; }
+.syllable:disabled { cursor: default; }
+.syllable.correct { background: var(--correct-bg); border-color: var(--correct-rule); color: var(--correct-ink); }
+.syllable.incorrect { background: var(--wrong-bg); border-color: var(--wrong-rule); color: var(--wrong-ink); }
 /* Articles: the twelve articles as the article table, singular above plural, cases down and genders across. */
 .article-tables { display: grid; gap: .6rem; }
 .article-table { border-collapse: separate; border-spacing: .35rem; margin: -.35rem; table-layout: fixed; width: calc(100% + .7rem); }

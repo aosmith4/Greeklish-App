@@ -71,6 +71,31 @@ export function accentTargets(entry: VocabularyEntry, spellings: SpellingLookup)
     || !spellings(replacePart(all, target.part, (word) => accentedOn(word, index))).some((other) => fitsPrompt(entry, other))))
 }
 
+/**
+ * Where the asked word is in a prompt's spelling, and the same word with its accent cut into the same syllables, so
+ * Accent can show the word once with its syllables as buttons in place. The asked word is the one part whose letters
+ * are the syllables joined, since every other word keeps its accent. A syllable keeps its length when it takes the
+ * accent (ώ for ω, ί for the ϊ that stood for a lost accent), so the accented word is cut at the same places.
+ * Returns `undefined` if the word cannot be found.
+ */
+export function accentWord(shown: string, spelling: string, syllables: readonly string[]): { before: string; after: string; accented: readonly string[] } | undefined {
+  const shownParts = parts(shown)
+  const spelledParts = parts(spelling)
+  const index = shownParts.findIndex((part) => WORD.exec(part)?.[2] === syllables.join(''))
+  if (!syllables.length || index < 0 || spelledParts.length !== shownParts.length) return undefined
+  const [, lead, , trail] = WORD.exec(shownParts[index])!
+  const letters = Array.from(WORD.exec(spelledParts[index])![2])
+  let at = 0
+  const accented = syllables.map((syllable) => {
+    const length = Array.from(syllable).length
+    const piece = letters.slice(at, at + length).join('')
+    at += length
+    return piece
+  })
+  if (at !== letters.length) return undefined
+  return { before: shownParts.slice(0, index).join('') + lead, after: trail + shownParts.slice(index + 1).join(''), accented }
+}
+
 /** The row of syllable buttons; a button's value is the syllable's position. */
 export function syllableRow(target: AccentTarget): AnswerButtonRow {
   return { label: 'Syllables', buttons: target.syllables.map((syllable, index) => ({ value: String(index), label: syllable })) }
