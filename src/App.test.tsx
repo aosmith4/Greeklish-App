@@ -116,8 +116,13 @@ test('a typed answer keeps the field focused, and Enter or Next moves on without
     await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
   }
 
+  // Submit answer waits in the action bar at the bottom of the screen; after an answer, Next takes its place.
+  expect(container.querySelector('.action-bar')!.textContent).toBe('Submit answer')
   await typeAndSubmit()
   expect(container.querySelector('.feedback')).not.toBeNull()
+  expect(container.querySelector('.action-bar')!.textContent).toBe('Next')
+  expect(container.querySelector('.feedback button')).toBeNull()
+  expect(input.className).toBe('answer-wrong')
   // Read-only, not disabled: the field keeps focus (and a phone its keyboard) and still shows what was typed.
   expect(input.readOnly).toBe(true)
   expect(input.disabled).toBe(false)
@@ -157,7 +162,10 @@ test('multiple choice submits from its choice value and locks choices after feed
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Start') as HTMLButtonElement).click() })
   const choices = container.querySelectorAll('.choice')
   expect(choices.length).toBe(3)
+  // A choice is the answer, so the action bar appears only with Next.
+  expect(container.querySelector('.action-bar')).toBeNull()
   await act(async () => { (choices[0] as HTMLButtonElement).click() })
+  expect(container.querySelector('.action-bar')!.textContent).toBe('Next')
   expect(Array.from(container.querySelectorAll('.choice')).every((button) => (button as HTMLButtonElement).disabled)).toBe(true)
   expect(container.querySelector('[role="status"]')?.textContent).toMatch(/Correct|Not quite/)
   // Focus moves to Next, so Enter or Space goes on.

@@ -1,11 +1,12 @@
 import type { ReviewPrompt } from '../reviewEngine'
 import { GAP, meaningOf } from '../spelling'
 import { formLabelLong } from '../vocab/hints'
-import type { Feedback } from './types'
+import { Feedback, NextButton } from './ActionBar'
+import type { Feedback as FeedbackState } from './types'
 
 interface SpellingReviewProps {
   prompt: ReviewPrompt
-  feedback?: Feedback
+  feedback?: FeedbackState
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
 }
@@ -29,43 +30,44 @@ export function SpellingReview({ prompt, feedback, choose, next }: SpellingRevie
     </>
   )
   return (
-    <section className="card review-card" aria-labelledby="review-title">
-      <p className="eyebrow">Spelling</p>
-      <h2 id="review-title" className="prompt-text" lang="el">{word(Boolean(feedback))}</h2>
-      <p className="spelling-meaning">
-        {meaningOf(entry)}
-        {prompt.hint && <> · <abbr title={formLabelLong(entry.features, entry.pos)}>{prompt.hint}</abbr></>}
-      </p>
-      <p className="articles-question">Which letters fill the gap?</p>
-      <div className="answer-rows" lang="el">
-        {prompt.answerRows?.map(row => (
-          <div className="answer-row" role="group" aria-label={row.label} key={row.label}>
-            <span className="answer-row-label" lang="en" aria-hidden="true">{row.label}</span>
-            <div className={row.buttons.length === 2 ? 'answer-buttons pair' : 'answer-buttons five'}>
-              {row.buttons.map(button => {
-                const correct = accepted.has(button.value)
-                return (
-                  <button
-                    type="button"
-                    key={button.value}
-                    className={`choice answer-button ${feedback && correct ? 'correct' : ''} ${feedback?.selected === button.value && !correct ? 'incorrect' : ''}`}
-                    disabled={Boolean(feedback)}
-                    onClick={() => choose({ text: button.value, isCorrect: correct })}
-                  >{button.label}</button>
-                )
-              })}
+    <>
+      <section className="card review-card" aria-labelledby="review-title">
+        <p className="eyebrow">Spelling</p>
+        <h2 id="review-title" className="prompt-text" lang="el">{word(Boolean(feedback))}</h2>
+        <p className="spelling-meaning">
+          {meaningOf(entry)}
+          {prompt.hint && <> · <abbr title={formLabelLong(entry.features, entry.pos)}>{prompt.hint}</abbr></>}
+        </p>
+        <p className="articles-question">Which letters fill the gap?</p>
+        <div className="answer-rows" lang="el">
+          {prompt.answerRows?.map(row => (
+            <div className="answer-row" role="group" aria-label={row.label} key={row.label}>
+              <span className="answer-row-label" lang="en" aria-hidden="true">{row.label}</span>
+              <div className={row.buttons.length === 2 ? 'answer-buttons pair' : 'answer-buttons five'}>
+                {row.buttons.map(button => {
+                  const correct = accepted.has(button.value)
+                  return (
+                    <button
+                      type="button"
+                      key={button.value}
+                      className={`choice answer-button ${feedback && correct ? 'correct' : ''} ${feedback?.selected === button.value && !correct ? 'incorrect' : ''}`}
+                      disabled={Boolean(feedback)}
+                      onClick={() => choose({ text: button.value, isCorrect: correct })}
+                    >{button.label}</button>
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-      {feedback && (
-        <div className={feedback.correct ? 'feedback correct-feedback' : 'feedback incorrect-feedback'} role="status">
-          <strong className="feedback-verdict">{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
-          {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{prompt.expectedAnswer}</span></span>}
-          <span className="feedback-form"> <span lang="el">{entry.greek}</span>{entry.wordGreek !== entry.greek && <>, from <span lang="el">{entry.wordGreek}</span></>}</span>
-          <button className="primary-action" onClick={next} autoFocus>Next</button>
+          ))}
         </div>
-      )}
-    </section>
+        {feedback && (
+          <Feedback correct={feedback.correct}>
+            {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{prompt.expectedAnswer}</span></span>}
+            <span className="feedback-form"> <span lang="el">{entry.greek}</span>{entry.wordGreek !== entry.greek && <>, from <span lang="el">{entry.wordGreek}</span></>}</span>
+          </Feedback>
+        )}
+      </section>
+      {feedback && <NextButton onNext={next} />}
+    </>
   )
 }

@@ -2,11 +2,12 @@ import { useState } from 'react'
 import type { GrammarGroup } from '../nameTheForm'
 import type { ReviewPrompt } from '../reviewEngine'
 import { customGroupLabels } from './types'
-import type { Feedback } from './types'
+import { ActionBar, Feedback, NextButton } from './ActionBar'
+import type { Feedback as FeedbackState } from './types'
 
 interface NameFormReviewProps {
   prompt: ReviewPrompt
-  feedback?: Feedback
+  feedback?: FeedbackState
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
 }
@@ -47,57 +48,59 @@ export function NameFormReview({ prompt, feedback, choose, next }: NameFormRevie
   const labels = (prompt.readings ?? []).map(reading => reading.label)
 
   return (
-    <section className="card review-card" aria-labelledby="review-title">
-      <p className="eyebrow">Name the form</p>
-      <h2 id="review-title" className="prompt-text" lang="el">{prompt.promptText}</h2>
-      {prompt.entry.wordGreek !== prompt.entry.greek && <p className="name-source">from <span lang="el">{prompt.entry.wordGreek}</span></p>}
-      <p className="articles-question">Which form is it?</p>
-      <div className="answer-rows">
-        {groups.map(({ group, values }, index) => (
-          <div className="answer-row" role="group" aria-label={GROUP_LABELS[group]} key={group}>
-            <span className="answer-row-label" aria-hidden="true">{GROUP_LABELS[group]}</span>
-            <div className={values.length === 2 ? 'answer-buttons pair' : values.length === 3 || group === 'person' ? 'answer-buttons few' : 'answer-buttons'}>
-              {values.map(value => {
-                const right = shown?.[index] === value
-                const wrong = Boolean(feedback) && chosen[index] === value && !right
-                return (
-                  <button
-                    type="button"
-                    key={value}
-                    className={`choice answer-button ${right ? 'correct' : ''} ${wrong ? 'incorrect' : ''}`}
-                    disabled={Boolean(feedback)}
-                    aria-pressed={feedback ? undefined : picked[group] === value}
-                    aria-label={VALUE_NAMES[value]}
-                    onClick={() => setPicked(current => ({ ...current, [group]: value }))}
-                  >{VALUE_LABELS[value] ?? value}</button>
-                )
-              })}
+    <>
+      <section className="card review-card" aria-labelledby="review-title">
+        <p className="eyebrow">Name the form</p>
+        <h2 id="review-title" className="prompt-text" lang="el">{prompt.promptText}</h2>
+        {prompt.entry.wordGreek !== prompt.entry.greek && <p className="name-source">from <span lang="el">{prompt.entry.wordGreek}</span></p>}
+        <p className="articles-question">Which form is it?</p>
+        <div className="answer-rows">
+          {groups.map(({ group, values }, index) => (
+            <div className="answer-row" role="group" aria-label={GROUP_LABELS[group]} key={group}>
+              <span className="answer-row-label" aria-hidden="true">{GROUP_LABELS[group]}</span>
+              <div className={values.length === 2 ? 'answer-buttons pair' : values.length === 3 || group === 'person' ? 'answer-buttons few' : 'answer-buttons'}>
+                {values.map(value => {
+                  const right = shown?.[index] === value
+                  const wrong = Boolean(feedback) && chosen[index] === value && !right
+                  return (
+                    <button
+                      type="button"
+                      key={value}
+                      className={`choice answer-button ${right ? 'correct' : ''} ${wrong ? 'incorrect' : ''}`}
+                      disabled={Boolean(feedback)}
+                      aria-pressed={feedback ? undefined : picked[group] === value}
+                      aria-label={VALUE_NAMES[value]}
+                      onClick={() => setPicked(current => ({ ...current, [group]: value }))}
+                    >{VALUE_LABELS[value] ?? value}</button>
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-      {!feedback && (
-        <button
-          type="button"
-          className="primary-action name-check"
-          disabled={!complete}
-          onClick={() => {
-            const answer = selection.join(' ')
-            choose({ text: answer, isCorrect: accepted.has(answer) })
-          }}
-        >Check</button>
-      )}
-      {feedback && (
-        <div className={feedback.correct ? 'feedback correct-feedback' : 'feedback incorrect-feedback'} role="status">
-          <strong className="feedback-verdict">{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
-          {!feedback.correct && <span className="feedback-expected"> Expected answer: {labels.join(' or ')}</span>}
-          {feedback.correct && labels.length > 1 && <span className="feedback-alternatives"> It can be {labels.join(' or ')}.</span>}
-          <span className="feedback-form"> <span lang="el">{prompt.entry.greek}</span>{prompt.entry.wordGreek !== prompt.entry.greek && <>, from <span lang="el">{prompt.entry.wordGreek}</span></>}</span>
-          <span className="feedback-alternatives"> Meaning: {prompt.entry.english}</span>
-          <button className="primary-action" onClick={next} autoFocus>Next</button>
+          ))}
         </div>
+        {feedback && (
+          <Feedback correct={feedback.correct}>
+            {!feedback.correct && <span className="feedback-expected"> Expected answer: {labels.join(' or ')}</span>}
+            {feedback.correct && labels.length > 1 && <span className="feedback-alternatives"> It can be {labels.join(' or ')}.</span>}
+            <span className="feedback-form"> <span lang="el">{prompt.entry.greek}</span>{prompt.entry.wordGreek !== prompt.entry.greek && <>, from <span lang="el">{prompt.entry.wordGreek}</span></>}</span>
+            <span className="feedback-alternatives"> Meaning: {prompt.entry.english}</span>
+          </Feedback>
+        )}
+      </section>
+      {feedback ? <NextButton onNext={next} /> : (
+        <ActionBar>
+          <button
+            type="button"
+            className="primary-action"
+            disabled={!complete}
+            onClick={() => {
+              const answer = selection.join(' ')
+              choose({ text: answer, isCorrect: accepted.has(answer) })
+            }}
+          >Check</button>
+        </ActionBar>
       )}
-    </section>
+    </>
   )
 }
 

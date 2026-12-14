@@ -97,7 +97,9 @@ test('submitting records one progress record, and a remount after the answer kee
   const second = await mount(storage)
   expect(second.container.querySelector('.feedback')!.textContent).toBe(expected)
   expect((second.container.querySelector('#typed-answer') as HTMLInputElement).readOnly).toBe(true)
-  expect(button(second.container, 'Submit answer').disabled).toBe(true)
+  // During feedback the action bar holds Next in place of Submit answer.
+  expect(button(second.container, 'Submit answer')).toBeUndefined()
+  expect(second.container.querySelector('.action-bar')!.textContent).toBe('Next')
   expect(answeredCount(loadProgress(storage))).toBe(1)
 
   await act(async () => { button(second.container, 'Next').click() })

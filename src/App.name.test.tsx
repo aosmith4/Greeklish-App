@@ -106,8 +106,12 @@ test('picking case and number: every reading of the spelling counts, and the rev
   // The last reading of the spelling, which is not always the form that was drawn.
   await answer(first.container, readings.at(-1)!)
   expect(check().disabled).toBe(false)
+  // Check waits in the action bar; picks are marked as pressed until it is tapped.
+  expect(check().closest('.action-bar')).not.toBeNull()
+  expect(first.container.querySelectorAll('.answer-button[aria-pressed="true"]')).toHaveLength(readings.at(-1)!.length)
   await click(first.container, 'Check')
   expect(verdict(first.container)).toBe('Correct!')
+  expect(first.container.querySelector('.action-bar')!.textContent).toBe('Next')
   expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ nmg: [1, 1] }])
 
   await click(first.container, 'Next')
