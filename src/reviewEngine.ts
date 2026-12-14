@@ -99,7 +99,9 @@ export interface ReviewSession {
   snapshot(): ReviewSessionSnapshot
 }
 
-export const REVIEW_SNAPSHOT_VERSION = 2
+export const REVIEW_SNAPSHOT_VERSION = 3
+/** Version 2 stored the cycle as entry IDs; it is still read, so a review saved before an update can resume. */
+const LEGACY_SNAPSHOT_VERSION = 2
 
 /** Compact record of past directions. It holds all the data that direction balancing uses. */
 export interface DirectionSummary {
@@ -129,7 +131,11 @@ export interface ReviewSessionSnapshot {
   readonly attempts: number
   readonly normalSinceRepeat: number
   readonly normalPosition: number
-  readonly normalCycleIds: readonly string[]
+  /**
+   * The current cycle's order, as positions in the eligible entries passed to the session. The caller saves
+   * those entry IDs once, so the cycle does not repeat them (version 2 stored `normalCycleIds` instead).
+   */
+  readonly normalCycle: readonly number[]
   readonly directions: DirectionSummary
   readonly pending: readonly ScheduledReintroduction[]
   readonly missStreaks: readonly { readonly entryId: string; readonly streak: number }[]
@@ -205,6 +211,7 @@ interface SessionState {
 function buildSession(options: ReviewSessionOptions, state: SessionState): ReviewSession {
   const random = options.random ?? Math.random
   const { pending, missStreaks, recordedAttempts, displayedEntries } = state
+  const positionOf = new Map(options.eligibleEntries.map((entry, index) => [entry.id, index]))
 
   const startNextCycle = () => {
     state.normalCycle = createReviewRotation(options.eligibleEntries, random)
@@ -285,7 +292,7 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
       attempts: state.attempts,
       normalSinceRepeat: state.normalSinceRepeat,
       normalPosition: state.normalPosition,
-      normalCycleIds: state.normalCycle.map((entry) => entry.id),
+      normalCycle: state.normalCycle.map((entry) => positionOf.get(entry.id) as number),
       directions: { ...state.directions, recent: [...state.directions.recent] },
       pending: pending.map(({ entryId, dueAttempt, missStreak }) => ({ entryId, dueAttempt, missStreak })),
       missStreaks: [...missStreaks].map(([entryId, streak]) => ({ entryId, streak })),
@@ -324,7 +331,7 @@ export function hydrateReviewSession(options: ReviewSessionOptions, value: unkno
 }
 
 function hydrate(options: ReviewSessionOptions, value: unknown): HydratedReviewSession | undefined {
-  if (!isRecord(value) || value.version !== REVIEW_SNAPSHOT_VERSION) return undefined
+  if (!isRecord(value) || (value.version !== REVIEW_SNAPSHOT_VERSION && value.version !== LEGACY_SNAPSHOT_VERSION)) return undefined
   const byId = new Map(options.eligibleEntries.map((entry) => [entry.id, entry]))
   if (byId.size !== options.eligibleEntries.length) return undefined
 
@@ -332,7 +339,7 @@ function hydrate(options: ReviewSessionOptions, value: unknown): HydratedReviewS
   if (![cycle, attempts, normalSinceRepeat, normalPosition].every(isCount)) return undefined
   if (typeof value.currentPromptRecorded !== 'boolean') return undefined
 
-  const cycleIds = value.normalCycleIds
+  const cycleIds = value.version === LEGACY_SNAPSHOT_VERSION ? value.normalCycleIds : readCyclePositions(value.normalCycle, options.eligibleEntries)
   if (!Array.isArray(cycleIds) || !cycleIds.every((id) => typeof id === 'string')) return undefined
   // The saved normal cycle must be a permutation of exactly the eligible entries.
   if (cycleIds.length !== byId.size || new Set(cycleIds).size !== byId.size || !cycleIds.every((id) => byId.has(id))) return undefined
@@ -382,6 +389,17 @@ function hydrate(options: ReviewSessionOptions, value: unknown): HydratedReviewS
     ...(currentPrompt ? { currentPrompt } : {}),
   }
   return { session: buildSession(options, state), currentPrompt, currentPromptRecorded: value.currentPromptRecorded }
+}
+
+/** Turns saved positions back into entry IDs; anything that is not a valid position makes the snapshot invalid. */
+function readCyclePositions(value: unknown, eligibleEntries: readonly VocabularyEntry[]): readonly string[] | undefined {
+  if (!Array.isArray(value)) return undefined
+  const ids: string[] = []
+  for (const position of value) {
+    if (!isCount(position) || position >= eligibleEntries.length) return undefined
+    ids.push(eligibleEntries[position].id)
+  }
+  return ids
 }
 
 function readDirectionSummary(value: unknown, attempts: number): DirectionSummary | undefined {
