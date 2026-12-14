@@ -52,7 +52,9 @@ test('chapter tiles show word counts, and choosing chapters updates the summary'
   expect(chapterTile(container, 'Welcome').getAttribute('aria-label')).toBe('Chapter 1, Welcome, 19 words')
   expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers71 words')
   expect(summary(container)).toContain('All chapters')
-  expect(summary(container)).toContain('All words, dictionary form, 406 prompts')
+  // Every word has exactly one dictionary form, so the default selection has one prompt per word in words.csv.
+  const wordCount = file('words.csv').trim().split('\n').length - 1
+  expect(summary(container)).toContain(`All words, dictionary form, ${wordCount} prompts`)
   await toggleChapter(container, 'Welcome')
   await toggleChapter(container, 'Numbers')
   expect(summary(container)).toContain('Chapter 1 and Numbers')
