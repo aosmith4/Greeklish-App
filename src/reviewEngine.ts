@@ -1,6 +1,7 @@
 import { answerVariants, normalizeLooseAnswer } from './answerMatching'
 import { answerRowsFor, readingsFor, type AnswerButtonRow, type Reading } from './articles'
 import { acceptedFormAnswers, dictionaryPrompt, distractorTiers, formAnswer } from './formBuilding'
+import { groupsFor, namedReadings, type GroupChoice } from './nameTheForm'
 import { definiteArticle } from './vocab/grammar'
 import type { Activity, ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
@@ -58,8 +59,10 @@ export interface ReviewPrompt {
   readonly activity: Activity
   /** Articles only: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
   readonly answerRows?: readonly AnswerButtonRow[]
-  /** Articles only: every reading of the shown spelling, the shown form first, for feedback. */
+  /** Articles and Name the form: every reading of the shown spelling, the shown form first, for feedback. */
   readonly readings?: readonly Reading[]
+  /** Name the form only: the grammar groups to pick from. An answer is one value per group, joined by spaces. */
+  readonly grammarGroups?: readonly GroupChoice[]
 }
 
 export type NextReviewPrompt =
@@ -261,7 +264,7 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
       if (!queued) return { status: 'unavailable', reason: 'no-eligible-entries' }
       state.attempts += 1
       const activity = options.activity ?? 'recall'
-      // Articles and Form building always answer in Greek; they are recorded like a to-Greek prompt.
+      // Other activities are always answered in Greek or by tapping; they are recorded like a to-Greek prompt.
       const direction = activity === 'recall' ? chooseDirection(options.promptDirectionPreference, state.directions, random) : 'english-to-greek'
       state.directions = addDirection(state.directions, direction)
       if (queued.source === 'normal-cycle') state.normalSinceRepeat += 1
@@ -272,7 +275,9 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
           ? createArticlesPrompt(queued.entry, options)
           : activity === 'forms'
             ? createFormsPrompt(queued.entry, options, random)
-            : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
+            : activity === 'name'
+              ? createNamePrompt(queued.entry, options)
+              : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
         attempt: state.attempts,
         cycle: state.cycle,
         source: queued.source,
@@ -449,7 +454,8 @@ function readPrompt(
   if (!entry || value.attempt !== attempts || !isCount(value.cycle) || value.cycle < 1) return undefined
   if (value.source !== 'normal-cycle' && value.source !== 'reintroduced') return undefined
   if (!isDirection(value.direction)) return undefined
-  if (options.activity === 'articles') return readArticlesPrompt(options, entry, value, attempts)
+  if (options.activity === 'articles') return readFixedPrompt(createArticlesPrompt(entry, options), value, attempts)
+  if (options.activity === 'name') return readFixedPrompt(createNamePrompt(entry, options), value, attempts)
   if (options.activity === 'forms') return readFormsPrompt(options, entry, value, attempts)
   if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
   if (value.challengeLevel !== options.challengeLevel) return undefined
@@ -480,9 +486,11 @@ function readPrompt(
   }
 }
 
-/** An Articles prompt is rebuilt from its entry; the saved values must agree with it, and it has no choices to restore. */
-function readArticlesPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
-  const expected = createArticlesPrompt(entry, options)
+/**
+ * An Articles or Name the form prompt is rebuilt from its entry; the saved values must agree with it, and it has no
+ * choices to restore.
+ */
+function readFixedPrompt(expected: ReviewPrompt, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
   if (value.direction !== expected.direction || value.challengeLevel !== expected.challengeLevel || value.multipleChoice !== undefined) return undefined
   if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
   return { ...expected, attempt: attempts, cycle: value.cycle as number, source: value.source as ReviewPrompt['source'] }
@@ -597,6 +605,34 @@ export function createArticlesPrompt(entry: VocabularyEntry, options: Pick<Revie
     activity: 'articles',
     answerRows: answerRowsFor(entry, options.eligibleEntries),
     readings,
+  }
+}
+
+/**
+ * A Name the form prompt: the form alone, and the grammar groups that vary between the word's forms. Every reading
+ * of the spelling is accepted (καλές: fem. nom. pl. or fem. acc. pl.). It uses no randomness, so a restored
+ * prompt is rebuilt exactly.
+ */
+export function createNamePrompt(entry: VocabularyEntry, options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'wordForms'>): ReviewPrompt {
+  const forms = wordFormsOf(entry, options)
+  const readings = namedReadings(entry, forms)
+  const acceptedAnswers = readings.map((reading) => reading.answer)
+  return {
+    entry,
+    attempt: 0,
+    cycle: 0,
+    source: 'normal-cycle',
+    direction: 'english-to-greek',
+    promptText: entry.greek,
+    requiredAnswerLanguage: 'Greek',
+    expectedAnswer: acceptedAnswers[0] ?? '',
+    acceptedAnswers,
+    alsoAccepted: acceptedAnswers.slice(1),
+    hintRequired: false,
+    challengeLevel: 'multiple-choice',
+    activity: 'name',
+    grammarGroups: groupsFor(forms),
+    readings: readings.map(({ answer, label }) => ({ answer, phrase: entry.greek, label })),
   }
 }
 

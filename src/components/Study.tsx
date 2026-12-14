@@ -30,6 +30,7 @@ const NOTHING_FOR: Record<Activity, string> = {
   recall: 'Nothing matches. Change a choice above.',
   articles: 'Articles & pronouns needs nouns, or verbs in more than one form. Change a choice above.',
   forms: 'Form building needs words with more than one form, and Forms other than Dictionary. Change a choice above.',
+  name: 'Name the form needs words with more than one form, and Forms other than Dictionary. Change a choice above.',
 }
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
@@ -139,10 +140,10 @@ export function Study({ settings, options, entries, count, update, start, resuma
 
       <section className="study-section" aria-labelledby="how-title">
         <div className="section-head"><h2 id="how-title">How to practise</h2></div>
-        <Segmented legend="Practise" name="activity" value={settings.activity} options={activities} change={(v: Activity) => set('activity', v)} />
+        <Segmented legend="Practise" name="activity" value={settings.activity} options={activities} change={(v: Activity) => set('activity', v)} twoColumns />
         <p className="note">{activityNotes[settings.activity]}</p>
-        {/* Articles is always answered by tapping, and Form building in Greek; these stay saved for Meaning. */}
-        {settings.activity !== 'articles' && (
+        {/* Articles and Name the form are always answered by tapping, and Form building in Greek; these stay saved for Meaning. */}
+        {(settings.activity === 'recall' || settings.activity === 'forms') && (
           <>
             <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
             <p className="note">{(settings.activity === 'forms' ? formLevelNotes : levelNotes)[settings.challengeLevel]}</p>

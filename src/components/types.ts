@@ -7,12 +7,14 @@ export const activities: readonly { value: Activity; label: string }[] = [
   { value: 'recall', label: 'Meaning' },
   { value: 'articles', label: 'Articles & pronouns' },
   { value: 'forms', label: 'Form building' },
+  { value: 'name', label: 'Name the form' },
 ]
 
 export const activityNotes: Record<Activity, string> = {
   recall: 'Give the meaning of each form in the other language.',
   articles: 'Tap the article for a noun form, or the pronoun for a verb form. Every article that fits the spelling counts.',
   forms: 'See a word and a grammar label, and give that form: nouns with their article; a verb’s pronoun is optional.',
+  name: 'See a form and tap its grammar: case and number, or tense and person. Where a spelling fits more than one form, any of them counts.',
 }
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [

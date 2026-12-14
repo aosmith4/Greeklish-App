@@ -3,6 +3,7 @@ import { evaluateAnswer } from './answerMatching'
 import { wordFormsLookup } from './articles'
 import { formAnswerMatches } from './formBuilding'
 import { ArticlesReview } from './components/ArticlesReview'
+import { NameFormReview } from './components/NameFormReview'
 import { Review } from './components/Review'
 import { detectInstallEnvironment, useInstallPrompt } from './components/InstallHelp'
 import { Settings } from './components/Settings'
@@ -172,7 +173,10 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
       {view === 'review' && active && active.prompt.activity === 'articles' && (
         <ArticlesReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
       )}
-      {view === 'review' && active && active.prompt.activity !== 'articles' && (
+      {view === 'review' && active && active.prompt.activity === 'name' && (
+        <NameFormReview key={`${active.sessionId}:${active.prompt.attempt}`} prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
+      )}
+      {view === 'review' && active && (active.prompt.activity === 'recall' || active.prompt.activity === 'forms') && (
         <Review
           prompt={active.prompt}
           feedback={active.feedback}

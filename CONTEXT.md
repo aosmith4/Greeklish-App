@@ -43,7 +43,7 @@ The combined set of one or more chapters and word types that determines the elig
 _Avoid_: deck, course
 
 **Activity**:
-What a review practises with the chosen forms: Meaning (recall of the form in the other language), Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form) or Form building (a form given from its word's dictionary form and a grammar label). Chosen first under How to practise.
+What a review practises with the chosen forms: Meaning (recall of the form in the other language), Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form) Form building (a form given from its word's dictionary form and a grammar label) or Name the form (the grammar of a shown form). Chosen first under How to practise.
 _Avoid_: mode, game
 
 **Challenge level**:
