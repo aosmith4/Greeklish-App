@@ -742,7 +742,7 @@ vriskomai,βρίσκομαι,to be (located),I am located,verb,,,10,
 synorevo,συνορεύω,to border,,verb,,,10,
 gyro,γύρω,around,,adverb,,,10,
 gyro-mas,γύρω μας,around us,,expression,,,10,
-episis,επίσης,also,,adverb,,,10,
+episis,επίσης,also; the same to you!,,adverb,,,10,
 kyrios-adverb,κυρίως,mainly,,adverb,,,10,
 mpanana,μπανάνα,banana,,noun,f,,11,fruit
 fraoula,φράουλα,strawberry,,noun,f,,11,fruit
@@ -1083,7 +1083,7 @@ gyro-sti-mia,γύρω στη μία,around one o'clock,,expression,,,14,
 kata-ti-mia,κατά τη μία,at about one o'clock,,expression,,,14,
 kano-parti,κάνω πάρτι,I'm having a party,,expression,,,14,
 na-ziseis,να ζήσεις!,happy birthday! congratulations!,to one person,expression,,,14,
-na-zisete,να ζήσετε!,happy birthday! congratulations!,"to several people, or polite",expression,,,14,
+na-zisete,να ζήσετε!,happy birthday! congratulations! have a long life together!,"to several people, or polite",expression,,,14,
 sti-schara,στη σχάρα,"grilled, on the grill",,expression,,,14,
 ti-ora-einai,τι ώρα είναι;,what time is it?,,expression,,,14,
 chronia-polla,χρόνια πολλά!,happy birthday! many happy returns!,,expression,,,14,
@@ -1300,3 +1300,60 @@ vazo-trapezi,βάζω τραπέζι,"I lay the table, I host a meal",,expressio
 echo-ora,έχω ώρα,I have time (for something),,expression,,,16,
 kala-les,καλά λες,you are right,,expression,,,16,
 kali-orexi,καλή όρεξη!,bon appetit!,,expression,,,16,
+fevgo,φεύγω,to leave,,verb,,,review-2,
+giortazo,γιορτάζω,to celebrate (a name day),,verb,,,review-2,
+mera,μέρα,day,,noun,f,,review-2,
+apogevma,απόγευμα,afternoon,,noun,n,,review-2,
+arravonas,αρραβώνας,engagement,,noun,m,,review-2,
+thanatos,θάνατος,death,,noun,m,,review-2,
+kideia,κηδεία,funeral,,noun,f,,review-2,
+efchi,ευχή,wish,,noun,f,,review-2,wishes
+apantisi,απάντηση,"answer, reply",,noun,f,,review-2,
+eftychismenos,ευτυχισμένος,happy,content,adjective,,,review-2,
+geia,γεια!,hi! / bye!,,expression,,,review-2,greetings
+geia-sou,γεια σου!,hello! / bye!,to one person,expression,,,review-2,greetings
+geia-sas,γεια σας!,hello! / bye!,"to several people, or polite",expression,,,review-2,greetings
+chairete,χαίρετε!,hello! (formal),,expression,,,review-2,greetings
+antio,αντίο!,goodbye!,to one person,expression,,,review-2,greetings
+antio-sas,αντίο σας!,goodbye!,"to several people, or polite",expression,,,review-2,greetings
+geia-chara,γεια χαρά!,bye! farewell!,,expression,,,review-2,greetings
+kalimera-sas,καλημέρα σας!,good morning!,"to several people, or polite",expression,,,review-2,greetings
+kalispera-sas,καλησπέρα σας!,good evening!,"to several people, or polite",expression,,,review-2,greetings
+kalinychta-sas,καληνύχτα σας!,good night!,"to several people, or polite",expression,,,review-2,greetings
+kalo-apogevma,καλό απόγευμα!,good afternoon!,,expression,,,review-2,greetings
+kalo-vradi,καλό βράδυ!,have a nice evening!,,expression,,,review-2,greetings
+kai-tou-chronou,και του χρόνου!,and many more next year!,,expression,,,review-2,wishes
+na-se-chairomaste,να σε χαιρόμαστε!,may you always be our pride and joy!,to one person,expression,,,review-2,wishes
+na-sas-chairomaste,να σας χαιρόμαστε!,may you always be our pride and joy!,"to several people, or polite",expression,,,review-2,wishes
+na-ta-ekatostiseis,να τα εκατοστίσεις!,happy birthday! may you live to be a hundred!,to one person,expression,,,review-2,wishes
+na-ta-ekatostisete,να τα εκατοστίσετε!,happy birthday! may you live to be a hundred!,"to several people, or polite",expression,,,review-2,wishes
+na-sou-zisei,να σου ζήσει!,congratulations! (on your child),to one person,expression,,,review-2,wishes
+na-sas-zisei,να σας ζήσει!,congratulations! (on your child),"to several people, or polite",expression,,,review-2,wishes
+na-ton-chairesai,να τον χαίρεσαι!,congratulations! may you be proud of him/her,to one person,expression,,,review-2,wishes
+na-ton-chaireste,να τον χαίρεστε!,congratulations! may you be proud of him/her,"to several people, or polite",expression,,,review-2,wishes
+sygcharitiria,συγχαρητήρια!,congratulations!,,expression,,,review-2,wishes
+ta-sygcharitiria-mou,τα συγχαρητήριά μου!,my congratulations!,,expression,,,review-2,wishes
+panta-eftychismenoi,πάντα ευτυχισμένοι!,always be happy!,,expression,,,review-2,wishes
+oles-mou-tis-efches,όλες μου τις ευχές!,all my best!,,expression,,,review-2,wishes
+ta-syllypitiria-mou,τα συλλυπητήριά μου!,my condolences!,,expression,,,review-2,wishes
+na-ziseis-na-ton-thymasai,να ζήσεις να τον θυμάσαι!,my condolences! (may you live to remember him/her),to one person,expression,,,review-2,wishes
+na-zisete-na-ton-thymaste,να ζήσετε να τον θυμάστε!,my condolences! (may you live to remember him/her),"to several people, or polite",expression,,,review-2,wishes
+efcharisto-poly,ευχαριστώ πολύ!,thank you very much!,,expression,,,review-2,wishes
+na-eisai-kala,να είσαι καλά!,"thank you, be well!",to one person,expression,,,review-2,wishes
+na-eiste-kala,να είστε καλά!,"thank you, be well!","to several people, or polite",expression,,,review-2,wishes
+ti-theleis,τι θέλεις;,what do you want?,to one person,expression,,,review-2,questions
+ti-thelete,τι θέλετε;,what do you want?,"to several people, or polite",expression,,,review-2,questions
+ti-tha-itheles,τι θα ήθελες;,what would you like?,to one person,expression,,,review-2,questions
+ti-tha-thelate,τι θα θέλατε;,what would you like?,"to several people, or polite",expression,,,review-2,questions
+ti-chroma-einai,τι χρώμα είναι;,what colour is it?,,expression,,,review-2,questions
+poio-einai-to-noumero-sou,ποιο είναι το νούμερό σου;,what is your size?,,expression,,,review-2,questions
+ti-imerominia-echoume,τι ημερομηνία έχουμε;,what's the date today?,,expression,,,review-2,questions
+ti-kaneis-kathe-mera,τι κάνεις κάθε μέρα;,what do you do every day?,,expression,,,review-2,questions
+ti-sou-aresei-na-kaneis,τι σου αρέσει να κάνεις;,what do you like to do?,,expression,,,review-2,questions
+ti-ypikootita-echeis,τι υπηκοότητα έχεις;,what is your citizenship?,,expression,,,review-2,questions
+ti-katagogi-echeis,τι καταγωγή έχεις;,what is your origin?,,expression,,,review-2,questions
+apo-pote,από πότε;,since when?,,expression,,,review-2,questions
+poso-echei-to-kilo,πόσο έχει το κιλό;,how much is it a kilo?,,expression,,,review-2,questions
+poson-chronon-eisai,πόσων χρονών είσαι;,how old are you?,to one person,expression,,,review-2,questions
+poson-chronon-eiste,πόσων χρονών είστε;,how old are you?,"to several people, or polite",expression,,,review-2,questions
+pos-mou-einai,πώς μου είναι;,how does it look on me?,,expression,,,review-2,questions

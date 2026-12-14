@@ -168,7 +168,7 @@ Checks:
 - Each word has exactly the forms its paradigm requires: no missing, extra or duplicate grammar combinations.
 - The dictionary form matches `words.greek`.
 - Nouns' form gender equals the word's gender.
-- Every Greek word of more than one syllable has exactly one accent and every monosyllable none, with short allowlists of known exceptions (ποιος, μιας; ή, πού, πώς) in `src/vocab/greekText.ts`.
+- Every Greek word of more than one syllable has exactly one accent and every monosyllable none, with short allowlists of known exceptions (ποιος, μιας; ή, πού, πώς) in `src/vocab/greekText.ts`. A word may carry a second accent on its last syllable when the next word is an enclitic pronoun (τα συλλυπητήριά μου, το νούμερό σου).
 - Greek fields contain Greek letters only (plus spaces and punctuation); English fields contain no Greek.
 - Every form has an `english` value.
 

@@ -93,8 +93,9 @@ function checkGreek(file: VocabularyIssue['file'], line: number, field: string, 
     issues.push({ file, line, message: `${field} "${text}" must contain only Greek letters and punctuation` })
     return
   }
-  for (const word of greekWords(text)) {
-    const problem = accentProblem(word)
+  const words = greekWords(text)
+  for (const [index, word] of words.entries()) {
+    const problem = accentProblem(word, words[index + 1])
     if (problem) issues.push({ file, line, message: `${field}: ${problem}` })
   }
 }
