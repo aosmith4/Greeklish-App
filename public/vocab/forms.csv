@@ -7699,3 +7699,884 @@ logo-zestis,λόγω ζέστης,,,,,,,,,,because of the heat
 mera-nychta,μέρα-νύχτα,,,,,,,,,,day and night
 mechri,μέχρι,,,,,,,,,,until
 choris,χωρίς,,,,,,,,,,without
+syzygos-m,σύζυγος,,nom,sg,m,,,,,,spouse
+syzygos-m,σύζυγο,,acc,sg,m,,,,,,spouse
+syzygos-m,συζύγου,,gen,sg,m,,,,,,of the spouse
+syzygos-m,σύζυγε,,voc,sg,m,,,,,,spouse!
+syzygos-m,σύζυγοι,,nom,pl,m,,,,,,spouses
+syzygos-m,συζύγους,,acc,pl,m,,,,,,spouses
+syzygos-m,συζύγων,,gen,pl,m,,,,,,of the spouses
+syzygos-m,σύζυγοι,,voc,pl,m,,,,,,spouses!
+syzygos-f,σύζυγος,,nom,sg,f,,,,,,spouse
+syzygos-f,σύζυγο,,acc,sg,f,,,,,,spouse
+syzygos-f,συζύγου,,gen,sg,f,,,,,,of the spouse
+syzygos-f,σύζυγε,,voc,sg,f,,,,,,spouse!
+syzygos-f,σύζυγοι,,nom,pl,f,,,,,,spouses
+syzygos-f,συζύγους,,acc,pl,f,,,,,,spouses
+syzygos-f,συζύγων,,gen,pl,f,,,,,,of the spouses
+syzygos-f,σύζυγοι,,voc,pl,f,,,,,,spouses!
+zevgari,ζευγάρι,,nom,sg,n,,,,,,couple
+zevgari,ζευγάρι,,acc,sg,n,,,,,,couple
+zevgari,ζευγαριού,,gen,sg,n,,,,,,of the couple
+zevgari,ζευγάρι,,voc,sg,n,,,,,,couple!
+zevgari,ζευγάρια,,nom,pl,n,,,,,,couples
+zevgari,ζευγάρια,,acc,pl,n,,,,,,couples
+zevgari,ζευγαριών,,gen,pl,n,,,,,,of the couples
+zevgari,ζευγάρια,,voc,pl,n,,,,,,couples!
+pappous,παππούς,,nom,sg,m,,,,,,grandfather
+pappous,παππού,,acc,sg,m,,,,,,grandfather
+pappous,παππού,,gen,sg,m,,,,,,of the grandfather
+pappous,παππού,,voc,sg,m,,,,,,grandfather!
+pappous,παππούδες,,nom,pl,m,,,,,,grandfathers
+pappous,παππούδες,,acc,pl,m,,,,,,grandfathers
+pappous,παππούδων,,gen,pl,m,,,,,,of the grandfathers
+pappous,παππούδες,,voc,pl,m,,,,,,grandfathers!
+giagia,γιαγιά,,nom,sg,f,,,,,,grandmother
+giagia,γιαγιά,,acc,sg,f,,,,,,grandmother
+giagia,γιαγιάς,,gen,sg,f,,,,,,of the grandmother
+giagia,γιαγιά,,voc,sg,f,,,,,,grandmother!
+giagia,γιαγιάδες,,nom,pl,f,,,,,,grandmothers
+giagia,γιαγιάδες,,acc,pl,f,,,,,,grandmothers
+giagia,γιαγιάδων,,gen,pl,f,,,,,,of the grandmothers
+giagia,γιαγιάδες,,voc,pl,f,,,,,,grandmothers!
+gios,γιος,,nom,sg,m,,,,,,son
+gios,γιο,,acc,sg,m,,,,,,son
+gios,γιου,,gen,sg,m,,,,,,of the son
+gios,γιε,,voc,sg,m,,,,,,son!
+gios,γιοι,,nom,pl,m,,,,,,sons
+gios,γιους,,acc,pl,m,,,,,,sons
+gios,γιων,,gen,pl,m,,,,,,of the sons
+gios,γιοι,,voc,pl,m,,,,,,sons!
+moro,μωρό,,nom,sg,n,,,,,,baby
+moro,μωρό,,acc,sg,n,,,,,,baby
+moro,μωρού,,gen,sg,n,,,,,,of the baby
+moro,μωρό,,voc,sg,n,,,,,,baby!
+moro,μωρά,,nom,pl,n,,,,,,babies
+moro,μωρά,,acc,pl,n,,,,,,babies
+moro,μωρών,,gen,pl,n,,,,,,of the babies
+moro,μωρά,,voc,pl,n,,,,,,babies!
+adelfos,αδελφός,αδερφός,nom,sg,m,,,,,,brother
+adelfos,αδελφό,αδερφό,acc,sg,m,,,,,,brother
+adelfos,αδελφού,αδερφού,gen,sg,m,,,,,,of the brother
+adelfos,αδελφέ,αδερφέ,voc,sg,m,,,,,,brother!
+adelfos,αδελφοί,αδερφοί,nom,pl,m,,,,,,brothers
+adelfos,αδελφούς,αδερφούς,acc,pl,m,,,,,,brothers
+adelfos,αδελφών,αδερφών,gen,pl,m,,,,,,of the brothers
+adelfos,αδελφοί,αδερφοί,voc,pl,m,,,,,,brothers!
+adelfi-neuter,αδέλφι,αδέρφι,nom,sg,n,,,,,,sibling
+adelfi-neuter,αδέλφι,αδέρφι,acc,sg,n,,,,,,sibling
+adelfi-neuter,αδελφιού,αδερφιού,gen,sg,n,,,,,,of the sibling
+adelfi-neuter,αδέλφι,αδέρφι,voc,sg,n,,,,,,sibling!
+adelfi-neuter,αδέλφια,αδέρφια,nom,pl,n,,,,,,siblings
+adelfi-neuter,αδέλφια,αδέρφια,acc,pl,n,,,,,,siblings
+adelfi-neuter,αδελφιών,αδερφιών,gen,pl,n,,,,,,of the siblings
+adelfi-neuter,αδέλφια,αδέρφια,voc,pl,n,,,,,,siblings!
+eggonos,εγγονός,,nom,sg,m,,,,,,grandson
+eggonos,εγγονό,,acc,sg,m,,,,,,grandson
+eggonos,εγγονού,,gen,sg,m,,,,,,of the grandson
+eggonos,εγγονέ,,voc,sg,m,,,,,,grandson!
+eggonos,εγγονοί,,nom,pl,m,,,,,,grandsons
+eggonos,εγγονούς,,acc,pl,m,,,,,,grandsons
+eggonos,εγγονών,,gen,pl,m,,,,,,of the grandsons
+eggonos,εγγονοί,,voc,pl,m,,,,,,grandsons!
+eggoni,εγγονή,,nom,sg,f,,,,,,granddaughter
+eggoni,εγγονή,,acc,sg,f,,,,,,granddaughter
+eggoni,εγγονής,,gen,sg,f,,,,,,of the granddaughter
+eggoni,εγγονή,,voc,sg,f,,,,,,granddaughter!
+eggoni,εγγονές,,nom,pl,f,,,,,,granddaughters
+eggoni,εγγονές,,acc,pl,f,,,,,,granddaughters
+eggoni,εγγονών,,gen,pl,f,,,,,,of the granddaughters
+eggoni,εγγονές,,voc,pl,f,,,,,,granddaughters!
+eggoni-neuter,εγγόνι,,nom,sg,n,,,,,,grandchild
+eggoni-neuter,εγγόνι,,acc,sg,n,,,,,,grandchild
+eggoni-neuter,εγγονιού,,gen,sg,n,,,,,,of the grandchild
+eggoni-neuter,εγγόνι,,voc,sg,n,,,,,,grandchild!
+eggoni-neuter,εγγόνια,,nom,pl,n,,,,,,grandchildren
+eggoni-neuter,εγγόνια,,acc,pl,n,,,,,,grandchildren
+eggoni-neuter,εγγονιών,,gen,pl,n,,,,,,of the grandchildren
+eggoni-neuter,εγγόνια,,voc,pl,n,,,,,,grandchildren!
+syggenis-m,συγγενής,,nom,sg,m,,,,,,relative
+syggenis-m,συγγενή,,acc,sg,m,,,,,,relative
+syggenis-m,συγγενή,συγγενούς,gen,sg,m,,,,,,of the relative
+syggenis-m,συγγενή,,voc,sg,m,,,,,,relative!
+syggenis-m,συγγενείς,,nom,pl,m,,,,,,relatives
+syggenis-m,συγγενείς,,acc,pl,m,,,,,,relatives
+syggenis-m,συγγενών,,gen,pl,m,,,,,,of the relatives
+syggenis-m,συγγενείς,,voc,pl,m,,,,,,relatives!
+syggenis-f,συγγενής,,nom,sg,f,,,,,,relative
+syggenis-f,συγγενή,,acc,sg,f,,,,,,relative
+syggenis-f,συγγενή,συγγενούς,gen,sg,f,,,,,,of the relative
+syggenis-f,συγγενή,,voc,sg,f,,,,,,relative!
+syggenis-f,συγγενείς,,nom,pl,f,,,,,,relatives
+syggenis-f,συγγενείς,,acc,pl,f,,,,,,relatives
+syggenis-f,συγγενών,,gen,pl,f,,,,,,of the relatives
+syggenis-f,συγγενείς,,voc,pl,f,,,,,,relatives!
+theios,θείος,,nom,sg,m,,,,,,uncle
+theios,θείο,,acc,sg,m,,,,,,uncle
+theios,θείου,,gen,sg,m,,,,,,of the uncle
+theios,θείε,,voc,sg,m,,,,,,uncle!
+theios,θείοι,,nom,pl,m,,,,,,uncles
+theios,θείους,,acc,pl,m,,,,,,uncles
+theios,θείων,,gen,pl,m,,,,,,of the uncles
+theios,θείοι,,voc,pl,m,,,,,,uncles!
+theia,θεία,,nom,sg,f,,,,,,aunt
+theia,θεία,,acc,sg,f,,,,,,aunt
+theia,θείας,,gen,sg,f,,,,,,of the aunt
+theia,θεία,,voc,sg,f,,,,,,aunt!
+theia,θείες,,nom,pl,f,,,,,,aunts
+theia,θείες,,acc,pl,f,,,,,,aunts
+theia,θειών,,gen,pl,f,,,,,,of the aunts
+theia,θείες,,voc,pl,f,,,,,,aunts!
+xadelfos,ξάδελφος,ξάδερφος,nom,sg,m,,,,,,cousin
+xadelfos,ξάδελφο,ξάδερφο,acc,sg,m,,,,,,cousin
+xadelfos,ξαδέλφου,ξαδέρφου,gen,sg,m,,,,,,of the cousin
+xadelfos,ξάδελφε,ξάδερφε,voc,sg,m,,,,,,cousin!
+xadelfos,ξάδελφοι,ξάδερφοι,nom,pl,m,,,,,,cousins
+xadelfos,ξαδέλφους,ξαδέρφους,acc,pl,m,,,,,,cousins
+xadelfos,ξαδέλφων,ξαδέρφων,gen,pl,m,,,,,,of the cousins
+xadelfos,ξάδελφοι,ξάδερφοι,voc,pl,m,,,,,,cousins!
+xadelfi,ξαδέλφη,ξαδέρφη,nom,sg,f,,,,,,cousin
+xadelfi,ξαδέλφη,ξαδέρφη,acc,sg,f,,,,,,cousin
+xadelfi,ξαδέλφης,ξαδέρφης,gen,sg,f,,,,,,of the cousin
+xadelfi,ξαδέλφη,ξαδέρφη,voc,sg,f,,,,,,cousin!
+xadelfi,ξαδέλφες,ξαδέρφες,nom,pl,f,,,,,,cousins
+xadelfi,ξαδέλφες,ξαδέρφες,acc,pl,f,,,,,,cousins
+xadelfi,ξαδελφών,ξαδερφών,gen,pl,f,,,,,,of the cousins
+xadelfi,ξαδέλφες,ξαδέρφες,voc,pl,f,,,,,,cousins!
+xadelfi-neuter,ξαδέλφι,ξαδέρφι,nom,sg,n,,,,,,cousin
+xadelfi-neuter,ξαδέλφι,ξαδέρφι,acc,sg,n,,,,,,cousin
+xadelfi-neuter,ξαδελφιού,ξαδερφιού,gen,sg,n,,,,,,of the cousin
+xadelfi-neuter,ξαδέλφι,ξαδέρφι,voc,sg,n,,,,,,cousin!
+xadelfi-neuter,ξαδέλφια,ξαδέρφια,nom,pl,n,,,,,,cousins
+xadelfi-neuter,ξαδέλφια,ξαδέρφια,acc,pl,n,,,,,,cousins
+xadelfi-neuter,ξαδελφιών,ξαδερφιών,gen,pl,n,,,,,,of the cousins
+xadelfi-neuter,ξαδέλφια,ξαδέρφια,voc,pl,n,,,,,,cousins!
+anipsios,ανιψιός,,nom,sg,m,,,,,,nephew
+anipsios,ανιψιό,,acc,sg,m,,,,,,nephew
+anipsios,ανιψιού,,gen,sg,m,,,,,,of the nephew
+anipsios,ανιψιέ,,voc,sg,m,,,,,,nephew!
+anipsios,ανιψιοί,,nom,pl,m,,,,,,nephews
+anipsios,ανιψιούς,,acc,pl,m,,,,,,nephews
+anipsios,ανιψιών,,gen,pl,m,,,,,,of the nephews
+anipsios,ανιψιοί,,voc,pl,m,,,,,,nephews!
+anipsia,ανιψιά,,nom,sg,f,,,,,,niece
+anipsia,ανιψιά,,acc,sg,f,,,,,,niece
+anipsia,ανιψιάς,,gen,sg,f,,,,,,of the niece
+anipsia,ανιψιά,,voc,sg,f,,,,,,niece!
+anipsia,ανιψιές,,nom,pl,f,,,,,,nieces
+anipsia,ανιψιές,,acc,pl,f,,,,,,nieces
+anipsia,ανιψιών,,gen,pl,f,,,,,,of the nieces
+anipsia,ανιψιές,,voc,pl,f,,,,,,nieces!
+anipsi,ανίψι,,nom,sg,n,,,,,,nephew or niece
+anipsi,ανίψι,,acc,sg,n,,,,,,nephew or niece
+anipsi,ανιψιού,,gen,sg,n,,,,,,of the nephew or niece
+anipsi,ανίψι,,voc,sg,n,,,,,,nephew or niece!
+anipsi,ανίψια,,nom,pl,n,,,,,,nephews and nieces
+anipsi,ανίψια,,acc,pl,n,,,,,,nephews and nieces
+anipsi,ανιψιών,,gen,pl,n,,,,,,of the nephews and nieces
+anipsi,ανίψια,,voc,pl,n,,,,,,nephews and nieces!
+kastanos,καστανός,,nom,sg,m,,,,,,brown-haired
+kastanos,καστανό,,acc,sg,m,,,,,,brown-haired
+kastanos,καστανού,,gen,sg,m,,,,,,of the brown-haired
+kastanos,καστανέ,,voc,sg,m,,,,,,brown-haired!
+kastanos,καστανοί,,nom,pl,m,,,,,,brown-haired
+kastanos,καστανούς,,acc,pl,m,,,,,,brown-haired
+kastanos,καστανών,,gen,pl,m,,,,,,of the brown-haired
+kastanos,καστανοί,,voc,pl,m,,,,,,brown-haired!
+kastanos,καστανή,,nom,sg,f,,,,,,brown-haired
+kastanos,καστανή,,acc,sg,f,,,,,,brown-haired
+kastanos,καστανής,,gen,sg,f,,,,,,of the brown-haired
+kastanos,καστανή,,voc,sg,f,,,,,,brown-haired!
+kastanos,καστανές,,nom,pl,f,,,,,,brown-haired
+kastanos,καστανές,,acc,pl,f,,,,,,brown-haired
+kastanos,καστανών,,gen,pl,f,,,,,,of the brown-haired
+kastanos,καστανές,,voc,pl,f,,,,,,brown-haired!
+kastanos,καστανό,,nom,sg,n,,,,,,brown-haired
+kastanos,καστανό,,acc,sg,n,,,,,,brown-haired
+kastanos,καστανού,,gen,sg,n,,,,,,of the brown-haired
+kastanos,καστανό,,voc,sg,n,,,,,,brown-haired!
+kastanos,καστανά,,nom,pl,n,,,,,,brown-haired
+kastanos,καστανά,,acc,pl,n,,,,,,brown-haired
+kastanos,καστανών,,gen,pl,n,,,,,,of the brown-haired
+kastanos,καστανά,,voc,pl,n,,,,,,brown-haired!
+melachrinos,μελαχρινός,,nom,sg,m,,,,,,dark-haired
+melachrinos,μελαχρινό,,acc,sg,m,,,,,,dark-haired
+melachrinos,μελαχρινού,,gen,sg,m,,,,,,of the dark-haired
+melachrinos,μελαχρινέ,,voc,sg,m,,,,,,dark-haired!
+melachrinos,μελαχρινοί,,nom,pl,m,,,,,,dark-haired
+melachrinos,μελαχρινούς,,acc,pl,m,,,,,,dark-haired
+melachrinos,μελαχρινών,,gen,pl,m,,,,,,of the dark-haired
+melachrinos,μελαχρινοί,,voc,pl,m,,,,,,dark-haired!
+melachrinos,μελαχρινή,,nom,sg,f,,,,,,dark-haired
+melachrinos,μελαχρινή,,acc,sg,f,,,,,,dark-haired
+melachrinos,μελαχρινής,,gen,sg,f,,,,,,of the dark-haired
+melachrinos,μελαχρινή,,voc,sg,f,,,,,,dark-haired!
+melachrinos,μελαχρινές,,nom,pl,f,,,,,,dark-haired
+melachrinos,μελαχρινές,,acc,pl,f,,,,,,dark-haired
+melachrinos,μελαχρινών,,gen,pl,f,,,,,,of the dark-haired
+melachrinos,μελαχρινές,,voc,pl,f,,,,,,dark-haired!
+melachrinos,μελαχρινό,,nom,sg,n,,,,,,dark-haired
+melachrinos,μελαχρινό,,acc,sg,n,,,,,,dark-haired
+melachrinos,μελαχρινού,,gen,sg,n,,,,,,of the dark-haired
+melachrinos,μελαχρινό,,voc,sg,n,,,,,,dark-haired!
+melachrinos,μελαχρινά,,nom,pl,n,,,,,,dark-haired
+melachrinos,μελαχρινά,,acc,pl,n,,,,,,dark-haired
+melachrinos,μελαχρινών,,gen,pl,n,,,,,,of the dark-haired
+melachrinos,μελαχρινά,,voc,pl,n,,,,,,dark-haired!
+xanthos,ξανθός,,nom,sg,m,,,,,,blonde
+xanthos,ξανθό,,acc,sg,m,,,,,,blonde
+xanthos,ξανθού,,gen,sg,m,,,,,,of the blonde
+xanthos,ξανθέ,,voc,sg,m,,,,,,blonde!
+xanthos,ξανθοί,,nom,pl,m,,,,,,blonde
+xanthos,ξανθούς,,acc,pl,m,,,,,,blonde
+xanthos,ξανθών,,gen,pl,m,,,,,,of the blonde
+xanthos,ξανθοί,,voc,pl,m,,,,,,blonde!
+xanthos,ξανθιά,ξανθή,nom,sg,f,,,,,,blonde
+xanthos,ξανθιά,ξανθή,acc,sg,f,,,,,,blonde
+xanthos,ξανθιάς,ξανθής,gen,sg,f,,,,,,of the blonde
+xanthos,ξανθιά,ξανθή,voc,sg,f,,,,,,blonde!
+xanthos,ξανθές,,nom,pl,f,,,,,,blonde
+xanthos,ξανθές,,acc,pl,f,,,,,,blonde
+xanthos,ξανθών,,gen,pl,f,,,,,,of the blonde
+xanthos,ξανθές,,voc,pl,f,,,,,,blonde!
+xanthos,ξανθό,,nom,sg,n,,,,,,blonde
+xanthos,ξανθό,,acc,sg,n,,,,,,blonde
+xanthos,ξανθού,,gen,sg,n,,,,,,of the blonde
+xanthos,ξανθό,,voc,sg,n,,,,,,blonde!
+xanthos,ξανθά,,nom,pl,n,,,,,,blonde
+xanthos,ξανθά,,acc,pl,n,,,,,,blonde
+xanthos,ξανθών,,gen,pl,n,,,,,,of the blonde
+xanthos,ξανθά,,voc,pl,n,,,,,,blonde!
+isios,ίσιος,,nom,sg,m,,,,,,straight
+isios,ίσιο,,acc,sg,m,,,,,,straight
+isios,ίσιου,,gen,sg,m,,,,,,of the straight
+isios,ίσιε,,voc,sg,m,,,,,,straight!
+isios,ίσιοι,,nom,pl,m,,,,,,straight
+isios,ίσιους,,acc,pl,m,,,,,,straight
+isios,ίσιων,,gen,pl,m,,,,,,of the straight
+isios,ίσιοι,,voc,pl,m,,,,,,straight!
+isios,ίσια,,nom,sg,f,,,,,,straight
+isios,ίσια,,acc,sg,f,,,,,,straight
+isios,ίσιας,,gen,sg,f,,,,,,of the straight
+isios,ίσια,,voc,sg,f,,,,,,straight!
+isios,ίσιες,,nom,pl,f,,,,,,straight
+isios,ίσιες,,acc,pl,f,,,,,,straight
+isios,ίσιων,,gen,pl,f,,,,,,of the straight
+isios,ίσιες,,voc,pl,f,,,,,,straight!
+isios,ίσιο,,nom,sg,n,,,,,,straight
+isios,ίσιο,,acc,sg,n,,,,,,straight
+isios,ίσιου,,gen,sg,n,,,,,,of the straight
+isios,ίσιο,,voc,sg,n,,,,,,straight!
+isios,ίσια,,nom,pl,n,,,,,,straight
+isios,ίσια,,acc,pl,n,,,,,,straight
+isios,ίσιων,,gen,pl,n,,,,,,of the straight
+isios,ίσια,,voc,pl,n,,,,,,straight!
+sgouros,σγουρός,,nom,sg,m,,,,,,curly
+sgouros,σγουρό,,acc,sg,m,,,,,,curly
+sgouros,σγουρού,,gen,sg,m,,,,,,of the curly
+sgouros,σγουρέ,,voc,sg,m,,,,,,curly!
+sgouros,σγουροί,,nom,pl,m,,,,,,curly
+sgouros,σγουρούς,,acc,pl,m,,,,,,curly
+sgouros,σγουρών,,gen,pl,m,,,,,,of the curly
+sgouros,σγουροί,,voc,pl,m,,,,,,curly!
+sgouros,σγουρή,,nom,sg,f,,,,,,curly
+sgouros,σγουρή,,acc,sg,f,,,,,,curly
+sgouros,σγουρής,,gen,sg,f,,,,,,of the curly
+sgouros,σγουρή,,voc,sg,f,,,,,,curly!
+sgouros,σγουρές,,nom,pl,f,,,,,,curly
+sgouros,σγουρές,,acc,pl,f,,,,,,curly
+sgouros,σγουρών,,gen,pl,f,,,,,,of the curly
+sgouros,σγουρές,,voc,pl,f,,,,,,curly!
+sgouros,σγουρό,,nom,sg,n,,,,,,curly
+sgouros,σγουρό,,acc,sg,n,,,,,,curly
+sgouros,σγουρού,,gen,sg,n,,,,,,of the curly
+sgouros,σγουρό,,voc,sg,n,,,,,,curly!
+sgouros,σγουρά,,nom,pl,n,,,,,,curly
+sgouros,σγουρά,,acc,pl,n,,,,,,curly
+sgouros,σγουρών,,gen,pl,n,,,,,,of the curly
+sgouros,σγουρά,,voc,pl,n,,,,,,curly!
+kontos,κοντός,,nom,sg,m,,,,,,short
+kontos,κοντό,,acc,sg,m,,,,,,short
+kontos,κοντού,,gen,sg,m,,,,,,of the short
+kontos,κοντέ,,voc,sg,m,,,,,,short!
+kontos,κοντοί,,nom,pl,m,,,,,,short
+kontos,κοντούς,,acc,pl,m,,,,,,short
+kontos,κοντών,,gen,pl,m,,,,,,of the short
+kontos,κοντοί,,voc,pl,m,,,,,,short!
+kontos,κοντή,,nom,sg,f,,,,,,short
+kontos,κοντή,,acc,sg,f,,,,,,short
+kontos,κοντής,,gen,sg,f,,,,,,of the short
+kontos,κοντή,,voc,sg,f,,,,,,short!
+kontos,κοντές,,nom,pl,f,,,,,,short
+kontos,κοντές,,acc,pl,f,,,,,,short
+kontos,κοντών,,gen,pl,f,,,,,,of the short
+kontos,κοντές,,voc,pl,f,,,,,,short!
+kontos,κοντό,,nom,sg,n,,,,,,short
+kontos,κοντό,,acc,sg,n,,,,,,short
+kontos,κοντού,,gen,sg,n,,,,,,of the short
+kontos,κοντό,,voc,sg,n,,,,,,short!
+kontos,κοντά,,nom,pl,n,,,,,,short
+kontos,κοντά,,acc,pl,n,,,,,,short
+kontos,κοντών,,gen,pl,n,,,,,,of the short
+kontos,κοντά,,voc,pl,n,,,,,,short!
+makrys,μακρύς,,nom,sg,m,,,,,,long
+makrys,μακρύ,,acc,sg,m,,,,,,long
+makrys,μακριού,,gen,sg,m,,,,,,of the long
+makrys,μακρύ,,voc,sg,m,,,,,,long!
+makrys,μακριοί,,nom,pl,m,,,,,,long
+makrys,μακριούς,,acc,pl,m,,,,,,long
+makrys,μακριών,,gen,pl,m,,,,,,of the long
+makrys,μακριοί,,voc,pl,m,,,,,,long!
+makrys,μακριά,,nom,sg,f,,,,,,long
+makrys,μακριά,,acc,sg,f,,,,,,long
+makrys,μακριάς,,gen,sg,f,,,,,,of the long
+makrys,μακριά,,voc,sg,f,,,,,,long!
+makrys,μακριές,,nom,pl,f,,,,,,long
+makrys,μακριές,,acc,pl,f,,,,,,long
+makrys,μακριών,,gen,pl,f,,,,,,of the long
+makrys,μακριές,,voc,pl,f,,,,,,long!
+makrys,μακρύ,,nom,sg,n,,,,,,long
+makrys,μακρύ,,acc,sg,n,,,,,,long
+makrys,μακριού,,gen,sg,n,,,,,,of the long
+makrys,μακρύ,,voc,sg,n,,,,,,long!
+makrys,μακριά,,nom,pl,n,,,,,,long
+makrys,μακριά,,acc,pl,n,,,,,,long
+makrys,μακριών,,gen,pl,n,,,,,,of the long
+makrys,μακριά,,voc,pl,n,,,,,,long!
+adynatos,αδύνατος,,nom,sg,m,,,,,,thin
+adynatos,αδύνατο,,acc,sg,m,,,,,,thin
+adynatos,αδύνατου,,gen,sg,m,,,,,,of the thin
+adynatos,αδύνατε,,voc,sg,m,,,,,,thin!
+adynatos,αδύνατοι,,nom,pl,m,,,,,,thin
+adynatos,αδύνατους,,acc,pl,m,,,,,,thin
+adynatos,αδύνατων,,gen,pl,m,,,,,,of the thin
+adynatos,αδύνατοι,,voc,pl,m,,,,,,thin!
+adynatos,αδύνατη,,nom,sg,f,,,,,,thin
+adynatos,αδύνατη,,acc,sg,f,,,,,,thin
+adynatos,αδύνατης,,gen,sg,f,,,,,,of the thin
+adynatos,αδύνατη,,voc,sg,f,,,,,,thin!
+adynatos,αδύνατες,,nom,pl,f,,,,,,thin
+adynatos,αδύνατες,,acc,pl,f,,,,,,thin
+adynatos,αδύνατων,,gen,pl,f,,,,,,of the thin
+adynatos,αδύνατες,,voc,pl,f,,,,,,thin!
+adynatos,αδύνατο,,nom,sg,n,,,,,,thin
+adynatos,αδύνατο,,acc,sg,n,,,,,,thin
+adynatos,αδύνατου,,gen,sg,n,,,,,,of the thin
+adynatos,αδύνατο,,voc,sg,n,,,,,,thin!
+adynatos,αδύνατα,,nom,pl,n,,,,,,thin
+adynatos,αδύνατα,,acc,pl,n,,,,,,thin
+adynatos,αδύνατων,,gen,pl,n,,,,,,of the thin
+adynatos,αδύνατα,,voc,pl,n,,,,,,thin!
+leptos,λεπτός,,nom,sg,m,,,,,,thin
+leptos,λεπτό,,acc,sg,m,,,,,,thin
+leptos,λεπτού,,gen,sg,m,,,,,,of the thin
+leptos,λεπτέ,,voc,sg,m,,,,,,thin!
+leptos,λεπτοί,,nom,pl,m,,,,,,thin
+leptos,λεπτούς,,acc,pl,m,,,,,,thin
+leptos,λεπτών,,gen,pl,m,,,,,,of the thin
+leptos,λεπτοί,,voc,pl,m,,,,,,thin!
+leptos,λεπτή,,nom,sg,f,,,,,,thin
+leptos,λεπτή,,acc,sg,f,,,,,,thin
+leptos,λεπτής,,gen,sg,f,,,,,,of the thin
+leptos,λεπτή,,voc,sg,f,,,,,,thin!
+leptos,λεπτές,,nom,pl,f,,,,,,thin
+leptos,λεπτές,,acc,pl,f,,,,,,thin
+leptos,λεπτών,,gen,pl,f,,,,,,of the thin
+leptos,λεπτές,,voc,pl,f,,,,,,thin!
+leptos,λεπτό,,nom,sg,n,,,,,,thin
+leptos,λεπτό,,acc,sg,n,,,,,,thin
+leptos,λεπτού,,gen,sg,n,,,,,,of the thin
+leptos,λεπτό,,voc,sg,n,,,,,,thin!
+leptos,λεπτά,,nom,pl,n,,,,,,thin
+leptos,λεπτά,,acc,pl,n,,,,,,thin
+leptos,λεπτών,,gen,pl,n,,,,,,of the thin
+leptos,λεπτά,,voc,pl,n,,,,,,thin!
+chontros,χοντρός,,nom,sg,m,,,,,,fat
+chontros,χοντρό,,acc,sg,m,,,,,,fat
+chontros,χοντρού,,gen,sg,m,,,,,,of the fat
+chontros,χοντρέ,,voc,sg,m,,,,,,fat!
+chontros,χοντροί,,nom,pl,m,,,,,,fat
+chontros,χοντρούς,,acc,pl,m,,,,,,fat
+chontros,χοντρών,,gen,pl,m,,,,,,of the fat
+chontros,χοντροί,,voc,pl,m,,,,,,fat!
+chontros,χοντρή,,nom,sg,f,,,,,,fat
+chontros,χοντρή,,acc,sg,f,,,,,,fat
+chontros,χοντρής,,gen,sg,f,,,,,,of the fat
+chontros,χοντρή,,voc,sg,f,,,,,,fat!
+chontros,χοντρές,,nom,pl,f,,,,,,fat
+chontros,χοντρές,,acc,pl,f,,,,,,fat
+chontros,χοντρών,,gen,pl,f,,,,,,of the fat
+chontros,χοντρές,,voc,pl,f,,,,,,fat!
+chontros,χοντρό,,nom,sg,n,,,,,,fat
+chontros,χοντρό,,acc,sg,n,,,,,,fat
+chontros,χοντρού,,gen,sg,n,,,,,,of the fat
+chontros,χοντρό,,voc,sg,n,,,,,,fat!
+chontros,χοντρά,,nom,pl,n,,,,,,fat
+chontros,χοντρά,,acc,pl,n,,,,,,fat
+chontros,χοντρών,,gen,pl,n,,,,,,of the fat
+chontros,χοντρά,,voc,pl,n,,,,,,fat!
+aschimos,άσχημος,,nom,sg,m,,,,,,ugly
+aschimos,άσχημο,,acc,sg,m,,,,,,ugly
+aschimos,άσχημου,,gen,sg,m,,,,,,of the ugly
+aschimos,άσχημε,,voc,sg,m,,,,,,ugly!
+aschimos,άσχημοι,,nom,pl,m,,,,,,ugly
+aschimos,άσχημους,,acc,pl,m,,,,,,ugly
+aschimos,άσχημων,,gen,pl,m,,,,,,of the ugly
+aschimos,άσχημοι,,voc,pl,m,,,,,,ugly!
+aschimos,άσχημη,,nom,sg,f,,,,,,ugly
+aschimos,άσχημη,,acc,sg,f,,,,,,ugly
+aschimos,άσχημης,,gen,sg,f,,,,,,of the ugly
+aschimos,άσχημη,,voc,sg,f,,,,,,ugly!
+aschimos,άσχημες,,nom,pl,f,,,,,,ugly
+aschimos,άσχημες,,acc,pl,f,,,,,,ugly
+aschimos,άσχημων,,gen,pl,f,,,,,,of the ugly
+aschimos,άσχημες,,voc,pl,f,,,,,,ugly!
+aschimos,άσχημο,,nom,sg,n,,,,,,ugly
+aschimos,άσχημο,,acc,sg,n,,,,,,ugly
+aschimos,άσχημου,,gen,sg,n,,,,,,of the ugly
+aschimos,άσχημο,,voc,sg,n,,,,,,ugly!
+aschimos,άσχημα,,nom,pl,n,,,,,,ugly
+aschimos,άσχημα,,acc,pl,n,,,,,,ugly
+aschimos,άσχημων,,gen,pl,n,,,,,,of the ugly
+aschimos,άσχημα,,voc,pl,n,,,,,,ugly!
+kakos,κακός,,nom,sg,m,,,,,,bad
+kakos,κακό,,acc,sg,m,,,,,,bad
+kakos,κακού,,gen,sg,m,,,,,,of the bad
+kakos,κακέ,,voc,sg,m,,,,,,bad!
+kakos,κακοί,,nom,pl,m,,,,,,bad
+kakos,κακούς,,acc,pl,m,,,,,,bad
+kakos,κακών,,gen,pl,m,,,,,,of the bad
+kakos,κακοί,,voc,pl,m,,,,,,bad!
+kakos,κακιά,κακή,nom,sg,f,,,,,,bad
+kakos,κακιά,κακή,acc,sg,f,,,,,,bad
+kakos,κακιάς,κακής,gen,sg,f,,,,,,of the bad
+kakos,κακιά,κακή,voc,sg,f,,,,,,bad!
+kakos,κακές,,nom,pl,f,,,,,,bad
+kakos,κακές,,acc,pl,f,,,,,,bad
+kakos,κακών,,gen,pl,f,,,,,,of the bad
+kakos,κακές,,voc,pl,f,,,,,,bad!
+kakos,κακό,,nom,sg,n,,,,,,bad
+kakos,κακό,,acc,sg,n,,,,,,bad
+kakos,κακού,,gen,sg,n,,,,,,of the bad
+kakos,κακό,,voc,sg,n,,,,,,bad!
+kakos,κακά,,nom,pl,n,,,,,,bad
+kakos,κακά,,acc,pl,n,,,,,,bad
+kakos,κακών,,gen,pl,n,,,,,,of the bad
+kakos,κακά,,voc,pl,n,,,,,,bad!
+gelastos,γελαστός,,nom,sg,m,,,,,,smiley
+gelastos,γελαστό,,acc,sg,m,,,,,,smiley
+gelastos,γελαστού,,gen,sg,m,,,,,,of the smiley
+gelastos,γελαστέ,,voc,sg,m,,,,,,smiley!
+gelastos,γελαστοί,,nom,pl,m,,,,,,smiley
+gelastos,γελαστούς,,acc,pl,m,,,,,,smiley
+gelastos,γελαστών,,gen,pl,m,,,,,,of the smiley
+gelastos,γελαστοί,,voc,pl,m,,,,,,smiley!
+gelastos,γελαστή,,nom,sg,f,,,,,,smiley
+gelastos,γελαστή,,acc,sg,f,,,,,,smiley
+gelastos,γελαστής,,gen,sg,f,,,,,,of the smiley
+gelastos,γελαστή,,voc,sg,f,,,,,,smiley!
+gelastos,γελαστές,,nom,pl,f,,,,,,smiley
+gelastos,γελαστές,,acc,pl,f,,,,,,smiley
+gelastos,γελαστών,,gen,pl,f,,,,,,of the smiley
+gelastos,γελαστές,,voc,pl,f,,,,,,smiley!
+gelastos,γελαστό,,nom,sg,n,,,,,,smiley
+gelastos,γελαστό,,acc,sg,n,,,,,,smiley
+gelastos,γελαστού,,gen,sg,n,,,,,,of the smiley
+gelastos,γελαστό,,voc,sg,n,,,,,,smiley!
+gelastos,γελαστά,,nom,pl,n,,,,,,smiley
+gelastos,γελαστά,,acc,pl,n,,,,,,smiley
+gelastos,γελαστών,,gen,pl,n,,,,,,of the smiley
+gelastos,γελαστά,,voc,pl,n,,,,,,smiley!
+glykos,γλυκός,,nom,sg,m,,,,,,sweet
+glykos,γλυκό,,acc,sg,m,,,,,,sweet
+glykos,γλυκού,,gen,sg,m,,,,,,of the sweet
+glykos,γλυκέ,,voc,sg,m,,,,,,sweet!
+glykos,γλυκοί,,nom,pl,m,,,,,,sweet
+glykos,γλυκούς,,acc,pl,m,,,,,,sweet
+glykos,γλυκών,,gen,pl,m,,,,,,of the sweet
+glykos,γλυκοί,,voc,pl,m,,,,,,sweet!
+glykos,γλυκιά,,nom,sg,f,,,,,,sweet
+glykos,γλυκιά,,acc,sg,f,,,,,,sweet
+glykos,γλυκιάς,,gen,sg,f,,,,,,of the sweet
+glykos,γλυκιά,,voc,sg,f,,,,,,sweet!
+glykos,γλυκές,,nom,pl,f,,,,,,sweet
+glykos,γλυκές,,acc,pl,f,,,,,,sweet
+glykos,γλυκών,,gen,pl,f,,,,,,of the sweet
+glykos,γλυκές,,voc,pl,f,,,,,,sweet!
+glykos,γλυκό,,nom,sg,n,,,,,,sweet
+glykos,γλυκό,,acc,sg,n,,,,,,sweet
+glykos,γλυκού,,gen,sg,n,,,,,,of the sweet
+glykos,γλυκό,,voc,sg,n,,,,,,sweet!
+glykos,γλυκά,,nom,pl,n,,,,,,sweet
+glykos,γλυκά,,acc,pl,n,,,,,,sweet
+glykos,γλυκών,,gen,pl,n,,,,,,of the sweet
+glykos,γλυκά,,voc,pl,n,,,,,,sweet!
+exypnos,έξυπνος,,nom,sg,m,,,,,,intelligent
+exypnos,έξυπνο,,acc,sg,m,,,,,,intelligent
+exypnos,έξυπνου,,gen,sg,m,,,,,,of the intelligent
+exypnos,έξυπνε,,voc,sg,m,,,,,,intelligent!
+exypnos,έξυπνοι,,nom,pl,m,,,,,,intelligent
+exypnos,έξυπνους,,acc,pl,m,,,,,,intelligent
+exypnos,έξυπνων,,gen,pl,m,,,,,,of the intelligent
+exypnos,έξυπνοι,,voc,pl,m,,,,,,intelligent!
+exypnos,έξυπνη,,nom,sg,f,,,,,,intelligent
+exypnos,έξυπνη,,acc,sg,f,,,,,,intelligent
+exypnos,έξυπνης,,gen,sg,f,,,,,,of the intelligent
+exypnos,έξυπνη,,voc,sg,f,,,,,,intelligent!
+exypnos,έξυπνες,,nom,pl,f,,,,,,intelligent
+exypnos,έξυπνες,,acc,pl,f,,,,,,intelligent
+exypnos,έξυπνων,,gen,pl,f,,,,,,of the intelligent
+exypnos,έξυπνες,,voc,pl,f,,,,,,intelligent!
+exypnos,έξυπνο,,nom,sg,n,,,,,,intelligent
+exypnos,έξυπνο,,acc,sg,n,,,,,,intelligent
+exypnos,έξυπνου,,gen,sg,n,,,,,,of the intelligent
+exypnos,έξυπνο,,voc,sg,n,,,,,,intelligent!
+exypnos,έξυπνα,,nom,pl,n,,,,,,intelligent
+exypnos,έξυπνα,,acc,pl,n,,,,,,intelligent
+exypnos,έξυπνων,,gen,pl,n,,,,,,of the intelligent
+exypnos,έξυπνα,,voc,pl,n,,,,,,intelligent!
+sovaros,σοβαρός,,nom,sg,m,,,,,,serious
+sovaros,σοβαρό,,acc,sg,m,,,,,,serious
+sovaros,σοβαρού,,gen,sg,m,,,,,,of the serious
+sovaros,σοβαρέ,,voc,sg,m,,,,,,serious!
+sovaros,σοβαροί,,nom,pl,m,,,,,,serious
+sovaros,σοβαρούς,,acc,pl,m,,,,,,serious
+sovaros,σοβαρών,,gen,pl,m,,,,,,of the serious
+sovaros,σοβαροί,,voc,pl,m,,,,,,serious!
+sovaros,σοβαρή,,nom,sg,f,,,,,,serious
+sovaros,σοβαρή,,acc,sg,f,,,,,,serious
+sovaros,σοβαρής,,gen,sg,f,,,,,,of the serious
+sovaros,σοβαρή,,voc,sg,f,,,,,,serious!
+sovaros,σοβαρές,,nom,pl,f,,,,,,serious
+sovaros,σοβαρές,,acc,pl,f,,,,,,serious
+sovaros,σοβαρών,,gen,pl,f,,,,,,of the serious
+sovaros,σοβαρές,,voc,pl,f,,,,,,serious!
+sovaros,σοβαρό,,nom,sg,n,,,,,,serious
+sovaros,σοβαρό,,acc,sg,n,,,,,,serious
+sovaros,σοβαρού,,gen,sg,n,,,,,,of the serious
+sovaros,σοβαρό,,voc,sg,n,,,,,,serious!
+sovaros,σοβαρά,,nom,pl,n,,,,,,serious
+sovaros,σοβαρά,,acc,pl,n,,,,,,serious
+sovaros,σοβαρών,,gen,pl,n,,,,,,of the serious
+sovaros,σοβαρά,,voc,pl,n,,,,,,serious!
+sympathitikos,συμπαθητικός,,nom,sg,m,,,,,,nice
+sympathitikos,συμπαθητικό,,acc,sg,m,,,,,,nice
+sympathitikos,συμπαθητικού,,gen,sg,m,,,,,,of the nice
+sympathitikos,συμπαθητικέ,,voc,sg,m,,,,,,nice!
+sympathitikos,συμπαθητικοί,,nom,pl,m,,,,,,nice
+sympathitikos,συμπαθητικούς,,acc,pl,m,,,,,,nice
+sympathitikos,συμπαθητικών,,gen,pl,m,,,,,,of the nice
+sympathitikos,συμπαθητικοί,,voc,pl,m,,,,,,nice!
+sympathitikos,συμπαθητική,,nom,sg,f,,,,,,nice
+sympathitikos,συμπαθητική,,acc,sg,f,,,,,,nice
+sympathitikos,συμπαθητικής,,gen,sg,f,,,,,,of the nice
+sympathitikos,συμπαθητική,,voc,sg,f,,,,,,nice!
+sympathitikos,συμπαθητικές,,nom,pl,f,,,,,,nice
+sympathitikos,συμπαθητικές,,acc,pl,f,,,,,,nice
+sympathitikos,συμπαθητικών,,gen,pl,f,,,,,,of the nice
+sympathitikos,συμπαθητικές,,voc,pl,f,,,,,,nice!
+sympathitikos,συμπαθητικό,,nom,sg,n,,,,,,nice
+sympathitikos,συμπαθητικό,,acc,sg,n,,,,,,nice
+sympathitikos,συμπαθητικού,,gen,sg,n,,,,,,of the nice
+sympathitikos,συμπαθητικό,,voc,sg,n,,,,,,nice!
+sympathitikos,συμπαθητικά,,nom,pl,n,,,,,,nice
+sympathitikos,συμπαθητικά,,acc,pl,n,,,,,,nice
+sympathitikos,συμπαθητικών,,gen,pl,n,,,,,,of the nice
+sympathitikos,συμπαθητικά,,voc,pl,n,,,,,,nice!
+charoumenos,χαρούμενος,,nom,sg,m,,,,,,happy
+charoumenos,χαρούμενο,,acc,sg,m,,,,,,happy
+charoumenos,χαρούμενου,,gen,sg,m,,,,,,of the happy
+charoumenos,χαρούμενε,,voc,sg,m,,,,,,happy!
+charoumenos,χαρούμενοι,,nom,pl,m,,,,,,happy
+charoumenos,χαρούμενους,,acc,pl,m,,,,,,happy
+charoumenos,χαρούμενων,,gen,pl,m,,,,,,of the happy
+charoumenos,χαρούμενοι,,voc,pl,m,,,,,,happy!
+charoumenos,χαρούμενη,,nom,sg,f,,,,,,happy
+charoumenos,χαρούμενη,,acc,sg,f,,,,,,happy
+charoumenos,χαρούμενης,,gen,sg,f,,,,,,of the happy
+charoumenos,χαρούμενη,,voc,sg,f,,,,,,happy!
+charoumenos,χαρούμενες,,nom,pl,f,,,,,,happy
+charoumenos,χαρούμενες,,acc,pl,f,,,,,,happy
+charoumenos,χαρούμενων,,gen,pl,f,,,,,,of the happy
+charoumenos,χαρούμενες,,voc,pl,f,,,,,,happy!
+charoumenos,χαρούμενο,,nom,sg,n,,,,,,happy
+charoumenos,χαρούμενο,,acc,sg,n,,,,,,happy
+charoumenos,χαρούμενου,,gen,sg,n,,,,,,of the happy
+charoumenos,χαρούμενο,,voc,sg,n,,,,,,happy!
+charoumenos,χαρούμενα,,nom,pl,n,,,,,,happy
+charoumenos,χαρούμενα,,acc,pl,n,,,,,,happy
+charoumenos,χαρούμενων,,gen,pl,n,,,,,,of the happy
+charoumenos,χαρούμενα,,voc,pl,n,,,,,,happy!
+falakros,φαλακρός,,nom,sg,m,,,,,,bald
+falakros,φαλακρό,,acc,sg,m,,,,,,bald
+falakros,φαλακρού,,gen,sg,m,,,,,,of the bald
+falakros,φαλακρέ,,voc,sg,m,,,,,,bald!
+falakros,φαλακροί,,nom,pl,m,,,,,,bald
+falakros,φαλακρούς,,acc,pl,m,,,,,,bald
+falakros,φαλακρών,,gen,pl,m,,,,,,of the bald
+falakros,φαλακροί,,voc,pl,m,,,,,,bald!
+falakros,φαλακρή,,nom,sg,f,,,,,,bald
+falakros,φαλακρή,,acc,sg,f,,,,,,bald
+falakros,φαλακρής,,gen,sg,f,,,,,,of the bald
+falakros,φαλακρή,,voc,sg,f,,,,,,bald!
+falakros,φαλακρές,,nom,pl,f,,,,,,bald
+falakros,φαλακρές,,acc,pl,f,,,,,,bald
+falakros,φαλακρών,,gen,pl,f,,,,,,of the bald
+falakros,φαλακρές,,voc,pl,f,,,,,,bald!
+falakros,φαλακρό,,nom,sg,n,,,,,,bald
+falakros,φαλακρό,,acc,sg,n,,,,,,bald
+falakros,φαλακρού,,gen,sg,n,,,,,,of the bald
+falakros,φαλακρό,,voc,sg,n,,,,,,bald!
+falakros,φαλακρά,,nom,pl,n,,,,,,bald
+falakros,φαλακρά,,acc,pl,n,,,,,,bald
+falakros,φαλακρών,,gen,pl,n,,,,,,of the bald
+falakros,φαλακρά,,voc,pl,n,,,,,,bald!
+minas,μήνας,,nom,sg,m,,,,,,month
+minas,μήνα,,acc,sg,m,,,,,,month
+minas,μήνα,,gen,sg,m,,,,,,of the month
+minas,μήνα,,voc,sg,m,,,,,,month!
+minas,μήνες,,nom,pl,m,,,,,,months
+minas,μήνες,,acc,pl,m,,,,,,months
+minas,μηνών,,gen,pl,m,,,,,,of the months
+minas,μήνες,,voc,pl,m,,,,,,months!
+chronos,χρόνος,,nom,sg,m,,,,,,year
+chronos,χρόνο,,acc,sg,m,,,,,,year
+chronos,χρόνου,,gen,sg,m,,,,,,of the year
+chronos,χρόνε,,voc,sg,m,,,,,,year!
+chronos,χρόνοι,χρόνια,nom,pl,m,,,,,,years
+chronos,χρόνους,χρόνια,acc,pl,m,,,,,,years
+chronos,χρόνων,,gen,pl,m,,,,,,of the years
+chronos,χρόνοι,χρόνια,voc,pl,m,,,,,,years!
+etos,έτος,,nom,sg,n,,,,,,year
+etos,έτος,,acc,sg,n,,,,,,year
+etos,έτους,,gen,sg,n,,,,,,of the year
+etos,έτος,,voc,sg,n,,,,,,year!
+etos,έτη,,nom,pl,n,,,,,,years
+etos,έτη,,acc,pl,n,,,,,,years
+etos,ετών,,gen,pl,n,,,,,,of the years
+etos,έτη,,voc,pl,n,,,,,,years!
+ekplixi,έκπληξη,,nom,sg,f,,,,,,surprise
+ekplixi,έκπληξη,,acc,sg,f,,,,,,surprise
+ekplixi,έκπληξης,εκπλήξεως,gen,sg,f,,,,,,of the surprise
+ekplixi,έκπληξη,,voc,sg,f,,,,,,surprise!
+ekplixi,εκπλήξεις,,nom,pl,f,,,,,,surprises
+ekplixi,εκπλήξεις,,acc,pl,f,,,,,,surprises
+ekplixi,εκπλήξεων,,gen,pl,f,,,,,,of the surprises
+ekplixi,εκπλήξεις,,voc,pl,f,,,,,,surprises!
+niki,νίκη,,nom,sg,f,,,,,,victory
+niki,νίκη,,acc,sg,f,,,,,,victory
+niki,νίκης,,gen,sg,f,,,,,,of the victory
+niki,νίκη,,voc,sg,f,,,,,,victory!
+niki,νίκες,,nom,pl,f,,,,,,victories
+niki,νίκες,,acc,pl,f,,,,,,victories
+niki,νικών,,gen,pl,f,,,,,,of the victories
+niki,νίκες,,voc,pl,f,,,,,,victories!
+perigrafi,περιγραφή,,nom,sg,f,,,,,,description
+perigrafi,περιγραφή,,acc,sg,f,,,,,,description
+perigrafi,περιγραφής,,gen,sg,f,,,,,,of the description
+perigrafi,περιγραφή,,voc,sg,f,,,,,,description!
+perigrafi,περιγραφές,,nom,pl,f,,,,,,descriptions
+perigrafi,περιγραφές,,acc,pl,f,,,,,,descriptions
+perigrafi,περιγραφών,,gen,pl,f,,,,,,of the descriptions
+perigrafi,περιγραφές,,voc,pl,f,,,,,,descriptions!
+synantisi,συνάντηση,,nom,sg,f,,,,,,meeting
+synantisi,συνάντηση,,acc,sg,f,,,,,,meeting
+synantisi,συνάντησης,συναντήσεως,gen,sg,f,,,,,,of the meeting
+synantisi,συνάντηση,,voc,sg,f,,,,,,meeting!
+synantisi,συναντήσεις,,nom,pl,f,,,,,,meetings
+synantisi,συναντήσεις,,acc,pl,f,,,,,,meetings
+synantisi,συναντήσεων,,gen,pl,f,,,,,,of the meetings
+synantisi,συναντήσεις,,voc,pl,f,,,,,,meetings!
+ekatosto,εκατοστό,,nom,sg,n,,,,,,centimetre
+ekatosto,εκατοστό,,acc,sg,n,,,,,,centimetre
+ekatosto,εκατοστού,,gen,sg,n,,,,,,of the centimetre
+ekatosto,εκατοστό,,voc,sg,n,,,,,,centimetre!
+ekatosto,εκατοστά,,nom,pl,n,,,,,,centimetres
+ekatosto,εκατοστά,,acc,pl,n,,,,,,centimetres
+ekatosto,εκατοστών,,gen,pl,n,,,,,,of the centimetres
+ekatosto,εκατοστά,,voc,pl,n,,,,,,centimetres!
+metro,μέτρο,,nom,sg,n,,,,,,metre
+metro,μέτρο,,acc,sg,n,,,,,,metre
+metro,μέτρου,,gen,sg,n,,,,,,of the metre
+metro,μέτρο,,voc,sg,n,,,,,,metre!
+metro,μέτρα,,nom,pl,n,,,,,,metres
+metro,μέτρα,,acc,pl,n,,,,,,metres
+metro,μέτρων,,gen,pl,n,,,,,,of the metres
+metro,μέτρα,,voc,pl,n,,,,,,metres!
+zoo,ζώο,,nom,sg,n,,,,,,animal
+zoo,ζώο,,acc,sg,n,,,,,,animal
+zoo,ζώου,,gen,sg,n,,,,,,of the animal
+zoo,ζώο,,voc,sg,n,,,,,,animal!
+zoo,ζώα,,nom,pl,n,,,,,,animals
+zoo,ζώα,,acc,pl,n,,,,,,animals
+zoo,ζώων,,gen,pl,n,,,,,,of the animals
+zoo,ζώα,,voc,pl,n,,,,,,animals!
+geni,γένι,,nom,sg,n,,,,,,beard
+geni,γένι,,acc,sg,n,,,,,,beard
+geni,γενιού,,gen,sg,n,,,,,,of the beard
+geni,γένι,,voc,sg,n,,,,,,beard!
+geni,γένια,,nom,pl,n,,,,,,beard
+geni,γένια,,acc,pl,n,,,,,,beard
+geni,γενιών,,gen,pl,n,,,,,,of the beard
+geni,γένια,,voc,pl,n,,,,,,beard!
+malli,μαλλί,,nom,sg,n,,,,,,hair
+malli,μαλλί,,acc,sg,n,,,,,,hair
+malli,μαλλιού,,gen,sg,n,,,,,,of the hair
+malli,μαλλί,,voc,sg,n,,,,,,hair!
+malli,μαλλιά,,nom,pl,n,,,,,,hair
+malli,μαλλιά,,acc,pl,n,,,,,,hair
+malli,μαλλιών,,gen,pl,n,,,,,,of the hair
+malli,μαλλιά,,voc,pl,n,,,,,,hair!
+mati,μάτι,,nom,sg,n,,,,,,eye
+mati,μάτι,,acc,sg,n,,,,,,eye
+mati,ματιού,,gen,sg,n,,,,,,of the eye
+mati,μάτι,,voc,sg,n,,,,,,eye!
+mati,μάτια,,nom,pl,n,,,,,,eyes
+mati,μάτια,,acc,pl,n,,,,,,eyes
+mati,ματιών,,gen,pl,n,,,,,,of the eyes
+mati,μάτια,,voc,pl,n,,,,,,eyes!
+moustaki,μουστάκι,,nom,sg,n,,,,,,moustache
+moustaki,μουστάκι,,acc,sg,n,,,,,,moustache
+moustaki,μουστακιού,,gen,sg,n,,,,,,of the moustache
+moustaki,μουστάκι,,voc,sg,n,,,,,,moustache!
+moustaki,μουστάκια,,nom,pl,n,,,,,,moustache
+moustaki,μουστάκια,,acc,pl,n,,,,,,moustache
+moustaki,μουστακιών,,gen,pl,n,,,,,,of the moustache
+moustaki,μουστάκια,,voc,pl,n,,,,,,moustache!
+ypsos,ύψος,,nom,sg,n,,,,,,height
+ypsos,ύψος,,acc,sg,n,,,,,,height
+ypsos,ύψους,,gen,sg,n,,,,,,of the height
+ypsos,ύψος,,voc,sg,n,,,,,,height!
+ypsos,ύψη,,nom,pl,n,,,,,,heights
+ypsos,ύψη,,acc,pl,n,,,,,,heights
+ypsos,υψών,,gen,pl,n,,,,,,of the heights
+ypsos,ύψη,,voc,pl,n,,,,,,heights!
+melos,μέλος,,nom,sg,n,,,,,,member
+melos,μέλος,,acc,sg,n,,,,,,member
+melos,μέλους,,gen,sg,n,,,,,,of the member
+melos,μέλος,,voc,sg,n,,,,,,member!
+melos,μέλη,,nom,pl,n,,,,,,members
+melos,μέλη,,acc,pl,n,,,,,,members
+melos,μελών,,gen,pl,n,,,,,,of the members
+melos,μέλη,,voc,pl,n,,,,,,members!
+diakopes,διακοπές,,nom,pl,f,,,,,,holidays
+diakopes,διακοπές,,acc,pl,f,,,,,,holidays
+diakopes,διακοπών,,gen,pl,f,,,,,,of the holidays
+diakopes,διακοπές,,voc,pl,f,,,,,,holidays!
+archaiologikos,αρχαιολογικός,,nom,sg,m,,,,,,archaeological
+archaiologikos,αρχαιολογικό,,acc,sg,m,,,,,,archaeological
+archaiologikos,αρχαιολογικού,,gen,sg,m,,,,,,of the archaeological
+archaiologikos,αρχαιολογικέ,,voc,sg,m,,,,,,archaeological!
+archaiologikos,αρχαιολογικοί,,nom,pl,m,,,,,,archaeological
+archaiologikos,αρχαιολογικούς,,acc,pl,m,,,,,,archaeological
+archaiologikos,αρχαιολογικών,,gen,pl,m,,,,,,of the archaeological
+archaiologikos,αρχαιολογικοί,,voc,pl,m,,,,,,archaeological!
+archaiologikos,αρχαιολογική,,nom,sg,f,,,,,,archaeological
+archaiologikos,αρχαιολογική,,acc,sg,f,,,,,,archaeological
+archaiologikos,αρχαιολογικής,,gen,sg,f,,,,,,of the archaeological
+archaiologikos,αρχαιολογική,,voc,sg,f,,,,,,archaeological!
+archaiologikos,αρχαιολογικές,,nom,pl,f,,,,,,archaeological
+archaiologikos,αρχαιολογικές,,acc,pl,f,,,,,,archaeological
+archaiologikos,αρχαιολογικών,,gen,pl,f,,,,,,of the archaeological
+archaiologikos,αρχαιολογικές,,voc,pl,f,,,,,,archaeological!
+archaiologikos,αρχαιολογικό,,nom,sg,n,,,,,,archaeological
+archaiologikos,αρχαιολογικό,,acc,sg,n,,,,,,archaeological
+archaiologikos,αρχαιολογικού,,gen,sg,n,,,,,,of the archaeological
+archaiologikos,αρχαιολογικό,,voc,sg,n,,,,,,archaeological!
+archaiologikos,αρχαιολογικά,,nom,pl,n,,,,,,archaeological
+archaiologikos,αρχαιολογικά,,acc,pl,n,,,,,,archaeological
+archaiologikos,αρχαιολογικών,,gen,pl,n,,,,,,of the archaeological
+archaiologikos,αρχαιολογικά,,voc,pl,n,,,,,,archaeological!
+katoikidios,κατοικίδιος,,nom,sg,m,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιο,,acc,sg,m,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιου,,gen,sg,m,,,,,,"of the domesticated, pet"
+katoikidios,κατοικίδιε,,voc,sg,m,,,,,,"domesticated, pet!"
+katoikidios,κατοικίδιοι,,nom,pl,m,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιους,,acc,pl,m,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιων,,gen,pl,m,,,,,,"of the domesticated, pet"
+katoikidios,κατοικίδιοι,,voc,pl,m,,,,,,"domesticated, pet!"
+katoikidios,κατοικίδια,,nom,sg,f,,,,,,"domesticated, pet"
+katoikidios,κατοικίδια,,acc,sg,f,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιας,,gen,sg,f,,,,,,"of the domesticated, pet"
+katoikidios,κατοικίδια,,voc,sg,f,,,,,,"domesticated, pet!"
+katoikidios,κατοικίδιες,,nom,pl,f,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιες,,acc,pl,f,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιων,,gen,pl,f,,,,,,"of the domesticated, pet"
+katoikidios,κατοικίδιες,,voc,pl,f,,,,,,"domesticated, pet!"
+katoikidios,κατοικίδιο,,nom,sg,n,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιο,,acc,sg,n,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιου,,gen,sg,n,,,,,,"of the domesticated, pet"
+katoikidios,κατοικίδιο,,voc,sg,n,,,,,,"domesticated, pet!"
+katoikidios,κατοικίδια,,nom,pl,n,,,,,,"domesticated, pet"
+katoikidios,κατοικίδια,,acc,pl,n,,,,,,"domesticated, pet"
+katoikidios,κατοικίδιων,,gen,pl,n,,,,,,"of the domesticated, pet"
+katoikidios,κατοικίδια,,voc,pl,n,,,,,,"domesticated, pet!"
+mesaios,μεσαίος,,nom,sg,m,,,,,,middle
+mesaios,μεσαίο,,acc,sg,m,,,,,,middle
+mesaios,μεσαίου,,gen,sg,m,,,,,,of the middle
+mesaios,μεσαίε,,voc,sg,m,,,,,,middle!
+mesaios,μεσαίοι,,nom,pl,m,,,,,,middle
+mesaios,μεσαίους,,acc,pl,m,,,,,,middle
+mesaios,μεσαίων,,gen,pl,m,,,,,,of the middle
+mesaios,μεσαίοι,,voc,pl,m,,,,,,middle!
+mesaios,μεσαία,,nom,sg,f,,,,,,middle
+mesaios,μεσαία,,acc,sg,f,,,,,,middle
+mesaios,μεσαίας,,gen,sg,f,,,,,,of the middle
+mesaios,μεσαία,,voc,sg,f,,,,,,middle!
+mesaios,μεσαίες,,nom,pl,f,,,,,,middle
+mesaios,μεσαίες,,acc,pl,f,,,,,,middle
+mesaios,μεσαίων,,gen,pl,f,,,,,,of the middle
+mesaios,μεσαίες,,voc,pl,f,,,,,,middle!
+mesaios,μεσαίο,,nom,sg,n,,,,,,middle
+mesaios,μεσαίο,,acc,sg,n,,,,,,middle
+mesaios,μεσαίου,,gen,sg,n,,,,,,of the middle
+mesaios,μεσαίο,,voc,sg,n,,,,,,middle!
+mesaios,μεσαία,,nom,pl,n,,,,,,middle
+mesaios,μεσαία,,acc,pl,n,,,,,,middle
+mesaios,μεσαίων,,gen,pl,n,,,,,,of the middle
+mesaios,μεσαία,,voc,pl,n,,,,,,middle!
+noikiazo,νοικιάζω,,,sg,,present,active,ind,1,,I rent
+noikiazo,νοικιάζεις,,,sg,,present,active,ind,2,,you rent
+noikiazo,νοικιάζει,,,sg,,present,active,ind,3,,he/she/it rents
+noikiazo,νοικιάζουμε,,,pl,,present,active,ind,1,,we rent
+noikiazo,νοικιάζετε,,,pl,,present,active,ind,2,,you rent
+noikiazo,νοικιάζουν,νοικιάζουνε,,pl,,present,active,ind,3,,they rent
+noikiazo,νοίκιασα,,,sg,,past,active,ind,1,,I rented
+noikiazo,νοίκιασες,,,sg,,past,active,ind,2,,you rented
+noikiazo,νοίκιασε,,,sg,,past,active,ind,3,,he/she/it rented
+noikiazo,νοικιάσαμε,,,pl,,past,active,ind,1,,we rented
+noikiazo,νοικιάσατε,,,pl,,past,active,ind,2,,you rented
+noikiazo,νοίκιασαν,νοικιάσανε,,pl,,past,active,ind,3,,they rented
+noikiazo,θα νοικιάσω,,,sg,,future,active,ind,1,,I will rent
+noikiazo,θα νοικιάσεις,,,sg,,future,active,ind,2,,you will rent
+noikiazo,θα νοικιάσει,,,sg,,future,active,ind,3,,he/she/it will rent
+noikiazo,θα νοικιάσουμε,,,pl,,future,active,ind,1,,we will rent
+noikiazo,θα νοικιάσετε,,,pl,,future,active,ind,2,,you will rent
+noikiazo,θα νοικιάσουν,θα νοικιάσουνε,,pl,,future,active,ind,3,,they will rent
+perigrafo,περιγράφω,,,sg,,present,active,ind,1,,I describe
+perigrafo,περιγράφεις,,,sg,,present,active,ind,2,,you describe
+perigrafo,περιγράφει,,,sg,,present,active,ind,3,,he/she/it describes
+perigrafo,περιγράφουμε,,,pl,,present,active,ind,1,,we describe
+perigrafo,περιγράφετε,,,pl,,present,active,ind,2,,you describe
+perigrafo,περιγράφουν,περιγράφουνε,,pl,,present,active,ind,3,,they describe
+perigrafo,περιέγραψα,,,sg,,past,active,ind,1,,I described
+perigrafo,περιέγραψες,,,sg,,past,active,ind,2,,you described
+perigrafo,περιέγραψε,,,sg,,past,active,ind,3,,he/she/it described
+perigrafo,περιγράψαμε,,,pl,,past,active,ind,1,,we described
+perigrafo,περιγράψατε,,,pl,,past,active,ind,2,,you described
+perigrafo,περιέγραψαν,περιγράψανε,,pl,,past,active,ind,3,,they described
+perigrafo,θα περιγράψω,,,sg,,future,active,ind,1,,I will describe
+perigrafo,θα περιγράψεις,,,sg,,future,active,ind,2,,you will describe
+perigrafo,θα περιγράψει,,,sg,,future,active,ind,3,,he/she/it will describe
+perigrafo,θα περιγράψουμε,,,pl,,future,active,ind,1,,we will describe
+perigrafo,θα περιγράψετε,,,pl,,future,active,ind,2,,you will describe
+perigrafo,θα περιγράψουν,θα περιγράψουνε,,pl,,future,active,ind,3,,they will describe
+alitheia,αλήθεια;,,,,,,,,,,really?
+kapou,κάπου,,,,,,,,,,somewhere
+oikogeneiakos,οικογενειακώς,,,,,,,,,,with the family
+panta,πάντα,,,,,,,,,,always
+mpravo,μπράβο!,,,,,,,,,,bravo!
+na-sou-zisoun,να σου ζήσουν!,,,,,,,,,,congratulations!
+poson-chronon-einai,πόσων χρονών είναι;,,,,,,,,,,how old is he/she?
+se-ligo,σε λίγο,,,,,,,,,,in a while
+ti-ekplixi,τι έκπληξη!,,,,,,,,,,what a surprise!

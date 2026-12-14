@@ -950,3 +950,75 @@ logo-zestis,λόγω ζέστης,because of the heat,,expression,,,12,
 mera-nychta,μέρα-νύχτα,day and night,,expression,,,12,
 mechri,μέχρι,until,,preposition,,invariable,12,
 choris,χωρίς,without,,preposition,,invariable,12,
+syzygos-m,σύζυγος,spouse,male,noun,m,,13,family
+syzygos-f,σύζυγος,spouse,female,noun,f,,13,family
+zevgari,ζευγάρι,couple,,noun,n,,13,family
+pappous,παππούς,grandfather,,noun,m,,13,family
+giagia,γιαγιά,grandmother,,noun,f,,13,family
+gios,γιος,son,,noun,m,,13,family
+moro,μωρό,baby,,noun,n,,13,family
+adelfos,αδελφός,brother,,noun,m,,13,family
+adelfi-neuter,αδέλφι,sibling,,noun,n,,13,family
+eggonos,εγγονός,grandson,,noun,m,,13,family
+eggoni,εγγονή,granddaughter,,noun,f,,13,family
+eggoni-neuter,εγγόνι,grandchild,,noun,n,,13,family
+syggenis-m,συγγενής,relative,male,noun,m,,13,family
+syggenis-f,συγγενής,relative,female,noun,f,,13,family
+theios,θείος,uncle,,noun,m,,13,family
+theia,θεία,aunt,,noun,f,,13,family
+xadelfos,ξάδελφος,cousin,male,noun,m,,13,family
+xadelfi,ξαδέλφη,cousin,female,noun,f,,13,family
+xadelfi-neuter,ξαδέλφι,cousin,boy or girl,noun,n,,13,family
+anipsios,ανιψιός,nephew,,noun,m,,13,family
+anipsia,ανιψιά,niece,,noun,f,,13,family
+anipsi,ανίψι,nephew or niece,,noun,n,,13,family
+kastanos,καστανός,brown-haired,,adjective,,,13,descriptions
+melachrinos,μελαχρινός,dark-haired,,adjective,,,13,descriptions
+xanthos,ξανθός,blonde,,adjective,,,13,descriptions
+isios,ίσιος,straight,,adjective,,,13,descriptions
+sgouros,σγουρός,curly,,adjective,,,13,descriptions
+kontos,κοντός,short,,adjective,,,13,descriptions
+makrys,μακρύς,long,,adjective,,,13,descriptions
+adynatos,αδύνατος,thin,slim,adjective,,,13,descriptions
+leptos,λεπτός,thin,slender,adjective,,,13,descriptions
+chontros,χοντρός,fat,,adjective,,,13,descriptions
+aschimos,άσχημος,ugly,,adjective,,,13,descriptions
+kakos,κακός,bad,,adjective,,,13,descriptions
+gelastos,γελαστός,smiley,,adjective,,,13,descriptions
+glykos,γλυκός,sweet,,adjective,,,13,descriptions
+exypnos,έξυπνος,intelligent,,adjective,,,13,descriptions
+sovaros,σοβαρός,serious,,adjective,,,13,descriptions
+sympathitikos,συμπαθητικός,nice,,adjective,,,13,descriptions
+charoumenos,χαρούμενος,happy,,adjective,,,13,descriptions
+falakros,φαλακρός,bald,,adjective,,,13,descriptions
+minas,μήνας,month,,noun,m,,13,
+chronos,χρόνος,year,,noun,m,,13,
+etos,έτος,year,formal,noun,n,,13,
+ekplixi,έκπληξη,surprise,,noun,f,,13,
+niki,νίκη,victory,,noun,f,,13,
+perigrafi,περιγραφή,description,,noun,f,,13,
+synantisi,συνάντηση,meeting,,noun,f,,13,
+ekatosto,εκατοστό,centimetre,,noun,n,,13,
+metro,μέτρο,metre,,noun,n,,13,
+zoo,ζώο,animal,,noun,n,,13,
+geni,γένι,beard,,noun,n,,13,descriptions
+malli,μαλλί,hair,,noun,n,,13,descriptions
+mati,μάτι,eye,,noun,n,,13,descriptions
+moustaki,μουστάκι,moustache,,noun,n,,13,descriptions
+ypsos,ύψος,height,,noun,n,,13,descriptions
+melos,μέλος,member,,noun,n,,13,
+diakopes,διακοπές,holidays,,noun,f,noun-pl,13,
+archaiologikos,αρχαιολογικός,archaeological,,adjective,,,13,
+katoikidios,κατοικίδιος,"domesticated, pet",,adjective,,,13,
+mesaios,μεσαίος,middle,,adjective,,,13,
+noikiazo,νοικιάζω,I rent,,verb,,,13,
+perigrafo,περιγράφω,I describe,,verb,,,13,
+alitheia,αλήθεια;,really?,,adverb,,,13,
+kapou,κάπου,somewhere,,adverb,,,13,
+oikogeneiakos,οικογενειακώς,with the family,,adverb,,,13,
+panta,πάντα,always,,adverb,,,13,
+mpravo,μπράβο!,bravo!,,interjection,,,13,
+na-sou-zisoun,να σου ζήσουν!,congratulations!,on your children,expression,,,13,
+poson-chronon-einai,πόσων χρονών είναι;,how old is he/she?,,expression,,,13,
+se-ligo,σε λίγο,in a while,,expression,,,13,
+ti-ekplixi,τι έκπληξη!,what a surprise!,,expression,,,13,
