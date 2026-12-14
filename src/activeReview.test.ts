@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
 import { describe, expect, test } from 'vitest'
 import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
-import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { LOCAL_STATE_KEYS, answeredCount, defaultLearnerSettings, emptyProgress, loadProgress, loadSavedSession, loadSettings, saveProgress, saveSettings, totalsKey, type LearnerSettings, type StorageLike } from './localState'
 import { testEntry } from './test/vocabFixture'
 import type { PartOfSpeech } from './vocab/grammar'
 import type { VocabularyEntry } from './vocabulary'
@@ -77,7 +77,7 @@ describe('active review persistence', () => {
     // A later click on the restored prompt changes nothing.
     expect(submitActiveReview(restored, { correct: true }, context)).toBe(restored)
     expect(restored.session.recordAnswer(restored.prompt, 'correct')).toEqual({ status: 'ignored', reason: 'already-recorded' })
-    expect(loadProgress(storage)).toHaveLength(1)
+    expect(answeredCount(loadProgress(storage))).toBe(1)
     expect(answered.session.getQueueState().pendingReintroductions).toHaveLength(1)
   })
 
@@ -91,11 +91,10 @@ describe('active review persistence', () => {
     const remounted = restore(context)!
     answer(remounted, true, context)
 
-    const records = loadProgress(storage)
-    expect(records).toEqual([{
-      attemptId: 'session-1:1', sessionId: 'session-1', entryId: first.prompt.entry.id, recordedAt: '2026-01-01T00:00:00.000Z',
-      correct: false, challengeLevel: 'strict-answer', direction: first.prompt.direction, source: 'normal-cycle',
-    }])
+    expect(loadProgress(storage)).toEqual({
+      forms: { [first.prompt.entry.id]: { counts: { [totalsKey('strict-answer', first.prompt.direction)]: [1, 0] }, lastSeen: '2026-01-01T00:00:00.000Z', lastCorrect: false } },
+      lastAttemptId: 'session-1:1',
+    })
   })
 
   test('does not record an answer for a prompt that the queue already recorded', () => {
@@ -104,7 +103,7 @@ describe('active review persistence', () => {
     first.session.recordAnswer(first.prompt, 'correct') // the engine has the answer; progress does not
     answer(first, false, context)
     // Progress still has one record, and the queue is not scheduled twice.
-    expect(loadProgress(storage)).toHaveLength(1)
+    expect(answeredCount(loadProgress(storage))).toBe(1)
     expect(first.session.getQueueState().pendingReintroductions).toHaveLength(0)
   })
 
@@ -119,24 +118,25 @@ describe('active review persistence', () => {
       seen.push(active.prompt.attempt.toString())
       active = answer(active, true, context)
     }
-    const reintroduced = loadProgress(storage).filter((record) => record.source === 'reintroduced')
-    expect(reintroduced.length).toBeGreaterThan(0)
-    expect(reintroduced[0].entryId).toBe(missed)
-    const ids = loadProgress(storage).map((record) => record.attemptId)
-    expect(new Set(ids).size).toBe(ids.length)
-    expect(reintroduced[0].attemptId).not.toBe('session-1:1')
+    expect(active.prompt.source).toBe('reintroduced')
+    expect(active.prompt.entry.id).toBe(missed)
+    // The missed prompt and its reintroduction are two attempts, both counted.
+    const progress = loadProgress(storage)
+    expect(answeredCount(progress, missed)).toBe(2)
+    expect(answeredCount(progress)).toBe(seen.length + 1)
+    expect(progress.lastAttemptId).toBe(`session-1:${active.prompt.attempt}`)
   })
 
   test('an incorrect answer updates both progress and queue scheduling; a correct one does not schedule', () => {
     const { context, storage } = setup()
     const wrong = answer(start(context), false, context)
-    expect(loadProgress(storage)[0].correct).toBe(false)
+    expect(loadProgress(storage).forms[wrong.prompt.entry.id].lastCorrect).toBe(false)
     expect(wrong.session.getQueueState().pendingReintroductions).toEqual([{ entryId: wrong.prompt.entry.id, dueAttempt: expect.any(Number), missStreak: 1 }])
     expect(loadSavedSession({}, storage)?.feedback).toEqual({ correct: false })
 
     const second = setup()
     const right = answer(start(second.context), true, second.context)
-    expect(loadProgress(second.storage)[0].correct).toBe(true)
+    expect(loadProgress(second.storage).forms[right.prompt.entry.id].lastCorrect).toBe(true)
     expect(right.session.getQueueState().pendingReintroductions).toEqual([])
   })
 
@@ -267,12 +267,12 @@ describe('active review persistence', () => {
 
     test('keeps earlier progress when only the session write fails', () => {
       const { context, storage } = setup()
-      saveProgress([], storage)
+      saveProgress(emptyProgress, storage)
       const failing: StorageLike = { getItem: (key) => storage.getItem(key), removeItem: (key) => storage.removeItem(key), setItem: (key, value) => { if (key === LOCAL_STATE_KEYS.savedSession) throw new Error('quota'); storage.setItem(key, value) } }
       const failingContext = { ...context, storage: failing }
       const active = startActiveReview(entries, settings(), failingContext)!
       answer(active, true, failingContext)
-      expect(loadProgress(storage)).toHaveLength(1)
+      expect(answeredCount(loadProgress(storage))).toBe(1)
     })
   })
 })

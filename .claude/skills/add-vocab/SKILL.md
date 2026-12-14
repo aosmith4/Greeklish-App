@@ -22,10 +22,10 @@ Turns photos of the book's vocabulary sections, or typed words and phrases, into
 
 2. **Read the page.** Layouts vary: usually Greek and English in two columns, with the nominative singular, but not always. For each entry work out:
    - `greek`: the dictionary form (nominative singular; masculine nominative singular for adjectives; present 1st person singular for verbs; neuter for declinable numbers), lowercase, with the accent as printed.
-   - `english`, and `english_note` when two words would otherwise share the same English (male / female).
+   - `english`, and `english_note` when two words would otherwise share the same English (male / female; formal word / everyday word). This includes words already in other chapters: `npm run check-vocab` rejects two words that read the same in English.
    - `pos`, and for nouns `gender` from the article (ο m, η f, το n).
    - `paradigm` when the default for the part of speech does not fit (see the doc).
-   - `tags` for situations or themes, when obvious or asked for.
+   - `tags` for situations or themes, when obvious or asked for. Reuse the tags already in `words.csv` where they fit, so a theme links across chapters: questions, greetings, polite-phrases, telling-time, time, frequency, money, shopping, position, family, food tags and the like. Make a new tag only for a theme no existing tag covers.
 
 3. **Show the learner a table to approve** before generating forms: Greek, English, part of speech, gender, chapter, tags, and a flags column. Flag anything uncertain, for example:
    - gender not visible on the page;

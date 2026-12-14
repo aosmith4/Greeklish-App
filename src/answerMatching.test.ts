@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { damerauLevenshteinDistance, evaluateAnswer } from './answerMatching'
+import { answerVariants, damerauLevenshteinDistance, evaluateAnswer } from './answerMatching'
 
 const evaluate = (expectedAnswer: string, submittedAnswer: string, expectedAnswerLanguage: 'English' | 'Greek', challengeLevel: 'strict-answer' | 'loose-answer' = 'loose-answer') =>
   evaluateAnswer({ challengeLevel, expectedAnswer, submittedAnswer, expectedAnswerLanguage })
@@ -66,5 +66,25 @@ describe('answer matching', () => {
       normalizedSubmittedAnswer: 'good morning',
     })
     expect(damerauLevenshteinDistance('house', 'huose')).toBe(1)
+  })
+})
+
+describe('answer variants', () => {
+  it.each([
+    ['commas', 'town, city', ['town, city', 'town', 'city']],
+    ['a genitive written once', 'of the town, city', ['of the town, city', 'of the town', 'of the city']],
+    ['semicolons and slashed words', 'one; a/an', ['one; a/an', 'one', 'a', 'an']],
+    ['" / " between whole answers', "don't / doesn't", ["don't / doesn't", "don't", "doesn't"]],
+    ['a slashed subject', 'he/she/it watches', ['he/she/it watches', 'he watches', 'she watches', 'it watches']],
+    ['a bracketed comment', 'to be (located)', ['to be (located)', 'to be']],
+    ['a comment at the start', '(river) delta', ['(river) delta', 'delta']],
+    ['separators inside a comment', 'my condolences! (may you live to remember him/her, always)', ['my condolences! (may you live to remember him/her, always)', 'my condolences!']],
+  ])('English: %s', (_, answer, expected) => {
+    expect(answerVariants(answer, 'English')).toEqual(expected)
+  })
+
+  it('splits only slashed words in Greek, where ";" is the question mark', () => {
+    expect(answerVariants('καλώς τον/την/το!', 'Greek')).toEqual(['καλώς τον/την/το!', 'καλώς τον', 'καλώς την', 'καλώς το!'])
+    expect(answerVariants('τι κάνεις;', 'Greek')).toEqual(['τι κάνεις;'])
   })
 })

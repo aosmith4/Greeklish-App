@@ -4,7 +4,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { loadSettings, type StorageLike } from './localState'
+import { LOCAL_STATE_KEYS, loadSettings, type StorageLike } from './localState'
 import { chapterTile, chooseOption, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
@@ -24,7 +24,7 @@ const published = (): VocabularySources => ({ 'chapters.csv': file('chapters.csv
 /** The published vocabulary with the tag "at-home" on σκύλος and γάτα. */
 const tagged = (): VocabularySources => {
   const sources = published()
-  return { ...sources, 'words.csv': sources['words.csv'].replace('skylos,σκύλος,dog,,noun,m,,1,', 'skylos,σκύλος,dog,,noun,m,,1,at-home').replace('gata,γάτα,cat,,noun,f,,1,', 'gata,γάτα,cat,,noun,f,,1,at-home') }
+  return { ...sources, 'words.csv': sources['words.csv'].replace(/^skylos,σκύλος,dog,,noun,m,,1,.*$/m, 'skylos,σκύλος,dog,,noun,m,,1,at-home').replace(/^gata,γάτα,cat,,noun,f,,1,.*$/m, 'gata,γάτα,cat,,noun,f,,1,at-home') }
 }
 
 /** The published vocabulary without its tags, to test how the Study screen looks when no word has tags. */
@@ -100,6 +100,36 @@ test('starting remembers the chapters, and "Last used" brings them back', async 
   await click(container, 'Last used')
   expect(chapterTile(container, 'Communicate').getAttribute('aria-pressed')).toBe('true')
   expect(button(container, 'Last used')).toBeUndefined()
+})
+
+test('the Resume strip follows the saved review, and taps on Study do not read it', async () => {
+  const reads: string[] = []
+  const storage = new MemoryStorage()
+  const counting: StorageLike = { getItem: key => { reads.push(key); return storage.getItem(key) }, setItem: (k, v) => storage.setItem(k, v), removeItem: k => storage.removeItem(k) }
+  const { container } = await mount(counting)
+  expect(container.querySelector('.resume-strip')).toBeNull()
+  await toggleChapter(container, 'Communicate')
+  await click(container, 'Start')
+  await click(container, 'Study')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+
+  // Changing the choices on Study neither reads the saved review nor changes the strip.
+  reads.length = 0
+  await toggleChapter(container, 'Welcome')
+  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  expect(reads.filter(key => key === LOCAL_STATE_KEYS.savedSession)).toEqual([])
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+
+  // A new review replaces the saved one, and the strip describes the new one.
+  await click(container, 'Start')
+  await click(container, 'Study')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapters 1, 2, 25 forms')
+
+  // Once the saved review is gone, the strip goes too.
+  storage.removeItem(LOCAL_STATE_KEYS.savedSession)
+  await click(container, 'Statistics')
+  await click(container, 'Study')
+  expect(container.querySelector('.resume-strip')).toBeNull()
 })
 
 test('Tags appear only when the vocabulary has tags, and narrow the words', async () => {

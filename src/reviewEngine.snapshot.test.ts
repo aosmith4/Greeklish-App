@@ -107,6 +107,25 @@ describe('review session snapshot and hydration', () => {
     expect(restored?.session.snapshot()).toEqual(session.snapshot())
   })
 
+  it('stores the cycle as positions in the eligible entries, not as entry IDs', () => {
+    const session = createReviewSession({ ...options(), random: countingRandom().random })
+    next(session)
+    const snapshot = session.snapshot()
+    expect(snapshot.version).toBe(3)
+    expect([...snapshot.normalCycle].sort()).toEqual([0, 1, 2, 3, 4, 5])
+    expect(JSON.stringify(snapshot)).not.toContain('normalCycleIds')
+  })
+
+  it('still restores a review saved before the update (version 2, cycle as entry IDs)', () => {
+    const session = createReviewSession({ ...options(), random: countingRandom().random })
+    advance(session, 3)
+    next(session)
+    const { normalCycle, ...rest } = roundTrip(session.snapshot()) as Record<string, any>
+    const legacy = { ...rest, version: 2, normalCycleIds: normalCycle.map((position: number) => pool[position].id) }
+    const restored = hydrateReviewSession(options(), legacy)
+    expect(restored?.session.snapshot()).toEqual(session.snapshot())
+  })
+
   it('stores a compact direction history that does not grow with the session', () => {
     const session = createReviewSession({ ...options(), random: countingRandom().random })
     advance(session, 60)
@@ -126,9 +145,11 @@ describe('review session snapshot and hydration', () => {
       'a negative cycle': (s) => { s.cycle = -1 },
       'a fractional attempt count': (s) => { s.attempts = 1.5 },
       'a position beyond the cycle': (s) => { s.normalPosition = 99 },
-      'a cycle with a missing entry': (s) => { s.normalCycleIds.pop() },
-      'a cycle with a duplicate entry': (s) => { s.normalCycleIds[0] = s.normalCycleIds[1] },
-      'a cycle with an unknown entry': (s) => { s.normalCycleIds[0] = 'gone' },
+      'a cycle with a missing entry': (s) => { s.normalCycle.pop() },
+      'a cycle with a duplicate entry': (s) => { s.normalCycle[0] = s.normalCycle[1] },
+      'a cycle with an unknown entry': (s) => { s.normalCycle[0] = pool.length },
+      'a cycle position that is not a whole number': (s) => { s.normalCycle[0] = 0.5 },
+      'a cycle of entry IDs under the new version': (s) => { s.normalCycle = pool.map((e) => e.id) },
       'an unknown pending entry': (s) => { s.pending = [{ entryId: 'gone', dueAttempt: 3, missStreak: 1 }] },
       'a pending streak of zero': (s) => { s.pending = [{ entryId: 'a', dueAttempt: 3, missStreak: 0 }] },
       'a duplicate miss streak': (s) => { s.missStreaks = [{ entryId: 'a', streak: 1 }, { entryId: 'a', streak: 2 }] },

@@ -13,8 +13,8 @@ import type { View } from './components/types'
 import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
-import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings } from './selection'
-import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyLoadState } from './vocabulary'
+import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings, type VocabularyFilterOptions } from './selection'
+import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyEntry, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps {
   readonly storage?: StorageLike
@@ -30,15 +30,25 @@ export interface AppProps {
 export function App({ storage, loadOptions, now, random, createSessionId, pwaUpdate }: AppProps) {
   const updates = useMemo(() => pwaUpdate ?? getDefaultPwaUpdate(), [pwaUpdate])
   const updateState = useSyncExternalStore(updates.subscribe, updates.getState)
-  const context = useMemo<ReviewContext>(() => ({ storage, now, random, createSessionId }), [storage, now, random, createSessionId])
+  const context = useMemo<ReviewContext>(() => ({ storage, now, random, createSessionId, onSaved: ok => setSaveFailed(!ok) }), [storage, now, random, createSessionId])
   const [content, setContent] = useState<VocabularyLoadState>(initialVocabularyLoadState)
   const [settings, setSettings] = useState<LearnerSettings>(() => loadSettings(storage))
   const [view, setView] = useState<View>('study')
   const [active, setActive] = useState<ActiveReview>()
   const [answer, setAnswer] = useState('')
   const [hintSeen, setHintSeen] = useState(false)
+  // True while the latest save of progress or the review failed (storage full, private browsing, blocked).
+  const [saveFailed, setSaveFailed] = useState(false)
   const installPrompt = useInstallPrompt()
   const installEnvironment = useMemo(detectInstallEnvironment, [])
+  // What the saved review covers, for Study's Resume strip. It is read from storage only when the
+  // saved review can have changed (leaving a review, starting one), not on every tap.
+  const [resumable, setResumable] = useState<string>()
+
+  const entries = content.status === 'loading' || content.status === 'first-load-failure' ? undefined : content.dataset.entries
+  // The vocabulary and settings are replaced, never edited in place, so these recount on every change.
+  const options = useMemo(() => entries && deriveVocabularyFilterOptions(entries), [entries])
+  const eligible = useMemo(() => entries ? filterEligibleEntries(entries, settings) : [], [entries, settings])
 
   useEffect(() => {
     let mounted = true
@@ -54,7 +64,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
         const entryIds = new Set(next.dataset.entries.map(entry => entry.id))
         const progress = loadProgress(storage)
         const retained = reconcileProgress(progress, entryIds)
-        if (retained.length !== progress.length) saveProgress(retained, storage)
+        if (Object.keys(retained.forms).length !== Object.keys(progress.forms).length) saveProgress(retained, storage)
         // A saved session is judged only by its own validity against this vocabulary; it carries its own selection.
         const restored = resumeActiveReview(next.dataset.entries, context)
         if (restored) { setActive(restored); setView('review') }
@@ -76,11 +86,12 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const leaveReview = () => {
     setActive(undefined)
     setAnswer('')
+    setResumable(entries && options ? savedReviewSummary(entries, options, context) : undefined)
   }
   const resetReview = () => { leaveReview(); setView('study') }
   // Pressing the tab you are already on resumes the saved review, if there is one.
   const navigate = (nextView: Exclude<View, 'review'>) => {
-    if (nextView === view && content.status !== 'loading' && content.status !== 'first-load-failure' && hasResumableReview(content.dataset.entries, context)) {
+    if (nextView === view && entries && hasResumableReview(entries, context)) {
       resume()
       return
     }
@@ -88,7 +99,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     setView(nextView)
   }
 
-  if (content.status === 'loading' || content.status === 'first-load-failure') {
+  if (!entries || !options) {
     const loading = content.status === 'loading'
     if (!loading && view === 'statistics') {
       return <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner}><Statistics entries={undefined} storage={storage} exercises={() => navigate('study')} /></Shell>
@@ -103,12 +114,11 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     )
   }
 
-  const eligible = filterEligibleEntries(content.dataset.entries, settings)
-  const options = deriveVocabularyFilterOptions(content.dataset.entries)
-
   const start = () => {
     if (!eligible.length) return
     const fresh = startActiveReview(eligible, settings, context)
+    // A start that finds no prompt clears the saved review.
+    if (!fresh) setResumable(undefined)
     if (fresh && settings.selectedChapters.length && !sameList(settings.lastChapters, settings.selectedChapters)) update(s => ({ ...s, lastChapters: s.selectedChapters }))
     setAnswer('')
     setActive(fresh)
@@ -116,8 +126,9 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   }
 
   const resume = () => {
-    const restored = resumeActiveReview(content.dataset.entries, context)
+    const restored = resumeActiveReview(entries, context)
     setAnswer('')
+    if (!restored) setResumable(undefined)
     setActive(restored)
     if (restored) setView('review')
   }
@@ -146,8 +157,9 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   return (
     <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner}>
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
-      {view === 'study' && <Study settings={settings} options={options} entries={content.dataset.entries} count={eligible.length} update={update} start={start} resumable={hasResumableReview(content.dataset.entries, context) ? resumeSummary(storage, options) : undefined} resume={resume} />}
-      {view === 'statistics' && <Statistics entries={content.dataset.entries} storage={storage} exercises={() => navigate('study')} />}
+      {saveFailed && <p className="content-status save-warning" role="alert">Your answers can’t be saved on this device right now, so progress from here on may be lost. The phone may be low on storage, or this may be a private browsing window.</p>}
+      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={eligible.length} update={update} start={start} resumable={resumable} resume={resume} />}
+      {view === 'statistics' && <Statistics entries={entries} storage={storage} exercises={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}
       {view === 'review' && active && (
         <Review
@@ -171,10 +183,11 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
 const sameList = (a: readonly string[], b: readonly string[]) => a.join('\0') === b.join('\0')
 function sameSettings(a: LearnerSettings, b: LearnerSettings) { return JSON.stringify(a) === JSON.stringify(b) }
 
-/** What the saved review covers, for the Study screen's resume strip. */
-function resumeSummary(storage: StorageLike | undefined, options: ReturnType<typeof deriveVocabularyFilterOptions>): string {
-  const saved = loadSavedSession({}, storage)
-  if (!saved) return ''
+/** What the saved review covers, for the Study screen's resume strip, or `undefined` if none can be resumed. */
+function savedReviewSummary(entries: readonly VocabularyEntry[], options: VocabularyFilterOptions, context: ReviewContext): string | undefined {
+  if (!hasResumableReview(entries, context)) return undefined
+  const saved = loadSavedSession({}, context.storage)
+  if (!saved) return undefined
   const forms = saved.eligibleEntryIds.length
   return `${describeChapters(saved.selection.selectedChapters, options)}, ${forms} ${forms === 1 ? 'form' : 'forms'}`
 }

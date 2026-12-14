@@ -5,7 +5,7 @@
  */
 import {
   LOCAL_STATE_KEYS,
-  appendAttemptRecord,
+  recordAttempt,
   clearSavedSession,
   loadSavedSession,
   saveSavedSession,
@@ -37,6 +37,8 @@ export interface ReviewContext {
   /** Injected so tests give fixed queues. It is never saved. */
   readonly random?: RandomSource
   readonly createSessionId?: () => string
+  /** Told after every save whether progress and the review could be written, so the app can warn when storage fails. */
+  readonly onSaved?: (ok: boolean) => void
 }
 
 export function selectionOf(settings: LearnerSettings): SavedSessionSelection {
@@ -64,7 +66,8 @@ export function startActiveReview(eligible: readonly VocabularyEntry[], settings
     selection,
     eligibleEntryIds: eligible.map((entry) => entry.id),
   }
-  persist(active, context)
+  const saved = persist(active, context)
+  context.onSaved?.(saved)
   return active
 }
 
@@ -77,7 +80,7 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
   const { prompt } = active
   // Progress is written first. If the app stops before the session is saved, a restored
   // prompt is unanswered, and the duplicate attempt ID stops a second record.
-  appendAttemptRecord({
+  const recorded = recordAttempt({
     attemptId: `${active.sessionId}:${prompt.attempt}`,
     sessionId: active.sessionId,
     entryId: prompt.entry.id,
@@ -89,7 +92,8 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
   }, context.storage)
   active.session.recordAnswer(prompt, answer.correct ? 'correct' : 'incorrect')
   const answered: ActiveReview = { ...active, feedback: { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) } }
-  persist(answered, context)
+  const saved = persist(answered, context)
+  context.onSaved?.(recorded !== 'failed' && saved)
   return answered
 }
 
@@ -101,7 +105,8 @@ export function advanceActiveReview(active: ActiveReview, context: ReviewContext
     return undefined
   }
   const advanced: ActiveReview = { sessionId: active.sessionId, session: active.session, prompt: next.prompt, selection: active.selection, eligibleEntryIds: active.eligibleEntryIds }
-  persist(advanced, context)
+  const saved = persist(advanced, context)
+  context.onSaved?.(saved)
   return advanced
 }
 

@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import type { ChallengeLevel, CustomFormFeature, FormsPreset, LearnerSettings, PromptDirectionPreference } from '../localState'
 import { countStudyOptions, describeChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
@@ -28,7 +29,7 @@ const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.l
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
 export function Study({ settings, options, entries, count, update, start, resumable, resume }: StudyProps) {
-  const counts = countStudyOptions(entries, settings)
+  const counts = useMemo(() => countStudyOptions(entries, settings), [entries, settings])
   const chosen = settings.selectedChapters
   const set = <K extends keyof LearnerSettings>(key: K, value: LearnerSettings[K]) => update(s => ({ ...s, [key]: value }))
   const setCustom = (feature: CustomFormFeature, values: readonly string[]) => update(s => ({ ...s, customForms: { ...s.customForms, [feature]: values } }))

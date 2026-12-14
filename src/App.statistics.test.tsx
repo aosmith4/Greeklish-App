@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { chooseOption } from './test/ui'
-import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type StorageLike } from './localState'
+import { LOCAL_STATE_KEYS, answeredCount, emptyProgress, progressFromAttempts, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
 import { readVocabularyCache } from './vocabulary'
 
@@ -62,7 +62,7 @@ async function seeded(correct = 7, wrong = 3) {
   await unmount(await mount(storage)) // writes the vocabulary cache
   const ids = entryIds(storage)
   const records = [...Array(correct).fill(true), ...Array(wrong).fill(false)].map((c, i) => record(i + 1, ids[i % 2], c))
-  saveProgress(records, storage)
+  saveProgress(progressFromAttempts(records), storage)
   return { storage, ids }
 }
 const unmount = async ({ root }: { root: Root }) => { await act(async () => { root.unmount() }) }
@@ -92,6 +92,7 @@ test('shows overall, chapter, word type and level numbers from saved progress', 
   expect(container.textContent).toContain('70% (7 of 10)')
   expect(container.querySelector('[aria-label="By challenge level"]')!.textContent).toContain('TypingNo answers yet')
   expect(container.querySelector('[aria-label="By chapter"]')!.textContent).toContain('Insufficient data')
+  expect(container.querySelector('[aria-label="By direction"]')!.textContent).toBe('By directionTo GreekNo answers yetTo English70% (7 of 10)')
 })
 
 test('Statistics read saved progress each time they open', async () => {
@@ -100,7 +101,7 @@ test('Statistics read saved progress each time they open', async () => {
   await click(container, 'Statistics')
   expect(container.textContent).toContain('No answers yet')
   await click(container, 'Study')
-  saveProgress([record(1, ids[0], true)], storage) // an answer recorded elsewhere
+  saveProgress(progressFromAttempts([record(1, ids[0], true)]), storage) // an answer recorded elsewhere
   await click(container, 'Statistics')
   expect(container.textContent).toContain('Insufficient data (1 answered)')
 })
@@ -110,22 +111,22 @@ test('reset does nothing until confirmed; Cancel and Escape close the panel with
   const { container } = await mount(storage)
   await click(container, 'Statistics')
   await click(container, 'Reset progress')
-  expect(loadProgress(storage)).toHaveLength(10)
+  expect(answeredCount(loadProgress(storage))).toBe(10)
   const panel = container.querySelector('[role="alertdialog"]')!
   expect(panel.textContent).toContain('keeps your settings')
   expect(document.activeElement).toBe(button(container, 'Cancel'))
   await click(container, 'Cancel')
   expect(container.querySelector('[role="alertdialog"]')).toBeNull()
-  expect(loadProgress(storage)).toHaveLength(10)
+  expect(answeredCount(loadProgress(storage))).toBe(10)
   await click(container, 'Reset progress')
   await escape()
   expect(container.querySelector('[role="alertdialog"]')).toBeNull()
-  expect(loadProgress(storage)).toHaveLength(10)
+  expect(answeredCount(loadProgress(storage))).toBe(10)
   await click(container, 'Reset progress')
   await click(container, 'Settings') // navigating away
   await click(container, 'Statistics')
   expect(container.querySelector('[role="alertdialog"]')).toBeNull()
-  expect(loadProgress(storage)).toHaveLength(10)
+  expect(answeredCount(loadProgress(storage))).toBe(10)
 })
 
 test('confirmed reset clears progress only and shows the empty state', async () => {
@@ -139,7 +140,7 @@ test('confirmed reset clears progress only and shows the empty state', async () 
   await click(first.container, 'Statistics')
   await click(first.container, 'Reset progress')
   await click(first.container, 'Delete progress')
-  expect(loadProgress(storage)).toEqual([])
+  expect(loadProgress(storage)).toEqual(emptyProgress)
   expect(first.container.querySelector('[role="status"]')!.textContent).toContain('No answers yet')
   expect(button(first.container, 'Reset progress')).toBeUndefined()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(sessionBefore)
@@ -157,7 +158,7 @@ test('a failed reset shows a message and keeps the numbers', async () => {
   await click(container, 'Delete progress')
   expect(container.querySelector('[role="alert"]')!.textContent).toBe('Progress could not be reset')
   expect(container.textContent).toContain('70% (7 of 10)')
-  expect(loadProgress(storage)).toHaveLength(10)
+  expect(answeredCount(loadProgress(storage))).toBe(10)
 })
 
 test('opening Settings or Statistics keeps the saved session, and Resume restores the exact prompt and feedback', async () => {
@@ -178,7 +179,7 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
   await click(container, 'Resume')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
   expect(container.querySelector('.feedback')!.textContent).toBe(feedback)
-  expect(loadProgress(storage)).toHaveLength(1)
+  expect(answeredCount(loadProgress(storage))).toBe(1)
   await click(container, 'Next')
   expect(container.querySelector('.feedback')).toBeNull()
 })

@@ -96,6 +96,69 @@ function normalizeLooseGreekWord(word: string): string {
   return normalized
 }
 
+/**
+ * Every way of writing a stored answer that is accepted on its own, the full answer first.
+ * - English answers list alternatives separated by commas, semicolons or " / " ("town, city",
+ *   "one; a/an", "don't / doesn't"); each part is accepted. A genitive's "of the" applies to every part.
+ * - A word with slashes offers one of its choices ("he/she/it watches" accepts "he watches",
+ *   "a/an" accepts "a"). This applies to Greek too ("καλώς τον/την/το!").
+ * - A bracketed comment may be left out ("to be (located)" accepts "to be").
+ * Separators inside brackets are kept, so a comment is never split into parts.
+ */
+export function answerVariants(answer: string, language: AnswerLanguage): readonly string[] {
+  const parts = language === 'English' ? withSharedGenitive(splitOutsideBrackets(answer)) : [answer.trim()]
+  const variants = [answer.trim()]
+  for (const part of parts) {
+    for (const choice of expandSlashChoices(part)) {
+      variants.push(choice)
+      const withoutComment = choice.replace(/\s*\([^()]*\)\s*/g, ' ').trim()
+      if (withoutComment && /\p{L}/u.test(withoutComment)) variants.push(withoutComment)
+    }
+  }
+  return [...new Set(variants.filter(Boolean))]
+}
+
+/** A genitive is written once for all its parts ("of the town, city"); each part keeps it ("of the city"). */
+function withSharedGenitive(parts: readonly string[]): string[] {
+  const genitive = /^of (the )?/i.exec(parts[0] ?? '')?.[0]
+  return parts.map((part, index) => (index > 0 && genitive && !/^of\b/i.test(part) ? `${genitive}${part}` : part))
+}
+
+/** Splits on commas, semicolons and " / " that are not inside brackets. */
+function splitOutsideBrackets(text: string): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let current = ''
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index]
+    if (character === '(') depth += 1
+    if (character === ')') depth = Math.max(0, depth - 1)
+    const slashSeparator = character === '/' && text[index - 1] === ' ' && text[index + 1] === ' '
+    if (depth === 0 && (character === ',' || character === ';' || slashSeparator)) {
+      parts.push(current)
+      current = ''
+    } else {
+      current += character
+    }
+  }
+  parts.push(current)
+  return parts.map((part) => part.trim()).filter(Boolean)
+}
+
+/** "he/she/it watches" → "he watches", "she watches", "it watches". A text without such a word is returned as is. */
+function expandSlashChoices(text: string): string[] {
+  let results = ['']
+  let depth = 0
+  for (const token of text.split(' ').filter(Boolean)) {
+    // Slashes inside a bracketed comment ("(may you live to remember him/her)") are left alone.
+    const inComment = depth > 0 || token.includes('(')
+    const choices = !inComment && /[^/]\/[^/]/u.test(token) ? token.split('/').filter(Boolean) : [token]
+    results = results.flatMap((start) => choices.map((choice) => (start ? `${start} ${choice}` : choice)))
+    depth = Math.max(0, depth + (token.match(/\(/g)?.length ?? 0) - (token.match(/\)/g)?.length ?? 0))
+  }
+  return results
+}
+
 function looseEnglishMatches(expected: string, submitted: string): boolean {
   if (expected === submitted) return true
   const expectedWords = expected ? expected.split(' ') : []

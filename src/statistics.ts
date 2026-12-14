@@ -1,17 +1,19 @@
 /**
  * First-attempt accuracy statistics. This module is pure: it has no React, DOM or storage
- * dependency. It takes saved attempt records plus an entry-metadata lookup and returns plain data.
+ * dependency. It takes the saved running totals plus an entry-metadata lookup and returns plain data.
  *
- * Definition: accuracy = correct answered prompts / all answered prompts. Every record is one
- * first attempt at one displayed prompt, including reintroduced prompts, so `source` is not used.
+ * Definition: accuracy = correct answered prompts / all answered prompts. Every answer counted in
+ * the totals is one first attempt at one displayed prompt, including reintroduced prompts.
  */
-import type { AttemptRecord, ChallengeLevel } from './localState'
+import { TOTALS_KEYS, type AttemptDirection, type ChallengeLevel, type ProgressTotals } from './localState'
 
 /** A group with fewer answered prompts than this shows "Insufficient data" instead of a percentage. */
 export const MIN_ANSWERS_FOR_PERCENT = 10
 
 /** Challenge levels are always listed, in this order. */
 export const CHALLENGE_LEVEL_ORDER: readonly ChallengeLevel[] = ['multiple-choice', 'loose-answer', 'strict-answer']
+/** Directions are always listed, in this order. */
+export const DIRECTION_ORDER: readonly AttemptDirection[] = ['english-to-greek', 'greek-to-english']
 
 export interface EntryMetadata {
   readonly chapter: string
@@ -38,10 +40,12 @@ export interface Statistics {
   readonly wordTypes: readonly AccuracyGroup[]
   /** Always all three levels; a level with `answered` 0 has no answers yet. */
   readonly challengeLevels: readonly AccuracyGroup[]
+  /** Always both directions; a direction with `answered` 0 has no answers yet. */
+  readonly directions: readonly AccuracyGroup[]
 }
 
 export interface StatisticsInput {
-  readonly records: readonly AttemptRecord[]
+  readonly progress: ProgressTotals
   readonly lookup: EntryLookup
   /** Display order for chapters and word types (the Study screen order). Unlisted keys follow, sorted. */
   readonly chapterOrder?: readonly string[]
@@ -57,20 +61,25 @@ export function roundedPercent(correct: number, answered: number): number {
   return Math.floor((200 * correct + answered) / (2 * answered))
 }
 
-/** Records for entries missing from the current vocabulary are excluded from every group. */
-export function computeStatistics({ records, lookup, chapterOrder = [], wordTypeOrder = [] }: StatisticsInput): Statistics {
+/** Forms missing from the current vocabulary are excluded from every group. */
+export function computeStatistics({ progress, lookup, chapterOrder = [], wordTypeOrder = [] }: StatisticsInput): Statistics {
   const overall = tally()
   const chapters = new Map<string, Tally>()
   const wordTypes = new Map<string, Tally>()
   const levels = new Map<string, Tally>(CHALLENGE_LEVEL_ORDER.map((level) => [level, tally()]))
+  const directions = new Map<string, Tally>(DIRECTION_ORDER.map((direction) => [direction, tally()]))
 
-  for (const record of records) {
-    const metadata = lookup(record.entryId)
+  for (const [entryId, form] of Object.entries(progress.forms)) {
+    const metadata = lookup(entryId)
     if (!metadata) continue
-    add(overall, record.correct)
-    add(bucket(chapters, metadata.chapter), record.correct)
-    add(bucket(wordTypes, metadata.wordType), record.correct)
-    add(bucket(levels, record.challengeLevel), record.correct)
+    for (const { key, level, direction } of TOTALS_KEYS) {
+      const pair = form.counts[key]
+      if (!pair) continue
+      const [answered, correct] = pair
+      for (const target of [overall, bucket(chapters, metadata.chapter), bucket(wordTypes, metadata.wordType), levels.get(level)!, directions.get(direction)!]) {
+        add(target, answered, correct)
+      }
+    }
   }
 
   return {
@@ -78,6 +87,7 @@ export function computeStatistics({ records, lookup, chapterOrder = [], wordType
     chapters: ordered(chapters, chapterOrder),
     wordTypes: ordered(wordTypes, wordTypeOrder),
     challengeLevels: CHALLENGE_LEVEL_ORDER.map((level) => toGroup(level, levels.get(level)!)),
+    directions: DIRECTION_ORDER.map((direction) => toGroup(direction, directions.get(direction)!)),
   }
 }
 
@@ -92,9 +102,9 @@ interface Tally { answered: number; correct: number }
 
 function tally(): Tally { return { answered: 0, correct: 0 } }
 
-function add(target: Tally, correct: boolean): void {
-  target.answered += 1
-  if (correct) target.correct += 1
+function add(target: Tally, answered: number, correct: number): void {
+  target.answered += answered
+  target.correct += correct
 }
 
 function bucket(map: Map<string, Tally>, key: string): Tally {

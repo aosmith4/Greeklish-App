@@ -177,6 +177,48 @@ describe('forms, hints and accepted answers', () => {
     expect(createReviewPrompt(aftos, [], 'loose-answer', 'greek-to-english').acceptedAnswers).toEqual(['he / this', 'he', 'this'])
   })
 
+  it('accepts any part of an English answer and one subject of "he/she/it"', () => {
+    const vlepei = testEntry('vlepo:present.3.sg', { greek: 'βλέπει', english: 'he/she/it watches', features: { tense: 'present', person: '3', number: 'sg' }, pos: 'verb', isDictionaryForm: false })
+    expect(createReviewPrompt(vlepei, [], 'loose-answer', 'greek-to-english').acceptedAnswers).toEqual(expect.arrayContaining(['he watches', 'she watches', 'it watches']))
+    const poli = testEntry('poli', { english: 'town, city' })
+    const prompt = createReviewPrompt(poli, [], 'loose-answer', 'greek-to-english')
+    expect(prompt.acceptedAnswers).toEqual(['town, city', 'town', 'city'])
+    // Parts of the expected answer are not listed again in the feedback.
+    expect(prompt.alsoAccepted).toEqual([])
+  })
+
+  it('shows the article on Greek noun prompts', () => {
+    expect(createReviewPrompt(genPl, forms, 'loose-answer', 'greek-to-english').promptText).toBe('των φίλων')
+    expect(createReviewPrompt(nomSg, forms, 'loose-answer', 'greek-to-english').promptText).toBe('ο φίλος')
+    // The vocative has no article; English prompts never get one.
+    expect(createReviewPrompt(vocPl, forms, 'loose-answer', 'greek-to-english').promptText).toBe('φίλοι')
+    expect(createReviewPrompt(nomSg, forms, 'loose-answer', 'english-to-greek').promptText).toBe('friend')
+  })
+
+  it('tells apart a masculine and a feminine noun spelled alike by their article', () => {
+    const actor = testEntry('ithopoios:nom.sg.m', { wordId: 'ithopoios', pos: 'noun', greek: 'ηθοποιός', english: 'actor', features: { case: 'nom', number: 'sg', gender: 'm' } })
+    const actress = testEntry('ithopoios-f:nom.sg.f', { wordId: 'ithopoios-f', pos: 'noun', greek: 'ηθοποιός', english: 'actress', features: { case: 'nom', number: 'sg', gender: 'f' } })
+    expect(createReviewPrompt(actress, [actor, actress], 'loose-answer', 'greek-to-english')).toMatchObject({ promptText: 'η ηθοποιός', acceptedAnswers: ['actress'], hintRequired: false })
+  })
+
+  it('accepts another word with the same prompt, and never offers it as a wrong choice', () => {
+    const os = testEntry('os', { greek: 'ως', english: 'until', pos: 'conjunction' })
+    const mechri = testEntry('mechri', { greek: 'μέχρι', english: 'until', pos: 'preposition' })
+    const others = ['a', 'b', 'c'].map((id) => testEntry(id, { pos: 'conjunction' }))
+    const prompt = createReviewPrompt(os, [os, mechri, ...others], 'multiple-choice', 'english-to-greek')
+    expect(prompt.acceptedAnswers).toEqual(['ως', 'μέχρι'])
+    expect(prompt.alsoAccepted).toEqual(['μέχρι'])
+    expect(prompt.hintRequired).toBe(false)
+    for (let seed = 0; seed < 20; seed += 1) {
+      const options = createMultipleChoiceOptions(os, [os, mechri, ...others], 'english-to-greek', () => (seed % 10) / 10, prompt.acceptedAnswers)
+      expect(options.status === 'available' && options.choices.map((choice) => choice.text)).not.toContain('μέχρι')
+    }
+  })
+
+  it('keeps forms of the same word apart: the hint tells them apart', () => {
+    expect(createReviewPrompt(accSg, forms, 'loose-answer', 'english-to-greek').acceptedAnswers).toEqual(['φίλο'])
+  })
+
   it('prefers other forms of the same word as wrong options, and never offers an option that would also be correct', () => {
     const others = [testEntry('x', { pos: 'noun', greek: 'σκύλος' }), testEntry('y', { pos: 'noun', greek: 'γάτα' })]
     const result = createMultipleChoiceOptions(genPl, [...forms, ...others], 'english-to-greek', alwaysLow)

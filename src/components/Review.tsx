@@ -72,7 +72,7 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
           <strong className="feedback-verdict">{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
           {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}>{prompt.expectedAnswer}</span></span>}
           <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>
-          {prompt.acceptedAnswers.length > 1 && <span className="feedback-alternatives"> Also accepted: {prompt.acceptedAnswers.filter(a => a !== prompt.expectedAnswer).join(', ')}</span>}
+          {prompt.alsoAccepted.length > 0 && <span className="feedback-alternatives" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}> Also accepted: {prompt.alsoAccepted.join(', ')}</span>}
           <button className="primary-action" onClick={next}>Next</button>
         </div>
       )}
