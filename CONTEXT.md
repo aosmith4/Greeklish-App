@@ -21,7 +21,7 @@ The `Greek_Form` field that is the Version 1 Greek answer target. An associated 
 _Avoid_: complete phrase, lemma
 
 **Form construction exercise**:
-A future CSV-backed grammar exercise that presents a lemma and form label and requires the complete Greek expression assembled from its article or pronoun and `Greek_Form`.
+The Form building activity: it presents a lemma and form label and requires the complete Greek expression assembled from its article (required for nouns) or pronoun (optional for verbs) and `Greek_Form`.
 _Avoid_: vocabulary recall, sentence-completion exercise
 
 **Sentence-completion exercise**:
@@ -43,7 +43,7 @@ The combined set of one or more chapters and word types that determines the elig
 _Avoid_: deck, course
 
 **Activity**:
-What a review practises with the chosen forms: Meaning (recall of the form in the other language) or Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form). Chosen first under How to practise.
+What a review practises with the chosen forms: Meaning (recall of the form in the other language), Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form) Form building (a form given from its word's dictionary form and a grammar label) or Name the form (the grammar of a shown form). Chosen first under How to practise.
 _Avoid_: mode, game
 
 **Challenge level**:

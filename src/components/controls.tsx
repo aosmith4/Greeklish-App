@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react'
 
-/** One choice out of a few, as native radios styled as a segmented control. */
-export function Segmented<T extends string>({ legend, name, value, options, change, hideLegend = false }: {
+/** One choice out of a few, as native radios styled as a segmented control. `twoColumns` puts them in rows of two. */
+export function Segmented<T extends string>({ legend, name, value, options, change, hideLegend = false, twoColumns = false }: {
   legend: string
   name: string
   value: T
   options: readonly { value: T; label: string }[]
   change: (value: T) => void
   hideLegend?: boolean
+  twoColumns?: boolean
 }) {
   return (
-    <fieldset className="segmented">
+    <fieldset className={twoColumns ? 'segmented two-columns' : 'segmented'}>
       <legend className={hideLegend ? 'visually-hidden' : 'field-caption'}>{legend}</legend>
       <div className="segments">
         {options.map(option => (

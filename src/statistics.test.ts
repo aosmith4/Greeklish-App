@@ -97,12 +97,15 @@ describe('roundedPercent', () => {
 
 describe('activities', () => {
   test('every activity is listed; challenge level and direction count Meaning only', () => {
-    const records: AttemptRecord[] = [rec('a', true, 'loose-answer'), rec('a', false, 'loose-answer'), { ...rec('a', true), activity: 'articles' }, { ...rec('c', false), activity: 'articles' }]
+    const records: AttemptRecord[] = [
+      rec('a', true, 'loose-answer'), rec('a', false, 'loose-answer'), { ...rec('a', true), activity: 'articles' }, { ...rec('c', false), activity: 'articles' },
+      { ...rec('a', true, 'strict-answer'), activity: 'forms' },
+    ]
     const stats = computeStatistics({ progress: progressFromAttempts(records), lookup })
-    expect(stats.overall).toMatchObject({ answered: 4, correct: 2 })
-    expect(stats.activities.map(g => [g.key, g.correct, g.answered])).toEqual([['recall', 1, 2], ['articles', 1, 2]])
+    expect(stats.overall).toMatchObject({ answered: 5, correct: 3 })
+    expect(stats.activities.map(g => [g.key, g.correct, g.answered])).toEqual([['recall', 1, 2], ['articles', 1, 2], ['forms', 1, 1], ['name', 0, 0]])
     expect(stats.challengeLevels.map(g => [g.key, g.correct, g.answered])).toEqual([['multiple-choice', 0, 0], ['loose-answer', 1, 2], ['strict-answer', 0, 0]])
     expect(stats.directions.reduce((sum, g) => sum + g.answered, 0)).toBe(2)
-    expect(stats.chapters.map(g => [g.key, g.answered])).toEqual([['One', 3], ['Two', 1]])
+    expect(stats.chapters.map(g => [g.key, g.answered])).toEqual([['One', 4], ['Two', 1]])
   })
 })

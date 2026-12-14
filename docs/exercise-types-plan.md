@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: step 1 (Articles and pronouns, and the activity plumbing) is built; later steps are planned. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: step 1 (Articles and pronouns, and the activity plumbing) is built; step 2 (Form building and Name the form) is built; step 3 is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 ## Where the app is today
 
@@ -87,7 +87,7 @@ Answers from the learner, 14 December 2026:
 | Step | Contents | Priority it serves |
 |---|---|---|
 | 1 (done) | Activity plumbing (changes 1–5) + **A1 Articles and pronouns** | Matching articles and pronouns. Also the smallest exercise that proves the plumbing, snapshot migration and stats. |
-| 2 | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
+| 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
 | 3 | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 | **A6 Agreement** | Declining and articles together, on top of step 2. |
 | 5 | Per-word rollup in Statistics | Shows when a word's meaning is known but its forms are not. |
@@ -121,3 +121,27 @@ Built as described below, in `src/articles.ts` (which forms, which buttons, whic
 - **Saved session:** snapshot version 4 adds `activity`. A version 3 session is read as recall, so a review in progress survives the update.
 - **Statistics:** a "By activity" group, listed like Direction (always shown, "No answers yet" when empty). The existing By answer mode and By direction groups count recall only, so their numbers do not change meaning.
 - **Tests:** eligibility per Forms preset; every article that fits an ambiguous spelling is accepted; old two-letter keys read as recall; a version 3 snapshot resumes; Study hides Answer by and Direction for Articles.
+
+## Step 2 in detail: Form building (A2)
+
+Built in `src/formBuilding.ts` (answers, grading, wrong choices, which forms), `createFormsPrompt` in `src/reviewEngine.ts`, and the `forms` activity in `src/localState.ts`, `src/activeReview.ts`, Study and Review. No storage format changed: saved reviews are still version 4, which already records the activity.
+
+- **Prompt:** the word's dictionary form, with its article for nouns ("ο φίλος", "τα ρέστα"), and the grammar label of the form to give ("acc. pl.", "past, 1st pl.", "fem. acc. sg."), always shown because it is the question. A line under it says "Give it with its article." for nouns and "The pronoun is optional." for verbs. Feedback names the form and its meaning.
+- **Answers:** nouns need their article; the vocative has none. A verb's pronoun is optional (decision 3), and each of αυτός/αυτή/αυτό counts in the 3rd person. Adjectives count with or without the article that fits; pronouns, prepositions with an article (στον) and numbers are the form alone. Alternative spellings count the same way.
+- **Grading (principle 5):** Typing compares every letter after removing accents and the diaeresis and folding a final ς to σ; sound-alike vowels are not forgiven. Exact typing compares accents too. Capitals, punctuation and extra spaces never count. A noun typed without its article is wrong, and feedback says "The article is part of the answer."
+- **Choices:** the answer and two other forms of the same word, from the whole vocabulary. Forms that differ in one grammar feature come first (for acc. pl.: acc. sg., nom. pl., gen. pl.), so a choice tests the ending. A form whose answer is also accepted (γυναίκα, nom. and acc. sg.) is never a wrong choice. A restored session checks that its saved choices are still forms of the word.
+- **Eligible:** the chosen forms other than the dictionary form, of words with at least two different answers; with Choices, at least three, so every prompt has two wrong choices. This leaves only the χιλιάδες thousands out of Choices. Under the Dictionary preset nothing is left, and Start says Form building needs more than the dictionary form.
+- **Settings:** Answer by applies, with notes of its own; Direction is hidden and stays saved for Meaning.
+- **Progress keys:** `f` + answer mode + `g`: `fmg`, `flg`, `fsg`. Statistics lists Form building under By activity.
+
+## Step 2 in detail: Name the form (A3)
+
+Built in `src/nameTheForm.ts` (groups, readings, which forms), `createNamePrompt` in `src/reviewEngine.ts`, `src/components/NameFormReview.tsx`, and the `name` activity in `src/localState.ts` and `src/activeReview.ts`. No storage format changed.
+
+- **Prompt:** the form alone, e.g. *μιλήσαμε*, with "from μιλάω" under it, and "Which form is it?". No article, because the ending is what is read.
+- **Answers:** one row of buttons per grammar group that varies between the word's forms in the vocabulary, in a fixed order: verbs pick Tense, then Person (person and number together, "1st pl."); other words pick Gender, Case, Number and Pronoun form, where they vary. So nouns pick case and number, ρέστα (no singular) case only, adjectives gender, case and number, and στον (σε + article) gender and number. Buttons offer every value the word has, so a vocative can be named even when Forms leaves vocatives out. Check is enabled once every row has a pick; picks are not saved until Check, like a typed answer.
+- **Grading (principle 4):** every form of the word spelled like the shown one is a right answer: καλές is fem. nom., acc. or voc. pl.; είναι is present 3rd sg. or pl. After an answer, the buttons of the right answer nearest the learner's picks are marked, and feedback names every right answer.
+- **Eligible:** the chosen forms other than the dictionary form (always nom. sg. or present 1st sg.), of words with more than one form, that have a value in every group. Forms of one word spelled alike keep only the first. The nominatives of personal pronouns have no strong or weak form, so they are left out. Under the Dictionary preset nothing is left, and Start says so.
+- **Settings:** Answer by and Direction are hidden and stay saved for Meaning.
+- **Progress key:** `nmg`. Statistics lists Name the form under By activity.
+- **Study:** with four activities, Practise is shown two by two.

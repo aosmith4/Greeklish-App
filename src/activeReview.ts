@@ -16,6 +16,8 @@ import {
   type StorageLike,
 } from './localState'
 import { articlesPool, wordFormsLookup } from './articles'
+import { formsPool } from './formBuilding'
+import { namePool } from './nameTheForm'
 import { createReviewSession, hydrateReviewSession, type RandomSource, type ReviewPrompt, type ReviewSession, type ReviewSessionOptions } from './reviewEngine'
 import type { Activity } from './localState'
 import type { VocabularyEntry } from './vocabulary'
@@ -53,25 +55,37 @@ export function selectionOf(settings: LearnerSettings): SavedSessionSelection {
   }
 }
 
-/** The forms a review of this activity practises, out of the forms the Study choices select. */
-export function activityEntries(eligible: readonly VocabularyEntry[], activity: Activity): readonly VocabularyEntry[] {
-  return activity === 'articles' ? articlesPool(eligible) : eligible
+/**
+ * The forms a review of this activity practises, out of the forms the Study choices select. `wordForms` gives
+ * every form of a word in the whole vocabulary (see `wordFormsLookup`); Form building needs it to know whether a
+ * word has enough different forms.
+ */
+export function activityEntries(
+  eligible: readonly VocabularyEntry[],
+  settings: Pick<LearnerSettings, 'activity' | 'challengeLevel'>,
+  wordForms: (wordId: string) => readonly VocabularyEntry[],
+): readonly VocabularyEntry[] {
+  if (settings.activity === 'articles') return articlesPool(eligible)
+  if (settings.activity === 'forms') return formsPool(eligible, wordForms, settings.challengeLevel)
+  if (settings.activity === 'name') return namePool(eligible, wordForms)
+  return eligible
 }
 
 /**
- * Engine options for a saved selection. Articles is always answered by tapping, in Greek, whatever the
- * Answer by and Direction settings say: those stay saved for Meaning.
+ * Engine options for a saved selection. Articles and Name the form are always answered by tapping, and Form
+ * building always in Greek, whatever the Answer by and Direction settings say: those stay saved for Meaning.
  */
 function sessionOptions(eligibleEntries: readonly VocabularyEntry[], selection: SavedSessionSelection, random: RandomSource | undefined, allEntries: readonly VocabularyEntry[]): ReviewSessionOptions {
-  const activity = selection.activity ?? 'recall'
-  return activity === 'articles'
-    ? { eligibleEntries, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries) }
-    : { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference, random, activity }
+  const activity: Activity = selection.activity ?? 'recall'
+  if (activity === 'articles' || activity === 'name') return { eligibleEntries, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries) }
+  if (activity === 'forms') return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries) }
+  return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference, random, activity }
 }
 
 /**
  * Starts a new session over `eligible`, the forms of the chosen activity (see `activityEntries`). `allEntries` is
- * the whole vocabulary, which Articles uses to accept every article that fits a spelling. It replaces the saved
+ * the whole vocabulary, which Articles uses to accept every article that fits a spelling, and Form building for
+ * wrong choices. It replaces the saved
  * session, and keeps settings and progress.
  */
 export function startActiveReview(eligible: readonly VocabularyEntry[], settings: LearnerSettings, context: ReviewContext, allEntries: readonly VocabularyEntry[] = eligible): ActiveReview | undefined {
@@ -179,6 +193,12 @@ function feedbackMatches(prompt: ReviewPrompt, recorded: boolean, feedback: Save
   if (prompt.activity === 'articles') {
     const button = prompt.answerRows?.flatMap((row) => row.buttons).find((item) => item.value === feedback.selected)
     return button !== undefined && prompt.acceptedAnswers.includes(button.value) === feedback.correct
+  }
+  if (prompt.activity === 'name') {
+    const values = feedback.selected?.split(' ') ?? []
+    const groups = prompt.grammarGroups ?? []
+    return values.length === groups.length && groups.every((group, index) => group.values.includes(values[index]))
+      && prompt.acceptedAnswers.includes(values.join(' ')) === feedback.correct
   }
   if (feedback.selected === undefined) return prompt.challengeLevel !== 'multiple-choice'
   if (prompt.challengeLevel !== 'multiple-choice' || prompt.multipleChoice?.status !== 'available') return false

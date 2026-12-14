@@ -237,6 +237,7 @@ describe('local learner state', () => {
       expect(totalsKey('loose-answer', 'english-to-greek')).toBe('lg')
       expect(totalsKey('loose-answer', 'english-to-greek', 'recall')).toBe('lg')
       expect(totalsKey('multiple-choice', 'english-to-greek', 'articles')).toBe('amg')
+      expect(totalsKey('strict-answer', 'english-to-greek', 'forms')).toBe('fsg')
       const storage = new MemoryStorage()
       expect(recordAttempt({ ...attempt(1), challengeLevel: 'multiple-choice', direction: 'english-to-greek', activity: 'articles' }, storage)).toBe('recorded')
       expect(recordAttempt({ ...attempt(2), challengeLevel: 'multiple-choice', direction: 'english-to-greek' }, storage)).toBe('recorded')

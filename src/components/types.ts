@@ -6,11 +6,15 @@ export type Feedback = { correct: boolean; selected?: string }
 export const activities: readonly { value: Activity; label: string }[] = [
   { value: 'recall', label: 'Meaning' },
   { value: 'articles', label: 'Articles & pronouns' },
+  { value: 'forms', label: 'Form building' },
+  { value: 'name', label: 'Name the form' },
 ]
 
 export const activityNotes: Record<Activity, string> = {
   recall: 'Give the meaning of each form in the other language.',
   articles: 'Tap the article for a noun form, or the pronoun for a verb form. Every article that fits the spelling counts.',
+  forms: 'See a word and a grammar label, and give that form: nouns with their article; a verb’s pronoun is optional.',
+  name: 'See a form and tap its grammar: case and number, or tense and person. Where a spelling fits more than one form, any of them counts.',
 }
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [
@@ -23,6 +27,13 @@ export const levelNotes: Record<ChallengeLevel, string> = {
   'multiple-choice': 'Pick the answer from three choices.',
   'loose-answer': 'Type the answer. Accents, punctuation and same-sounding vowels (ι, η, υ, ει, οι) are forgiven. Where there are several meanings, one is enough.',
   'strict-answer': 'Type the answer exactly: every accent and letter counts, capitals and punctuation do not. Where there are several meanings, one is enough.',
+}
+
+/** Form building checks every letter: the ending is what it tests, so sound-alike vowels are not forgiven. */
+export const formLevelNotes: Record<ChallengeLevel, string> = {
+  'multiple-choice': 'Pick the form from three forms of the same word.',
+  'loose-answer': 'Type the form. Every letter counts; accents, capitals and punctuation do not.',
+  'strict-answer': 'Type the form exactly: every letter and accent counts, capitals and punctuation do not.',
 }
 
 export const formsPresets: readonly { value: FormsPreset; label: string }[] = [
