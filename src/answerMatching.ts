@@ -19,8 +19,8 @@ export interface AnswerEvaluationResult {
 
 /**
  * Evaluates a typed answer without depending on UI, storage, or review state.
- * Strict answers only fold case after NFC; loose answers use the documented
- * language-specific normalization below.
+ * Strict answers fold case and ignore punctuation and spacing after NFC; loose
+ * answers use the documented language-specific normalization below.
  */
 export function evaluateAnswer(input: AnswerEvaluationInput): AnswerEvaluationResult {
   const normalize = input.challengeLevel === 'strict-answer'
@@ -38,9 +38,12 @@ export function evaluateAnswer(input: AnswerEvaluationInput): AnswerEvaluationRe
   return { correct, challengeLevel: input.challengeLevel, normalizedExpectedAnswer, normalizedSubmittedAnswer }
 }
 
-/** NFC and case folding only: every accent, space, punctuation mark, and word remains significant. */
+/**
+ * NFC, case folding and the loose punctuation rule: punctuation (… ? ; ! ' and the
+ * like) and extra spaces are ignored, while every accent, letter and word remains significant.
+ */
 export function normalizeStrictAnswer(answer: string): string {
-  return answer.normalize('NFC').toLowerCase()
+  return normalizeLooseAnswer(answer)
 }
 
 /**

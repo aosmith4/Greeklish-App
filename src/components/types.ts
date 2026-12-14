@@ -12,7 +12,7 @@ export const levels: readonly { value: ChallengeLevel; label: string }[] = [
 export const levelNotes: Record<ChallengeLevel, string> = {
   'multiple-choice': 'Pick the answer from three choices.',
   'loose-answer': 'Type the answer. Accents, punctuation and same-sounding vowels (ι, η, υ, ει, οι) are forgiven.',
-  'strict-answer': 'Type the answer exactly: every accent and letter counts, capitals do not.',
+  'strict-answer': 'Type the answer exactly: every accent and letter counts, capitals and punctuation do not.',
 }
 
 export const formsPresets: readonly { value: FormsPreset; label: string }[] = [
