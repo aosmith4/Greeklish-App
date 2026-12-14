@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: step 1 (Articles and pronouns, and the activity plumbing) is built; step 2 (Form building and Name the form) is built; in step 3, Spelling is built and Accent is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form) and 3 (Spelling and Accent) are built; step 4 (Agreement) is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 ## Where the app is today
 
@@ -88,7 +88,7 @@ Answers from the learner, 14 December 2026:
 |---|---|---|
 | 1 (done) | Activity plumbing (changes 1–5) + **A1 Articles and pronouns** | Matching articles and pronouns. Also the smallest exercise that proves the plumbing, snapshot migration and stats. |
 | 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
-| 3 (Spelling done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
+| 3 (done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 | **A6 Agreement** | Declining and articles together, on top of step 2. |
 | 5 | Per-word rollup in Statistics | Shows when a word's meaning is known but its forms are not. |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
@@ -158,4 +158,17 @@ Built in `src/spelling.ts` (gaps, options, the vocabulary check, which forms), `
 - **Eligible:** the chosen forms with at least one gap; forms of one word spelled alike are shown once. Works with the Dictionary preset: 1,303 of the 1,358 dictionary forms have a gap; the rest are spelled only with α and ου (γάτα, μπαμπάς) or are interjections (χμ!). Across all forms, 6,746 distinct spellings have a gap.
 - **Settings:** Answer by and Direction are hidden and stay saved for Meaning.
 - **Progress key:** `pmg` (p, because s already means Exact typing). Statistics lists Spelling under By activity.
+
+## Step 3 in detail: Accent (A4)
+
+Built in `src/accent.ts` (which words, the vocabulary check, which forms), `writtenSyllables`, `withoutAccents` and `accentedOn` in `src/vocab/greekText.ts`, `createAccentPrompt` in `src/reviewEngine.ts`, `src/components/AccentReview.tsx`, and the `accent` activity in `src/localState.ts` and `src/activeReview.ts`. No storage format changed. Spelling now reads letters with the same helpers (`greekLetter`, `formsDigraph`).
+
+- **Prompt:** the form without its accent, *γυναικων*, then its meaning, with the grammar label for forms other than the dictionary form, because the stress can move between forms (γυναίκα, γυναικών). "Which syllable takes the accent?" One button per syllable, in order: up to five in a row, longer words in two rows. After an answer the form is shown with its accent.
+- **Syllables:** written syllables, one per vowel or digraph (αι, ει, οι, ου, αυ, ευ …), as `syllableCount` counts them. Synizesis is not joined (καρ·δι·ά, παι·δι·ά): the activity asks where the accent is written, and καρδιά and καρδία differ only in that. A consonant group goes with the next vowel when it can begin a Greek word (ά·ντρας, υ·πνο·δω·μά·τι·ο), otherwise its first letter stays behind (θά·λασ·σα). The buttons split the word as it is shown, unaccented, so their number never gives the answer away.
+- **Diaeresis:** removing an accent that kept two vowels apart writes a diaeresis, as Greek does: τσάι is shown as τσαϊ (τσα·ϊ), ρολόι as ρολοϊ.
+- **Phrases:** one word is asked at a time, drawn at random; the other words keep their accents ("τεχνική εταιρεια"). Monosyllables (και, γεια), unaccented words (ποιος), words with an enclitic's second accent (συλλυπητήριά μου) and words joined by a slash or hyphen are never asked.
+- **Grading (principle 4):** exactly one button is right. A word is left out when the accent on another syllable spells, anywhere in the vocabulary, the form itself (an alternative spelling) or a form with the same meaning that the shown label cannot rule out. Words that differ only in accent but not in meaning (πότε "when", ποτέ "never") are told apart by the meaning shown. On the current vocabulary this removes 90 of 11,364 words, all alternative spellings (ηλίου/ήλιου, δεύτερου/δευτέρου).
+- **Eligible:** the chosen forms with a word to ask; forms of one word spelled alike are shown once. Works with the Dictionary preset: 1,309 of the 1,358 dictionary forms. A saved review resumes only if the word its text shows is still one the form can ask.
+- **Settings:** Answer by and Direction are hidden and stay saved for Meaning.
+- **Progress key:** `tmg` (t for tonos). Statistics lists Accent under By activity.
 

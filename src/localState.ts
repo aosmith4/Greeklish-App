@@ -37,10 +37,11 @@ export type HintPreference = 'always' | 'tap'
  * What a review practises (see docs/exercise-types-plan.md): `recall` is the meaning of a form in the other
  * language; `articles` is the article that goes with a noun form, or the subject pronoun of a verb form;
  * `forms` is building a form from the dictionary form and a grammar label;
- * `name` is the reverse, naming the grammar of a form; `spelling` is the letters of one vowel sound in a form.
+ * `name` is the reverse, naming the grammar of a form; `spelling` is the letters of one vowel sound in a form;
+ * `accent` is the stressed syllable of a form.
  */
-export type Activity = 'recall' | 'articles' | 'forms' | 'name' | 'spelling'
-export const ACTIVITIES: readonly Activity[] = ['recall', 'articles', 'forms', 'name', 'spelling']
+export type Activity = 'recall' | 'articles' | 'forms' | 'name' | 'spelling' | 'accent'
+export const ACTIVITIES: readonly Activity[] = ['recall', 'articles', 'forms', 'name', 'spelling', 'accent']
 
 export interface LearnerSettings {
   readonly selectedChapters: readonly string[]
@@ -100,15 +101,15 @@ export interface AttemptRecord {
  * Short keys for the totals of one activity, answer mode and direction, to keep stored progress small:
  * the mode (m = Choices, l = Typing, s = Exact typing) then the answer language (g = Greek, e = English).
  * Recall keys have no activity letter, as before activities existed, so stored progress never needs rewriting.
- * Other activities put their letter first (a = articles, f = forms, n = name, p = spelling, as s is Exact typing),
- * so Articles answered by tapping is `amg`.
+ * Other activities put their letter first (a = articles, f = forms, n = name, p = spelling, as s is Exact typing,
+ * t = accent, for tonos), so Articles answered by tapping is `amg`.
  */
 type LevelCode = 'm' | 'l' | 's'
 type DirectionCode = 'g' | 'e'
-export type TotalsKey = `${LevelCode}${DirectionCode}` | `${'a' | 'f' | 'n' | 'p'}${LevelCode}${DirectionCode}`
+export type TotalsKey = `${LevelCode}${DirectionCode}` | `${'a' | 'f' | 'n' | 'p' | 't'}${LevelCode}${DirectionCode}`
 const LEVEL_CODES: Record<ChallengeLevel, LevelCode> = { 'multiple-choice': 'm', 'loose-answer': 'l', 'strict-answer': 's' }
 const DIRECTION_CODES: Record<AttemptDirection, DirectionCode> = { 'english-to-greek': 'g', 'greek-to-english': 'e' }
-const ACTIVITY_CODES: Record<Activity, '' | 'a' | 'f' | 'n' | 'p'> = { recall: '', articles: 'a', forms: 'f', name: 'n', spelling: 'p' }
+const ACTIVITY_CODES: Record<Activity, '' | 'a' | 'f' | 'n' | 'p' | 't'> = { recall: '', articles: 'a', forms: 'f', name: 'n', spelling: 'p', accent: 't' }
 export const totalsKey = (level: ChallengeLevel, direction: AttemptDirection, activity: Activity = 'recall'): TotalsKey =>
   `${ACTIVITY_CODES[activity]}${LEVEL_CODES[level]}${DIRECTION_CODES[direction]}` as TotalsKey
 export const TOTALS_KEYS: readonly { readonly key: TotalsKey; readonly activity: Activity; readonly level: ChallengeLevel; readonly direction: AttemptDirection }[] =

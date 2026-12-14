@@ -7,6 +7,7 @@
  * vocabulary that the prompt cannot rule out, so exactly one button is right.
  */
 import type { AnswerButtonRow } from './articles'
+import { formsDigraph, greekLetter } from './vocab/greekText'
 import { formLabel } from './vocab/hints'
 import type { VocabularyEntry } from './vocabulary'
 
@@ -25,29 +26,12 @@ const ROW_LABELS: Record<Sound, string> = { i: 'The /i/ sound', o: 'The /o/ soun
 /** The gap marker in a saved prompt text, "κ_λός". Greek text never contains it. */
 export const GAP = '_'
 
-const ACCENTED: Record<string, string> = { ά: 'α', έ: 'ε', ή: 'η', ί: 'ι', ό: 'ο', ύ: 'υ', ώ: 'ω' }
-const DIAERESIS: Record<string, string> = { ϊ: 'ι', ϋ: 'υ', ΐ: 'ι', ΰ: 'υ' }
-const VOWELS = new Set(['α', 'ε', 'η', 'ι', 'ο', 'υ', 'ω'])
-/** Pairs read as one sound unless the first letter is accented or the second has a diaeresis. */
-const DIGRAPHS = new Set(['αι', 'ει', 'οι', 'υι', 'ου', 'αυ', 'ευ', 'ηυ'])
 /** The digraphs that are gaps; the others (ου, αυ, ευ, ηυ, and the rare υι) are passed over whole. */
 const DIGRAPH_SOUNDS: Record<string, Sound> = { αι: 'e', ει: 'i', οι: 'i' }
 const SINGLE_SOUNDS: Record<string, Sound> = { ι: 'i', η: 'i', υ: 'i', ο: 'o', ω: 'o', ε: 'e' }
 
-interface Letter { readonly base: string; readonly accented: boolean; readonly diaeresis: boolean; readonly lower: boolean }
-
-function letterOf(character: string): Letter {
-  const lowerCase = character.toLocaleLowerCase('el')
-  const lower = lowerCase === character
-  if (ACCENTED[lowerCase]) return { base: ACCENTED[lowerCase], accented: true, diaeresis: false, lower }
-  if (DIAERESIS[lowerCase]) return { base: DIAERESIS[lowerCase], accented: lowerCase === 'ΐ' || lowerCase === 'ΰ', diaeresis: true, lower }
-  return { base: lowerCase, accented: false, diaeresis: false, lower }
-}
-
-/** True when a and b, side by side, are read as one digraph. */
-function joins(a: Letter | undefined, b: Letter | undefined): boolean {
-  return a !== undefined && b !== undefined && VOWELS.has(a.base) && !a.accented && !a.diaeresis && !b.diaeresis && DIGRAPHS.has(a.base + b.base)
-}
+const letterOf = greekLetter
+const joins = formsDigraph
 
 /** One place in a spelling where a vowel sound can be written more than one way. */
 export interface Gap {
@@ -155,7 +139,7 @@ export function labelOf(entry: VocabularyEntry): string {
  * with the same meaning that the shown label cannot rule out. A dictionary form shows no label, so any form with
  * its meaning counts (all forms of καλός mean "good").
  */
-function fitsPrompt(entry: VocabularyEntry, other: VocabularyEntry): boolean {
+export function fitsPrompt(entry: VocabularyEntry, other: VocabularyEntry): boolean {
   if (other.id === entry.id) return true
   if (meaningOf(other) !== meaningOf(entry)) return false
   return entry.isDictionaryForm || formLabel(other.features, other.pos) === formLabel(entry.features, entry.pos)

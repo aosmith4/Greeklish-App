@@ -19,6 +19,7 @@ import { articlesPool, wordFormsLookup } from './articles'
 import { formsPool } from './formBuilding'
 import { namePool } from './nameTheForm'
 import { spellingLookup, spellingPool, type SpellingLookup } from './spelling'
+import { accentPool } from './accent'
 import { createReviewSession, hydrateReviewSession, type RandomSource, type ReviewPrompt, type ReviewSession, type ReviewSessionOptions } from './reviewEngine'
 import type { Activity } from './localState'
 import type { VocabularyEntry } from './vocabulary'
@@ -60,7 +61,7 @@ export function selectionOf(settings: LearnerSettings): SavedSessionSelection {
  * The forms a review of this activity practises, out of the forms the Study choices select. `wordForms` gives
  * every form of a word in the whole vocabulary (see `wordFormsLookup`); Form building needs it to know whether a
  * word has enough different forms. `spellings` finds every entry with a spelling in the whole vocabulary (see
- * `spellingLookup`); Spelling needs it to leave out gaps another option could fill rightly.
+ * `spellingLookup`); Spelling and Accent need it to leave out questions with a second right answer.
  */
 export function activityEntries(
   eligible: readonly VocabularyEntry[],
@@ -72,17 +73,18 @@ export function activityEntries(
   if (settings.activity === 'forms') return formsPool(eligible, wordForms, settings.challengeLevel)
   if (settings.activity === 'name') return namePool(eligible, wordForms)
   if (settings.activity === 'spelling') return spellingPool(eligible, spellings)
+  if (settings.activity === 'accent') return accentPool(eligible, spellings)
   return eligible
 }
 
 /**
- * Engine options for a saved selection. Articles, Name the form and Spelling are always answered by tapping, and Form
+ * Engine options for a saved selection. Articles, Name the form, Spelling and Accent are always answered by tapping, and Form
  * building always in Greek, whatever the Answer by and Direction settings say: those stay saved for Meaning.
  */
 function sessionOptions(eligibleEntries: readonly VocabularyEntry[], selection: SavedSessionSelection, random: RandomSource | undefined, allEntries: readonly VocabularyEntry[]): ReviewSessionOptions {
   const activity: Activity = selection.activity ?? 'recall'
   if (activity === 'articles' || activity === 'name') return { eligibleEntries, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries) }
-  if (activity === 'spelling') return { eligibleEntries, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', random, activity, spellings: spellingLookup(allEntries) }
+  if (activity === 'spelling' || activity === 'accent') return { eligibleEntries, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', random, activity, spellings: spellingLookup(allEntries) }
   if (activity === 'forms') return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries) }
   return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference, random, activity }
 }
@@ -195,7 +197,7 @@ function tryRestore(entries: readonly VocabularyEntry[], context: ReviewContext)
 function feedbackMatches(prompt: ReviewPrompt, recorded: boolean, feedback: SavedFeedback | undefined): boolean {
   if (!feedback) return !recorded
   if (!recorded) return false
-  if (prompt.activity === 'articles' || prompt.activity === 'spelling') {
+  if (prompt.activity === 'articles' || prompt.activity === 'spelling' || prompt.activity === 'accent') {
     const button = prompt.answerRows?.flatMap((row) => row.buttons).find((item) => item.value === feedback.selected)
     return button !== undefined && prompt.acceptedAnswers.includes(button.value) === feedback.correct
   }
