@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { chooseActivity, presetUsable, usesAnswerBy, type Activity, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference, type SessionLength } from '../localState'
+import { chooseActivity, presetUsable, sameSetup, setupOf, usesAnswerBy, type Activity, type RecentSetup, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference, type SessionLength } from '../localState'
 import { countStudyOptions, describeChapters, inChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
 import { ChipGroup, Segmented, Tiles, toggleValue } from './controls'
@@ -13,6 +13,8 @@ interface StudyProps {
   count: number
   update: (fn: (settings: LearnerSettings) => LearnerSettings) => void
   start: () => void
+  /** Applies a recent setup and starts it. */
+  startSetup: (setup: RecentSetup) => void
   /** Present when a valid saved review can be resumed: what it covers. */
   resumable?: string
   resume: () => void
@@ -51,7 +53,7 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
  * (word types and tags, folded into one row), which forms, and how to answer. The activity comes first because it
  * decides which Forms presets work and whether Answer by and Direction apply.
  */
-export function Study({ settings, options, entries, count, update, start, resumable, resume }: StudyProps) {
+export function Study({ settings, options, entries, count, update, start, startSetup, resumable, resume }: StudyProps) {
   const counts = useMemo(() => countStudyOptions(entries, settings), [entries, settings])
   const [wordsOpen, setWordsOpen] = useState(false)
   const chosen = settings.selectedChapters
@@ -70,6 +72,17 @@ export function Study({ settings, options, entries, count, update, start, resuma
   const prompts = settings.sessionLength && count > settings.sessionLength ? `${settings.sessionLength} of ${plural(count, 'prompt')}` : plural(count, 'prompt')
   // The whole setup, including the answer mode, which is usually off screen when Start is pressed.
   const setup = [kinds, formsPresetSummary[settings.formsPreset], answerSummary(settings.activity, settings.challengeLevel, settings.promptDirectionPreference), prompts]
+  // Start again: recent setups other than the one chosen now, two at most so they fit side by side.
+  const current = setupOf(settings)
+  const recent = settings.recentSetups.filter(setup => !sameSetup(setup, current)).slice(0, 2)
+  const describeSetup = (setup: RecentSetup) => [
+    describeChapters(setup.selectedChapters, options),
+    options.wordTypes.filter(t => setup.selectedWordTypes.includes(t)).map(wordTypeLabel).join(', '),
+    setup.selectedTags.length ? `tags: ${options.tags.filter(t => setup.selectedTags.includes(t)).map(tagLabel).join(', ')}` : '',
+    formsPresetSummary[setup.formsPreset],
+    answerSummary(setup.activity, setup.challengeLevel, setup.promptDirectionPreference),
+    setup.sessionLength ? `${setup.sessionLength} prompts` : 'no limit',
+  ].filter(Boolean).join(', ')
   const presetOffNote = formsPresets.some(preset => !presetUsable(settings.activity, preset.value)) ? PRESET_OFF_NOTES[settings.activity] : undefined
 
   return (
@@ -79,6 +92,20 @@ export function Study({ settings, options, entries, count, update, start, resuma
           <p><strong>Resume your review</strong>{resumable}</p>
           <button type="button" className="ghost-action" onClick={resume}>Resume</button>
         </div>
+      )}
+
+      {recent.length > 0 && (
+        <section className="study-section" aria-labelledby="again-title">
+          <div className="section-head"><h2 id="again-title">Start again</h2></div>
+          <div className="recent-setups">
+            {recent.map(setup => (
+              <button type="button" className="recent-setup" key={JSON.stringify(setup)} onClick={() => startSetup(setup)}>
+                <span className="recent-activity">{activities.find(item => item.value === setup.activity)?.label}</span>
+                <span className="recent-detail">{describeSetup(setup)}</span>
+              </button>
+            ))}
+          </div>
+        </section>
       )}
 
       <section className="study-section" aria-labelledby="practise-title">

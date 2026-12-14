@@ -20,7 +20,7 @@ import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
 import { activities, type TabView, type View } from './components/types'
 import { activityEntries, advanceActiveReview, answeredCount, hasResumableReview, isFinished, resumableReview, resumeActiveReview, startActiveReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
-import { clearSavedSession, defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { applySetup, clearSavedSession, defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, withRecentSetup, type LearnerSettings, type RecentSetup, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
 import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, inChapters, reconcileLearnerSettings, type VocabularyFilterOptions } from './selection'
 import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyEntry, type VocabularyLoadState } from './vocabulary'
@@ -129,17 +129,25 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     )
   }
 
-  /** Starts a review with the Study choices; false when there is nothing to start. */
-  const start = (): boolean => {
-    if (!eligible.length) return false
-    const fresh = startActiveReview(eligible, settings, context, entries)
+  /** Starts a review of `pool` with `chosen` Study choices; false when there is nothing to start. */
+  const startWith = (chosen: LearnerSettings, pool: readonly VocabularyEntry[]): boolean => {
+    if (!pool.length) return false
+    const fresh = startActiveReview(pool, chosen, context, entries)
     // A start that finds no prompt clears the saved review.
     if (!fresh) setResumable(undefined)
-    if (fresh && settings.selectedChapters.length && !sameList(settings.lastChapters, settings.selectedChapters)) update(s => ({ ...s, lastChapters: s.selectedChapters }))
+    // A started setup becomes the latest for Start again, and its chapters the ones Last used brings back.
+    if (fresh) update(s => withRecentSetup(s.selectedChapters.length && !sameList(s.lastChapters, s.selectedChapters) ? { ...s, lastChapters: s.selectedChapters } : s))
     setAnswer('')
     setActive(fresh)
     if (fresh) setView('review')
     return Boolean(fresh)
+  }
+  const start = () => startWith(settings, eligible)
+  /** Start again: applies a recent setup and starts it. If it has nothing to start now, Study shows it and says why. */
+  const startSetup = (setup: RecentSetup) => {
+    const chosen = applySetup(settings, setup)
+    update(s => applySetup(s, setup))
+    startWith(chosen, activityEntries(filterEligibleEntries(entries, chosen), chosen, wordForms, spellings, entries))
   }
 
   const resume = () => {
@@ -201,7 +209,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner} header={header}>
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {saveFailed && <p className="content-status save-warning" role="alert">Your answers can’t be saved on this device right now, so progress from here on may be lost. The phone may be low on storage, or this may be a private browsing window.</p>}
-      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={eligible.length} update={update} start={start} resumable={resumable} resume={resume} />}
+      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={eligible.length} update={update} start={start} startSetup={startSetup} resumable={resumable} resume={resume} />}
       {view === 'statistics' && <Statistics entries={entries} storage={storage} exercises={() => navigate('study')} />}
       {view === 'summary' && done && <SessionSummary done={done} entries={entries} options={options} practiseMissed={practiseMissed} startAnother={startAnother} study={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}

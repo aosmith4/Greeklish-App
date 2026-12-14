@@ -82,6 +82,54 @@ export interface LearnerSettings {
   readonly practiceByActivity: Partial<Record<Activity, PracticeChoices>>
   /** How many prompts a new review has, capped at the forms it can use; 0 for no limit. */
   readonly sessionLength: SessionLength
+  /** The complete setups of the last reviews started from Study, latest first, for Start again. At most three. */
+  readonly recentSetups: readonly RecentSetup[]
+}
+
+/** Everything Study chooses for a review, kept so it can be started again in one tap. */
+export interface RecentSetup {
+  readonly activity: Activity
+  readonly selectedChapters: readonly string[]
+  readonly selectedWordTypes: readonly string[]
+  readonly selectedTags: readonly string[]
+  readonly formsPreset: FormsPreset
+  readonly customForms: CustomForms
+  readonly challengeLevel: ChallengeLevel
+  readonly promptDirectionPreference: PromptDirectionPreference
+  readonly sessionLength: SessionLength
+}
+
+const MAX_RECENT_SETUPS = 3
+const sorted = (values: readonly string[]) => [...values].sort()
+
+/** The setup the Study choices describe, with lists in a fixed order so that equal setups compare equal. */
+export function setupOf(settings: LearnerSettings): RecentSetup {
+  const customForms = Object.fromEntries(CUSTOM_FORM_FEATURES.flatMap((feature) => settings.customForms[feature]?.length ? [[feature, sorted(settings.customForms[feature]!)]] : []))
+  return {
+    activity: settings.activity,
+    selectedChapters: sorted(settings.selectedChapters),
+    selectedWordTypes: sorted(settings.selectedWordTypes),
+    selectedTags: sorted(settings.selectedTags),
+    formsPreset: settings.formsPreset,
+    customForms,
+    challengeLevel: settings.challengeLevel,
+    promptDirectionPreference: settings.promptDirectionPreference,
+    sessionLength: settings.sessionLength,
+  }
+}
+
+export const sameSetup = (a: RecentSetup, b: RecentSetup) => JSON.stringify(a) === JSON.stringify(b)
+
+/** Puts the current setup first among the recent ones, once, keeping the last three. */
+export function withRecentSetup(settings: LearnerSettings): LearnerSettings {
+  const current = setupOf(settings)
+  return { ...settings, recentSetups: [current, ...settings.recentSetups.filter((setup) => !sameSetup(setup, current))].slice(0, MAX_RECENT_SETUPS) }
+}
+
+/** The Study choices of a recent setup. The activity is chosen as on Study, so the one left keeps its own choices. */
+export function applySetup(settings: LearnerSettings, setup: RecentSetup): LearnerSettings {
+  const { activity, ...choices } = setup
+  return { ...chooseActivity(settings, activity), ...choices }
 }
 
 export const defaultLearnerSettings: LearnerSettings = {
@@ -99,10 +147,11 @@ export const defaultLearnerSettings: LearnerSettings = {
   activity: 'recall',
   practiceByActivity: {},
   sessionLength: 20,
+  recentSetups: [],
 }
 
 /** Fields added after settings were first stored; a stored record may lack them and gets their defaults. */
-const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters', 'activity', 'practiceByActivity', 'sessionLength'] as const
+const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters', 'activity', 'practiceByActivity', 'sessionLength', 'recentSetups'] as const
 type LaterSetting = (typeof LATER_SETTINGS)[number]
 
 export type AttemptSource = 'normal-cycle' | 'reintroduced'
@@ -450,6 +499,17 @@ function isCustomForms(value: unknown): value is CustomForms {
       && values.every((v) => FEATURE_VALUES[feature as CustomFormFeature].includes(v)))
 }
 
+function isRecentSetup(value: unknown): value is RecentSetup {
+  return isRecord(value)
+    && isOneOf(value.activity, ACTIVITIES)
+    && isStringArray(value.selectedChapters) && isStringArray(value.selectedWordTypes) && isStringArray(value.selectedTags)
+    && isOneOf(value.formsPreset, ['dictionary', 'common', 'all', 'custom'])
+    && isCustomForms(value.customForms)
+    && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
+    && isOneOf(value.promptDirectionPreference, ['english-to-greek', 'greek-to-english', 'random'])
+    && (SESSION_LENGTHS as readonly unknown[]).includes(value.sessionLength)
+}
+
 function isPracticeByActivity(value: unknown): value is LearnerSettings['practiceByActivity'] {
   return isRecord(value) && Object.entries(value).every(([activity, choices]) => isOneOf(activity, ACTIVITIES)
     && isRecord(choices)
@@ -469,6 +529,7 @@ function isStoredSettings(value: unknown): value is Omit<LearnerSettings, LaterS
     && (value.activity === undefined || isOneOf(value.activity, ACTIVITIES))
     && (value.practiceByActivity === undefined || isPracticeByActivity(value.practiceByActivity))
     && (value.sessionLength === undefined || (SESSION_LENGTHS as readonly unknown[]).includes(value.sessionLength))
+    && (value.recentSetups === undefined || (Array.isArray(value.recentSetups) && value.recentSetups.length <= MAX_RECENT_SETUPS && value.recentSetups.every(isRecentSetup)))
     && isStringArray(value.selectedChapters)
     && isStringArray(value.selectedWordTypes)
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])

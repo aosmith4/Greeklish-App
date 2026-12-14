@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, test } from 'vitest'
+import { defaultLearnerSettings, setupOf } from './localState'
 import { testEntry } from './test/vocabFixture'
 import type { PartOfSpeech } from './vocab/grammar'
 import { buildVocabularyEntries, type VocabularyEntry, type VocabularySources } from './vocabulary'
-import { countStudyOptions, describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, matchesCustomForms, reconcileVocabularySelection } from './selection'
+import { countStudyOptions, describeChapters, deriveVocabularyFilterOptions, reconcileLearnerSettings, filterEligibleEntries, matchesCustomForms, reconcileVocabularySelection } from './selection'
 
 const entry = (chapter: string, pos: PartOfSpeech, overrides: Partial<VocabularyEntry> = {}): VocabularyEntry =>
   testEntry(`${chapter}-${pos}${overrides.isDictionaryForm === false ? '-form' : ''}`, { chapter, chapterTitle: chapter.toUpperCase(), pos, ...overrides })
@@ -109,5 +110,16 @@ describe('dynamic vocabulary filters', () => {
     expect(describeChapters(['1', '2', '3', '5', '7', '8'], options)).toBe('Chapters 1–3, 5, 7, 8')
     expect(describeChapters(['numbers', '2'], options)).toBe('Chapter 2 and Numbers')
     expect(describeChapters(['numbers'], options)).toBe('Numbers')
+  })
+})
+
+describe('recent setups after a vocabulary refresh', () => {
+  test('keep the chapters and tags that still exist; a setup whose chapters are all gone is dropped', () => {
+    const options = { chapters: ['1', '2'], chapterTitles: new Map(), wordTypes: ['noun'], tags: ['food'] }
+    const kept = setupOf({ ...defaultLearnerSettings, selectedChapters: ['1', '9'], selectedTags: ['food', 'gone'] })
+    const gone = setupOf({ ...defaultLearnerSettings, selectedChapters: ['9'] })
+    const everything = setupOf({ ...defaultLearnerSettings, activity: 'accent' })
+    const reconciled = reconcileLearnerSettings({ ...defaultLearnerSettings, recentSetups: [kept, gone, everything] }, options)
+    expect(reconciled.recentSetups).toEqual([{ ...kept, selectedChapters: ['1'], selectedTags: ['food'] }, everything])
   })
 })

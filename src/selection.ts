@@ -91,7 +91,11 @@ export function filterEligibleEntries(
 
 export function reconcileLearnerSettings(settings: LearnerSettings, options: VocabularyFilterOptions): LearnerSettings {
   const chapters = new Set(options.chapters)
-  return { ...settings, ...reconcileVocabularySelection(settings, options), lastChapters: settings.lastChapters.filter((chapter) => chapters.has(chapter)) }
+  // A recent setup keeps what still exists; one whose chapters are all gone would quietly become every chapter, so it goes.
+  const recentSetups = settings.recentSetups
+    .map((setup) => ({ ...setup, ...reconcileVocabularySelection(setup, options) }))
+    .filter((setup, index) => setup.selectedChapters.length > 0 || settings.recentSetups[index].selectedChapters.length === 0)
+  return { ...settings, ...reconcileVocabularySelection(settings, options), lastChapters: settings.lastChapters.filter((chapter) => chapters.has(chapter)), recentSetups }
 }
 
 /** Counts of distinct words, for the Study screen's tiles and chips. */

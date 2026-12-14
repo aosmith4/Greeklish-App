@@ -152,6 +152,31 @@ test('starting remembers the chapters, and "Last used" brings them back', async 
   expect(button(container, 'Last used')).toBeUndefined()
 })
 
+test('Start again offers the last setups other than the one chosen now, and starts one in a tap', async () => {
+  const { container, storage } = await mount()
+  const tiles = () => Array.from(container.querySelectorAll('.recent-setup')).map(tile => tile.textContent)
+  await toggleChapter(container, 'Welcome')
+  await click(container, 'Start')
+  await click(container, 'Pause')
+  // The setup just started is the one chosen now, so it is not offered.
+  expect(container.textContent).not.toContain('Start again')
+
+  await chooseOption(container, 'Practise', 'accent')
+  await toggleChapter(container, 'Welcome')
+  await toggleChapter(container, 'Communicate')
+  expect(tiles()).toEqual(['MeaningChapter 1, dictionary form, choices in mixed directions, 20 prompts'])
+  await click(container, 'Start')
+  await click(container, 'Pause')
+  expect(tiles()).toEqual(['MeaningChapter 1, dictionary form, choices in mixed directions, 20 prompts'])
+
+  // One tap brings back every choice of that setup and starts it; the Accent setup is offered in its place.
+  await act(async () => { (container.querySelector('.recent-setup') as HTMLButtonElement).click() })
+  expect(container.querySelector('.review-header')).not.toBeNull()
+  expect(loadSettings(storage)).toMatchObject({ activity: 'recall', selectedChapters: ['1'] })
+  await click(container, 'Pause')
+  expect(tiles()).toEqual(['AccentChapter 2, dictionary form, 20 prompts'])
+})
+
 test('the Resume strip follows the saved review, and taps on Study do not read it', async () => {
   const reads: string[] = []
   const storage = new MemoryStorage()

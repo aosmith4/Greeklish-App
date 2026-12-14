@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { chooseOption } from './test/ui'
-import { LOCAL_STATE_KEYS, answeredCount, emptyProgress, progressFromAttempts, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
+import { setupOf, LOCAL_STATE_KEYS, answeredCount, emptyProgress, progressFromAttempts, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -221,7 +221,9 @@ test('settings behavior is unchanged by session persistence', async () => {
   saveSettings(original, storage)
   const { container } = await mount(storage)
   await startStrict(container)
-  expect(loadSettings(storage)).toEqual({ ...original, challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
+  // Starting keeps the chosen level and direction, and the setup for Start again; nothing else changes.
+  const chosen = { ...original, challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' } as const
+  expect(loadSettings(storage)).toEqual({ ...chosen, recentSetups: [setupOf(chosen)] })
 })
 
 test('warns when an answer cannot be saved, and clears the warning once saving works again', async () => {

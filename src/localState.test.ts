@@ -2,7 +2,10 @@ import { describe, expect, test } from 'vitest'
 import {
   LOCAL_STATE_KEYS,
   defaultLearnerSettings,
+  applySetup,
   chooseActivity,
+  setupOf,
+  withRecentSetup,
   addAttempt,
   answeredCount,
   emptyProgress,
@@ -268,6 +271,39 @@ describe('local learner state', () => {
     expect(loadSettings(storage).sessionLength).toBe(0)
     storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...defaultLearnerSettings, sessionLength: 15 } }))
     expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+  })
+
+  describe('recent setups for Start again', () => {
+    const base: LearnerSettings = { ...defaultLearnerSettings, selectedChapters: ['2', '1'] }
+    test('a started setup goes first, once whatever the order of its lists, and only the last three are kept', () => {
+      const first = withRecentSetup(base)
+      expect(first.recentSetups).toEqual([setupOf(base)])
+      expect(first.recentSetups[0].selectedChapters).toEqual(['1', '2'])
+      // The same chapters chosen in another order are the same setup.
+      expect(withRecentSetup({ ...first, selectedChapters: ['1', '2'] }).recentSetups).toHaveLength(1)
+      let settings = first
+      for (const chapter of ['3', '4', '5']) settings = withRecentSetup({ ...settings, selectedChapters: [chapter] })
+      expect(settings.recentSetups.map(setup => setup.selectedChapters)).toEqual([['5'], ['4'], ['3']])
+    })
+
+    test('applying a setup brings back every Study choice, and the activity left keeps its own', () => {
+      const accent = withRecentSetup({ ...defaultLearnerSettings, activity: 'accent', formsPreset: 'all', selectedChapters: ['3'], sessionLength: 10 })
+      const meaning = chooseActivity({ ...accent, challengeLevel: 'loose-answer' }, 'recall')
+      const applied = applySetup({ ...meaning, selectedChapters: ['1'] }, accent.recentSetups[0])
+      expect(setupOf(applied)).toEqual(accent.recentSetups[0])
+      expect(applied.practiceByActivity.recall).toEqual({ formsPreset: 'all', challengeLevel: 'loose-answer' })
+    })
+
+    test('stored setups must be valid, and at most three', () => {
+      const storage = new MemoryStorage()
+      const setup = setupOf(defaultLearnerSettings)
+      expect(saveSettings({ ...defaultLearnerSettings, recentSetups: [setup] }, storage)).toBe(true)
+      expect(loadSettings(storage).recentSetups).toEqual([setup])
+      for (const recentSetups of [[setup, setup, setup, setup], [{ ...setup, activity: 'cloze' }], [{ ...setup, sessionLength: 15 }]]) {
+        storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...defaultLearnerSettings, recentSetups } }))
+        expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+      }
+    })
   })
 
   describe('activities', () => {
