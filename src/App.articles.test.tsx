@@ -131,6 +131,56 @@ test('an Articles review resumes after a reload, and Statistics counts it by act
   expect(second.container.querySelector('.resume-strip')!.textContent).toContain('Articles & pronouns in chapter 1, 1 of 12 answered')
 })
 
+/** Every reading (case, number, gender) of each spelling of chapter 1's nouns, other than the vocative, from the CSV files. */
+const CHAPTER_1_NOUN_FORMS = (() => {
+  const nouns = new Set(file('words.csv').split('\n').map(line => line.split(',')).filter(cols => cols[4] === 'noun' && cols[7] === '1').map(cols => cols[0]))
+  const byGreek = new Map<string, { grammaticalCase: string; number: string; gender: string }[]>()
+  for (const [word, greek, , grammaticalCase, number, gender] of file('forms.csv').split('\n').map(line => line.split(','))) {
+    if (!nouns.has(word) || grammaticalCase === 'voc') continue
+    byGreek.set(greek, [...(byGreek.get(greek) ?? []), { grammaticalCase, number, gender }])
+  }
+  return byGreek
+})()
+const ARTICLES: Record<string, Record<string, [string, string, string]>> = {
+  sg: { nom: ['ο', 'η', 'το'], acc: ['τον', 'την', 'το'], gen: ['του', 'της', 'του'] },
+  pl: { nom: ['οι', 'οι', 'τα'], acc: ['τους', 'τις', 'τα'], gen: ['των', 'των', 'των'] },
+}
+const article = ({ grammaticalCase, number, gender }: { grammaticalCase: string; number: string; gender: string }) => ARTICLES[number][grammaticalCase]['mfn'.indexOf(gender)]
+/** The grammar of each marked cell, from its place in the table: "acc pl f". */
+const markedCells = (container: HTMLElement, mark: 'correct' | 'incorrect') => Array.from(container.querySelectorAll('.article-table')).flatMap((table, t) =>
+  Array.from(table.querySelectorAll('tbody tr')).flatMap((row, r) => Array.from(row.querySelectorAll('button')).flatMap((cell, g) =>
+    cell.classList.contains(mark) ? [`${['nom', 'acc', 'gen'][r]} ${['sg', 'pl'][t]} ${'mfn'[g]}`] : [])))
+
+test('with every article in play, the buttons are the article table, and an answer is marked in its own cells', async () => {
+  const { container } = await mount()
+  await toggleChapter(container, 'Welcome')
+  await chooseOption(container, 'Practise', 'articles')
+  await chooseOption(container, 'Forms', 'common')
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
+  await click(container, 'Start')
+  const rows = (index: number) => Array.from(container.querySelectorAll('.article-table')[index].querySelectorAll('tbody tr')).map(row => Array.from(row.querySelectorAll('button')).map(b => b.textContent).join(' '))
+  expect(Array.from(container.querySelectorAll('.article-table caption')).map(caption => caption.textContent)).toEqual(['Singular', 'Plural'])
+  expect(rows(0)).toEqual(['ο η το', 'τον την το', 'του της του'])
+  expect(rows(1)).toEqual(['οι οι τα', 'τους τις τα', 'των των των'])
+
+  // A right answer: every cell of the shown spelling's readings is marked, and only those (το for παιδί is nom. and acc. sg. n).
+  const readings = CHAPTER_1_NOUN_FORMS.get(promptText(container))!
+  await tap(container, article(readings[0]))
+  expect(container.querySelector('.feedback-verdict')!.textContent).toBe('Correct!')
+  expect(markedCells(container, 'correct').sort()).toEqual(readings.map(r => `${r.grammaticalCase} ${r.number} ${r.gender}`).sort())
+
+  // A wrong answer is marked once, in the word's gender column when the article is there.
+  await click(container, 'Next')
+  const next = CHAPTER_1_NOUN_FORMS.get(promptText(container))!
+  const right = new Set(next.map(article))
+  const wrong = ['ο', 'η', 'το', 'τον', 'την', 'του', 'της', 'οι', 'τα', 'τους', 'τις', 'των'].find(value => !right.has(value))!
+  await tap(container, wrong)
+  expect(container.querySelector('.feedback-verdict')!.textContent).toBe('Not quite.')
+  expect(markedCells(container, 'incorrect')).toHaveLength(1)
+  expect(markedCells(container, 'correct').sort()).toEqual(next.map(r => `${r.grammaticalCase} ${r.number} ${r.gender}`).sort())
+})
+
 test('verb forms are answered with the subject pronoun; every pronoun that fits counts', async () => {
   const { container, storage } = await mount()
   await toggleChapter(container, 'Welcome')

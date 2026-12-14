@@ -276,6 +276,15 @@ input[type="text"], input:not([type]), #typed-answer, select {
 /* Articles & pronouns: fixed rows of answer buttons that keep their places for a whole review. */
 .articles-question { color: var(--ink-soft); margin: 0 0 1rem; }
 .form-instruction { color: var(--ink-soft); margin: -.75rem 0 1rem; }
+/* Articles: the twelve articles as the article table, singular above plural, cases down and genders across. */
+.article-tables { display: grid; gap: .6rem; }
+.article-table { border-collapse: separate; border-spacing: .35rem; margin: -.35rem; table-layout: fixed; width: calc(100% + .7rem); }
+.article-table caption { color: var(--ink-soft); font: 500 .8125rem/1.3 var(--ui); padding: 0 .35rem; text-align: left; }
+.article-table th { color: var(--ink-soft); font: 500 .75rem/1.2 var(--ui); padding: 0; }
+.article-table th abbr { text-decoration: none; }
+.article-table tbody th { text-align: left; width: 2.6rem; }
+.article-table td { padding: 0; }
+.article-table .answer-button { width: 100%; }
 /* Name the form: one row of buttons per grammar group; a picked button is outlined in the accent until Check. */
 .name-source { color: var(--ink-soft); margin: -.25rem 0 1rem; }
 .choice.answer-button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent-text); font-weight: 650; }
