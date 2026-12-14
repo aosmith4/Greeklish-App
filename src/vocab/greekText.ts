@@ -65,14 +65,41 @@ export function accentCount(word: string): number {
   return [...word.normalize('NFD')].filter((character) => character === TONOS).length
 }
 
+/** Weak pronouns that pull a second accent onto the last syllable of a word accented on its third syllable from the end (συλλυπητήριά μου). */
+export const ENCLITICS: ReadonlySet<string> = new Set(['μου', 'σου', 'του', 'της', 'μας', 'σας', 'τους', 'τον', 'την', 'το'])
+
+/** Whether each written syllable carries an accent, splitting syllables as syllableCount does. */
+function syllableAccents(word: string): boolean[] {
+  const list = letters(word)
+  const result: boolean[] = []
+  for (let index = 0; index < list.length; index += 1) {
+    const current = list[index]
+    if (!VOWELS.has(current.base)) continue
+    const next = list[index + 1]
+    if (next && VOWELS.has(next.base) && !next.diaeresis && !current.accented && DIGRAPHS.has(current.base + next.base)) {
+      result.push(next.accented)
+      index += 1
+    } else result.push(current.accented)
+  }
+  return result
+}
+
+/** An enclitic accent: accents on the third syllable from the end and on the last one, and nowhere else. */
+function hasEncliticAccent(word: string): boolean {
+  const accents = syllableAccents(word)
+  return accents.length >= 3 && accents.filter(Boolean).length === 2 && accents.at(-1) === true && accents.at(-3) === true
+}
+
 /**
  * Returns a problem description when a single Greek word breaks the accent rules:
  * words of more than one syllable carry exactly one accent, monosyllables none (with known exceptions).
+ * A second accent on the last syllable is allowed when the next word is an enclitic pronoun (το νούμερό σου).
  */
-export function accentProblem(word: string): string | undefined {
+export function accentProblem(word: string, nextWord?: string): string | undefined {
   const lower = word.toLocaleLowerCase('el')
   const accents = accentCount(lower)
   const syllables = syllableCount(lower)
+  if (accents === 2 && nextWord && ENCLITICS.has(nextWord.toLocaleLowerCase('el')) && hasEncliticAccent(lower)) return undefined
   if (syllables === 0) return undefined
   if (syllables === 1) {
     if (accents > 0 && !ACCENTED_MONOSYLLABLES.has(lower)) return `"${word}" has one syllable and should have no accent`

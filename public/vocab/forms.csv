@@ -501,9 +501,9 @@ i,ή,,,,,,,,,,or
 kai,και,,,,,,,,,,and
 loipon,λοιπόν,,,,,,,,,,so
 a,α!,,,,,,,,,,ah!
-kalimera,καλημέρα!,,,,,,,,,,good morning!
-kalinychta,καληνύχτα!,,,,,,,,,,good night!
-kalispera,καλησπέρα!,,,,,,,,,,good evening!
+kalimera,καλημέρα!,καλημέρα σου!,,,,,,,,,good morning!
+kalinychta,καληνύχτα!,καληνύχτα σου!,,,,,,,,,good night!
+kalispera,καλησπέρα!,καλησπέρα σου!,,,,,,,,,good evening!
 oriste,ορίστε,,,,,,,,,,here it is / you are
 aeras,αέρας,,nom,sg,m,,,,,,"air, wind"
 aeras,αέρα,,acc,sg,m,,,,,,"air, wind"
@@ -5785,7 +5785,7 @@ synorevo,θα συνορεύσετε,,,pl,,future,active,ind,2,,you will border
 synorevo,θα συνορεύσουν,θα συνορεύσουνε,,pl,,future,active,ind,3,,they will border
 gyro,γύρω,,,,,,,,,,around
 gyro-mas,γύρω μας,,,,,,,,,,around us
-episis,επίσης,,,,,,,,,,also
+episis,επίσης,,,,,,,,,,also / the same to you!
 kyrios-adverb,κυρίως,,,,,,,,,,mainly
 mpanana,μπανάνα,,nom,sg,f,,,,,,banana
 mpanana,μπανάνα,,acc,sg,f,,,,,,banana
@@ -9105,7 +9105,7 @@ gyro-sti-mia,γύρω στη μία,,,,,,,,,,around one o'clock
 kata-ti-mia,κατά τη μία,,,,,,,,,,at about one o'clock
 kano-parti,κάνω πάρτι,,,,,,,,,,I'm having a party
 na-ziseis,να ζήσεις!,,,,,,,,,,happy birthday! congratulations!
-na-zisete,να ζήσετε!,,,,,,,,,,happy birthday! congratulations!
+na-zisete,να ζήσετε!,,,,,,,,,,happy birthday! congratulations! have a long life together!
 sti-schara,στη σχάρα,,,,,,,,,,"grilled, on the grill"
 ti-ora-einai,τι ώρα είναι;,,,,,,,,,,what time is it?
 chronia-polla,χρόνια πολλά!,,,,,,,,,,happy birthday! many happy returns!
@@ -11131,3 +11131,166 @@ vazo-trapezi,βάζω τραπέζι,,,,,,,,,,"I lay the table, I host a meal"
 echo-ora,έχω ώρα,,,,,,,,,,I have time (for something)
 kala-les,καλά λες,,,,,,,,,,you are right
 kali-orexi,καλή όρεξη!,,,,,,,,,,bon appetit!
+fevgo,φεύγω,,,sg,,present,active,ind,1,,I leave
+fevgo,φεύγεις,,,sg,,present,active,ind,2,,you leave
+fevgo,φεύγει,,,sg,,present,active,ind,3,,he/she/it leaves
+fevgo,φεύγουμε,,,pl,,present,active,ind,1,,we leave
+fevgo,φεύγετε,,,pl,,present,active,ind,2,,you leave
+fevgo,φεύγουν,φεύγουνε,,pl,,present,active,ind,3,,they leave
+fevgo,έφυγα,,,sg,,past,active,ind,1,,I left
+fevgo,έφυγες,,,sg,,past,active,ind,2,,you left
+fevgo,έφυγε,,,sg,,past,active,ind,3,,he/she/it left
+fevgo,φύγαμε,,,pl,,past,active,ind,1,,we left
+fevgo,φύγατε,,,pl,,past,active,ind,2,,you left
+fevgo,έφυγαν,φύγανε,,pl,,past,active,ind,3,,they left
+fevgo,θα φύγω,,,sg,,future,active,ind,1,,I will leave
+fevgo,θα φύγεις,,,sg,,future,active,ind,2,,you will leave
+fevgo,θα φύγει,,,sg,,future,active,ind,3,,he/she/it will leave
+fevgo,θα φύγουμε,,,pl,,future,active,ind,1,,we will leave
+fevgo,θα φύγετε,,,pl,,future,active,ind,2,,you will leave
+fevgo,θα φύγουν,θα φύγουνε,,pl,,future,active,ind,3,,they will leave
+giortazo,γιορτάζω,,,sg,,present,active,ind,1,,I celebrate
+giortazo,γιορτάζεις,,,sg,,present,active,ind,2,,you celebrate
+giortazo,γιορτάζει,,,sg,,present,active,ind,3,,he/she/it celebrates
+giortazo,γιορτάζουμε,,,pl,,present,active,ind,1,,we celebrate
+giortazo,γιορτάζετε,,,pl,,present,active,ind,2,,you celebrate
+giortazo,γιορτάζουν,γιορτάζουνε,,pl,,present,active,ind,3,,they celebrate
+giortazo,γιόρτασα,,,sg,,past,active,ind,1,,I celebrated
+giortazo,γιόρτασες,,,sg,,past,active,ind,2,,you celebrated
+giortazo,γιόρτασε,,,sg,,past,active,ind,3,,he/she/it celebrated
+giortazo,γιορτάσαμε,,,pl,,past,active,ind,1,,we celebrated
+giortazo,γιορτάσατε,,,pl,,past,active,ind,2,,you celebrated
+giortazo,γιόρτασαν,γιορτάσανε,,pl,,past,active,ind,3,,they celebrated
+giortazo,θα γιορτάσω,,,sg,,future,active,ind,1,,I will celebrate
+giortazo,θα γιορτάσεις,,,sg,,future,active,ind,2,,you will celebrate
+giortazo,θα γιορτάσει,,,sg,,future,active,ind,3,,he/she/it will celebrate
+giortazo,θα γιορτάσουμε,,,pl,,future,active,ind,1,,we will celebrate
+giortazo,θα γιορτάσετε,,,pl,,future,active,ind,2,,you will celebrate
+giortazo,θα γιορτάσουν,θα γιορτάσουνε,,pl,,future,active,ind,3,,they will celebrate
+mera,μέρα,ημέρα,nom,sg,f,,,,,,day
+mera,μέρα,ημέρα,acc,sg,f,,,,,,day
+mera,μέρας,ημέρας,gen,sg,f,,,,,,of the day
+mera,μέρα,ημέρα,voc,sg,f,,,,,,day!
+mera,μέρες,ημέρες,nom,pl,f,,,,,,days
+mera,μέρες,ημέρες,acc,pl,f,,,,,,days
+mera,μερών,ημερών,gen,pl,f,,,,,,of the days
+mera,μέρες,ημέρες,voc,pl,f,,,,,,days!
+apogevma,απόγευμα,,nom,sg,n,,,,,,afternoon
+apogevma,απόγευμα,,acc,sg,n,,,,,,afternoon
+apogevma,απογεύματος,,gen,sg,n,,,,,,of the afternoon
+apogevma,απόγευμα,,voc,sg,n,,,,,,afternoon!
+apogevma,απογεύματα,,nom,pl,n,,,,,,afternoons
+apogevma,απογεύματα,,acc,pl,n,,,,,,afternoons
+apogevma,απογευμάτων,,gen,pl,n,,,,,,of the afternoons
+apogevma,απογεύματα,,voc,pl,n,,,,,,afternoons!
+arravonas,αρραβώνας,,nom,sg,m,,,,,,engagement
+arravonas,αρραβώνα,,acc,sg,m,,,,,,engagement
+arravonas,αρραβώνα,,gen,sg,m,,,,,,of the engagement
+arravonas,αρραβώνα,,voc,sg,m,,,,,,engagement!
+arravonas,αρραβώνες,,nom,pl,m,,,,,,engagements
+arravonas,αρραβώνες,,acc,pl,m,,,,,,engagements
+arravonas,αρραβώνων,,gen,pl,m,,,,,,of the engagements
+arravonas,αρραβώνες,,voc,pl,m,,,,,,engagements!
+thanatos,θάνατος,,nom,sg,m,,,,,,death
+thanatos,θάνατο,,acc,sg,m,,,,,,death
+thanatos,θανάτου,,gen,sg,m,,,,,,of the death
+thanatos,θάνατε,,voc,sg,m,,,,,,death!
+thanatos,θάνατοι,,nom,pl,m,,,,,,deaths
+thanatos,θανάτους,,acc,pl,m,,,,,,deaths
+thanatos,θανάτων,,gen,pl,m,,,,,,of the deaths
+thanatos,θάνατοι,,voc,pl,m,,,,,,deaths!
+kideia,κηδεία,,nom,sg,f,,,,,,funeral
+kideia,κηδεία,,acc,sg,f,,,,,,funeral
+kideia,κηδείας,,gen,sg,f,,,,,,of the funeral
+kideia,κηδεία,,voc,sg,f,,,,,,funeral!
+kideia,κηδείες,,nom,pl,f,,,,,,funerals
+kideia,κηδείες,,acc,pl,f,,,,,,funerals
+kideia,κηδειών,,gen,pl,f,,,,,,of the funerals
+kideia,κηδείες,,voc,pl,f,,,,,,funerals!
+efchi,ευχή,,nom,sg,f,,,,,,wish
+efchi,ευχή,,acc,sg,f,,,,,,wish
+efchi,ευχής,,gen,sg,f,,,,,,of the wish
+efchi,ευχή,,voc,sg,f,,,,,,wish!
+efchi,ευχές,,nom,pl,f,,,,,,wishes
+efchi,ευχές,,acc,pl,f,,,,,,wishes
+efchi,ευχών,,gen,pl,f,,,,,,of the wishes
+efchi,ευχές,,voc,pl,f,,,,,,wishes!
+apantisi,απάντηση,,nom,sg,f,,,,,,answer / reply
+apantisi,απάντηση,,acc,sg,f,,,,,,answer / reply
+apantisi,απάντησης,απαντήσεως,gen,sg,f,,,,,,of the answer / of the reply
+apantisi,απάντηση,,voc,sg,f,,,,,,answer! / reply!
+apantisi,απαντήσεις,,nom,pl,f,,,,,,answers / replies
+apantisi,απαντήσεις,,acc,pl,f,,,,,,answers / replies
+apantisi,απαντήσεων,,gen,pl,f,,,,,,of the answers / of the replies
+apantisi,απαντήσεις,,voc,pl,f,,,,,,answers! / replies!
+eftychismenos,ευτυχισμένος,,nom,sg,m,,,,,,happy
+eftychismenos,ευτυχισμένο,,acc,sg,m,,,,,,happy
+eftychismenos,ευτυχισμένου,,gen,sg,m,,,,,,of the happy
+eftychismenos,ευτυχισμένε,,voc,sg,m,,,,,,happy!
+eftychismenos,ευτυχισμένοι,,nom,pl,m,,,,,,happy
+eftychismenos,ευτυχισμένους,,acc,pl,m,,,,,,happy
+eftychismenos,ευτυχισμένων,,gen,pl,m,,,,,,of the happy
+eftychismenos,ευτυχισμένοι,,voc,pl,m,,,,,,happy!
+eftychismenos,ευτυχισμένη,,nom,sg,f,,,,,,happy
+eftychismenos,ευτυχισμένη,,acc,sg,f,,,,,,happy
+eftychismenos,ευτυχισμένης,,gen,sg,f,,,,,,of the happy
+eftychismenos,ευτυχισμένη,,voc,sg,f,,,,,,happy!
+eftychismenos,ευτυχισμένες,,nom,pl,f,,,,,,happy
+eftychismenos,ευτυχισμένες,,acc,pl,f,,,,,,happy
+eftychismenos,ευτυχισμένων,,gen,pl,f,,,,,,of the happy
+eftychismenos,ευτυχισμένες,,voc,pl,f,,,,,,happy!
+eftychismenos,ευτυχισμένο,,nom,sg,n,,,,,,happy
+eftychismenos,ευτυχισμένο,,acc,sg,n,,,,,,happy
+eftychismenos,ευτυχισμένου,,gen,sg,n,,,,,,of the happy
+eftychismenos,ευτυχισμένο,,voc,sg,n,,,,,,happy!
+eftychismenos,ευτυχισμένα,,nom,pl,n,,,,,,happy
+eftychismenos,ευτυχισμένα,,acc,pl,n,,,,,,happy
+eftychismenos,ευτυχισμένων,,gen,pl,n,,,,,,of the happy
+eftychismenos,ευτυχισμένα,,voc,pl,n,,,,,,happy!
+geia,γεια!,,,,,,,,,,hi! / bye!
+geia-sou,γεια σου!,,,,,,,,,,hello! / bye!
+geia-sas,γεια σας!,,,,,,,,,,hello! / bye!
+chairete,χαίρετε!,,,,,,,,,,hello! (formal)
+antio,αντίο!,αντίο σου!,,,,,,,,,goodbye!
+antio-sas,αντίο σας!,,,,,,,,,,goodbye!
+geia-chara,γεια χαρά!,,,,,,,,,,bye! farewell!
+kalimera-sas,καλημέρα σας!,,,,,,,,,,good morning!
+kalispera-sas,καλησπέρα σας!,,,,,,,,,,good evening!
+kalinychta-sas,καληνύχτα σας!,,,,,,,,,,good night!
+kalo-apogevma,καλό απόγευμα!,,,,,,,,,,good afternoon!
+kalo-vradi,καλό βράδυ!,,,,,,,,,,have a nice evening!
+kai-tou-chronou,και του χρόνου!,,,,,,,,,,and many more next year!
+na-se-chairomaste,να σε χαιρόμαστε!,,,,,,,,,,may you always be our pride and joy!
+na-sas-chairomaste,να σας χαιρόμαστε!,,,,,,,,,,may you always be our pride and joy!
+na-ta-ekatostiseis,να τα εκατοστίσεις!,,,,,,,,,,happy birthday! may you live to be a hundred!
+na-ta-ekatostisete,να τα εκατοστίσετε!,,,,,,,,,,happy birthday! may you live to be a hundred!
+na-sou-zisei,να σου ζήσει!,,,,,,,,,,congratulations! (on your child)
+na-sas-zisei,να σας ζήσει!,,,,,,,,,,congratulations! (on your child)
+na-ton-chairesai,να τον χαίρεσαι!,να τη χαίρεσαι!,,,,,,,,,congratulations! may you be proud of him/her
+na-ton-chaireste,να τον χαίρεστε!,να τη χαίρεστε!,,,,,,,,,congratulations! may you be proud of him/her
+sygcharitiria,συγχαρητήρια!,,,,,,,,,,congratulations!
+ta-sygcharitiria-mou,τα συγχαρητήριά μου!,,,,,,,,,,my congratulations!
+panta-eftychismenoi,πάντα ευτυχισμένοι!,,,,,,,,,,always be happy!
+oles-mou-tis-efches,όλες μου τις ευχές!,,,,,,,,,,all my best!
+ta-syllypitiria-mou,τα συλλυπητήριά μου!,,,,,,,,,,my condolences!
+na-ziseis-na-ton-thymasai,να ζήσεις να τον θυμάσαι!,να ζήσεις να την θυμάσαι!;να ζήσεις να τη θυμάσαι!,,,,,,,,,my condolences! (may you live to remember him/her)
+na-zisete-na-ton-thymaste,να ζήσετε να τον θυμάστε!,να ζήσετε να την θυμάστε!;να ζήσετε να τη θυμάστε!,,,,,,,,,my condolences! (may you live to remember him/her)
+efcharisto-poly,ευχαριστώ πολύ!,,,,,,,,,,thank you very much!
+na-eisai-kala,να είσαι καλά!,να 'σαι καλά!,,,,,,,,,"thank you, be well!"
+na-eiste-kala,να είστε καλά!,,,,,,,,,,"thank you, be well!"
+ti-theleis,τι θέλεις;,,,,,,,,,,what do you want?
+ti-thelete,τι θέλετε;,,,,,,,,,,what do you want?
+ti-tha-itheles,τι θα ήθελες;,,,,,,,,,,what would you like?
+ti-tha-thelate,τι θα θέλατε;,,,,,,,,,,what would you like?
+ti-chroma-einai,τι χρώμα είναι;,,,,,,,,,,what colour is it?
+poio-einai-to-noumero-sou,ποιο είναι το νούμερό σου;,,,,,,,,,,what is your size?
+ti-imerominia-echoume,τι ημερομηνία έχουμε;,,,,,,,,,,what's the date today?
+ti-kaneis-kathe-mera,τι κάνεις κάθε μέρα;,,,,,,,,,,what do you do every day?
+ti-sou-aresei-na-kaneis,τι σου αρέσει να κάνεις;,,,,,,,,,,what do you like to do?
+ti-ypikootita-echeis,τι υπηκοότητα έχεις;,,,,,,,,,,what is your citizenship?
+ti-katagogi-echeis,τι καταγωγή έχεις;,,,,,,,,,,what is your origin?
+apo-pote,από πότε;,,,,,,,,,,since when?
+poso-echei-to-kilo,πόσο έχει το κιλό;,,,,,,,,,,how much is it a kilo?
+poson-chronon-eisai,πόσων χρονών είσαι;,,,,,,,,,,how old are you?
+poson-chronon-eiste,πόσων χρονών είστε;,,,,,,,,,,how old are you?
+pos-mou-einai,πώς μου είναι;,,,,,,,,,,how does it look on me?

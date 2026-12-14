@@ -107,6 +107,15 @@ describe('Greek text', () => {
     expect(accentProblem('του')).toBeUndefined()
     expect(accentProblem('Όχι')).toBeUndefined()
   })
+
+  it('allows a second accent on the last syllable only before an enclitic pronoun', () => {
+    expect(accentProblem('συλλυπητήριά', 'μου')).toBeUndefined()
+    expect(accentProblem('νούμερό', 'σου')).toBeUndefined()
+    expect(accentProblem('συλλυπητήριά')).toBeDefined()
+    expect(accentProblem('συλλυπητήριά', 'και')).toBeDefined()
+    expect(accentProblem('συλλυπήτηριά', 'μου')).toBeDefined()
+    expect(accentProblem('σύλλυπητήριά', 'μου')).toBeDefined()
+  })
 })
 
 describe('grammar', () => {
