@@ -43,7 +43,7 @@ The combined set of one or more chapters and word types that determines the elig
 _Avoid_: deck, course
 
 **Activity**:
-What a review practises with the chosen forms: Meaning (recall of the form in the other language), Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form) Form building (a form given from its word's dictionary form and a grammar label) or Name the form (the grammar of a shown form). Chosen first under How to practise.
+What a review practises with the chosen forms: Meaning (recall of the form in the other language), Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form), Form building (a form given from its word's dictionary form and a grammar label), Name the form (the grammar of a shown form) or Spelling (the letters of one vowel sound in a shown form). Chosen first under How to practise.
 _Avoid_: mode, game
 
 **Challenge level**:
@@ -53,6 +53,10 @@ _Avoid_: difficulty
 **Prompt direction**:
 The language-to-language direction of a review prompt. In Random mode it is selected for each prompt with an approximately even English-to-Greek and Greek-to-English distribution.
 _Avoid_: interface language
+
+**Spelling gap**:
+One vowel sound left out of a shown form in the Spelling activity, filled by tapping one of its spellings (ι η υ ει οι, ο ω, or ε αι). A gap is used only when no other spelling gives a right answer for the shown meaning and grammar label.
+_Avoid_: blank, missing letter
 
 **Loose answer**:
 An answer judged with case, accent, formatting, and selected Greek sound-alike spelling differences normalized.

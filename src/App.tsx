@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { evaluateAnswer } from './answerMatching'
 import { wordFormsLookup } from './articles'
 import { formAnswerMatches } from './formBuilding'
+import { spellingLookup } from './spelling'
 import { ArticlesReview } from './components/ArticlesReview'
 import { NameFormReview } from './components/NameFormReview'
+import { SpellingReview } from './components/SpellingReview'
 import { Review } from './components/Review'
 import { detectInstallEnvironment, useInstallPrompt } from './components/InstallHelp'
 import { Settings } from './components/Settings'
@@ -53,8 +55,9 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   // The vocabulary and settings are replaced, never edited in place, so these recount on every change.
   const options = useMemo(() => entries && deriveVocabularyFilterOptions(entries), [entries])
   const wordForms = useMemo(() => wordFormsLookup(entries ?? []), [entries])
+  const spellings = useMemo(() => spellingLookup(entries ?? []), [entries])
   // The forms the next review would practise: the Study choices, narrowed to what the chosen activity can use.
-  const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings, wordForms) : [], [entries, settings, wordForms])
+  const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings, wordForms, spellings) : [], [entries, settings, wordForms, spellings])
 
   useEffect(() => {
     let mounted = true
@@ -175,6 +178,9 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
       )}
       {view === 'review' && active && active.prompt.activity === 'name' && (
         <NameFormReview key={`${active.sessionId}:${active.prompt.attempt}`} prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
+      )}
+      {view === 'review' && active && active.prompt.activity === 'spelling' && (
+        <SpellingReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
       )}
       {view === 'review' && active && (active.prompt.activity === 'recall' || active.prompt.activity === 'forms') && (
         <Review

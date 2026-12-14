@@ -230,6 +230,11 @@ input[type="text"], input:not([type]), #typed-answer, select {
 .answer-buttons { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr)); }
 .answer-buttons.few { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .answer-buttons.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.answer-buttons.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Spelling: the gap is an underlined box the width of a letter or two; after an answer it shows the right letters. */
+.spelling-meaning { color: var(--ink-soft); margin: -.25rem 0 .5rem; }
+.spelling-gap { border-bottom: 3px solid var(--accent); display: inline-block; min-width: 1.1em; text-align: center; }
+.spelling-gap.filled { color: var(--accent); }
 .choice.answer-button { padding: .6rem .4rem; text-align: center; }
 .choice.answer-button.long { font-size: min(.9375rem, 4.3vw); padding-inline: .2rem; white-space: nowrap; }
 .feedback { border: 1px solid; border-radius: 14px; line-height: 1.45; margin-top: 1.25rem; overflow-wrap: anywhere; padding: 1rem; }

@@ -2,6 +2,7 @@ import { answerVariants, normalizeLooseAnswer } from './answerMatching'
 import { answerRowsFor, readingsFor, type AnswerButtonRow, type Reading } from './articles'
 import { acceptedFormAnswers, dictionaryPrompt, distractorTiers, formAnswer } from './formBuilding'
 import { groupsFor, namedReadings, type GroupChoice } from './nameTheForm'
+import { answerRowFor, labelOf, spellingGaps, spellingLookup, type Gap, type SpellingLookup } from './spelling'
 import { definiteArticle } from './vocab/grammar'
 import type { Activity, ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
@@ -57,7 +58,7 @@ export interface ReviewPrompt {
   /** Present only for the Multiple Choice challenge level of recall and Form building. */
   readonly multipleChoice?: MultipleChoiceResult
   readonly activity: Activity
-  /** Articles only: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
+  /** Articles and Spelling: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
   readonly answerRows?: readonly AnswerButtonRow[]
   /** Articles and Name the form: every reading of the shown spelling, the shown form first, for feedback. */
   readonly readings?: readonly Reading[]
@@ -105,6 +106,11 @@ export interface ReviewSessionOptions {
    * Defaults to the word's forms among `eligibleEntries`.
    */
   readonly wordForms?: (wordId: string) => readonly VocabularyEntry[]
+  /**
+   * Every entry in the whole vocabulary with a given spelling, so Spelling never leaves a gap that another option
+   * could fill with a right answer. Defaults to `eligibleEntries`.
+   */
+  readonly spellings?: SpellingLookup
 }
 
 export interface ReviewSession {
@@ -277,7 +283,9 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
             ? createFormsPrompt(queued.entry, options, random)
             : activity === 'name'
               ? createNamePrompt(queued.entry, options)
-              : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
+              : activity === 'spelling'
+                ? createSpellingPrompt(queued.entry, options, random)
+                : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
         attempt: state.attempts,
         cycle: state.cycle,
         source: queued.source,
@@ -457,6 +465,7 @@ function readPrompt(
   if (options.activity === 'articles') return readFixedPrompt(createArticlesPrompt(entry, options), value, attempts)
   if (options.activity === 'name') return readFixedPrompt(createNamePrompt(entry, options), value, attempts)
   if (options.activity === 'forms') return readFormsPrompt(options, entry, value, attempts)
+  if (options.activity === 'spelling') return readSpellingPrompt(options, entry, value, attempts)
   if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
   if (value.challengeLevel !== options.challengeLevel) return undefined
 
@@ -494,6 +503,15 @@ function readFixedPrompt(expected: ReviewPrompt, value: Record<string, unknown>,
   if (value.direction !== expected.direction || value.challengeLevel !== expected.challengeLevel || value.multipleChoice !== undefined) return undefined
   if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
   return { ...expected, attempt: attempts, cycle: value.cycle as number, source: value.source as ReviewPrompt['source'] }
+}
+
+/**
+ * A Spelling prompt is rebuilt from its entry and the gap its saved text shows ("κ_λός"), which must still be one of
+ * the entry's gaps; its saved values must agree with the rebuilt prompt.
+ */
+function readSpellingPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
+  const gap = spellingGaps(entry, spellingsOf(options)).find((candidate) => candidate.display === value.promptText)
+  return gap && readFixedPrompt(spellingPromptFor(entry, gap), value, attempts)
 }
 
 /**
@@ -634,6 +652,46 @@ export function createNamePrompt(entry: VocabularyEntry, options: Pick<ReviewSes
     grammarGroups: groupsFor(forms),
     readings: readings.map(({ answer, label }) => ({ answer, phrase: entry.greek, label })),
   }
+}
+
+/**
+ * A Spelling prompt: the form with one vowel sound left out ("κ_λός"), answered by tapping the letters that fill it.
+ * The gap is drawn at random from the form's gaps (`spellingGaps`), where exactly one option is right. The meaning
+ * is shown, and the grammar label for forms other than the dictionary form, because they decide the ending.
+ */
+export function createSpellingPrompt(
+  entry: VocabularyEntry,
+  options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'spellings'>,
+  random: RandomSource = Math.random,
+): ReviewPrompt {
+  const gaps = spellingGaps(entry, spellingsOf(options))
+  // `spellingPool` keeps only forms with a gap; a form without one shows no buttons rather than a wrong question.
+  return spellingPromptFor(entry, gaps[randomIndex(gaps.length, random)])
+}
+
+function spellingPromptFor(entry: VocabularyEntry, gap: Gap | undefined): ReviewPrompt {
+  const hint = labelOf(entry)
+  return {
+    entry,
+    attempt: 0,
+    cycle: 0,
+    source: 'normal-cycle',
+    direction: 'english-to-greek',
+    promptText: gap?.display ?? entry.greek,
+    requiredAnswerLanguage: 'Greek',
+    expectedAnswer: gap?.answer ?? '',
+    acceptedAnswers: gap ? [gap.answer] : [],
+    alsoAccepted: [],
+    ...(hint ? { hint } : {}),
+    hintRequired: hint !== '',
+    challengeLevel: 'multiple-choice',
+    activity: 'spelling',
+    answerRows: gap ? [answerRowFor(gap)] : [],
+  }
+}
+
+function spellingsOf(options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'spellings'>): SpellingLookup {
+  return options.spellings ?? spellingLookup(options.eligibleEntries)
 }
 
 /** Every form of the entry's word, from the whole vocabulary when the session has it. */
