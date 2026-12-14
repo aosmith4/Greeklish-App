@@ -1,4 +1,4 @@
-/** Greek spelling helpers shared by the validator and, later, the accent and missing-letter activities. */
+/** Greek spelling helpers shared by the validator and the Spelling and Accent activities. */
 
 const TONOS = '\u0301'
 const DIAERESIS = '\u0308'
@@ -108,4 +108,117 @@ export function accentProblem(word: string, nextWord?: string): string | undefin
   if (accents === 0 && UNACCENTED_POLYSYLLABLES.has(lower)) return undefined
   if (accents !== 1) return `"${word}" should have exactly one accent; found ${accents}`
   return undefined
+}
+
+/** One written Greek letter (NFC), as the Spelling and Accent activities read it. */
+export interface GreekLetter {
+  /** The lowercase letter without accent or diaeresis; a final ς is σ. */
+  readonly base: string
+  readonly accented: boolean
+  readonly diaeresis: boolean
+  /** False for a capital. */
+  readonly lower: boolean
+}
+
+export function greekLetter(character: string): GreekLetter {
+  const lowerCase = character.toLocaleLowerCase('el')
+  const marks = [...lowerCase.normalize('NFD')]
+  const base = marks[0] ?? ''
+  return {
+    base: base === 'ς' ? 'σ' : base,
+    accented: marks.includes(TONOS),
+    diaeresis: marks.includes(DIAERESIS),
+    lower: lowerCase === character,
+  }
+}
+
+/** True when a and b, side by side, are read as one vowel (αι, ει, ου, αυ …): not after an accented a, not before a diaeresis. */
+export function formsDigraph(a: GreekLetter | undefined, b: GreekLetter | undefined): boolean {
+  return a !== undefined && b !== undefined && VOWELS.has(a.base) && !a.accented && !a.diaeresis && !b.diaeresis && DIGRAPHS.has(a.base + b.base)
+}
+
+export const isGreekVowel = (letter: GreekLetter) => VOWELS.has(letter.base)
+
+/** Consonant groups that can begin a Greek word, and so begin a syllable (ά·ντρας, ε·στρά·φη). */
+const ONSETS: ReadonlySet<string> = new Set([
+  'βγ', 'βδ', 'βλ', 'βρ', 'γδ', 'γκ', 'γλ', 'γν', 'γρ', 'δν', 'δρ', 'θλ', 'θν', 'θρ', 'κλ', 'κμ', 'κν', 'κρ', 'κτ',
+  'μν', 'μπ', 'ντ', 'πλ', 'πν', 'πρ', 'πτ', 'σβ', 'σγ', 'σθ', 'σκ', 'σλ', 'σμ', 'σν', 'σπ', 'στ', 'σφ', 'σχ',
+  'τζ', 'τμ', 'τρ', 'τσ', 'φθ', 'φλ', 'φν', 'φρ', 'φτ', 'χθ', 'χλ', 'χμ', 'χν', 'χρ', 'χτ',
+  'γκλ', 'γκρ', 'μπλ', 'μπρ', 'ντρ', 'σκλ', 'σκρ', 'σπλ', 'σπρ', 'στρ', 'σφρ', 'σχρ', 'φτρ', 'χτρ',
+])
+
+/** One written syllable of a word: its characters (NFC) and whether it carries the accent. */
+export interface Syllable {
+  readonly text: string
+  /** Position of its first character in the word's NFC characters. */
+  readonly start: number
+  /** Position of its vowel's last letter, where an accent goes (εί, αύ). */
+  readonly accentAt: number
+  readonly accented: boolean
+}
+
+/**
+ * Splits one word into written syllables for the Accent activity, one per vowel or digraph (αι, ει, οι, ου, αυ, ευ …),
+ * as `syllableCount` counts them. Synizesis is not joined (παι·δι·ά, καρ·δι·ά), because the activity asks where the
+ * accent is written, and καρδιά and καρδία differ only in that. A consonant group goes with the next vowel when it can
+ * begin a Greek word (ά·ντρας, ε·στρά·φη); otherwise its first letter stays behind (θά·λασ·σα, άρ·τος).
+ */
+export function writtenSyllables(word: string): readonly Syllable[] {
+  const characters = [...word.normalize('NFC')]
+  const list = characters.map(greekLetter)
+  const nuclei: { start: number; end: number }[] = []
+  for (let index = 0; index < list.length; index += 1) {
+    if (!isGreekVowel(list[index])) continue
+    const length = formsDigraph(list[index], list[index + 1]) ? 2 : 1
+    nuclei.push({ start: index, end: index + length })
+    index += length - 1
+  }
+  const starts = nuclei.map((nucleus, index) => {
+    if (index === 0) return 0
+    const cluster = list.slice(nuclei[index - 1].end, nucleus.start).map((letter) => letter.base).join('')
+    let onset = Math.min(cluster.length, 1)
+    for (let length = Math.min(cluster.length, 3); length > 1; length -= 1) {
+      if (ONSETS.has(cluster.slice(-length))) { onset = length; break }
+    }
+    return nucleus.start - onset
+  })
+  return nuclei.map((nucleus, index) => ({
+    text: characters.slice(starts[index], index + 1 < nuclei.length ? starts[index + 1] : characters.length).join(''),
+    start: starts[index],
+    accentAt: nucleus.end - 1,
+    accented: list.slice(nucleus.start, nucleus.end).some((letter) => letter.accented),
+  }))
+}
+
+/**
+ * The text without accents. An accent that kept two vowels apart becomes a diaeresis on the second, as Greek writes
+ * it: τσάι → τσαϊ, ρολόι → ρολοϊ. A diaeresis already there stays (ΐ becomes ϊ).
+ */
+export function withoutAccents(text: string): string {
+  const characters = [...text.normalize('NFC')]
+  return characters.map((character, index) => {
+    const before = index > 0 ? greekLetter(characters[index - 1]) : undefined
+    const plain = character.normalize('NFD').replaceAll(TONOS, '')
+    const splitByAccent = before?.accented && !greekLetter(character).diaeresis
+      && formsDigraph({ ...before, accented: false }, greekLetter(character))
+    return (splitByAccent ? plain + DIAERESIS : plain).normalize('NFC')
+  }).join('')
+}
+
+/**
+ * The word, unaccented, with an accent on syllable `index`, on its vowel's last letter (εί, αύ). A diaeresis that the
+ * accent makes unneeded is dropped: τσα·ϊ accented on τσα is τσάι.
+ */
+export function accentedOn(word: string, index: number): string {
+  const plain = withoutAccents(word)
+  const syllable = writtenSyllables(plain)[index]
+  if (!syllable) return plain
+  const characters = [...plain]
+  const at = syllable.accentAt
+  characters[at] = `${characters[at]}${TONOS}`.normalize('NFC')
+  const next = characters[at + 1]
+  if (next && greekLetter(next).diaeresis && formsDigraph({ ...greekLetter(characters[at]), accented: false }, { ...greekLetter(next), diaeresis: false })) {
+    characters[at + 1] = next.normalize('NFD').replaceAll(DIAERESIS, '').normalize('NFC')
+  }
+  return characters.join('')
 }

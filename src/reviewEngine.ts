@@ -3,6 +3,7 @@ import { answerRowsFor, readingsFor, type AnswerButtonRow, type Reading } from '
 import { acceptedFormAnswers, dictionaryPrompt, distractorTiers, formAnswer } from './formBuilding'
 import { groupsFor, namedReadings, type GroupChoice } from './nameTheForm'
 import { answerRowFor, labelOf, spellingGaps, spellingLookup, type Gap, type SpellingLookup } from './spelling'
+import { accentTargets, syllableRow, type AccentTarget } from './accent'
 import { definiteArticle } from './vocab/grammar'
 import type { Activity, ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
@@ -58,7 +59,7 @@ export interface ReviewPrompt {
   /** Present only for the Multiple Choice challenge level of recall and Form building. */
   readonly multipleChoice?: MultipleChoiceResult
   readonly activity: Activity
-  /** Articles and Spelling: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
+  /** Articles, Spelling and Accent: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
   readonly answerRows?: readonly AnswerButtonRow[]
   /** Articles and Name the form: every reading of the shown spelling, the shown form first, for feedback. */
   readonly readings?: readonly Reading[]
@@ -108,7 +109,8 @@ export interface ReviewSessionOptions {
   readonly wordForms?: (wordId: string) => readonly VocabularyEntry[]
   /**
    * Every entry in the whole vocabulary with a given spelling, so Spelling never leaves a gap that another option
-   * could fill with a right answer. Defaults to `eligibleEntries`.
+   * could fill with a right answer, and Accent never asks a word another syllable could rightly carry. Defaults to
+   * `eligibleEntries`.
    */
   readonly spellings?: SpellingLookup
 }
@@ -285,7 +287,9 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
               ? createNamePrompt(queued.entry, options)
               : activity === 'spelling'
                 ? createSpellingPrompt(queued.entry, options, random)
-                : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
+                : activity === 'accent'
+                  ? createAccentPrompt(queued.entry, options, random)
+                  : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
         attempt: state.attempts,
         cycle: state.cycle,
         source: queued.source,
@@ -466,6 +470,7 @@ function readPrompt(
   if (options.activity === 'name') return readFixedPrompt(createNamePrompt(entry, options), value, attempts)
   if (options.activity === 'forms') return readFormsPrompt(options, entry, value, attempts)
   if (options.activity === 'spelling') return readSpellingPrompt(options, entry, value, attempts)
+  if (options.activity === 'accent') return readAccentPrompt(options, entry, value, attempts)
   if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
   if (value.challengeLevel !== options.challengeLevel) return undefined
 
@@ -512,6 +517,12 @@ function readFixedPrompt(expected: ReviewPrompt, value: Record<string, unknown>,
 function readSpellingPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
   const gap = spellingGaps(entry, spellingsOf(options)).find((candidate) => candidate.display === value.promptText)
   return gap && readFixedPrompt(spellingPromptFor(entry, gap), value, attempts)
+}
+
+/** An Accent prompt is rebuilt like a Spelling one, from the word its saved text shows unaccented. */
+function readAccentPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
+  const target = accentTargets(entry, spellingsOf(options)).find((candidate) => candidate.display === value.promptText)
+  return target && readFixedPrompt(accentPromptFor(entry, target), value, attempts)
 }
 
 /**
@@ -687,6 +698,44 @@ function spellingPromptFor(entry: VocabularyEntry, gap: Gap | undefined): Review
     challengeLevel: 'multiple-choice',
     activity: 'spelling',
     answerRows: gap ? [answerRowFor(gap)] : [],
+  }
+}
+
+/**
+ * An Accent prompt: the form with one word's accent removed ("εταιρεια", or "τεχνική εταιρεια" in a phrase), answered
+ * by tapping the stressed syllable. The word is drawn at random from the form's words that can be asked
+ * (`accentTargets`), where exactly one syllable is right. The meaning is shown, and the grammar label for forms other
+ * than the dictionary form, because the stress can move between forms (γυναίκα, γυναικών).
+ */
+export function createAccentPrompt(
+  entry: VocabularyEntry,
+  options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'spellings'>,
+  random: RandomSource = Math.random,
+): ReviewPrompt {
+  const targets = accentTargets(entry, spellingsOf(options))
+  // `accentPool` keeps only forms with a word to ask; a form without one shows no buttons rather than a wrong question.
+  return accentPromptFor(entry, targets[randomIndex(targets.length, random)])
+}
+
+function accentPromptFor(entry: VocabularyEntry, target: AccentTarget | undefined): ReviewPrompt {
+  const hint = labelOf(entry)
+  const answer = target ? String(target.answer) : ''
+  return {
+    entry,
+    attempt: 0,
+    cycle: 0,
+    source: 'normal-cycle',
+    direction: 'english-to-greek',
+    promptText: target?.display ?? entry.greek,
+    requiredAnswerLanguage: 'Greek',
+    expectedAnswer: answer,
+    acceptedAnswers: target ? [answer] : [],
+    alsoAccepted: [],
+    ...(hint ? { hint } : {}),
+    hintRequired: hint !== '',
+    challengeLevel: 'multiple-choice',
+    activity: 'accent',
+    answerRows: target ? [syllableRow(target)] : [],
   }
 }
 
