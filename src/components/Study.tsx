@@ -3,7 +3,7 @@ import type { Activity, ChallengeLevel, CustomFormFeature, FormsPreset, LearnerS
 import { countStudyOptions, describeChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
 import { ChipGroup, Segmented, toggleValue } from './controls'
-import { activities, activityNotes, agreementLevelNotes, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, wordTypeLabel } from './types'
+import { activities, activityNotes, agreementLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, usesAnswerBy, wordTypeLabel } from './types'
 
 interface StudyProps {
   settings: LearnerSettings
@@ -38,6 +38,8 @@ const NOTHING_FOR: Record<Activity, string> = {
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+/** "Chapter 5" → "chapter 5" and "All chapters" → "all chapters", to follow "in"; a named chapter keeps its capital. */
+const inChapters = (described: string) => /^(All c|C)hapters?\b/.test(described) ? described.charAt(0).toLowerCase() + described.slice(1) : described
 
 export function Study({ settings, options, entries, count, update, start, resumable, resume }: StudyProps) {
   const counts = useMemo(() => countStudyOptions(entries, settings), [entries, settings])
@@ -46,6 +48,9 @@ export function Study({ settings, options, entries, count, update, start, resuma
   const setCustom = (feature: CustomFormFeature, values: readonly string[]) => update(s => ({ ...s, customForms: { ...s.customForms, [feature]: values } }))
   const showLastUsed = settings.lastChapters.length > 0 && !sameSet(settings.lastChapters, chosen)
   const kinds = settings.selectedWordTypes.length ? options.wordTypes.filter(t => settings.selectedWordTypes.includes(t)).map(wordTypeLabel).join(', ') : 'All words'
+  const activityLabel = activities.find(item => item.value === settings.activity)?.label ?? ''
+  // The whole setup, including the activity and answer mode, which are usually off screen when Start is pressed.
+  const setup = [kinds, formsPresetSummary[settings.formsPreset], answerSummary(settings.activity, settings.challengeLevel, settings.promptDirectionPreference), plural(count, 'prompt')]
 
   return (
     <div className="study">
@@ -146,7 +151,7 @@ export function Study({ settings, options, entries, count, update, start, resuma
         <Segmented legend="Practise" name="activity" value={settings.activity} options={activities} change={(v: Activity) => set('activity', v)} twoColumns />
         <p className="note">{activityNotes[settings.activity]}</p>
         {/* Articles, Name the form, Spelling and Accent are always answered by tapping, and Form building and Agreement in Greek; these stay saved for Meaning. */}
-        {(settings.activity === 'recall' || settings.activity === 'forms' || settings.activity === 'agreement') && (
+        {usesAnswerBy(settings.activity) && (
           <>
             <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
             <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : levelNotes)[settings.challengeLevel]}</p>
@@ -159,8 +164,8 @@ export function Study({ settings, options, entries, count, update, start, resuma
 
       <div className="start-bar">
         <div className="start-summary" aria-live="polite">
-          <strong>{describeChapters(chosen, options)}</strong>
-          <span>{count ? `${kinds}, ${formsPresetSummary[settings.formsPreset]}, ${plural(count, 'prompt')}` : NOTHING_FOR[settings.activity]}</span>
+          <strong>{`${activityLabel} in ${inChapters(describeChapters(chosen, options))}`}</strong>
+          <span>{count ? setup.filter(Boolean).join(', ') : NOTHING_FOR[settings.activity]}</span>
         </div>
         <button type="button" className="start-action" disabled={!count} onClick={start}>Start</button>
       </div>

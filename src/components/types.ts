@@ -23,6 +23,18 @@ export const activityNotes: Record<Activity, string> = {
   agreement: 'See an adjective, a noun and a case and number, and give the phrase: article, adjective, noun. Any adjective goes with any noun.',
 }
 
+/** Activities answered by Choices, Typing or Exact typing; the others are always answered by tapping. */
+export const usesAnswerBy = (activity: Activity) => activity === 'recall' || activity === 'forms' || activity === 'agreement'
+
+/** Lower-case answer mode and direction for the Start bar summary: "typing", "choices to Greek". */
+const LEVEL_SUMMARY: Record<ChallengeLevel, string> = { 'multiple-choice': 'choices', 'loose-answer': 'typing', 'strict-answer': 'exact typing' }
+const DIRECTION_SUMMARY: Record<PromptDirectionPreference, string> = { 'english-to-greek': 'to Greek', 'greek-to-english': 'to English', random: 'in mixed directions' }
+
+export function answerSummary(activity: Activity, level: ChallengeLevel, direction: PromptDirectionPreference): string | undefined {
+  if (!usesAnswerBy(activity)) return undefined
+  return activity === 'recall' ? `${LEVEL_SUMMARY[level]} ${DIRECTION_SUMMARY[direction]}` : LEVEL_SUMMARY[level]
+}
+
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [
   { value: 'multiple-choice', label: 'Choices' },
   { value: 'loose-answer', label: 'Typing' },

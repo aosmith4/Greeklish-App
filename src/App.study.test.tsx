@@ -51,17 +51,31 @@ test('chapter tiles show word counts, and choosing chapters updates the summary'
   const { container, storage } = await mount()
   expect(chapterTile(container, 'Welcome').getAttribute('aria-label')).toBe('Chapter 1, Welcome, 19 words')
   expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers71 words')
-  expect(summary(container)).toContain('All chapters')
+  expect(summary(container)).toContain('Meaning in all chapters')
   // Every word has exactly one dictionary form, so the default selection has one prompt per word in words.csv.
   const wordCount = file('words.csv').trim().split('\n').length - 1
-  expect(summary(container)).toContain(`All words, dictionary form, ${wordCount} prompts`)
+  expect(summary(container)).toContain(`All words, dictionary form, choices in mixed directions, ${wordCount} prompts`)
   await toggleChapter(container, 'Welcome')
   await toggleChapter(container, 'Numbers')
-  expect(summary(container)).toContain('Chapter 1 and Numbers')
+  expect(summary(container)).toContain('Meaning in chapter 1 and Numbers')
   expect(container.querySelector('.picked')!.textContent).toBe('Welcome · Numbers')
   expect(loadSettings(storage).selectedChapters).toEqual(['1', 'numbers'])
   await click(container, 'Clear')
-  expect(summary(container)).toContain('All chapters')
+  expect(summary(container)).toContain('Meaning in all chapters')
+})
+
+test('the Start bar names the activity and how it is answered', async () => {
+  const { container } = await mount()
+  await toggleChapter(container, 'Welcome')
+  await chooseOption(container, 'Answer by', 'loose-answer')
+  await chooseOption(container, 'Direction', 'english-to-greek')
+  expect(summary(container)).toMatch(/^Meaning in chapter 1All words, dictionary form, typing to Greek, \d+ prompts$/)
+  await chooseOption(container, 'Forms', 'common')
+  await chooseOption(container, 'Practise', 'forms')
+  expect(summary(container)).toMatch(/^Form building in chapter 1All words, common forms, typing, \d+ prompts$/)
+  // Accent is always answered by tapping, so the summary names no answer mode.
+  await chooseOption(container, 'Practise', 'accent')
+  expect(summary(container)).toMatch(/^Accent in chapter 1All words, common forms, \d+ prompts$/)
 })
 
 test('word chips count words in the chosen chapters and hide types with none', async () => {
@@ -70,7 +84,7 @@ test('word chips count words in the chosen chapters and hide types with none', a
   expect(chip(container, 'Words', 'Nouns').textContent).toBe('Nouns12')
   expect(chip(container, 'Words', 'Numbers')).toBeUndefined()
   await act(async () => { chip(container, 'Words', 'Nouns').click() })
-  expect(summary(container)).toContain('Nouns, dictionary form, 12 prompts')
+  expect(summary(container)).toContain('Nouns, dictionary form, choices in mixed directions, 12 prompts')
   expect(chip(container, 'Words', 'All').getAttribute('aria-pressed')).toBe('false')
 })
 
