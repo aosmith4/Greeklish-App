@@ -1,4 +1,4 @@
-import type { Activity, ChallengeLevel, CustomFormFeature, FormsPreset, HintPreference, PalettePreference, PromptDirectionPreference } from '../localState'
+import { usesAnswerBy, type Activity, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type HintPreference, type PalettePreference, type PromptDirectionPreference } from '../localState'
 
 export type View = 'study' | 'statistics' | 'settings' | 'review'
 export type Feedback = { correct: boolean; selected?: string }
@@ -13,6 +13,20 @@ export const activities: readonly { value: Activity; label: string }[] = [
   { value: 'agreement', label: 'Agreement' },
 ]
 
+/**
+ * The Practise tiles on Study, grouped by what they train: Meaning on its own row, then the four grammar activities,
+ * then Spelling and Accent. Each has a one-line example of its question and answer.
+ */
+export const activityTiles: readonly { value: Activity; label: string; example: string; wide?: boolean }[] = [
+  { value: 'recall', label: 'Meaning', example: 'φίλος → friend', wide: true },
+  { value: 'articles', label: 'Articles & pronouns', example: 'φίλους → τους' },
+  { value: 'forms', label: 'Form building', example: 'φίλος, acc. pl. → τους φίλους' },
+  { value: 'name', label: 'Name the form', example: 'φίλους → acc. pl.' },
+  { value: 'agreement', label: 'Agreement', example: 'καλός + φίλος → ο καλός φίλος' },
+  { value: 'spelling', label: 'Spelling', example: 'φ_λος → ί' },
+  { value: 'accent', label: 'Accent', example: 'φι·λος → φί·λος' },
+]
+
 export const activityNotes: Record<Activity, string> = {
   recall: 'Give the meaning of each form in the other language.',
   articles: 'Tap the article for a noun form, or the pronoun for a verb form. Every article that fits the spelling counts.',
@@ -22,9 +36,6 @@ export const activityNotes: Record<Activity, string> = {
   accent: 'See a word without its accent, split into syllables, and tap the one that takes the accent.',
   agreement: 'See an adjective, a noun and a case and number, and give the phrase: article, adjective, noun. Any adjective goes with any noun.',
 }
-
-/** Activities answered by Choices, Typing or Exact typing; the others are always answered by tapping. */
-export const usesAnswerBy = (activity: Activity) => activity === 'recall' || activity === 'forms' || activity === 'agreement'
 
 /** Lower-case answer mode and direction for the Start bar summary: "typing", "choices to Greek". */
 const LEVEL_SUMMARY: Record<ChallengeLevel, string> = { 'multiple-choice': 'choices', 'loose-answer': 'typing', 'strict-answer': 'exact typing' }

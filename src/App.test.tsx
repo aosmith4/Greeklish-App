@@ -154,7 +154,7 @@ test('multiple choice unavailable explains the limitation and keeps a route to e
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Start') as HTMLButtonElement).click() })
   expect(container.textContent).toContain('Multiple choice is not available')
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Change challenge level') as HTMLButtonElement).click() })
-  expect(container.textContent).toContain('How to practise')
+  expect(container.querySelector('.study')).not.toBeNull()
 })
 
 test('multiple choice submits from its choice value and locks choices after feedback', async () => {

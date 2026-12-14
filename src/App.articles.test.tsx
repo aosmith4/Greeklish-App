@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { LOCAL_STATE_KEYS, loadProgress, loadSettings, type StorageLike } from './localState'
-import { chooseOption, toggleChapter } from './test/ui'
+import { chooseOption, openWords, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
 
@@ -134,7 +134,8 @@ test('verb forms are answered with the subject pronoun; every pronoun that fits 
   const { container, storage } = await mount()
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'articles')
-  await act(async () => { chip(container, 'Words', 'Verbs').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Verbs').click() })
   expect(summary(container)).toContain('needs nouns, or verbs in more than one form')
   expect(buttons(container).find(b => b.textContent === 'Start')!.disabled).toBe(true)
 

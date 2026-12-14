@@ -75,7 +75,7 @@ test('with no progress, Statistics shows friendly copy and a route to Exercises'
   expect(container.textContent).toContain('No answers yet. Complete a review to see your accuracy here.')
   expect(button(container, 'Reset progress')).toBeUndefined()
   await click(container, 'Go to Study')
-  expect(container.textContent).toContain('How to practise')
+  expect(container.querySelector('.study')).not.toBeNull()
 })
 
 test('shows an unavailable state when the vocabulary cannot be loaded', async () => {

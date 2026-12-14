@@ -168,7 +168,7 @@ test('an edited word keeps its id and progress; a removed word loses its progres
   const ids = readVocabularyCache(storage)!.entries.map(e => e.id)
   expect(ids).toEqual(['hello', 'book:nom.sg.n', 'book:nom.pl.n', 'book:acc.sg.n', 'book:acc.pl.n', 'book:gen.sg.n', 'book:gen.pl.n', 'book:voc.sg.n', 'book:voc.pl.n'])
   expect(Object.keys(loadProgress(storage).forms)).toEqual(answeredIds.filter(id => id !== 'run'))
-  expect(second.container.textContent).toContain('How to practise') // the session used 'run', so it is discarded
+  expect(second.container.querySelector('.study')).not.toBeNull() // the session used 'run', so it is discarded
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
 

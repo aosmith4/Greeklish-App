@@ -43,6 +43,23 @@ export type HintPreference = 'always' | 'tap'
 export type Activity = 'recall' | 'articles' | 'forms' | 'name' | 'spelling' | 'accent' | 'agreement'
 export const ACTIVITIES: readonly Activity[] = ['recall', 'articles', 'forms', 'name', 'spelling', 'accent', 'agreement']
 
+/** Activities answered by Choices, Typing or Exact typing; the others are always answered by tapping. */
+export const usesAnswerBy = (activity: Activity) => activity === 'recall' || activity === 'forms' || activity === 'agreement'
+
+/**
+ * Forms presets an activity cannot use, so Study turns them off: Form building never asks for the dictionary form
+ * (its prompt shows it), and Name the form leaves it out (its grammar is always the same).
+ */
+const UNUSABLE_PRESETS: Partial<Record<Activity, readonly FormsPreset[]>> = { forms: ['dictionary'], name: ['dictionary'] }
+export const presetUsable = (activity: Activity, preset: FormsPreset) => !UNUSABLE_PRESETS[activity]?.includes(preset)
+const usablePreset = (activity: Activity, preset: FormsPreset): FormsPreset => presetUsable(activity, preset) ? preset : 'common'
+
+/** What an activity last used, kept while another activity is chosen. Answer by only for activities that have it. */
+export interface PracticeChoices {
+  readonly formsPreset: FormsPreset
+  readonly challengeLevel?: ChallengeLevel
+}
+
 export interface LearnerSettings {
   readonly selectedChapters: readonly string[]
   readonly selectedWordTypes: readonly string[]
@@ -57,6 +74,8 @@ export interface LearnerSettings {
   /** Chapters of the last review that was started, for "Last used". */
   readonly lastChapters: readonly string[]
   readonly activity: Activity
+  /** Forms and Answer by of the activities not chosen now, so going back to one brings back what it last used. */
+  readonly practiceByActivity: Partial<Record<Activity, PracticeChoices>>
 }
 
 export const defaultLearnerSettings: LearnerSettings = {
@@ -72,10 +91,11 @@ export const defaultLearnerSettings: LearnerSettings = {
   customForms: {},
   lastChapters: [],
   activity: 'recall',
+  practiceByActivity: {},
 }
 
 /** Fields added after settings were first stored; a stored record may lack them and gets their defaults. */
-const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters', 'activity'] as const
+const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters', 'activity', 'practiceByActivity'] as const
 type LaterSetting = (typeof LATER_SETTINGS)[number]
 
 export type AttemptSource = 'normal-cycle' | 'reintroduced'
@@ -192,7 +212,31 @@ export function saveSettings(settings: LearnerSettings, storage = getBrowserStor
 export function loadSettings(storage = getBrowserStorage()): LearnerSettings {
   // Settings saved before a field existed are completed with its default.
   const value = readRecord(LOCAL_STATE_KEYS.settings, SCHEMA_VERSIONS.settings, isStoredSettings, storage)
-  return value ? { ...defaultLearnerSettings, ...value } : defaultLearnerSettings
+  if (!value) return defaultLearnerSettings
+  const settings = { ...defaultLearnerSettings, ...value }
+  // Settings saved before presets could be turned off may pair Form building with Dictionary, which gives no prompts.
+  return presetUsable(settings.activity, settings.formsPreset) ? settings : { ...settings, formsPreset: usablePreset(settings.activity, settings.formsPreset) }
+}
+
+/**
+ * Chooses an activity. Each activity keeps its own Forms preset and, if it has one, Answer by: going back to Form
+ * building brings back what it last used, and an activity chosen for the first time starts from the current ones.
+ * A preset the new activity cannot use becomes Common.
+ */
+export function chooseActivity(settings: LearnerSettings, activity: Activity): LearnerSettings {
+  if (activity === settings.activity) return settings
+  const leaving: PracticeChoices = usesAnswerBy(settings.activity)
+    ? { formsPreset: settings.formsPreset, challengeLevel: settings.challengeLevel }
+    : { formsPreset: settings.formsPreset }
+  const practiceByActivity = { ...settings.practiceByActivity, [settings.activity]: leaving }
+  const saved = practiceByActivity[activity]
+  return {
+    ...settings,
+    activity,
+    formsPreset: usablePreset(activity, saved?.formsPreset ?? settings.formsPreset),
+    challengeLevel: (usesAnswerBy(activity) && saved?.challengeLevel) || settings.challengeLevel,
+    practiceByActivity,
+  }
 }
 
 /**
@@ -384,6 +428,13 @@ function isCustomForms(value: unknown): value is CustomForms {
       && values.every((v) => FEATURE_VALUES[feature as CustomFormFeature].includes(v)))
 }
 
+function isPracticeByActivity(value: unknown): value is LearnerSettings['practiceByActivity'] {
+  return isRecord(value) && Object.entries(value).every(([activity, choices]) => isOneOf(activity, ACTIVITIES)
+    && isRecord(choices)
+    && isOneOf(choices.formsPreset, ['dictionary', 'common', 'all', 'custom'])
+    && (choices.challengeLevel === undefined || isOneOf(choices.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])))
+}
+
 /** A stored settings record, which may predate the fields in LATER_SETTINGS. */
 function isStoredSettings(value: unknown): value is Omit<LearnerSettings, LaterSetting> & Partial<LearnerSettings> {
   if (!isRecord(value)) return false
@@ -394,6 +445,7 @@ function isStoredSettings(value: unknown): value is Omit<LearnerSettings, LaterS
     && (value.customForms === undefined || isCustomForms(value.customForms))
     && (value.lastChapters === undefined || isStringArray(value.lastChapters))
     && (value.activity === undefined || isOneOf(value.activity, ACTIVITIES))
+    && (value.practiceByActivity === undefined || isPracticeByActivity(value.practiceByActivity))
     && isStringArray(value.selectedChapters)
     && isStringArray(value.selectedWordTypes)
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])

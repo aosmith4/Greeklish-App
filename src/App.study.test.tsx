@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { LOCAL_STATE_KEYS, loadSettings, type StorageLike } from './localState'
-import { chapterTile, chooseOption, toggleChapter } from './test/ui'
+import { chapterTile, chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
 
@@ -78,19 +78,51 @@ test('the Start bar names the activity and how it is answered', async () => {
   expect(summary(container)).toMatch(/^Accent in chapter 1All words, common forms, \d+ prompts$/)
 })
 
+test('Practise comes first, and each activity keeps its own Forms and Answer by', async () => {
+  const { container, storage } = await mount()
+  const headings = () => Array.from(container.querySelectorAll('.study h2')).map(h => h.textContent)
+  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'How to answer'])
+  await chooseOption(container, 'Answer by', 'loose-answer')
+
+  await chooseOption(container, 'Practise', 'forms')
+  expect(radioFor(container, 'Forms', 'common').checked).toBe(true)
+  expect(radioFor(container, 'Answer by', 'loose-answer').checked).toBe(true)
+  await chooseOption(container, 'Forms', 'all')
+  await chooseOption(container, 'Answer by', 'strict-answer')
+
+  // Accent is answered by tapping, so How to answer goes, and its Forms preset is its own.
+  await chooseOption(container, 'Practise', 'accent')
+  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms'])
+  await chooseOption(container, 'Forms', 'dictionary')
+
+  await chooseOption(container, 'Practise', 'recall')
+  expect(radioFor(container, 'Forms', 'dictionary').checked).toBe(true)
+  expect(radioFor(container, 'Answer by', 'loose-answer').checked).toBe(true)
+  await chooseOption(container, 'Practise', 'forms')
+  expect(radioFor(container, 'Forms', 'all').checked).toBe(true)
+  expect(radioFor(container, 'Answer by', 'strict-answer').checked).toBe(true)
+  expect(loadSettings(storage).practiceByActivity).toEqual({
+    recall: { formsPreset: 'dictionary', challengeLevel: 'loose-answer' },
+    accent: { formsPreset: 'dictionary' },
+    forms: { formsPreset: 'all', challengeLevel: 'strict-answer' },
+  })
+})
+
 test('word chips count words in the chosen chapters and hide types with none', async () => {
   const { container } = await mount()
   await toggleChapter(container, 'Welcome')
-  expect(chip(container, 'Words', 'Nouns').textContent).toBe('Nouns12')
-  expect(chip(container, 'Words', 'Numbers')).toBeUndefined()
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  await openWords(container)
+  expect(chip(container, 'Word types', 'Nouns').textContent).toBe('Nouns12')
+  expect(chip(container, 'Word types', 'Numbers')).toBeUndefined()
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   expect(summary(container)).toContain('Nouns, dictionary form, choices in mixed directions, 12 prompts')
-  expect(chip(container, 'Words', 'All').getAttribute('aria-pressed')).toBe('false')
+  expect(chip(container, 'Word types', 'All').getAttribute('aria-pressed')).toBe('false')
 })
 
 test('Custom shows only the grammar in the chosen words and narrows to it', async () => {
   const { container, storage } = await mount()
-  await act(async () => { chip(container, 'Words', 'Verbs').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Verbs').click() })
   await chooseOption(container, 'Forms', 'custom')
   const groups = Array.from(container.querySelectorAll('.custom-forms [role="group"]')).map(g => g.getAttribute('aria-label'))
   expect(groups).toEqual(['Number', 'Tense', 'Person'])
@@ -130,7 +162,8 @@ test('the Resume strip follows the saved review, and taps on Study do not read i
   // Changing the choices on Study neither reads the saved review nor changes the strip.
   reads.length = 0
   await toggleChapter(container, 'Welcome')
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   expect(reads.filter(key => key === LOCAL_STATE_KEYS.savedSession)).toEqual([])
   expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
 
@@ -147,13 +180,20 @@ test('the Resume strip follows the saved review, and taps on Study do not read i
 })
 
 test('Tags appear only when the vocabulary has tags, and narrow the words', async () => {
-  expect((await mount(new MemoryStorage(), untagged())).container.textContent).not.toContain('Tags')
+  const plain = (await mount(new MemoryStorage(), untagged())).container
+  expect(plain.querySelector('.disclosure-row')!.textContent).toBe('WordsAll word types')
+  await openWords(plain)
+  expect(plain.textContent).not.toContain('Tags')
   document.body.replaceChildren()
   const { container, storage } = await mount(new MemoryStorage(), tagged())
+  expect(container.querySelector('.disclosure-row')!.textContent).toBe('WordsAll word types and tags')
+  await openWords(container)
   expect(chip(container, 'Tags', 'At home').textContent).toBe('At home2')
   await act(async () => { chip(container, 'Tags', 'At home').click() })
   expect(summary(container)).toContain('2 prompts')
   expect(loadSettings(storage).selectedTags).toEqual(['at-home'])
+  // The row says what the closed panel holds, so a choice there is never hidden.
+  expect(container.querySelector('.disclosure-row')!.textContent).toBe('WordsTags: At home')
 })
 
 test('the colour setting switches the palette and persists', async () => {

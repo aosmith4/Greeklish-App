@@ -125,7 +125,7 @@ Selection dimensions: chapters, tags, part of speech, and a Forms control:
 
 Custom lists only the grammar groups (case, number, gender, tense, person, pronoun form) that occur in the chosen chapters, word types and tags. An empty group allows every value. A form must have at least one of the groups that has a choice, and match every one it has: choosing Genitive and Past gives genitive nouns and adjectives and past verbs, and leaves out adverbs and other words with neither.
 
-The Study screen shows these in this order: Chapters, Forms, Words, Tags, then How to practise. Activities other than vocabulary practice (accents, declension and the like) will be chosen under How to practise; see [exercise-types-plan.md](exercise-types-plan.md).
+The Study screen shows these in this order: Practise (the activity), Chapters, a Words row holding the word types and tags, Forms, then How to answer. The activity comes first because it decides which Forms presets work (Form building and Name the form turn Dictionary off) and whether Answer by and Direction apply; each activity keeps its own Forms preset and Answer by. See [exercise-types-plan.md](exercise-types-plan.md).
 
 ## Hints and ambiguity
 

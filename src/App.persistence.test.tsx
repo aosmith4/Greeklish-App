@@ -64,7 +64,7 @@ test('a remount restores the same unanswered typed prompt and ignores the typed 
   const second = await mount(storage)
   expect(second.container.querySelector('#review-title')!.textContent).toBe(promptText)
   expect((second.container.querySelector('#typed-answer') as HTMLInputElement).value).toBe('')
-  expect(second.container.textContent).not.toContain('How to practise')
+  expect(second.container.querySelector('.study')).toBeNull()
   expect(loadProgress(storage)).toEqual(emptyProgress)
 })
 
@@ -168,7 +168,7 @@ test.each([
   const storage = new MemoryStorage()
   storage.setItem(LOCAL_STATE_KEYS.savedSession, stored)
   const { container } = await mount(storage)
-  expect(container.textContent).toContain('How to practise')
+  expect(container.querySelector('.study')).not.toBeNull()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
   await act(async () => { button(container, 'Start').click() })
   expect(container.querySelector('#review-title')).not.toBeNull()
@@ -180,7 +180,7 @@ test('discards a saved session when its vocabulary entry no longer exists', asyn
   await startStrict(first.container)
   await unmount(first)
   const second = await mount(storage, threeRows.slice(0, 2))
-  expect(second.container.textContent).toContain('How to practise')
+  expect(second.container.querySelector('.study')).not.toBeNull()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
 

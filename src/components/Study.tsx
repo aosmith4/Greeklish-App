@@ -1,9 +1,9 @@
-import { useMemo } from 'react'
-import type { Activity, ChallengeLevel, CustomFormFeature, FormsPreset, LearnerSettings, PromptDirectionPreference } from '../localState'
+import { useMemo, useState } from 'react'
+import { chooseActivity, presetUsable, usesAnswerBy, type Activity, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference } from '../localState'
 import { countStudyOptions, describeChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
-import { ChipGroup, Segmented, toggleValue } from './controls'
-import { activities, activityNotes, agreementLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, usesAnswerBy, wordTypeLabel } from './types'
+import { ChipGroup, Segmented, Tiles, toggleValue } from './controls'
+import { activities, activityNotes, activityTiles, agreementLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, wordTypeLabel } from './types'
 
 interface StudyProps {
   settings: LearnerSettings
@@ -25,32 +25,52 @@ const FORMS_NOTES: Record<FormsPreset, string> = {
   custom: 'Choose the grammar to practise. Words with none of it are left out.',
 }
 
+/** Why an activity turns a Forms preset off (see UNUSABLE_PRESETS in localState.ts). */
+const PRESET_OFF_NOTES: Partial<Record<Activity, string>> = {
+  forms: 'Dictionary is off: Form building never asks for the dictionary form, because its prompt shows it.',
+  name: 'Dictionary is off: Name the form leaves out the dictionary form, whose grammar is always the same.',
+}
+
 /** Shown in the Start bar when the chosen activity can use none of the chosen forms. */
 const NOTHING_FOR: Record<Activity, string> = {
   recall: 'Nothing matches. Change a choice above.',
   articles: 'Articles & pronouns needs nouns, or verbs in more than one form. Change a choice above.',
-  forms: 'Form building needs words with more than one form, and Forms other than Dictionary. Change a choice above.',
-  name: 'Name the form needs words with more than one form, and Forms other than Dictionary. Change a choice above.',
+  forms: 'Form building needs words with more than one form, and forms other than the dictionary form. Change a choice above.',
+  name: 'Name the form needs words with more than one form, and forms other than the dictionary form. Change a choice above.',
   spelling: 'Spelling needs words with an ι, η, υ, ει, οι, ο, ω, ε or αι sound. Change a choice above.',
   accent: 'Accent needs words of more than one syllable. Change a choice above.',
-  agreement: 'Agreement needs adjectives other than the vocative: choose chapters or Words with adjectives. Change a choice above.',
+  agreement: 'Agreement needs adjectives other than the vocative: choose chapters or word types with adjectives. Change a choice above.',
 }
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 /** "Chapter 5" → "chapter 5" and "All chapters" → "all chapters", to follow "in"; a named chapter keeps its capital. */
 const inChapters = (described: string) => /^(All c|C)hapters?\b/.test(described) ? described.charAt(0).toLowerCase() + described.slice(1) : described
 
+/**
+ * The Study screen, in the order the choices depend on each other: what to practise, which chapters, which words
+ * (word types and tags, folded into one row), which forms, and how to answer. The activity comes first because it
+ * decides which Forms presets work and whether Answer by and Direction apply.
+ */
 export function Study({ settings, options, entries, count, update, start, resumable, resume }: StudyProps) {
   const counts = useMemo(() => countStudyOptions(entries, settings), [entries, settings])
+  const [wordsOpen, setWordsOpen] = useState(false)
   const chosen = settings.selectedChapters
   const set = <K extends keyof LearnerSettings>(key: K, value: LearnerSettings[K]) => update(s => ({ ...s, [key]: value }))
   const setCustom = (feature: CustomFormFeature, values: readonly string[]) => update(s => ({ ...s, customForms: { ...s.customForms, [feature]: values } }))
   const showLastUsed = settings.lastChapters.length > 0 && !sameSet(settings.lastChapters, chosen)
-  const kinds = settings.selectedWordTypes.length ? options.wordTypes.filter(t => settings.selectedWordTypes.includes(t)).map(wordTypeLabel).join(', ') : 'All words'
+  const typeNames = options.wordTypes.filter(t => settings.selectedWordTypes.includes(t)).map(wordTypeLabel)
+  const tagNames = options.tags.filter(t => settings.selectedTags.includes(t)).map(tagLabel)
+  const kinds = typeNames.length ? typeNames.join(', ') : 'All words'
+  // The Words row: what the word types and tags allow, so nothing chosen in the closed panel is hidden.
+  const wordsSummary = typeNames.length || tagNames.length
+    ? capitalise([typeNames.join(', '), tagNames.length ? `tags: ${tagNames.join(', ')}` : ''].filter(Boolean).join('; '))
+    : options.tags.length ? 'All word types and tags' : 'All word types'
   const activityLabel = activities.find(item => item.value === settings.activity)?.label ?? ''
-  // The whole setup, including the activity and answer mode, which are usually off screen when Start is pressed.
+  // The whole setup, including the answer mode, which is usually off screen when Start is pressed.
   const setup = [kinds, formsPresetSummary[settings.formsPreset], answerSummary(settings.activity, settings.challengeLevel, settings.promptDirectionPreference), plural(count, 'prompt')]
+  const presetOffNote = formsPresets.some(preset => !presetUsable(settings.activity, preset.value)) ? PRESET_OFF_NOTES[settings.activity] : undefined
 
   return (
     <div className="study">
@@ -60,6 +80,12 @@ export function Study({ settings, options, entries, count, update, start, resuma
           <button type="button" className="ghost-action" onClick={resume}>Resume</button>
         </div>
       )}
+
+      <section className="study-section" aria-labelledby="practise-title">
+        <div className="section-head"><h2 id="practise-title">Practise</h2></div>
+        <Tiles legend="Practise" name="activity" value={settings.activity} options={activityTiles} change={(v: Activity) => update(s => chooseActivity(s, v))} />
+        <p className="note">{activityNotes[settings.activity]}</p>
+      </section>
 
       <section className="study-section" aria-labelledby="chapters-title">
         <div className="section-head">
@@ -92,12 +118,54 @@ export function Study({ settings, options, entries, count, update, start, resuma
         <p className="picked" aria-live="polite">
           {chosen.length ? options.chapters.filter(c => chosen.includes(c)).map(c => options.chapterTitles.get(c) ?? c).join(' · ') : 'No chapter chosen, so every chapter is included.'}
         </p>
+
+        {/* Word types and tags narrow the chosen chapters. Most sessions leave them on All, so they wait behind one row. */}
+        <button type="button" className="disclosure-row" aria-expanded={wordsOpen} aria-controls={wordsOpen ? 'words-panel' : undefined} onClick={() => setWordsOpen(open => !open)}>
+          <span className="disclosure-label">Words</span>
+          <span className="disclosure-value">{wordsSummary}</span>
+        </button>
+        {wordsOpen && (
+          <div className="words-panel" id="words-panel">
+            <p className="field-caption">Word types</p>
+            <ChipGroup
+              label="Word types"
+              options={options.wordTypes.filter(t => (counts.wordTypes.get(t) ?? 0) > 0 || settings.selectedWordTypes.includes(t))}
+              selected={settings.selectedWordTypes}
+              toggle={v => set('selectedWordTypes', toggleValue(settings.selectedWordTypes, v))}
+              clear={() => set('selectedWordTypes', [])}
+              count={v => counts.wordTypes.get(v) ?? 0}
+              labelOf={wordTypeLabel}
+            />
+            {options.tags.length > 0 && (
+              <>
+                <p className="field-caption">Tags</p>
+                <ChipGroup
+                  label="Tags"
+                  options={options.tags.filter(t => (counts.tags.get(t) ?? 0) > 0 || settings.selectedTags.includes(t))}
+                  selected={settings.selectedTags}
+                  toggle={v => set('selectedTags', toggleValue(settings.selectedTags, v))}
+                  clear={() => set('selectedTags', [])}
+                  count={v => counts.tags.get(v) ?? 0}
+                  labelOf={tagLabel}
+                />
+              </>
+            )}
+          </div>
+        )}
       </section>
 
       <section className="study-section" aria-labelledby="forms-title">
         <div className="section-head"><h2 id="forms-title">Forms</h2></div>
-        <Segmented legend="Forms" hideLegend name="forms" value={settings.formsPreset} options={formsPresets} change={v => set('formsPreset', v)} />
+        <Segmented
+          legend="Forms"
+          hideLegend
+          name="forms"
+          value={settings.formsPreset}
+          options={formsPresets.map(preset => ({ ...preset, disabled: !presetUsable(settings.activity, preset.value) }))}
+          change={v => set('formsPreset', v)}
+        />
         <p className="note">{FORMS_NOTES[settings.formsPreset].split(/(φίλος, καλός, μιλάω)/).map((part, i) => i === 1 ? <span lang="el" className="greek" key={i}>{part}</span> : part)}</p>
+        {presetOffNote && <p className="note">{presetOffNote}</p>}
         {settings.formsPreset === 'custom' && (
           <div className="custom-forms">
             {counts.customGroups.length === 0 && <p className="note">The chosen words have only one form each.</p>}
@@ -118,49 +186,17 @@ export function Study({ settings, options, entries, count, update, start, resuma
         )}
       </section>
 
-      <section className="study-section" aria-labelledby="words-title">
-        <div className="section-head"><h2 id="words-title">Words</h2></div>
-        <ChipGroup
-          label="Words"
-          options={options.wordTypes.filter(t => (counts.wordTypes.get(t) ?? 0) > 0 || settings.selectedWordTypes.includes(t))}
-          selected={settings.selectedWordTypes}
-          toggle={v => set('selectedWordTypes', toggleValue(settings.selectedWordTypes, v))}
-          clear={() => set('selectedWordTypes', [])}
-          count={v => counts.wordTypes.get(v) ?? 0}
-          labelOf={wordTypeLabel}
-        />
-      </section>
-
-      {options.tags.length > 0 && (
-        <section className="study-section" aria-labelledby="tags-title">
-          <div className="section-head"><h2 id="tags-title">Tags</h2></div>
-          <ChipGroup
-            label="Tags"
-            options={options.tags.filter(t => (counts.tags.get(t) ?? 0) > 0 || settings.selectedTags.includes(t))}
-            selected={settings.selectedTags}
-            toggle={v => set('selectedTags', toggleValue(settings.selectedTags, v))}
-            clear={() => set('selectedTags', [])}
-            count={v => counts.tags.get(v) ?? 0}
-            labelOf={tagLabel}
-          />
+      {/* Articles, Name the form, Spelling and Accent are answered by tapping, so they have no section here. Each activity keeps its own Answer by. */}
+      {usesAnswerBy(settings.activity) && (
+        <section className="study-section" aria-labelledby="answer-title">
+          <div className="section-head"><h2 id="answer-title">How to answer</h2></div>
+          <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
+          <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : levelNotes)[settings.challengeLevel]}</p>
+          {settings.activity === 'recall' && (
+            <Segmented legend="Direction" name="direction" value={settings.promptDirectionPreference} options={directions} change={(v: PromptDirectionPreference) => set('promptDirectionPreference', v)} />
+          )}
         </section>
       )}
-
-      <section className="study-section" aria-labelledby="how-title">
-        <div className="section-head"><h2 id="how-title">How to practise</h2></div>
-        <Segmented legend="Practise" name="activity" value={settings.activity} options={activities} change={(v: Activity) => set('activity', v)} twoColumns />
-        <p className="note">{activityNotes[settings.activity]}</p>
-        {/* Articles, Name the form, Spelling and Accent are always answered by tapping, and Form building and Agreement in Greek; these stay saved for Meaning. */}
-        {usesAnswerBy(settings.activity) && (
-          <>
-            <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
-            <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : levelNotes)[settings.challengeLevel]}</p>
-          </>
-        )}
-        {settings.activity === 'recall' && (
-          <Segmented legend="Direction" name="direction" value={settings.promptDirectionPreference} options={directions} change={(v: PromptDirectionPreference) => set('promptDirectionPreference', v)} />
-        )}
-      </section>
 
       <div className="start-bar">
         <div className="start-summary" aria-live="polite">

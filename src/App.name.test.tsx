@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { loadProgress, type StorageLike } from './localState'
-import { chooseOption, toggleChapter } from './test/ui'
+import { chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
 
@@ -75,20 +75,23 @@ const answer = async (container: HTMLElement, [grammaticalCase, number]: readonl
 const start = async (container: HTMLElement) => {
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'name')
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   await chooseOption(container, 'Forms', 'common')
   await click(container, 'Start')
 }
 
-test('Name the form hides Answer by and Direction, and needs more than the dictionary form', async () => {
+test('Name the form hides Answer by and Direction, and turns Dictionary off', async () => {
   const { container } = await mount()
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'name')
   expect(legends(container)).not.toContain('Answer by')
   expect(legends(container)).not.toContain('Direction')
-  expect(summary(container)).toContain('Name the form needs words with more than one form')
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
-  await chooseOption(container, 'Forms', 'common')
+  expect(radioFor(container, 'Forms', 'dictionary').disabled).toBe(true)
+  expect(radioFor(container, 'Forms', 'common').checked).toBe(true)
+  expect(container.textContent).toContain('Dictionary is off: Name the form leaves out the dictionary form')
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   expect(summary(container)).toContain(`${CHAPTER_1_NOUNS.prompts} prompts`)
 })
 
