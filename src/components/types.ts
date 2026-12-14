@@ -1,7 +1,17 @@
-import type { ChallengeLevel, CustomFormFeature, FormsPreset, HintPreference, PalettePreference, PromptDirectionPreference } from '../localState'
+import type { Activity, ChallengeLevel, CustomFormFeature, FormsPreset, HintPreference, PalettePreference, PromptDirectionPreference } from '../localState'
 
 export type View = 'study' | 'statistics' | 'settings' | 'review'
 export type Feedback = { correct: boolean; selected?: string }
+
+export const activities: readonly { value: Activity; label: string }[] = [
+  { value: 'recall', label: 'Meaning' },
+  { value: 'articles', label: 'Articles & pronouns' },
+]
+
+export const activityNotes: Record<Activity, string> = {
+  recall: 'Give the meaning of each form in the other language.',
+  articles: 'Tap the article for a noun form, or the pronoun for a verb form. Every article that fits the spelling counts.',
+}
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [
   { value: 'multiple-choice', label: 'Choices' },

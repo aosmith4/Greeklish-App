@@ -5,7 +5,7 @@
  * Definition: accuracy = correct answered prompts / all answered prompts. Every answer counted in
  * the totals is one first attempt at one displayed prompt, including reintroduced prompts.
  */
-import { TOTALS_KEYS, type AttemptDirection, type ChallengeLevel, type ProgressTotals } from './localState'
+import { ACTIVITIES, TOTALS_KEYS, type AttemptDirection, type ChallengeLevel, type ProgressTotals } from './localState'
 
 /** A group with fewer answered prompts than this shows "Insufficient data" instead of a percentage. */
 export const MIN_ANSWERS_FOR_PERCENT = 10
@@ -38,9 +38,11 @@ export interface Statistics {
   readonly chapters: readonly AccuracyGroup[]
   /** Only word types with at least one answer. */
   readonly wordTypes: readonly AccuracyGroup[]
-  /** Always all three levels; a level with `answered` 0 has no answers yet. */
+  /** Always every activity, in `ACTIVITIES` order; an activity with `answered` 0 has no answers yet. */
+  readonly activities: readonly AccuracyGroup[]
+  /** Recall (Meaning) answers only. Always all three levels; a level with `answered` 0 has no answers yet. */
   readonly challengeLevels: readonly AccuracyGroup[]
-  /** Always both directions; a direction with `answered` 0 has no answers yet. */
+  /** Recall (Meaning) answers only. Always both directions; a direction with `answered` 0 has no answers yet. */
   readonly directions: readonly AccuracyGroup[]
 }
 
@@ -68,15 +70,18 @@ export function computeStatistics({ progress, lookup, chapterOrder = [], wordTyp
   const wordTypes = new Map<string, Tally>()
   const levels = new Map<string, Tally>(CHALLENGE_LEVEL_ORDER.map((level) => [level, tally()]))
   const directions = new Map<string, Tally>(DIRECTION_ORDER.map((direction) => [direction, tally()]))
+  const activities = new Map<string, Tally>(ACTIVITIES.map((activity) => [activity, tally()]))
 
   for (const [entryId, form] of Object.entries(progress.forms)) {
     const metadata = lookup(entryId)
     if (!metadata) continue
-    for (const { key, level, direction } of TOTALS_KEYS) {
+    for (const { key, activity, level, direction } of TOTALS_KEYS) {
       const pair = form.counts[key]
       if (!pair) continue
       const [answered, correct] = pair
-      for (const target of [overall, bucket(chapters, metadata.chapter), bucket(wordTypes, metadata.wordType), levels.get(level)!, directions.get(direction)!]) {
+      // Answer mode and direction describe Meaning answers; Articles is always tapped, in Greek.
+      const recallOnly = activity === 'recall' ? [levels.get(level)!, directions.get(direction)!] : []
+      for (const target of [overall, bucket(chapters, metadata.chapter), bucket(wordTypes, metadata.wordType), activities.get(activity)!, ...recallOnly]) {
         add(target, answered, correct)
       }
     }
@@ -86,6 +91,7 @@ export function computeStatistics({ progress, lookup, chapterOrder = [], wordTyp
     overall: toGroup('overall', overall),
     chapters: ordered(chapters, chapterOrder),
     wordTypes: ordered(wordTypes, wordTypeOrder),
+    activities: ACTIVITIES.map((activity) => toGroup(activity, activities.get(activity)!)),
     challengeLevels: CHALLENGE_LEVEL_ORDER.map((level) => toGroup(level, levels.get(level)!)),
     directions: DIRECTION_ORDER.map((direction) => toGroup(direction, directions.get(direction)!)),
   }

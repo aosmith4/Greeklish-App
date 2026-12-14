@@ -33,6 +33,12 @@ export type CustomForms = { readonly [F in CustomFormFeature]?: readonly string[
 export type PalettePreference = 'blue' | 'sand'
 /** Whether grammar hints are shown up front or on tap. A prompt that needs its hint always shows it. */
 export type HintPreference = 'always' | 'tap'
+/**
+ * What a review practises (see docs/exercise-types-plan.md): `recall` is the meaning of a form in the other
+ * language; `articles` is the article that goes with a noun form, or the subject pronoun of a verb form.
+ */
+export type Activity = 'recall' | 'articles'
+export const ACTIVITIES: readonly Activity[] = ['recall', 'articles']
 
 export interface LearnerSettings {
   readonly selectedChapters: readonly string[]
@@ -47,6 +53,7 @@ export interface LearnerSettings {
   readonly customForms: CustomForms
   /** Chapters of the last review that was started, for "Last used". */
   readonly lastChapters: readonly string[]
+  readonly activity: Activity
 }
 
 export const defaultLearnerSettings: LearnerSettings = {
@@ -61,10 +68,11 @@ export const defaultLearnerSettings: LearnerSettings = {
   selectedTags: [],
   customForms: {},
   lastChapters: [],
+  activity: 'recall',
 }
 
 /** Fields added after settings were first stored; a stored record may lack them and gets their defaults. */
-const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters'] as const
+const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters', 'activity'] as const
 type LaterSetting = (typeof LATER_SETTINGS)[number]
 
 export type AttemptSource = 'normal-cycle' | 'reintroduced'
@@ -82,22 +90,31 @@ export interface AttemptRecord {
   readonly challengeLevel: ChallengeLevel
   readonly direction: AttemptDirection
   readonly source: AttemptSource
+  /** Absent for recall, which is how every answer was recorded before activities existed. */
+  readonly activity?: Activity
 }
 
 /**
- * Short keys for the totals of one answer mode in one direction, to keep stored progress small:
+ * Short keys for the totals of one activity, answer mode and direction, to keep stored progress small:
  * the mode (m = Choices, l = Typing, s = Exact typing) then the answer language (g = Greek, e = English).
+ * Recall keys have no activity letter, as before activities existed, so stored progress never needs rewriting.
+ * Other activities put their letter first (a = articles), so Articles answered by tapping is `amg`.
  */
-export type TotalsKey = `${'m' | 'l' | 's'}${'g' | 'e'}`
-const LEVEL_CODES: Record<ChallengeLevel, 'm' | 'l' | 's'> = { 'multiple-choice': 'm', 'loose-answer': 'l', 'strict-answer': 's' }
-const DIRECTION_CODES: Record<AttemptDirection, 'g' | 'e'> = { 'english-to-greek': 'g', 'greek-to-english': 'e' }
-export const totalsKey = (level: ChallengeLevel, direction: AttemptDirection): TotalsKey => `${LEVEL_CODES[level]}${DIRECTION_CODES[direction]}`
-export const TOTALS_KEYS: readonly { readonly key: TotalsKey; readonly level: ChallengeLevel; readonly direction: AttemptDirection }[] =
-  (['multiple-choice', 'loose-answer', 'strict-answer'] as const).flatMap((level) => (['english-to-greek', 'greek-to-english'] as const).map((direction) => ({ key: totalsKey(level, direction), level, direction })))
+type LevelCode = 'm' | 'l' | 's'
+type DirectionCode = 'g' | 'e'
+export type TotalsKey = `${LevelCode}${DirectionCode}` | `a${LevelCode}${DirectionCode}`
+const LEVEL_CODES: Record<ChallengeLevel, LevelCode> = { 'multiple-choice': 'm', 'loose-answer': 'l', 'strict-answer': 's' }
+const DIRECTION_CODES: Record<AttemptDirection, DirectionCode> = { 'english-to-greek': 'g', 'greek-to-english': 'e' }
+const ACTIVITY_CODES: Record<Activity, '' | 'a'> = { recall: '', articles: 'a' }
+export const totalsKey = (level: ChallengeLevel, direction: AttemptDirection, activity: Activity = 'recall'): TotalsKey =>
+  `${ACTIVITY_CODES[activity]}${LEVEL_CODES[level]}${DIRECTION_CODES[direction]}` as TotalsKey
+export const TOTALS_KEYS: readonly { readonly key: TotalsKey; readonly activity: Activity; readonly level: ChallengeLevel; readonly direction: AttemptDirection }[] =
+  ACTIVITIES.flatMap((activity) => (['multiple-choice', 'loose-answer', 'strict-answer'] as const).flatMap((level) =>
+    (['english-to-greek', 'greek-to-english'] as const).map((direction) => ({ key: totalsKey(level, direction, activity), activity, level, direction }))))
 
 /** Running totals for one form. Size depends on how many forms were practised, never on how often. */
 export interface FormProgress {
-  /** [answered, correct] first attempts per answer mode and direction; a missing key means none. */
+  /** [answered, correct] first attempts per activity, answer mode and direction; a missing key means none. */
   readonly counts: Readonly<Partial<Record<TotalsKey, readonly [answered: number, correct: number]>>>
   /** ISO-8601 UTC time of the latest answer, and whether it was correct (for later spaced repetition). */
   readonly lastSeen: string
@@ -121,6 +138,8 @@ export interface SavedSessionSelection {
   readonly selectedWordTypes: readonly string[]
   readonly challengeLevel: ChallengeLevel
   readonly promptDirectionPreference: PromptDirectionPreference
+  /** Absent in sessions saved before activities existed, which are recall. */
+  readonly activity?: Activity
 }
 
 /** What the learner saw after an answer. It never holds typed text. */
@@ -232,7 +251,7 @@ export function addAttempt(progress: ProgressTotals, record: AttemptRecord): Pro
 
 /** One form's totals with one more answer. */
 function withAttempt(current: FormProgress | undefined, record: AttemptRecord): FormProgress {
-  const key = totalsKey(record.challengeLevel, record.direction)
+  const key = totalsKey(record.challengeLevel, record.direction, record.activity)
   const [answered, correct] = current?.counts[key] ?? [0, 0]
   const later = !current || record.recordedAt >= current.lastSeen
   return {
@@ -303,6 +322,8 @@ export function sessionCompatibilityFingerprint(entryIds: readonly string[], sel
     selectedWordTypes: [...selection.selectedWordTypes].sort(),
     challengeLevel: selection.challengeLevel,
     promptDirectionPreference: selection.promptDirectionPreference,
+    // Left out for recall, so sessions saved before activities existed keep their fingerprint.
+    ...(selection.activity && selection.activity !== 'recall' ? { activity: selection.activity } : {}),
   })
   let hash = 2166136261
   for (let index = 0; index < canonical.length; index += 1) {
@@ -368,6 +389,7 @@ function isStoredSettings(value: unknown): value is Omit<LearnerSettings, LaterS
     && (value.selectedTags === undefined || isStringArray(value.selectedTags))
     && (value.customForms === undefined || isCustomForms(value.customForms))
     && (value.lastChapters === undefined || isStringArray(value.lastChapters))
+    && (value.activity === undefined || isOneOf(value.activity, ACTIVITIES))
     && isStringArray(value.selectedChapters)
     && isStringArray(value.selectedWordTypes)
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
@@ -386,6 +408,7 @@ function isAttemptRecord(value: unknown): value is AttemptRecord {
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
     && isOneOf(value.direction, ['english-to-greek', 'greek-to-english'])
     && isOneOf(value.source, ['normal-cycle', 'reintroduced'])
+    && (value.activity === undefined || isOneOf(value.activity, ACTIVITIES))
 }
 
 function isProgressTotals(value: unknown): value is ProgressTotals {
@@ -428,6 +451,7 @@ function isSessionSelection(value: unknown): value is SavedSessionSelection {
     && isStringArray(value.selectedWordTypes)
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
     && isOneOf(value.promptDirectionPreference, ['english-to-greek', 'greek-to-english', 'random'])
+    && (value.activity === undefined || isOneOf(value.activity, ACTIVITIES))
 }
 
 function sameSelection(first: SavedSessionSelection, second: SavedSessionSelection): boolean {

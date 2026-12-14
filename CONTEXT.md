@@ -42,6 +42,10 @@ _Avoid_: category
 The combined set of one or more chapters and word types that determines the eligible vocabulary entries for a review session.
 _Avoid_: deck, course
 
+**Activity**:
+What a review practises with the chosen forms: Meaning (recall of the form in the other language) or Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form). Chosen first under How to practise.
+_Avoid_: mode, game
+
 **Challenge level**:
 The answer format for a review prompt: Multiple Choice, Loose Answer, or Strict Answer.
 _Avoid_: difficulty

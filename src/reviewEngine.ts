@@ -1,6 +1,7 @@
 import { answerVariants, normalizeLooseAnswer } from './answerMatching'
+import { answerRowsFor, readingsFor, type AnswerButtonRow, type Reading } from './articles'
 import { definiteArticle } from './vocab/grammar'
-import type { ChallengeLevel, PromptDirectionPreference } from './localState'
+import type { Activity, ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
 import type { VocabularyEntry } from './vocabulary'
 
@@ -51,8 +52,13 @@ export interface ReviewPrompt {
    */
   readonly hintRequired: boolean
   readonly challengeLevel: ChallengeLevel
-  /** Present only for the Multiple Choice challenge level. */
+  /** Present only for the Multiple Choice challenge level of recall. */
   readonly multipleChoice?: MultipleChoiceResult
+  readonly activity: Activity
+  /** Articles only: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
+  readonly answerRows?: readonly AnswerButtonRow[]
+  /** Articles only: every reading of the shown spelling, the shown form first, for feedback. */
+  readonly readings?: readonly Reading[]
 }
 
 export type NextReviewPrompt =
@@ -87,6 +93,13 @@ export interface ReviewSessionOptions {
   readonly challengeLevel: ChallengeLevel
   readonly promptDirectionPreference: PromptDirectionPreference
   readonly random?: RandomSource
+  /** Defaults to recall. */
+  readonly activity?: Activity
+  /**
+   * Every form of a word in the whole vocabulary, so Articles accepts each article that fits a spelling even
+   * when the Study choices leave that form out. Defaults to the word's forms among `eligibleEntries`.
+   */
+  readonly wordForms?: (wordId: string) => readonly VocabularyEntry[]
 }
 
 export interface ReviewSession {
@@ -99,9 +112,11 @@ export interface ReviewSession {
   snapshot(): ReviewSessionSnapshot
 }
 
-export const REVIEW_SNAPSHOT_VERSION = 3
+export const REVIEW_SNAPSHOT_VERSION = 4
 /** Version 2 stored the cycle as entry IDs; it is still read, so a review saved before an update can resume. */
 const LEGACY_SNAPSHOT_VERSION = 2
+/** Version 3 had no activity; it is read as recall. */
+const PRE_ACTIVITY_SNAPSHOT_VERSION = 3
 
 /** Compact record of past directions. It holds all the data that direction balancing uses. */
 export interface DirectionSummary {
@@ -127,6 +142,7 @@ export interface SerializedReviewPrompt {
 
 export interface ReviewSessionSnapshot {
   readonly version: typeof REVIEW_SNAPSHOT_VERSION
+  readonly activity: Activity
   readonly cycle: number
   readonly attempts: number
   readonly normalSinceRepeat: number
@@ -242,13 +258,17 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
       const queued = getNextEntry()
       if (!queued) return { status: 'unavailable', reason: 'no-eligible-entries' }
       state.attempts += 1
-      const direction = chooseDirection(options.promptDirectionPreference, state.directions, random)
+      const articles = options.activity === 'articles'
+      // Articles always answer in Greek; it is recorded like a to-Greek prompt.
+      const direction = articles ? 'english-to-greek' : chooseDirection(options.promptDirectionPreference, state.directions, random)
       state.directions = addDirection(state.directions, direction)
       if (queued.source === 'normal-cycle') state.normalSinceRepeat += 1
       else state.normalSinceRepeat = 0
       displayedEntries.set(state.attempts, queued.entry)
       const prompt: ReviewPrompt = {
-        ...createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random),
+        ...(articles
+          ? createArticlesPrompt(queued.entry, options)
+          : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
         attempt: state.attempts,
         cycle: state.cycle,
         source: queued.source,
@@ -288,6 +308,7 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
     }),
     snapshot: () => ({
       version: REVIEW_SNAPSHOT_VERSION,
+      activity: options.activity ?? 'recall',
       cycle: state.cycle,
       attempts: state.attempts,
       normalSinceRepeat: state.normalSinceRepeat,
@@ -331,7 +352,9 @@ export function hydrateReviewSession(options: ReviewSessionOptions, value: unkno
 }
 
 function hydrate(options: ReviewSessionOptions, value: unknown): HydratedReviewSession | undefined {
-  if (!isRecord(value) || (value.version !== REVIEW_SNAPSHOT_VERSION && value.version !== LEGACY_SNAPSHOT_VERSION)) return undefined
+  if (!isRecord(value) || ![REVIEW_SNAPSHOT_VERSION, PRE_ACTIVITY_SNAPSHOT_VERSION, LEGACY_SNAPSHOT_VERSION].includes(value.version as number)) return undefined
+  const activity = value.version === REVIEW_SNAPSHOT_VERSION ? value.activity : 'recall'
+  if (activity !== (options.activity ?? 'recall')) return undefined
   const byId = new Map(options.eligibleEntries.map((entry) => [entry.id, entry]))
   if (byId.size !== options.eligibleEntries.length) return undefined
 
@@ -422,6 +445,7 @@ function readPrompt(
   if (!entry || value.attempt !== attempts || !isCount(value.cycle) || value.cycle < 1) return undefined
   if (value.source !== 'normal-cycle' && value.source !== 'reintroduced') return undefined
   if (!isDirection(value.direction)) return undefined
+  if (options.activity === 'articles') return readArticlesPrompt(options, entry, value, attempts)
   if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
   if (value.challengeLevel !== options.challengeLevel) return undefined
 
@@ -447,7 +471,16 @@ function readPrompt(
     hintRequired: expected.hintRequired,
     challengeLevel: options.challengeLevel,
     ...(multipleChoice ? { multipleChoice } : {}),
+    activity: 'recall',
   }
+}
+
+/** An Articles prompt is rebuilt from its entry; the saved values must agree with it, and it has no choices to restore. */
+function readArticlesPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
+  const expected = createArticlesPrompt(entry, options)
+  if (value.direction !== expected.direction || value.challengeLevel !== expected.challengeLevel || value.multipleChoice !== undefined) return undefined
+  if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
+  return { ...expected, attempt: attempts, cycle: value.cycle as number, source: value.source as ReviewPrompt['source'] }
 }
 
 /** Returns `undefined` when no choices are expected and `null` when the data is invalid. */
@@ -506,6 +539,35 @@ export function createReviewPrompt(
     ...(challengeLevel === 'multiple-choice'
       ? { multipleChoice: createMultipleChoiceOptions(entry, eligibleEntries, direction, random, acceptedAnswers) }
       : {}),
+    activity: 'recall',
+  }
+}
+
+/**
+ * An Articles prompt: the form alone, answered by tapping its article or pronoun. It has no hint, because the
+ * form is the clue, and every article that fits the spelling is accepted (see `readingsFor`). It uses no
+ * randomness, so a restored prompt is rebuilt exactly.
+ */
+export function createArticlesPrompt(entry: VocabularyEntry, options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'wordForms'>): ReviewPrompt {
+  const forms = options.wordForms?.(entry.wordId) ?? options.eligibleEntries.filter((other) => other.wordId === entry.wordId)
+  const readings = readingsFor(entry, forms)
+  const acceptedAnswers = [...new Set(readings.map((reading) => reading.answer))]
+  return {
+    entry,
+    attempt: 0,
+    cycle: 0,
+    source: 'normal-cycle',
+    direction: 'english-to-greek',
+    promptText: entry.greek,
+    requiredAnswerLanguage: 'Greek',
+    expectedAnswer: acceptedAnswers[0] ?? '',
+    acceptedAnswers,
+    alsoAccepted: acceptedAnswers.slice(1),
+    hintRequired: false,
+    challengeLevel: 'multiple-choice',
+    activity: 'articles',
+    answerRows: answerRowsFor(entry, options.eligibleEntries),
+    readings,
   }
 }
 

@@ -17,6 +17,7 @@ import {
   saveSavedSession,
   saveSettings,
   sessionCompatibilityFingerprint,
+  totalsKey,
   type LearnerSettings,
   type AttemptRecord,
   type SavedSession,
@@ -217,5 +218,40 @@ describe('local learner state', () => {
       expect(loadSavedSession({}, storage)).toBeUndefined()
     }
     expect(saveSavedSession({ ...session(), feedback: { correct: true, selected: 'x' } }, storage)).toBe(true)
+  })
+
+  describe('activities', () => {
+    test('settings saved before activities existed load as Meaning (recall), and Articles is kept', () => {
+      const storage = new MemoryStorage()
+      const older: Record<string, unknown> = { ...settings }
+      delete older.activity
+      storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: older }))
+      expect(loadSettings(storage).activity).toBe('recall')
+      expect(saveSettings({ ...settings, activity: 'articles' }, storage)).toBe(true)
+      expect(loadSettings(storage).activity).toBe('articles')
+      storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...settings, activity: 'cloze' } }))
+      expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+    })
+
+    test('recall keeps its two-letter keys; Articles has its own', () => {
+      expect(totalsKey('loose-answer', 'english-to-greek')).toBe('lg')
+      expect(totalsKey('loose-answer', 'english-to-greek', 'recall')).toBe('lg')
+      expect(totalsKey('multiple-choice', 'english-to-greek', 'articles')).toBe('amg')
+      const storage = new MemoryStorage()
+      expect(recordAttempt({ ...attempt(1), challengeLevel: 'multiple-choice', direction: 'english-to-greek', activity: 'articles' }, storage)).toBe('recorded')
+      expect(recordAttempt({ ...attempt(2), challengeLevel: 'multiple-choice', direction: 'english-to-greek' }, storage)).toBe('recorded')
+      expect(loadProgress(storage).forms['v1:one'].counts).toEqual({ amg: [1, 1], mg: [1, 1] })
+      expect(answeredCount(loadProgress(storage))).toBe(2)
+    })
+
+    test('a session saved before activities existed keeps its fingerprint, so it still resumes', () => {
+      const older: SavedSessionSelection = { selectedChapters: selection.selectedChapters, selectedWordTypes: selection.selectedWordTypes, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference }
+      expect(sessionCompatibilityFingerprint(['a'], { ...older, activity: 'recall' })).toBe(sessionCompatibilityFingerprint(['a'], older))
+      expect(sessionCompatibilityFingerprint(['a'], { ...older, activity: 'articles' })).not.toBe(sessionCompatibilityFingerprint(['a'], older))
+      const storage = new MemoryStorage()
+      const articles = { ...selection, activity: 'articles' as const }
+      expect(saveSavedSession({ ...session(), selection: articles, compatibilityFingerprint: sessionCompatibilityFingerprint(['v1:one', 'v1:two'], articles) }, storage)).toBe(true)
+      expect(loadSavedSession({}, storage)?.selection.activity).toBe('articles')
+    })
   })
 })
