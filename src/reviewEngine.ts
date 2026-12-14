@@ -1,5 +1,6 @@
 import { answerVariants, normalizeLooseAnswer } from './answerMatching'
 import { answerRowsFor, readingsFor, type AnswerButtonRow, type Reading } from './articles'
+import { acceptedFormAnswers, dictionaryPrompt, distractorTiers, formAnswer } from './formBuilding'
 import { definiteArticle } from './vocab/grammar'
 import type { Activity, ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
@@ -52,7 +53,7 @@ export interface ReviewPrompt {
    */
   readonly hintRequired: boolean
   readonly challengeLevel: ChallengeLevel
-  /** Present only for the Multiple Choice challenge level of recall. */
+  /** Present only for the Multiple Choice challenge level of recall and Form building. */
   readonly multipleChoice?: MultipleChoiceResult
   readonly activity: Activity
   /** Articles only: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
@@ -97,7 +98,8 @@ export interface ReviewSessionOptions {
   readonly activity?: Activity
   /**
    * Every form of a word in the whole vocabulary, so Articles accepts each article that fits a spelling even
-   * when the Study choices leave that form out. Defaults to the word's forms among `eligibleEntries`.
+   * when the Study choices leave that form out, and Form building offers any other form as a wrong choice.
+   * Defaults to the word's forms among `eligibleEntries`.
    */
   readonly wordForms?: (wordId: string) => readonly VocabularyEntry[]
 }
@@ -258,17 +260,19 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
       const queued = getNextEntry()
       if (!queued) return { status: 'unavailable', reason: 'no-eligible-entries' }
       state.attempts += 1
-      const articles = options.activity === 'articles'
-      // Articles always answer in Greek; it is recorded like a to-Greek prompt.
-      const direction = articles ? 'english-to-greek' : chooseDirection(options.promptDirectionPreference, state.directions, random)
+      const activity = options.activity ?? 'recall'
+      // Articles and Form building always answer in Greek; they are recorded like a to-Greek prompt.
+      const direction = activity === 'recall' ? chooseDirection(options.promptDirectionPreference, state.directions, random) : 'english-to-greek'
       state.directions = addDirection(state.directions, direction)
       if (queued.source === 'normal-cycle') state.normalSinceRepeat += 1
       else state.normalSinceRepeat = 0
       displayedEntries.set(state.attempts, queued.entry)
       const prompt: ReviewPrompt = {
-        ...(articles
+        ...(activity === 'articles'
           ? createArticlesPrompt(queued.entry, options)
-          : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
+          : activity === 'forms'
+            ? createFormsPrompt(queued.entry, options, random)
+            : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
         attempt: state.attempts,
         cycle: state.cycle,
         source: queued.source,
@@ -446,6 +450,7 @@ function readPrompt(
   if (value.source !== 'normal-cycle' && value.source !== 'reintroduced') return undefined
   if (!isDirection(value.direction)) return undefined
   if (options.activity === 'articles') return readArticlesPrompt(options, entry, value, attempts)
+  if (options.activity === 'forms') return readFormsPrompt(options, entry, value, attempts)
   if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
   if (value.challengeLevel !== options.challengeLevel) return undefined
 
@@ -481,6 +486,30 @@ function readArticlesPrompt(options: ReviewSessionOptions, entry: VocabularyEntr
   if (value.direction !== expected.direction || value.challengeLevel !== expected.challengeLevel || value.multipleChoice !== undefined) return undefined
   if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
   return { ...expected, attempt: attempts, cycle: value.cycle as number, source: value.source as ReviewPrompt['source'] }
+}
+
+/**
+ * A Form building prompt is rebuilt from its entry, and the saved values must agree with it. Saved choices must be
+ * the expected answer and two of the word's other forms that are not accepted, so a corrupt choice is never shown.
+ */
+function readFormsPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
+  const expected = createFormsPrompt(entry, { ...options, challengeLevel: 'loose-answer' })
+  if (value.direction !== expected.direction || value.challengeLevel !== options.challengeLevel) return undefined
+  if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
+  const multipleChoice = readMultipleChoice(value.multipleChoice, options.challengeLevel, expected.expectedAnswer)
+  if (multipleChoice === null) return undefined
+  if (multipleChoice?.status === 'available') {
+    const wrong = new Set(distractorTiers(entry, wordFormsOf(entry, options)).flat())
+    if (!multipleChoice.choices.every((choice) => choice.isCorrect || wrong.has(choice.text))) return undefined
+  }
+  return {
+    ...expected,
+    attempt: attempts,
+    cycle: value.cycle as number,
+    source: value.source as ReviewPrompt['source'],
+    challengeLevel: options.challengeLevel,
+    ...(multipleChoice ? { multipleChoice } : {}),
+  }
 }
 
 /** Returns `undefined` when no choices are expected and `null` when the data is invalid. */
@@ -549,7 +578,7 @@ export function createReviewPrompt(
  * randomness, so a restored prompt is rebuilt exactly.
  */
 export function createArticlesPrompt(entry: VocabularyEntry, options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'wordForms'>): ReviewPrompt {
-  const forms = options.wordForms?.(entry.wordId) ?? options.eligibleEntries.filter((other) => other.wordId === entry.wordId)
+  const forms = wordFormsOf(entry, options)
   const readings = readingsFor(entry, forms)
   const acceptedAnswers = [...new Set(readings.map((reading) => reading.answer))]
   return {
@@ -568,6 +597,54 @@ export function createArticlesPrompt(entry: VocabularyEntry, options: Pick<Revie
     activity: 'articles',
     answerRows: answerRowsFor(entry, options.eligibleEntries),
     readings,
+  }
+}
+
+/** Every form of the entry's word, from the whole vocabulary when the session has it. */
+function wordFormsOf(entry: VocabularyEntry, options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'wordForms'>): readonly VocabularyEntry[] {
+  return options.wordForms?.(entry.wordId) ?? options.eligibleEntries.filter((other) => other.wordId === entry.wordId)
+}
+
+/**
+ * A Form building prompt: the dictionary form ("ο φίλος") and the grammar label of the form to give ("acc. pl."),
+ * which is always shown because it is the question. Choices are the answer and two other forms of the word, the
+ * closest in grammar first; when the word has too few, the result is unavailable (`formsPool` avoids that).
+ */
+export function createFormsPrompt(
+  entry: VocabularyEntry,
+  options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'wordForms' | 'challengeLevel'>,
+  random: RandomSource = Math.random,
+): ReviewPrompt {
+  const forms = wordFormsOf(entry, options)
+  const acceptedAnswers = acceptedFormAnswers(entry)
+  const expectedAnswer = formAnswer(entry)
+  const hint = formLabel(entry.features, entry.pos)
+  return {
+    entry,
+    attempt: 0,
+    cycle: 0,
+    source: 'normal-cycle',
+    direction: 'english-to-greek',
+    promptText: dictionaryPrompt(entry, forms),
+    requiredAnswerLanguage: 'Greek',
+    expectedAnswer,
+    acceptedAnswers,
+    // Alternative spellings are worth showing; the optional pronoun or article is not.
+    alsoAccepted: entry.alt.map((greek) => formAnswer(entry, greek)),
+    ...(hint ? { hint } : {}),
+    hintRequired: hint !== '',
+    challengeLevel: options.challengeLevel,
+    ...(options.challengeLevel === 'multiple-choice' ? { multipleChoice: formChoices(expectedAnswer, distractorTiers(entry, forms), random) } : {}),
+    activity: 'forms',
+  }
+}
+
+function formChoices(expectedAnswer: string, tiers: readonly (readonly string[])[], random: RandomSource): MultipleChoiceResult {
+  const distractors = tiers.flatMap((tier) => shuffle(tier, random)).slice(0, 2)
+  if (distractors.length !== 2) return { status: 'unavailable', reason: 'insufficient-distinct-options' }
+  return {
+    status: 'available',
+    choices: shuffle([{ text: expectedAnswer, isCorrect: true }, ...distractors.map((text) => ({ text, isCorrect: false }))], random),
   }
 }
 

@@ -3,7 +3,7 @@ import type { Activity, ChallengeLevel, CustomFormFeature, FormsPreset, LearnerS
 import { countStudyOptions, describeChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
 import { ChipGroup, Segmented, toggleValue } from './controls'
-import { activities, activityNotes, customGroupLabels, customValueLabel, directions, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, wordTypeLabel } from './types'
+import { activities, activityNotes, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, wordTypeLabel } from './types'
 
 interface StudyProps {
   settings: LearnerSettings
@@ -25,7 +25,12 @@ const FORMS_NOTES: Record<FormsPreset, string> = {
   custom: 'Choose the grammar to practise. Words with none of it are left out.',
 }
 
-const NO_ARTICLES = 'Articles & pronouns needs nouns, or verbs in more than one form. Change a choice above.'
+/** Shown in the Start bar when the chosen activity can use none of the chosen forms. */
+const NOTHING_FOR: Record<Activity, string> = {
+  recall: 'Nothing matches. Change a choice above.',
+  articles: 'Articles & pronouns needs nouns, or verbs in more than one form. Change a choice above.',
+  forms: 'Form building needs words with more than one form, and Forms other than Dictionary. Change a choice above.',
+}
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
@@ -136,20 +141,22 @@ export function Study({ settings, options, entries, count, update, start, resuma
         <div className="section-head"><h2 id="how-title">How to practise</h2></div>
         <Segmented legend="Practise" name="activity" value={settings.activity} options={activities} change={(v: Activity) => set('activity', v)} />
         <p className="note">{activityNotes[settings.activity]}</p>
-        {/* Articles is always answered by tapping, in Greek; these stay saved for Meaning. */}
-        {settings.activity === 'recall' && (
+        {/* Articles is always answered by tapping, and Form building in Greek; these stay saved for Meaning. */}
+        {settings.activity !== 'articles' && (
           <>
             <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
-            <p className="note">{levelNotes[settings.challengeLevel]}</p>
-            <Segmented legend="Direction" name="direction" value={settings.promptDirectionPreference} options={directions} change={(v: PromptDirectionPreference) => set('promptDirectionPreference', v)} />
+            <p className="note">{(settings.activity === 'forms' ? formLevelNotes : levelNotes)[settings.challengeLevel]}</p>
           </>
+        )}
+        {settings.activity === 'recall' && (
+          <Segmented legend="Direction" name="direction" value={settings.promptDirectionPreference} options={directions} change={(v: PromptDirectionPreference) => set('promptDirectionPreference', v)} />
         )}
       </section>
 
       <div className="start-bar">
         <div className="start-summary" aria-live="polite">
           <strong>{describeChapters(chosen, options)}</strong>
-          <span>{count ? `${kinds}, ${formsPresetSummary[settings.formsPreset]}, ${plural(count, 'prompt')}` : settings.activity === 'articles' ? NO_ARTICLES : 'Nothing matches. Change a choice above.'}</span>
+          <span>{count ? `${kinds}, ${formsPresetSummary[settings.formsPreset]}, ${plural(count, 'prompt')}` : NOTHING_FOR[settings.activity]}</span>
         </div>
         <button type="button" className="start-action" disabled={!count} onClick={start}>Start</button>
       </div>

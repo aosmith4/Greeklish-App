@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { evaluateAnswer } from './answerMatching'
+import { wordFormsLookup } from './articles'
+import { formAnswerMatches } from './formBuilding'
 import { ArticlesReview } from './components/ArticlesReview'
 import { Review } from './components/Review'
 import { detectInstallEnvironment, useInstallPrompt } from './components/InstallHelp'
@@ -10,7 +12,7 @@ import { Status } from './components/Status'
 import { Study } from './components/Study'
 import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
-import type { View } from './components/types'
+import { activities, type View } from './components/types'
 import { activityEntries, advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
@@ -49,8 +51,9 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const entries = content.status === 'loading' || content.status === 'first-load-failure' ? undefined : content.dataset.entries
   // The vocabulary and settings are replaced, never edited in place, so these recount on every change.
   const options = useMemo(() => entries && deriveVocabularyFilterOptions(entries), [entries])
+  const wordForms = useMemo(() => wordFormsLookup(entries ?? []), [entries])
   // The forms the next review would practise: the Study choices, narrowed to what the chosen activity can use.
-  const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings.activity) : [], [entries, settings])
+  const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings, wordForms) : [], [entries, settings, wordForms])
 
   useEffect(() => {
     let mounted = true
@@ -147,7 +150,10 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     const prompt = active?.prompt
     if (!active || !prompt || prompt.challengeLevel === 'multiple-choice') return
     const { challengeLevel } = prompt
-    const correct = prompt.acceptedAnswers.some(expectedAnswer => evaluateAnswer({ challengeLevel, expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage }).correct)
+    // Form building checks every letter (see normalizeFormAnswer); Meaning forgives sound-alike vowels in Typing.
+    const correct = prompt.activity === 'forms'
+      ? formAnswerMatches(answer, prompt.acceptedAnswers, challengeLevel)
+      : prompt.acceptedAnswers.some(expectedAnswer => evaluateAnswer({ challengeLevel, expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage }).correct)
     if (prompt.requiredAnswerLanguage === 'Greek') setHintSeen(true)
     setActive(submitActiveReview(active, { correct }, context))
   }
@@ -194,7 +200,7 @@ function savedReviewSummary(entries: readonly VocabularyEntry[], options: Vocabu
   const saved = loadSavedSession({}, context.storage)
   if (!saved) return undefined
   const forms = saved.eligibleEntryIds.length
-  const activity = saved.selection.activity === 'articles' ? 'Articles & pronouns: ' : ''
+  const activity = saved.selection.activity && saved.selection.activity !== 'recall' ? `${activities.find(item => item.value === saved.selection.activity)?.label}: ` : ''
   return `${activity}${describeChapters(saved.selection.selectedChapters, options)}, ${forms} ${forms === 1 ? 'form' : 'forms'}`
 }
 export { defaultLearnerSettings }
