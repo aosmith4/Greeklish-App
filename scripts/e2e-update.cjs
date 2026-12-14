@@ -5,10 +5,10 @@
 // Screenshots go to $E2E_SHOTS (default: <os tmp>/greeklish-update-shots), never into the repo.
 const { chromium } = require('playwright')
 const { execFileSync } = require('node:child_process')
-const http = require('node:http')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
+const { createSiteServer } = require('./serve-site.cjs')
 
 const ROOT = path.join(__dirname, '..')
 const PORT = 4180
@@ -19,18 +19,9 @@ const CACHE_KEY = 'greek-learning-app.vocabulary-cache.v2'
 const results = []
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`) }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.csv': 'text/csv' }
 
 let served // directory currently "deployed"
-const server = http.createServer((req, res) => {
-  const url = new URL(req.url, BASE)
-  if (!url.pathname.startsWith('/Greeklish-App/')) { res.writeHead(404).end(); return }
-  let rel = decodeURIComponent(url.pathname.slice('/Greeklish-App/'.length)) || 'index.html'
-  const file = path.join(served, rel)
-  if (!file.startsWith(served) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404).end(); return }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' })
-  fs.createReadStream(file).pipe(res)
-})
+const server = createSiteServer(() => served)
 
 const nav = (page, name) => page.locator('nav').getByRole('button', { name, exact: true })
 const registrationState = (page) => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { waiting: Boolean(r && r.waiting), installing: Boolean(r && r.installing), active: Boolean(r && r.active) } })
@@ -279,7 +270,7 @@ async function scenarioLayout(browser) {
       execFileSync('npx', ['vite', 'build', '--outDir', builds[label], '--emptyOutDir'], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, VITE_BUILD_LABEL: label } })
     }
     served = builds.v1
-    await new Promise((resolve) => server.listen(PORT, resolve))
+    await new Promise((resolve) => server.listen(PORT, '127.0.0.1', resolve))
     browser = await chromium.launch()
     for (const scenario of [scenarioTapAndData, scenarioLaunchApply, scenarioReviewOpen, scenarioRepeated, scenarioOffline, scenarioMultiTab, scenarioLayout]) {
       try { await scenario(browser) } catch (error) { check(`${scenario.name} ran to completion`, false, String(error)) }
