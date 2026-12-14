@@ -170,9 +170,9 @@ tessera,τέσσερα,,acc,pl,n,,,,,,four
 tessera,τεσσάρων,τέσσερων,gen,pl,n,,,,,,of four
 pente,πέντε,,,,,,,,,,five
 exi,έξι,,,,,,,,,,six
-epta,επτά,,,,,,,,,,seven
-okto,οκτώ,,,,,,,,,,eight
-ennea,εννέα,,,,,,,,,,nine
+epta,επτά,εφτά,,,,,,,,,seven
+okto,οκτώ,οχτώ,,,,,,,,,eight
+ennea,εννέα,εννιά,,,,,,,,,nine
 deka,δέκα,,,,,,,,,,ten
 enteka,έντεκα,,,,,,,,,,eleven
 dodeka,δώδεκα,,,,,,,,,,twelve
@@ -180,12 +180,12 @@ dekatria,δεκατρία,,,,,,,,,,thirteen
 dekatessera,δεκατέσσερα,,,,,,,,,,fourteen
 dekapente,δεκαπέντε,,,,,,,,,,fifteen
 dekaexi,δεκαέξι,,,,,,,,,,sixteen
-dekaepta,δεκαεπτά,,,,,,,,,,seventeen
-dekaokto,δεκαοκτώ,,,,,,,,,,eighteen
-dekaennea,δεκαεννέα,,,,,,,,,,nineteen
+dekaepta,δεκαεπτά,δεκαεφτά,,,,,,,,,seventeen
+dekaokto,δεκαοκτώ,δεκαοχτώ,,,,,,,,,eighteen
+dekaennea,δεκαεννέα,δεκαεννιά,,,,,,,,,nineteen
 eikosi,είκοσι,,,,,,,,,,twenty
 trianta,τριάντα,,,,,,,,,,thirty
-saranta,σαράντα,,,,,,,,,,fourty
+saranta,σαράντα,,,,,,,,,,forty
 peninta,πενήντα,,,,,,,,,,fifty
 exinta,εξήντα,,,,,,,,,,sixty
 evdominta,εβδομήντα,,,,,,,,,,seventy
@@ -246,24 +246,24 @@ exakosia,εξακοσίων,,gen,pl,f,,,,,,of six hundred
 exakosia,εξακόσια,,nom,pl,n,,,,,,six hundred
 exakosia,εξακόσια,,acc,pl,n,,,,,,six hundred
 exakosia,εξακοσίων,,gen,pl,n,,,,,,of six hundred
-eptakosia,επτακόσιοι,,nom,pl,m,,,,,,seven hundred
-eptakosia,επτακόσιους,,acc,pl,m,,,,,,seven hundred
-eptakosia,επτακοσίων,,gen,pl,m,,,,,,of seven hundred
-eptakosia,επτακόσιες,,nom,pl,f,,,,,,seven hundred
-eptakosia,επτακόσιες,,acc,pl,f,,,,,,seven hundred
-eptakosia,επτακοσίων,,gen,pl,f,,,,,,of seven hundred
-eptakosia,επτακόσια,,nom,pl,n,,,,,,seven hundred
-eptakosia,επτακόσια,,acc,pl,n,,,,,,seven hundred
-eptakosia,επτακοσίων,,gen,pl,n,,,,,,of seven hundred
-oktakosia,οκτακόσιοι,,nom,pl,m,,,,,,eight hundred
-oktakosia,οκτακόσιους,,acc,pl,m,,,,,,eight hundred
-oktakosia,οκτακοσίων,,gen,pl,m,,,,,,of eight hundred
-oktakosia,οκτακόσιες,,nom,pl,f,,,,,,eight hundred
-oktakosia,οκτακόσιες,,acc,pl,f,,,,,,eight hundred
-oktakosia,οκτακοσίων,,gen,pl,f,,,,,,of eight hundred
-oktakosia,οκτακόσια,,nom,pl,n,,,,,,eight hundred
-oktakosia,οκτακόσια,,acc,pl,n,,,,,,eight hundred
-oktakosia,οκτακοσίων,,gen,pl,n,,,,,,of eight hundred
+eptakosia,επτακόσιοι,εφτακόσιοι,nom,pl,m,,,,,,seven hundred
+eptakosia,επτακόσιους,εφτακόσιους,acc,pl,m,,,,,,seven hundred
+eptakosia,επτακοσίων,εφτακοσίων,gen,pl,m,,,,,,of seven hundred
+eptakosia,επτακόσιες,εφτακόσιες,nom,pl,f,,,,,,seven hundred
+eptakosia,επτακόσιες,εφτακόσιες,acc,pl,f,,,,,,seven hundred
+eptakosia,επτακοσίων,εφτακοσίων,gen,pl,f,,,,,,of seven hundred
+eptakosia,επτακόσια,εφτακόσια,nom,pl,n,,,,,,seven hundred
+eptakosia,επτακόσια,εφτακόσια,acc,pl,n,,,,,,seven hundred
+eptakosia,επτακοσίων,εφτακοσίων,gen,pl,n,,,,,,of seven hundred
+oktakosia,οκτακόσιοι,οχτακόσιοι,nom,pl,m,,,,,,eight hundred
+oktakosia,οκτακόσιους,οχτακόσιους,acc,pl,m,,,,,,eight hundred
+oktakosia,οκτακοσίων,οχτακοσίων,gen,pl,m,,,,,,of eight hundred
+oktakosia,οκτακόσιες,οχτακόσιες,nom,pl,f,,,,,,eight hundred
+oktakosia,οκτακόσιες,οχτακόσιες,acc,pl,f,,,,,,eight hundred
+oktakosia,οκτακοσίων,οχτακοσίων,gen,pl,f,,,,,,of eight hundred
+oktakosia,οκτακόσια,οχτακόσια,nom,pl,n,,,,,,eight hundred
+oktakosia,οκτακόσια,οχτακόσια,acc,pl,n,,,,,,eight hundred
+oktakosia,οκτακοσίων,οχτακοσίων,gen,pl,n,,,,,,of eight hundred
 enniakosia,εννιακόσιοι,,nom,pl,m,,,,,,nine hundred
 enniakosia,εννιακόσιους,,acc,pl,m,,,,,,nine hundred
 enniakosia,εννιακοσίων,,gen,pl,m,,,,,,of nine hundred
@@ -297,15 +297,15 @@ pente-chiliades,πέντε χιλιάδων,,gen,pl,f,,,,,,of five thousand
 exi-chiliades,έξι χιλιάδες,,nom,pl,f,,,,,,six thousand
 exi-chiliades,έξι χιλιάδες,,acc,pl,f,,,,,,six thousand
 exi-chiliades,έξι χιλιάδων,,gen,pl,f,,,,,,of six thousand
-epta-chiliades,επτά χιλιάδες,,nom,pl,f,,,,,,seven thousand
-epta-chiliades,επτά χιλιάδες,,acc,pl,f,,,,,,seven thousand
-epta-chiliades,επτά χιλιάδων,,gen,pl,f,,,,,,of seven thousand
-okto-chiliades,οκτώ χιλιάδες,,nom,pl,f,,,,,,eight thousand
-okto-chiliades,οκτώ χιλιάδες,,acc,pl,f,,,,,,eight thousand
-okto-chiliades,οκτώ χιλιάδων,,gen,pl,f,,,,,,of eight thousand
-ennea-chiliades,εννέα χιλιάδες,,nom,pl,f,,,,,,nine thousand
-ennea-chiliades,εννέα χιλιάδες,,acc,pl,f,,,,,,nine thousand
-ennea-chiliades,εννέα χιλιάδων,,gen,pl,f,,,,,,of nine thousand
+epta-chiliades,επτά χιλιάδες,εφτά χιλιάδες,nom,pl,f,,,,,,seven thousand
+epta-chiliades,επτά χιλιάδες,εφτά χιλιάδες,acc,pl,f,,,,,,seven thousand
+epta-chiliades,επτά χιλιάδων,εφτά χιλιάδων,gen,pl,f,,,,,,of seven thousand
+okto-chiliades,οκτώ χιλιάδες,οχτώ χιλιάδες,nom,pl,f,,,,,,eight thousand
+okto-chiliades,οκτώ χιλιάδες,οχτώ χιλιάδες,acc,pl,f,,,,,,eight thousand
+okto-chiliades,οκτώ χιλιάδων,οχτώ χιλιάδων,gen,pl,f,,,,,,of eight thousand
+ennea-chiliades,εννέα χιλιάδες,εννιά χιλιάδες,nom,pl,f,,,,,,nine thousand
+ennea-chiliades,εννέα χιλιάδες,εννιά χιλιάδες,acc,pl,f,,,,,,nine thousand
+ennea-chiliades,εννέα χιλιάδων,εννιά χιλιάδων,gen,pl,f,,,,,,of nine thousand
 deka-chiliades,δέκα χιλιάδες,,nom,pl,f,,,,,,ten thousand
 deka-chiliades,δέκα χιλιάδες,,acc,pl,f,,,,,,ten thousand
 deka-chiliades,δέκα χιλιάδων,,gen,pl,f,,,,,,of ten thousand
@@ -327,15 +327,15 @@ dekapente-chiliades,δεκαπέντε χιλιάδων,,gen,pl,f,,,,,,of fiftee
 dekaexi-chiliades,δεκαέξι χιλιάδες,,nom,pl,f,,,,,,sixteen thousand
 dekaexi-chiliades,δεκαέξι χιλιάδες,,acc,pl,f,,,,,,sixteen thousand
 dekaexi-chiliades,δεκαέξι χιλιάδων,,gen,pl,f,,,,,,of sixteen thousand
-dekaepta-chiliades,δεκαεπτά χιλιάδες,,nom,pl,f,,,,,,seventeen thousand
-dekaepta-chiliades,δεκαεπτά χιλιάδες,,acc,pl,f,,,,,,seventeen thousand
-dekaepta-chiliades,δεκαεπτά χιλιάδων,,gen,pl,f,,,,,,of seventeen thousand
-dekaokto-chiliades,δεκαοκτώ χιλιάδες,,nom,pl,f,,,,,,eighteen thousand
-dekaokto-chiliades,δεκαοκτώ χιλιάδες,,acc,pl,f,,,,,,eighteen thousand
-dekaokto-chiliades,δεκαοκτώ χιλιάδων,,gen,pl,f,,,,,,of eighteen thousand
-dekaennea-chiliades,δεκαεννέα χιλιάδες,,nom,pl,f,,,,,,nineteen thousand
-dekaennea-chiliades,δεκαεννέα χιλιάδες,,acc,pl,f,,,,,,nineteen thousand
-dekaennea-chiliades,δεκαεννέα χιλιάδων,,gen,pl,f,,,,,,of nineteen thousand
+dekaepta-chiliades,δεκαεπτά χιλιάδες,δεκαεφτά χιλιάδες,nom,pl,f,,,,,,seventeen thousand
+dekaepta-chiliades,δεκαεπτά χιλιάδες,δεκαεφτά χιλιάδες,acc,pl,f,,,,,,seventeen thousand
+dekaepta-chiliades,δεκαεπτά χιλιάδων,δεκαεφτά χιλιάδων,gen,pl,f,,,,,,of seventeen thousand
+dekaokto-chiliades,δεκαοκτώ χιλιάδες,δεκαοχτώ χιλιάδες,nom,pl,f,,,,,,eighteen thousand
+dekaokto-chiliades,δεκαοκτώ χιλιάδες,δεκαοχτώ χιλιάδες,acc,pl,f,,,,,,eighteen thousand
+dekaokto-chiliades,δεκαοκτώ χιλιάδων,δεκαοχτώ χιλιάδων,gen,pl,f,,,,,,of eighteen thousand
+dekaennea-chiliades,δεκαεννέα χιλιάδες,δεκαεννιά χιλιάδες,nom,pl,f,,,,,,nineteen thousand
+dekaennea-chiliades,δεκαεννέα χιλιάδες,δεκαεννιά χιλιάδες,acc,pl,f,,,,,,nineteen thousand
+dekaennea-chiliades,δεκαεννέα χιλιάδων,δεκαεννιά χιλιάδων,gen,pl,f,,,,,,of nineteen thousand
 eikosi-chiliades,είκοσι χιλιάδες,,nom,pl,f,,,,,,twenty thousand
 eikosi-chiliades,είκοσι χιλιάδες,,acc,pl,f,,,,,,twenty thousand
 eikosi-chiliades,είκοσι χιλιάδων,,gen,pl,f,,,,,,of twenty thousand

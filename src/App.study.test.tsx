@@ -24,7 +24,7 @@ const published = (): VocabularySources => ({ 'chapters.csv': file('chapters.csv
 /** The published vocabulary with the tag "at-home" on σκύλος and γάτα. */
 const tagged = (): VocabularySources => {
   const sources = published()
-  return { ...sources, 'words.csv': sources['words.csv'].replace('skylos,σκύλος,dog,,noun,m,,1,', 'skylos,σκύλος,dog,,noun,m,,1,at-home').replace('gata,γάτα,cat,,noun,f,,1,', 'gata,γάτα,cat,,noun,f,,1,at-home') }
+  return { ...sources, 'words.csv': sources['words.csv'].replace(/^skylos,σκύλος,dog,,noun,m,,1,.*$/m, 'skylos,σκύλος,dog,,noun,m,,1,at-home').replace(/^gata,γάτα,cat,,noun,f,,1,.*$/m, 'gata,γάτα,cat,,noun,f,,1,at-home') }
 }
 
 /** The published vocabulary without its tags, to test how the Study screen looks when no word has tags. */
