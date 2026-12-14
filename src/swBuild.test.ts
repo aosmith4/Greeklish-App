@@ -34,3 +34,29 @@ describe('built service worker (prompt mode)', () => {
     expect(readFileSync(join(out, 'index.html'), 'utf8')).not.toContain('registerSW')
   })
 })
+
+describe('built index.html', () => {
+  const html = () => readFileSync(join(out, 'index.html'), 'utf8')
+  const policies = () => [...html().matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/g)].map(match => match[1])
+
+  test('has one Content-Security-Policy that allows only same-origin content', () => {
+    expect(policies()).toHaveLength(1)
+    const directives = policies()[0].split(';').map(directive => directive.trim())
+    expect(directives).toContain("default-src 'self'")
+    expect(directives).toContain("object-src 'none'")
+    expect(directives).toContain("base-uri 'none'")
+    expect(policies()[0]).not.toMatch(/unsafe-inline|unsafe-eval|\*|https?:|data:|blob:/)
+  })
+  test('puts the policy before every script, stylesheet and other linked file, so it governs all of them', () => {
+    const at = html().indexOf('http-equiv="Content-Security-Policy"')
+    expect(at).toBeGreaterThan(-1)
+    for (const tag of ['<script', '<link']) {
+      expect(html().indexOf(tag)).toBeGreaterThan(at)
+    }
+  })
+  test('has no inline script, which the policy would block', () => {
+    const scripts = html().match(/<script\b[^>]*>/g) ?? []
+    expect(scripts.length).toBeGreaterThan(0)
+    for (const script of scripts) expect(script).toMatch(/\ssrc="/)
+  })
+})
