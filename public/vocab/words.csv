@@ -217,7 +217,7 @@ pos-to-lene-afto-ellinika,πώς το λένε αυτό ελληνικά;,how do
 arithmos,αριθμός,number,,noun,m,,5,
 kipos,κήπος,garden,,noun,m,,5,
 markadoros,μαρκαδόρος,marker,,noun,m,,5,
-xenonas,ξενώνας,guest house,,noun,m,,5,
+xenonas,ξενώνας,"guest house, guest room",,noun,m,,5,
 orofos,όροφος,floor,,noun,m,,5,
 ouranoxystis,ουρανοξύστης,skyscraper,,noun,m,,5,
 charakas,χάρακας,ruler,,noun,m,,5,
@@ -309,7 +309,7 @@ organismos,οργανισμός,organization,,noun,m,,6,
 pateras,πατέρας,father,,noun,m,,6,
 foititis,φοιτητής,university student,male,noun,m,,6,
 foititria,φοιτήτρια,university student,female,noun,f,,6,
-fournos,φούρνος,bakery,,noun,m,,6,
+fournos,φούρνος,"bakery, oven",,noun,m,,6,
 ethniki-trapeza,Εθνική Τράπεζα,National Bank,,noun,f,noun-sg,6,
 epicheirisi,επιχείρηση,business,,noun,f,,6,
 etaireia,εταιρεία,company,,noun,f,,6,
@@ -373,7 +373,7 @@ kagiak,καγιάκ,kayak,,noun,n,,7,sports
 kryo,κρύο,cold,,noun,n,noun-sg,7,
 mesimeri,μεσημέρι,noon,,noun,n,,7,
 motokros,μοτοκρός,motocross,,noun,n,noun-sg,7,sports
-mpanio,μπάνιο,"bath, swim",,noun,n,,7,
+mpanio,μπάνιο,"bath, swim, bathroom",,noun,n,,7,
 mpasket,μπάσκετ,basketball,,noun,n,noun-sg,7,sports
 mpritz,μπριτζ,bridge (card game),,noun,n,noun-sg,7,games
 periodiko,περιοδικό,magazine,,noun,n,,7,
@@ -439,7 +439,7 @@ lykeio,λύκειο,"high school, lyceum",ages 15–18,noun,n,,8,
 diavasma,διάβασμα,reading,,noun,n,noun-sg,8,hobbies
 internet,ίντερνετ,internet,,noun,n,noun-sg,8,
 diadiktyo,διαδίκτυο,internet,formal,noun,n,noun-sg,8,
-kalokairi,καλοκαίρι,summer,,noun,n,,8,
+kalokairi,καλοκαίρι,summer,,noun,n,,8,seasons
 kolympi,κολύμπι,swimming,,noun,n,noun-sg,8,sports
 krasi,κρασί,wine,,noun,n,,8,
 ntizain,ντιζάιν,design,,noun,n,noun-sg,8,
@@ -604,7 +604,7 @@ peripteras,περιπτεράς,kiosk owner,male,noun,m,,9,professions
 peripterou,περιπτερού,kiosk owner,female,noun,f,,9,professions
 nomos,νομός,county,,noun,m,,9,
 avli,αυλή,yard,,noun,f,,9,
-vivliothiki,βιβλιοθήκη,library,,noun,f,,9,in-the-city
+vivliothiki,βιβλιοθήκη,"library, bookcase",,noun,f,,9,in-the-city
 karamela,καραμέλα,candy,,noun,f,,9,
 lexi,λέξη,word,,noun,f,,9,
 periochi,περιοχή,area,,noun,f,,9,
@@ -626,7 +626,7 @@ rafi,ράφι,shelf,,noun,n,,9,
 taxidi,ταξίδι,"journey, trip",,noun,n,,9,
 tetradio,τετράδιο,notebook,,noun,n,,9,
 trapezi,τραπέζι,table,,noun,n,,9,
-fthinoporo,φθινόπωρο,autumn,,noun,n,,9,
+fthinoporo,φθινόπωρο,autumn,,noun,n,,9,seasons
 dimarcheio,δημαρχείο,town hall,,noun,n,,9,in-the-city
 emporiko-kentro,εμπορικό κέντρο,"shopping centre, mall",,noun,n,,9,in-the-city
 kafeneio,καφενείο,coffee shop,,noun,n,,9,in-the-city
@@ -688,7 +688,7 @@ afriki,Αφρική,Africa,,noun,f,noun-sg,10,
 antarktiki,Ανταρκτική,Antarctica,,noun,f,noun-sg,10,
 okeania,Ωκεανία,Oceania,,noun,f,noun-sg,10,
 viotopos,βιότοπος,habitat,,noun,m,,10,
-cheimonas,χειμώνας,winter,,noun,m,,10,
+cheimonas,χειμώνας,winter,,noun,m,,10,seasons
 anemoni,ανεμώνη,"windflower, anemone",,noun,f,,10,
 architektoniki,αρχιτεκτονική,architecture,,noun,f,,10,
 katagogi,καταγωγή,origin,"of a person, ancestry",noun,f,,10,
@@ -924,7 +924,7 @@ adeios,άδειος,empty,,adjective,,,12,
 athlitikos,αθλητικός,athletic,,adjective,,,12,
 aiginitikos,αιγινήτικος,from Aegina,,adjective,,,12,
 almyros,αλμυρός,salty,,adjective,,,12,
-anoichtos,ανοιχτός,open,,adjective,,,12,
+anoichtos,ανοιχτός,open; light (colour),,adjective,,,12,
 viologikos,βιολογικός,biological,,adjective,,,12,
 vrastos,βραστός,boiled,,adjective,,,12,
 gematos,γεμάτος,full,,adjective,,,12,
@@ -950,3 +950,353 @@ logo-zestis,λόγω ζέστης,because of the heat,,expression,,,12,
 mera-nychta,μέρα-νύχτα,day and night,,expression,,,12,
 mechri,μέχρι,until,,preposition,,invariable,12,
 choris,χωρίς,without,,preposition,,invariable,12,
+syzygos-m,σύζυγος,spouse,male,noun,m,,13,family
+syzygos-f,σύζυγος,spouse,female,noun,f,,13,family
+zevgari,ζευγάρι,couple; pair,,noun,n,,13,family
+pappous,παππούς,grandfather,,noun,m,,13,family
+giagia,γιαγιά,grandmother,,noun,f,,13,family
+gios,γιος,son,,noun,m,,13,family
+moro,μωρό,baby,,noun,n,,13,family
+adelfos,αδελφός,brother,,noun,m,,13,family
+adelfi-neuter,αδέλφι,sibling,,noun,n,,13,family
+eggonos,εγγονός,grandson,,noun,m,,13,family
+eggoni,εγγονή,granddaughter,,noun,f,,13,family
+eggoni-neuter,εγγόνι,grandchild,,noun,n,,13,family
+syggenis-m,συγγενής,relative,male,noun,m,,13,family
+syggenis-f,συγγενής,relative,female,noun,f,,13,family
+theios,θείος,uncle,,noun,m,,13,family
+theia,θεία,aunt,,noun,f,,13,family
+xadelfos,ξάδελφος,cousin,male,noun,m,,13,family
+xadelfi,ξαδέλφη,cousin,female,noun,f,,13,family
+xadelfi-neuter,ξαδέλφι,cousin,boy or girl,noun,n,,13,family
+anipsios,ανιψιός,nephew,,noun,m,,13,family
+anipsia,ανιψιά,niece,,noun,f,,13,family
+anipsi,ανίψι,nephew or niece,,noun,n,,13,family
+kastanos,καστανός,brown-haired,,adjective,,,13,descriptions
+melachrinos,μελαχρινός,dark-haired,,adjective,,,13,descriptions
+xanthos,ξανθός,blonde,,adjective,,,13,descriptions
+isios,ίσιος,straight,,adjective,,,13,descriptions
+sgouros,σγουρός,curly,,adjective,,,13,descriptions
+kontos,κοντός,short,,adjective,,,13,descriptions
+makrys,μακρύς,long,,adjective,,,13,descriptions
+adynatos,αδύνατος,thin,slim,adjective,,,13,descriptions
+leptos,λεπτός,thin,slender,adjective,,,13,descriptions
+chontros,χοντρός,fat,,adjective,,,13,descriptions
+aschimos,άσχημος,ugly,,adjective,,,13,descriptions
+kakos,κακός,bad,,adjective,,,13,descriptions
+gelastos,γελαστός,smiley,,adjective,,,13,descriptions
+glykos,γλυκός,sweet,,adjective,,,13,descriptions
+exypnos,έξυπνος,intelligent,,adjective,,,13,descriptions
+sovaros,σοβαρός,serious,,adjective,,,13,descriptions
+sympathitikos,συμπαθητικός,nice,,adjective,,,13,descriptions
+charoumenos,χαρούμενος,happy,,adjective,,,13,descriptions
+falakros,φαλακρός,bald,,adjective,,,13,descriptions
+minas,μήνας,month,,noun,m,,13,
+chronos,χρόνος,year,,noun,m,,13,
+etos,έτος,year,formal,noun,n,,13,
+ekplixi,έκπληξη,surprise,,noun,f,,13,
+niki,νίκη,victory,,noun,f,,13,
+perigrafi,περιγραφή,description,,noun,f,,13,
+synantisi,συνάντηση,meeting,,noun,f,,13,
+ekatosto,εκατοστό,centimetre,,noun,n,,13,
+metro,μέτρο,metre,,noun,n,,13,
+zoo,ζώο,animal,,noun,n,,13,
+geni,γένι,beard,,noun,n,,13,descriptions
+malli,μαλλί,hair,,noun,n,,13,descriptions
+mati,μάτι,eye,,noun,n,,13,descriptions
+moustaki,μουστάκι,moustache,,noun,n,,13,descriptions
+ypsos,ύψος,height,,noun,n,,13,descriptions
+melos,μέλος,member,,noun,n,,13,
+diakopes,διακοπές,holidays,,noun,f,noun-pl,13,
+archaiologikos,αρχαιολογικός,archaeological,,adjective,,,13,
+katoikidios,κατοικίδιος,"domesticated, pet",,adjective,,,13,
+mesaios,μεσαίος,middle,,adjective,,,13,
+noikiazo,νοικιάζω,to rent,,verb,,,13,
+perigrafo,περιγράφω,to describe,,verb,,,13,
+alitheia,αλήθεια;,really?,,adverb,,,13,
+kapou,κάπου,somewhere,,adverb,,,13,
+oikogeneiakos,οικογενειακώς,with the family,,adverb,,,13,
+panta,πάντα,always,,adverb,,,13,
+mpravo,μπράβο!,bravo!,,interjection,,,13,
+na-sou-zisoun,να σου ζήσουν!,congratulations!,on your children,expression,,,13,
+poson-chronon-einai,πόσων χρονών είναι;,how old is he/she?,,expression,,,13,
+se-ligo,σε λίγο,in a while,,expression,,,13,
+ti-ekplixi,τι έκπληξη!,what a surprise!,,expression,,,13,
+gamos,γάμος,"wedding, marriage",,noun,m,,14,
+katalogos,κατάλογος,"menu, catalogue",,noun,m,,14,
+timokatalogos,τιμοκατάλογος,price list,,noun,m,,14,
+kleftis,κλέφτης,thief,,noun,m,,14,
+logariasmos,λογαριασμός,bill,,noun,m,,14,
+xifias,ξιφίας,swordfish,,noun,m,,14,
+allergia,αλλεργία,allergy,,noun,f,,14,
+voitheia,βοήθεια,help,,noun,f,,14,
+epeteios,επέτειος,anniversary,,noun,f,,14,
+kouzina,κουζίνα,"cuisine, kitchen",,noun,f,,14,
+marida,μαρίδα,picarel (small fish),,noun,f,,14,
+melitzanosalata,μελιτζανοσαλάτα,aubergine salad,,noun,f,,14,menu
+merida,μερίδα,portion,,noun,f,,14,
+paraggelia,παραγγελία,order,,noun,f,,14,
+prosklisi,πρόσκληση,invitation,,noun,f,,14,
+schara,σχάρα,grill,,noun,f,,14,
+timi,τιμή,price,,noun,f,,14,
+ora,ώρα,"hour, time",,noun,f,,14,
+defterolepto,δευτερόλεπτο,second,,noun,n,,14,
+maridaki,μαριδάκι,small picarel,,noun,n,,14,
+meros,μέρος,place,,noun,n,,14,
+orektiko,ορεκτικό,appetizer,,noun,n,,14,
+parti,πάρτι,party,,noun,n,,14,
+piato,πιάτο,"plate, course",,noun,n,,14,
+potiri,ποτήρι,glass,,noun,n,,14,
+genethlia,γενέθλια,birthday,,noun,n,noun-pl,14,
+mesanychta,μεσάνυχτα,midnight,,noun,n,noun-pl,14,
+mezes,μεζές,"snack, meze",,noun,m,,14,menu
+tzatziki,τζατζίκι,tzatziki,,noun,n,,14,menu
+souvlaki,σουβλάκι,souvlaki,,noun,n,,14,menu
+olos,όλος,all,,pronoun,,pronoun-gendered,14,
+gemistos,γεμιστός,stuffed,,adjective,,,14,
+kyrios-adjective,κύριος,main,,adjective,,,14,
+mageireftos,μαγειρευτός,cooked,,adjective,,,14,
+psitos,ψητός,"grilled, roast",,adjective,,,14,
+argo,αργώ,to be late,,verb,,,14,
+dipsao,διψάω,to be thirsty,,verb,,,14,
+kalo,καλώ,to invite; to call,,verb,,,14,
+leipo,λείπω,to be away,,verb,,,14,
+leo,λέω,"to say, to tell",,verb,,,14,
+paraggello,παραγγέλλω,to order,,verb,,,14,
+proskalo,προσκαλώ,to invite,formal,verb,,,14,
+troo,τρώω,to eat,,verb,,,14,
+ferno,φέρνω,to bring,,verb,,,14,
+isos,ίσως,maybe,,adverb,,,14,
+pia,πια,anymore,,adverb,,,14,
+sovara,σοβαρά;,seriously?,,adverb,,,14,
+kata,κατά,"around, about",,preposition,,invariable,14,
+para,παρά,to,in clock times,preposition,,invariable,14,
+na,να,to,,conjunction,,,14,
+na-here,να!,here he is / she is / it is!,,interjection,,,14,
+kyrio-piato,κύριο πιάτο,main course,,expression,,,14,
+potiri-tou-krasiou,ποτήρι του κρασιού,wine glass,,expression,,,14,
+potiri-tou-nerou,ποτήρι του νερού,water glass,,expression,,,14,
+mageirefto-fagito,μαγειρευτό φαγητό,cooked food,,expression,,,14,
+fagito-tis-oras,φαγητό της ώρας,grilled food (cooked to order),,expression,,,14,
+ntomates-gemistes,ντομάτες γεμιστές,stuffed tomatoes,,expression,,,14,menu
+gyro-sti-mia,γύρω στη μία,around one o'clock,,expression,,,14,
+kata-ti-mia,κατά τη μία,at about one o'clock,,expression,,,14,
+kano-parti,κάνω πάρτι,I'm having a party,,expression,,,14,
+na-ziseis,να ζήσεις!,happy birthday! congratulations!,to one person,expression,,,14,
+na-zisete,να ζήσετε!,happy birthday! congratulations!,"to several people, or polite",expression,,,14,
+sti-schara,στη σχάρα,"grilled, on the grill",,expression,,,14,
+ti-ora-einai,τι ώρα είναι;,what time is it?,,expression,,,14,
+chronia-polla,χρόνια πολλά!,happy birthday! many happy returns!,,expression,,,14,
+chtapodi-sta-karvouna,χταπόδι στα κάρβουνα,charcoal-grilled octopus,,expression,,,14,menu
+choriatiki-salata,χωριάτικη σαλάτα,Greek salad,,expression,,,14,menu
+vrasta-kolokythakia,βραστά κολοκυθάκια,boiled courgettes,,expression,,,14,menu
+moschari-katsarolas,μοσχάρι κατσαρόλας,beef stew,,expression,,,14,menu
+psari-sti-schara,ψάρι στη σχάρα,grilled fish,,expression,,,14,menu
+psito-kotopoulo,ψητό κοτόπουλο,grilled chicken,,expression,,,14,menu
+moscharisia-mprizola,μοσχαρίσια μπριζόλα,beef steak,,expression,,,14,menu
+choirino-souvlaki,χοιρινό σουβλάκι,pork souvlaki,,expression,,,14,menu
+politis,πωλητής,salesman,,noun,m,,15,
+politria,πωλήτρια,saleswoman,,noun,f,,15,
+pseftis,ψεύτης,liar,,noun,m,,15,
+allagi,αλλαγή,"change, exchange",,noun,f,,15,
+anoixi,άνοιξη,spring,,noun,f,,15,seasons
+ekptosi,έκπτωση,"sale, discount",,noun,f,,15,
+epochi,εποχή,season,,noun,f,,15,seasons
+imerominia,ημερομηνία,date,,noun,f,,15,
+dokimastirio,δοκιμαστήριο,dressing room,,noun,n,,15,
+magazi,μαγαζί,shop,everyday word,noun,n,,15,shops
+megethos,μέγεθος,size,,noun,n,,15,
+noumero,νούμερο,"size, number",,noun,n,,15,
+roucho,ρούχο,piece of clothing,,noun,n,,15,clothes
+tameio,ταμείο,"cashier's desk, till",,noun,n,,15,
+metrita,μετρητά,cash,,noun,n,noun-pl,15,
+christougenna,Χριστούγεννα,Christmas,,noun,n,noun-pl,15,
+kaltsa,κάλτσα,sock,,noun,f,,15,clothes
+mplouza,μπλούζα,blouse,,noun,f,,15,clothes
+fanela,φανέλα,"vest, undershirt",,noun,f,,15,clothes
+fousta,φούστα,skirt,,noun,f,,15,clothes
+gravata,γραβάτα,tie,,noun,f,,15,clothes
+zoni,ζώνη,belt,,noun,f,,15,clothes
+tsanta,τσάντα,bag,,noun,f,,15,clothes
+mpota,μπότα,boot,,noun,f,,15,clothes
+pantofla,παντόφλα,slipper,,noun,f,,15,clothes
+panteloni,παντελόνι,trousers,,noun,n,,15,clothes
+poukamiso,πουκάμισο,shirt,,noun,n,,15,clothes
+papoutsi,παπούτσι,shoe,,noun,n,,15,clothes
+sakaki,σακάκι,jacket,suit,noun,n,,15,clothes
+ganti,γάντι,glove,,noun,n,,15,clothes
+kapelo,καπέλο,hat,,noun,n,,15,clothes
+sakidio,σακίδιο,backpack,,noun,n,,15,clothes
+forema,φόρεμα,dress,,noun,n,,15,clothes
+athlitiko,αθλητικό,"trainer, sport shoe",,noun,n,,15,clothes
+esoroucho,εσώρουχο,underwear,,noun,n,,15,clothes
+magio,μαγιό,swimsuit,,noun,n,,15,clothes
+mpoufan,μπουφάν,jacket,padded,noun,n,,15,clothes
+palto,παλτό,overcoat,,noun,n,,15,clothes
+poulover,πουλόβερ,pullover,,noun,n,,15,clothes
+ianouarios,Ιανουάριος,January,,noun,m,noun-sg,15,months
+fevrouarios,Φεβρουάριος,February,,noun,m,noun-sg,15,months
+martios,Μάρτιος,March,,noun,m,noun-sg,15,months
+aprilios,Απρίλιος,April,,noun,m,noun-sg,15,months
+maios,Μάιος,May,,noun,m,noun-sg,15,months
+iounios,Ιούνιος,June,,noun,m,noun-sg,15,months
+ioulios,Ιούλιος,July,,noun,m,noun-sg,15,months
+avgoustos,Αύγουστος,August,,noun,m,noun-sg,15,months
+septemvrios,Σεπτέμβριος,September,,noun,m,noun-sg,15,months
+oktovrios,Οκτώβριος,October,,noun,m,noun-sg,15,months
+noemvrios,Νοέμβριος,November,,noun,m,noun-sg,15,months
+dekemvrios,Δεκέμβριος,December,,noun,m,noun-sg,15,months
+anetos,άνετος,comfortable,,adjective,,,15,
+vradinos,βραδινός,"evening, night (adj.)",,adjective,,,15,
+kainourios,καινούριος,new,,adjective,,,15,
+monternos,μοντέρνος,modern,,adjective,,,15,
+skouros,σκούρος,dark,,adjective,,,15,
+stenos,στενός,"tight, narrow",,adjective,,,15,
+fardys,φαρδύς,"wide, loose",,adjective,,,15,
+anoigo,ανοίγω,to open,,verb,,,15,
+vazo,βάζω,to put,,verb,,,15,
+dokimazo,δοκιμάζω,to try (on),,verb,,,15,
+erchomai,έρχομαι,to come,,verb,,,15,
+mporo,μπορώ,"to be able to, can",,verb,,,15,
+nomizo,νομίζω,to think,,verb,,,15,
+pistevo,πιστεύω,to believe,,verb,,,15,
+sygchoro,συγχωρώ,to forgive,,verb,,,15,
+forao,φοράω,to wear,,verb,,,15,
+chreiazomai,χρειάζομαι,to need,,verb,,,15,
+methavrio,μεθαύριο,the day after tomorrow,,adverb,,,15,
+oti,ότι,that,,conjunction,,,15,
+oute,ούτε,"neither, not even",,conjunction,,,15,
+och,ωχ!,oh!,,interjection,,,15,
+karta-allagis,κάρτα αλλαγής,exchange receipt,,expression,,,15,
+pistotiki-karta,πιστωτική κάρτα,credit card,,expression,,,15,
+katastima-rouchon,κατάστημα ρούχων,"clothes shop, boutique",,expression,,,15,
+gia-tin-ora,για την ώρα,for now,,expression,,,15,
+me-geia-sou,με γεια σου!,enjoy it! (on something new),to one person,expression,,,15,
+me-geia-sas,με γεια σας!,enjoy it! (on something new),"to several people, or polite",expression,,,15,
+me-sygchoreis,με συγχωρείς,"excuse me, I'm sorry",,expression,,,15,
+mou-einai,μου είναι,it is (on me),,expression,,,15,
+mou-kanei,μου κάνει,it fits me,,expression,,,15,
+mou-paei,μου πάει,it looks good on me,,expression,,,15,
+oute-oute,ούτε... ούτε...,neither... nor...,,expression,,,15,
+pio-apo,πιο... από...,more... than...,,expression,,,15,
+ti-les,τι λες;,what do you think?,to one person,expression,,,15,
+ti-lete,τι λέτε;,what do you think?,"to several people, or polite",expression,,,15,
+apothiki,αποθήκη,store room,,noun,f,,16,house
+eisodos,είσοδος,entrance,,noun,f,,16,house
+exoporta,εξώπορτα,front door,,noun,f,,16,house
+porta,πόρτα,door,,noun,f,,16,house
+skala,σκάλα,"stairs, ladder",,noun,f,,16,house
+toualeta,τουαλέτα,"toilet, WC",,noun,f,,16,house
+trapezaria,τραπεζαρία,dining room,,noun,f,,16,house
+gkaraz,γκαράζ,garage,,noun,n,,16,house
+grafeio,γραφείο,"office, desk",,noun,n,,16,house;furniture
+kathistiko,καθιστικό,"sitting room, den",,noun,n,,16,house
+mpalkoni,μπαλκόνι,balcony,,noun,n,,16,house
+parathyro,παράθυρο,window,,noun,n,,16,house
+saloni,σαλόνι,living room,,noun,n,,16,house
+ypnodomatio,υπνοδωμάτιο,bedroom,,noun,n,,16,house
+ypogeio,υπόγειο,basement,,noun,n,,16,house
+chol,χολ,hall,,noun,n,,16,house
+kanapes,καναπές,sofa,,noun,m,,16,furniture
+karekla,καρέκλα,chair,,noun,f,,16,furniture
+ntoulapa,ντουλάπα,"cupboard, wardrobe",,noun,f,,16,furniture
+polythrona,πολυθρόνα,armchair,,noun,f,,16,furniture
+krevati,κρεβάτι,bed,,noun,n,,16,furniture
+fotistiko,φωτιστικό,lamp,,noun,n,,16,furniture
+chali,χαλί,carpet,,noun,n,,16,furniture
+vrastiras,βραστήρας,kettle,,noun,m,,16,appliances
+kafetiera,καφετιέρα,coffee machine,,noun,f,,16,appliances
+plyntirio,πλυντήριο,washing machine,,noun,n,,16,appliances
+sidero,σίδερο,iron,,noun,n,,16,appliances
+petseta,πετσέτα,"napkin, towel",,noun,f,,16,at-the-table
+chartopetseta,χαρτοπετσέτα,paper napkin,,noun,f,,16,at-the-table
+koutalaki,κουταλάκι,teaspoon,,noun,n,,16,at-the-table
+koutali,κουτάλι,spoon,,noun,n,,16,at-the-table
+machairi,μαχαίρι,knife,,noun,n,,16,at-the-table
+pirouni,πιρούνι,fork,,noun,n,,16,at-the-table
+trapezomantilo,τραπεζομάντιλο,tablecloth,,noun,n,,16,at-the-table
+machairopirouna,μαχαιροπίρουνα,cutlery,,noun,n,noun-pl,16,at-the-table
+proi,πρωί,morning,,noun,n,noun-sg,16,meals
+proino,πρωινό,breakfast,,noun,n,,16,meals
+mesimeriano,μεσημεριανό,lunch,,noun,n,,16,meals
+gevma,γεύμα,"meal, lunch",,noun,n,,16,meals
+vradi,βράδυ,"evening, night",,noun,n,,16,meals
+vradino,βραδινό,dinner,,noun,n,,16,meals
+deipno,δείπνο,dinner,formal,noun,n,,16,meals
+kafes,καφές,coffee,,noun,m,,16,
+pinakas,πίνακας,"picture, painting",,noun,m,,16,
+zografiki,ζωγραφική,painting,the art,noun,f,,16,
+thea,θέα,view,,noun,f,,16,
+koupa,κούπα,mug,,noun,f,,16,
+orexi,όρεξη,appetite,,noun,f,,16,
+syntagi,συνταγή,"recipe, prescription",,noun,f,,16,
+tourta,τούρτα,cake,,noun,f,,16,
+doro,δώρο,"present, gift",,noun,n,,16,
+koudouni,κουδούνι,"bell, doorbell",,noun,n,,16,
+mystiko,μυστικό,secret,,noun,n,,16,
+syrtari,συρτάρι,drawer,,noun,n,,16,
+treximo,τρέξιμο,"running, jogging",,noun,n,,16,
+fos,φως,light,,noun,n,,16,
+lefta,λεφτά,money,,noun,n,noun-pl,16,
+ypnos,ύπνος,sleep,,noun,m,,16,
+palios,παλιός,old,,adjective,,,16,
+periergos,περίεργος,"curious, strange",,adjective,,,16,
+yperochos,υπέροχος,wonderful,,adjective,,,16,
+aplono,απλώνω,to hang out (washing),,verb,,,16,chores
+katharizo,καθαρίζω,to clean,,verb,,,16,chores
+xeskonizo,ξεσκονίζω,to dust,,verb,,,16,chores
+siderono,σιδερώνω,to iron,,verb,,,16,chores
+skoupizo,σκουπίζω,to sweep; to wipe,,verb,,,16,chores
+sfouggarizo,σφουγγαρίζω,to mop,,verb,,,16,chores
+strono,στρώνω,to set (the table); to make (the bed),,verb,,,16,chores
+taktopoio,τακτοποιώ,to tidy up,,verb,,,16,chores
+kathomai,κάθομαι,to sit,,verb,,,16,daily-routine
+louzomai,λούζομαι,to wash my hair,,verb,,,16,daily-routine
+louzo,λούζω,to wash (someone's) hair,,verb,,,16,daily-routine
+ntynomai,ντύνομαι,to get dressed,,verb,,,16,daily-routine
+ntyno,ντύνω,to dress (someone),,verb,,,16,daily-routine
+xypnao,ξυπνάω,to wake up,,verb,,,16,daily-routine
+xyrizomai,ξυρίζομαι,to shave,,verb,,,16,daily-routine
+plenomai,πλένομαι,to wash (myself),,verb,,,16,daily-routine
+pleno,πλένω,to wash,,verb,,,16,daily-routine
+sikonomai,σηκώνομαι,to get up,,verb,,,16,daily-routine
+chtenizomai,χτενίζομαι,to comb my hair,,verb,,,16,daily-routine
+chtenizo,χτενίζω,to comb (someone's) hair,,verb,,,16,daily-routine
+anavo,ανάβω,to light; to turn on,,verb,,,16,
+anevaino,ανεβαίνω,to go up,,verb,,,16,
+apantao,απαντάω,to answer,,verb,,,16,
+deichno,δείχνω,to show,,verb,,,16,
+dino,δίνω,to give,,verb,,,16,
+katevaino,κατεβαίνω,to go down,,verb,,,16,
+kleino,κλείνω,to close,,verb,,,16,
+kolympao,κολυμπάω,to swim,,verb,,,16,
+kratao,κρατάω,to hold,,verb,,,16,
+mpaino,μπαίνω,"to enter, to go in",,verb,,,16,
+peinao,πεινάω,to be hungry,,verb,,,16,
+perpatao,περπατάω,to walk,,verb,,,16,
+pigaino,πηγαίνω,to go,,verb,,,16,
+rotao,ρωτάω,to ask,,verb,,,16,
+svino,σβήνω,to turn off; to put out,,verb,,,16,
+taxidevo,ταξιδεύω,to travel,,verb,,,16,
+tilefono-verb,τηλεφωνώ,to phone,,verb,,,16,
+tragoudao,τραγουδάω,to sing,,verb,,,16,
+trecho,τρέχω,to run,,verb,,,16,
+ftano,φτάνω,"to reach, to arrive",,verb,,,16,
+chorevo,χορεύω,to dance,,verb,,,16,
+psonizo,ψωνίζω,to shop,,verb,,,16,
+aristera,αριστερά,left,,adverb,,,16,
+dexia,δεξιά,right,,adverb,,,16,
+empros,εμπρός,"forward, in front",,adverb,,,16,
+efcharistos,ευχαρίστως,with pleasure,,adverb,,,16,
+prin,πριν,before,,adverb,,,16,
+ilektriki-kouzina,ηλεκτρική κουζίνα,electric cooker,,expression,,,16,appliances
+ilektriki-skoupa,ηλεκτρική σκούπα,vacuum cleaner,,expression,,,16,appliances
+plyntirio-piaton,πλυντήριο πιάτων,dishwasher,,expression,,,16,appliances
+plyntirio-rouchon,πλυντήριο ρούχων,washing machine (for clothes),,expression,,,16,appliances
+vazo-plyntirio,βάζω πλυντήριο,I do the laundry,,expression,,,16,chores
+pao-gia-ypno,πάω για ύπνο,I go to bed,,expression,,,16,daily-routine
+strono-to-trapezi,στρώνω το τραπέζι,I set the table,,expression,,,16,chores
+vazo-trapezi,βάζω τραπέζι,"I lay the table, I host a meal",,expression,,,16,
+echo-ora,έχω ώρα,I have time (for something),,expression,,,16,
+kala-les,καλά λες,you are right,,expression,,,16,
+kali-orexi,καλή όρεξη!,bon appetit!,,expression,,,16,
