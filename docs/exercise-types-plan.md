@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: planning. Nothing here is built yet. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: planning; the learner's priorities are recorded under Decisions. Nothing here is built yet. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 ## Where the app is today
 
@@ -32,16 +32,16 @@ Cost: S = days, M = about a week, L = more. "Data" says whether existing files a
 
 | # | Exercise | What the learner sees and does | Answer by | Data | Cost |
 |---|---|---|---|---|---|
-| A1 | **Gender** | A noun (dictionary form, no article) → tap ο, η or το. | three fixed buttons | existing (765 nouns) | S |
-| A2 | **Form building** (Project Scope Phase 5) | "φίλος · acc. pl." → τους φίλους. "μιλάω · past · we" → (εμείς) μιλήσαμε. Nouns come with their article. Verbs take the pronoun as optional. | Choices (other forms of the same word), Typing (exact letters, accents forgiven), Exact | existing | M |
+| A1 | **Articles and pronouns** | A noun form without its article → pick the article: ο, η or το for the dictionary form (gender); the full set (τον, της, τους, των …) for other forms. A verb form → pick its subject pronoun (εγώ … αυτοί/ές/ά). | fixed buttons | existing (765 nouns, 118 verbs) | S–M |
+| A2 | **Form building** (Project Scope Phase 5) | "φίλος · acc. pl." → τους φίλους. "μιλάω · past · we" → (εμείς) μιλήσαμε. Nouns come with their article. The verb's pronoun is optional: μιλήσαμε and εμείς μιλήσαμε are both right. | Choices (other forms of the same word), Typing (exact letters, accents forgiven), Exact | existing | M |
 | A3 | **Name the form** (A2 in reverse) | μιλήσαμε → pick the tense, then the person. Where a spelling fits more than one form (καλές), any of them is right. | chip groups, one per grammar feature | existing | M |
 | A4 | **Accent** | A word shown without its accent, split into syllables → tap the stressed syllable. | tap a syllable | existing, plus a syllable splitter (`syllableCount` is a start) | M |
 | A5 | **Spelling** | A word with one sound-alike gap: κ\_λός → pick from ι / η / υ / ει / οι. Only gaps where the sound is ambiguous. | choices | existing | S–M |
-| A6 | **Agreement** | An adjective and a noun → build the phrase in a given case and number: καλός + γυναίκα, acc. sg. → την καλή γυναίκα. Adjectives come from the `colours` and `descriptions` tags, so phrases mostly make sense. | Choices, Typing (exact letters) | existing | M |
+| A6 | **Agreement** | An adjective and a noun → build the phrase in a given case and number: καλός + γυναίκα, acc. sg. → την καλή γυναίκα. Any adjective goes with any noun. Odd but grammatical phrases ("the green teacher") are fine. | Choices, Typing (exact letters) | existing | M |
 | A7 | **Numbers** | Digits ↔ words, including built numbers (347 → τριακόσια σαράντα επτά), and agreement with a noun (3 + γυναίκα → τρεις γυναίκες). Prices for the `money` tag, and times for the `telling-time` tag (16 words). | Typing, Choices | existing, plus a number composer | M |
 | A8 | **Matching pairs** | 5 Greek and 5 English tiles → tap to pair them. A fast warm-up for a chapter. | tap pairs | existing | M (first screen with more than one form) |
 | A9 | **Table** | A full noun declension or a verb tense (6–8 cells), some cells blank → fill them in. | typing per cell | existing | L |
-| A10 | **Listening** | Hear a word or form (device Greek voice) → type it or pick the meaning. | Typing, Choices | existing; needs a Greek voice on the device | S to build, unknown to make reliable |
+| A10 | **Listening** | Hear a word or form (device Greek voice) → type it or pick the meaning. | Typing, Choices | existing; needs a Greek voice on the device | Future improvement |
 
 ### B. Needs new content
 
@@ -61,34 +61,56 @@ Cost: S = days, M = about a week, L = more. "Data" says whether existing files a
 
 Do these once, with the first new activity. Each later activity then adds a module, not new plumbing.
 
-1. **An `Activity` type** (`'recall' | 'gender' | 'form' | ...`), each with:
-   - `eligible(entry)`: which forms it can use (Gender: nouns' dictionary forms; Form building: words with more than one form).
+1. **An `Activity` type** (`'recall' | 'articles' | 'form' | ...`), each with:
+   - `eligible(entry)`: which forms it can use (Articles: noun forms other than the vocative, and verb forms; Form building: words with more than one form).
    - `buildPrompt(entry, mode, context)`: prompt text, expected answer, accepted answers, and choices.
    - `grade(answer, prompt)`: its own matching rule (principle 5).
    - the answer modes and directions it supports, so Study only offers those.
 2. **Prompt and snapshot.** Add `activity` to the prompt and the saved session. Bump the snapshot to version 4, and read a version 3 session as `recall` so a review in progress survives the update.
-3. **Progress keys.** Add an activity code before today's key (`r` for recall). Read old keys as recall, as was done when the answer log became totals. Progress for a form stays under the form ID. A sentence (B1) gets its own ID, `sentence:<id>`.
+3. **Progress keys.** Today's two-letter keys keep meaning recall; a new activity's key starts with its own code (see Step 1 in detail), so stored progress needs no rewrite. Progress for a form stays under the form ID. A sentence (B1) gets its own ID, `sentence:<id>`.
 4. **Statistics.** Add "By activity". Then build the per-word rollup the vocabulary model already plans, e.g. *φίλος: meaning 90% · forms 62%*. Activities make this rollup useful.
-5. **Study screen.** Activity goes first under How to practise. Forms, Words and Tags stay as they are. An activity that cannot use the selection (Gender with no nouns chosen) says so, as Start does today when nothing matches.
+5. **Study screen.** Activity goes first under How to practise. Forms, Words and Tags stay as they are. An activity that cannot use the selection (Articles with only adverbs chosen) says so, as Start does today when nothing matches.
 6. **Screens with several forms** (A8, A9). One screen is one queue item. Each pair or cell is graded and recorded against its own form, so first-attempt accuracy still means something. Do this after the simpler activities.
 
-## Suggested order
+## Decisions
 
-| Step | Contents | Why this order |
+Answers from the learner, 14 December 2026:
+
+1. **Priorities:** vocabulary (meaning recall, which exists), declining words correctly, matching articles and pronouns, spelling, accents. The order below follows them.
+2. **Fill the gap:** no workbook material to add at this time. B1 and B2 are parked until there is.
+3. **Pronouns in Form building:** optional.
+4. **Agreement:** any adjective with any noun, odd phrases included.
+5. **Listening:** a future improvement, not scheduled.
+
+## Order
+
+| Step | Contents | Priority it serves |
 |---|---|---|
-| 1 | Activity plumbing (changes 1–5) + **A1 Gender** | Gender is the smallest real exercise. It proves the plumbing, snapshot migration and stats without a complex screen. |
-| 2 | **A2 Form building** + **A3 Name the form** | The textbook is already practising this, and it is the main reason `forms.csv` exists. Both use one engine. |
-| 3 | **A5 Spelling** + **A4 Accent** | Aimed at the errors Exact typing catches and Typing forgives. |
-| 4 | **A6 Agreement** + **A7 Numbers** | Builds on step 2. Numbers also closes the DEF-007 gap, because number gender is practised on purpose. |
-| 5 | Per-word rollup in Statistics | Once there are at least two activities with data to roll up. |
-| 6 | **A8 Matching** | First multi-form screen (change 6). |
-| 7 | **B1 Fill the gap** + `/add-sentences` skill, then **B2 Word order** | Needs the content workflow; largest step. |
-| later | A9 Table, A10 Listening, B3, B4 | A10 needs a test of Greek voices on both phones first. |
+| 1 | Activity plumbing (changes 1–5) + **A1 Articles and pronouns** | Matching articles and pronouns. Also the smallest exercise that proves the plumbing, snapshot migration and stats. |
+| 2 | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
+| 3 | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
+| 4 | **A6 Agreement** | Declining and articles together, on top of step 2. |
+| 5 | Per-word rollup in Statistics | Shows when a word's meaning is known but its forms are not. |
+| 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
+| later | A9 Table, A10 Listening, B1–B4 | Future improvements, or waiting on content. |
 
-## Open questions for the learner
+## Step 1 in detail
 
-1. Which of these does your teacher or textbook lean on most right now? That should reorder steps 2–4.
-2. Are there workbook exercises you would photograph for Fill the gap? Which kinds (verb endings, articles, prepositions)?
-3. Should verb pronouns be required in Form building (εμείς μιλήσαμε) or optional? The scope document requires them. Greek usually drops them.
-4. For Agreement, are odd but grammatical phrases ("the green teacher") fine, or should pairs be limited to tags that go together?
-5. Would Listening be useful if it only works where the phone has a Greek voice installed (iPhone: usually yes; Pixel: needs the Greek language pack)?
+### Articles and pronouns (A1)
+
+- **Eligible:** noun forms that take an article (every case except the vocative) and verb forms. The usual Forms preset applies: with Dictionary, it is gender practice on the dictionary forms of nouns, plus present 1 sg for verbs (always εγώ, so verbs are left out until Forms includes more than the dictionary form). With Common or All, it covers every case, number and person.
+- **Prompt:** the Greek form alone, in large type, e.g. *φίλους*. No English and no grammar hint, because the form is the clue. The English meaning appears in the feedback.
+- **Answers:** fixed buttons, always in the same place, so speed builds up.
+  - Nouns with Dictionary forms: ο · η · το (plural-only nouns such as ρέστα use the full set).
+  - Nouns otherwise: ο · η · το · τον · την · του · της · οι · τους · τις · τα · των (12 buttons, in a grid by case and number).
+  - Verbs: εγώ · εσύ · αυτός/ή/ό · εμείς · εσείς · αυτοί/ές/ά.
+- **Grading (principle 4):** every article that fits the spelling is right. γυναίκα is nominative or accusative singular, so both η and την are right. Only the word's own gender counts. The feedback names the case each right answer stands for ("η γυναίκα, nom. sg. · την γυναίκα, acc. sg."). For verbs, the 3rd-person button covers all three genders.
+- **Answer by and Direction** do not apply and are hidden for this activity. Settings keep their values for recall.
+
+### Plumbing
+
+- **Activity values:** `recall` (today's practice) and `articles`. Study shows them as a Segmented control, "Practise: Meaning · Articles", at the top of How to practise. The choice is saved with the other settings.
+- **Progress keys:** today's two-letter keys (`lg`, `me` …) stay as they are and mean recall, so stored progress needs no rewrite. A new activity uses a three-letter key starting with its own code, e.g. `amg` for articles (Choices, answer in Greek). Progress is still kept per form ID, so the per-word rollup (step 5) can combine meaning and article accuracy for φίλος.
+- **Saved session:** snapshot version 4 adds `activity`. A version 3 session is read as recall, so a review in progress survives the update.
+- **Statistics:** a "By activity" group, listed like Direction (always shown, "No answers yet" when empty). The existing By answer mode and By direction groups count recall only, so their numbers do not change meaning.
+- **Tests:** eligibility per Forms preset; every article that fits an ambiguous spelling is accepted; old two-letter keys read as recall; a version 3 snapshot resumes; Study hides Answer by and Direction for Articles.
