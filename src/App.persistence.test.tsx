@@ -115,6 +115,8 @@ test('submitting records one progress record, and a remount after the answer kee
 test('a missed prompt reappears as a new attempt with its own record', async () => {
   const storage = new MemoryStorage()
   const { container } = await mount(storage, threeRows.slice(0, 1))
+  // One form, so a review with a length would end after one prompt: this one has no limit.
+  await choose(container, 'Session length', '0')
   await startStrict(container)
   const prompt = container.querySelector('#review-title')!.textContent
   await type(container, 'wrong'); await submit(container)
@@ -131,7 +133,7 @@ test('leaving the review keeps the saved session, progress and settings', async 
   const first = await mount(storage)
   await startStrict(first.container)
   await type(first.container, 'wrong'); await submit(first.container)
-  await act(async () => { button(first.container, 'Study').click() })
+  await act(async () => { button(first.container, 'Pause').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   expect(answeredCount(loadProgress(storage))).toBe(1)
   expect(loadSettings(storage)).toMatchObject({ challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
@@ -150,7 +152,7 @@ test('starting a new session replaces the saved session and keeps progress', asy
   await unmount(first)
 
   const second = await mount(storage) // restores the first session
-  await act(async () => { button(second.container, 'Study').click() })
+  await act(async () => { button(second.container, 'Pause').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   await act(async () => { button(second.container, 'Start').click() })
   const saved = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value

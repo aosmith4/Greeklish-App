@@ -14,13 +14,15 @@ import { Shell } from './components/Shell'
 import { Statistics } from './components/Statistics'
 import { Status } from './components/Status'
 import { Study } from './components/Study'
+import { ReviewHeader } from './components/ReviewHeader'
+import { SessionSummary } from './components/SessionSummary'
 import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
-import { activities, type View } from './components/types'
-import { activityEntries, advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
-import { defaultLearnerSettings, loadProgress, loadSavedSession, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { activities, type TabView, type View } from './components/types'
+import { activityEntries, advanceActiveReview, answeredCount, hasResumableReview, isFinished, resumableReview, resumeActiveReview, startActiveReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { clearSavedSession, defaultLearnerSettings, loadProgress, loadSettings, reconcileProgress, saveProgress, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
-import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, reconcileLearnerSettings, type VocabularyFilterOptions } from './selection'
+import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, inChapters, reconcileLearnerSettings, type VocabularyFilterOptions } from './selection'
 import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyEntry, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps {
@@ -42,6 +44,8 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const [settings, setSettings] = useState<LearnerSettings>(() => loadSettings(storage))
   const [view, setView] = useState<View>('study')
   const [active, setActive] = useState<ActiveReview>()
+  // A review that has just ended, for its end screen. It is no longer saved.
+  const [done, setDone] = useState<ActiveReview>()
   const [answer, setAnswer] = useState('')
   const [hintSeen, setHintSeen] = useState(false)
   // True while the latest save of progress or the review failed (storage full, private browsing, blocked).
@@ -100,12 +104,13 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   }
   const resetReview = () => { leaveReview(); setView('study') }
   // Pressing the tab you are already on resumes the saved review, if there is one.
-  const navigate = (nextView: Exclude<View, 'review'>) => {
+  const navigate = (nextView: TabView) => {
     if (nextView === view && entries && hasResumableReview(entries, context)) {
       resume()
       return
     }
     leaveReview()
+    setDone(undefined)
     setView(nextView)
   }
 
@@ -124,8 +129,9 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     )
   }
 
-  const start = () => {
-    if (!eligible.length) return
+  /** Starts a review with the Study choices; false when there is nothing to start. */
+  const start = (): boolean => {
+    if (!eligible.length) return false
     const fresh = startActiveReview(eligible, settings, context, entries)
     // A start that finds no prompt clears the saved review.
     if (!fresh) setResumable(undefined)
@@ -133,6 +139,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     setAnswer('')
     setActive(fresh)
     if (fresh) setView('review')
+    return Boolean(fresh)
   }
 
   const resume = () => {
@@ -145,6 +152,16 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
 
   const next = () => {
     if (!active?.feedback) return
+    // The last prompt of a review with a length: show how it went. A finished review is not resumed.
+    if (isFinished(active)) {
+      clearSavedSession(context.storage)
+      setDone(active)
+      setActive(undefined)
+      setAnswer('')
+      setResumable(undefined)
+      setView('summary')
+      return
+    }
     const advanced = advanceActiveReview(active, context)
     setAnswer('')
     if (advanced) setActive(advanced)
@@ -167,12 +184,26 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     if (active) setActive(submitActiveReview(active, { correct: choice.isCorrect, selected: choice.text }, context))
   }
 
+  const practiseMissed = () => {
+    const fresh = done && startMissedReview(done, entries, context)
+    setDone(undefined)
+    setAnswer('')
+    setActive(fresh)
+    setView(fresh ? 'review' : 'study')
+  }
+  const startAnother = () => {
+    setDone(undefined)
+    if (!start()) setView('study')
+  }
+  const header = view === 'review' && active ? <ReviewHeader answered={answeredCount(active)} limit={active.limit} pause={resetReview} /> : undefined
+
   return (
-    <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner}>
+    <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner} header={header}>
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {saveFailed && <p className="content-status save-warning" role="alert">Your answers can’t be saved on this device right now, so progress from here on may be lost. The phone may be low on storage, or this may be a private browsing window.</p>}
       {view === 'study' && <Study settings={settings} options={options} entries={entries} count={eligible.length} update={update} start={start} resumable={resumable} resume={resume} />}
       {view === 'statistics' && <Statistics entries={entries} storage={storage} exercises={() => navigate('study')} />}
+      {view === 'summary' && done && <SessionSummary done={done} entries={entries} options={options} practiseMissed={practiseMissed} startAnother={startAnother} study={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}
       {view === 'review' && active && active.prompt.activity === 'articles' && (
         <ArticlesReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
@@ -210,11 +241,11 @@ function sameSettings(a: LearnerSettings, b: LearnerSettings) { return JSON.stri
 
 /** What the saved review covers, for the Study screen's resume strip, or `undefined` if none can be resumed. */
 function savedReviewSummary(entries: readonly VocabularyEntry[], options: VocabularyFilterOptions, context: ReviewContext): string | undefined {
-  if (!hasResumableReview(entries, context)) return undefined
-  const saved = loadSavedSession({}, context.storage)
+  const saved = resumableReview(entries, context)
   if (!saved) return undefined
-  const forms = saved.eligibleEntryIds.length
-  const activity = saved.selection.activity && saved.selection.activity !== 'recall' ? `${activities.find(item => item.value === saved.selection.activity)?.label}: ` : ''
-  return `${activity}${describeChapters(saved.selection.selectedChapters, options)}, ${forms} ${forms === 1 ? 'form' : 'forms'}`
+  const activity = activities.find(item => item.value === (saved.selection.activity ?? 'recall'))?.label
+  const forms = (saved.queueEntryIds ?? saved.eligibleEntryIds).length
+  const progress = saved.limit ? `${answeredCount(saved)} of ${saved.limit} answered` : `${forms} ${forms === 1 ? 'form' : 'forms'}`
+  return `${activity} in ${inChapters(describeChapters(saved.selection.selectedChapters, options))}, ${progress}`
 }
 export { defaultLearnerSettings }

@@ -104,6 +104,7 @@ describe('a bad refresh keeps the cache, progress and saved session', () => {
       expect(storage.getItem(CACHE)).toBe(cache)
       expect(storage.getItem(LOCAL_STATE_KEYS.progress)).toBe(progress)
       expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(session)
+      await click(second.container, 'Pause')
       await click(second.container, 'Settings')
       expect(second.container.textContent).toContain('Saved copy last updated')
     })
@@ -143,7 +144,7 @@ test('added rows become selectable after a valid refresh but never join a restor
   expect(title(second.container)).toBe(prompt)
   expect(savedSession(storage).eligibleEntryIds).toEqual(sessionBefore.eligibleEntryIds)
   expect(savedSession(storage).queue).toEqual(sessionBefore.queue)
-  await click(second.container, 'Study')
+  await click(second.container, 'Pause')
   expect(second.container.textContent).toContain('4 prompts')
   expect(second.container.textContent).toContain('Four') // new chapter filter
   await toggleFilter(second.container, 'Four')
@@ -192,19 +193,19 @@ test('launch restore keeps a session after the filter or level changed (path B)'
   const first = await mount(storage)
   await startStrict(first.container)
   const prompt = title(first.container)
-  await click(first.container, 'Study')
+  await click(first.container, 'Pause')
   await toggleFilter(first.container, 'One')
   await choose(first.container, 'Answer by', 'loose-answer')
   // Resume without a reload ignores the changed settings.
   await click(first.container, 'Resume')
   expect(title(first.container)).toBe(prompt)
-  await click(first.container, 'Study')
+  await click(first.container, 'Pause')
   await unmount(first)
   expect(loadSettings(storage).selectedChapters).toEqual(['one'])
 
   const second = await mount(storage, ok(rows3), 0.3)
   expect(title(second.container)).toBe(prompt) // launch still opens the review view
-  await click(second.container, 'Study')
+  await click(second.container, 'Pause')
   expect(button(second.container, 'Resume')).toBeDefined()
   await click(second.container, 'Resume')
   expect(title(second.container)).toBe(prompt)
@@ -222,7 +223,7 @@ test('end-to-end: wrong answer → reload → resume → continue → statistics
   const second = await mount(storage, ok(rows3), 0.77)
   expect(title(second.container)).toBe(prompt)
   expect(second.container.textContent).toContain('Next') // feedback restored
-  await click(second.container, 'Study')
+  await click(second.container, 'Pause')
   await click(second.container, 'Resume')
   expect(title(second.container)).toBe(prompt)
   await click(second.container, 'Next')
@@ -230,6 +231,7 @@ test('end-to-end: wrong answer → reload → resume → continue → statistics
   await answerWrong(second.container)
   expect(answeredCount(loadProgress(storage))).toBe(2)
 
+  await click(second.container, 'Pause')
   await click(second.container, 'Statistics')
   expect(second.container.textContent).toContain('Insufficient data')
   const cache = storage.getItem(CACHE)

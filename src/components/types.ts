@@ -1,6 +1,8 @@
 import { usesAnswerBy, type Activity, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type HintPreference, type PalettePreference, type PromptDirectionPreference } from '../localState'
 
-export type View = 'study' | 'statistics' | 'settings' | 'review'
+export type View = 'study' | 'statistics' | 'settings' | 'review' | 'summary'
+/** The views the tabs lead to. */
+export type TabView = Exclude<View, 'review' | 'summary'>
 export type Feedback = { correct: boolean; selected?: string }
 
 export const activities: readonly { value: Activity; label: string }[] = [
@@ -45,6 +47,14 @@ export function answerSummary(activity: Activity, level: ChallengeLevel, directi
   if (!usesAnswerBy(activity)) return undefined
   return activity === 'recall' ? `${LEVEL_SUMMARY[level]} ${DIRECTION_SUMMARY[direction]}` : LEVEL_SUMMARY[level]
 }
+
+/** Session length on Study, as strings for the segmented control; "0" is no limit. */
+export const sessionLengths: readonly { value: string; label: string }[] = [
+  { value: '10', label: '10' },
+  { value: '20', label: '20' },
+  { value: '50', label: '50' },
+  { value: '0', label: 'No limit' },
+]
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [
   { value: 'multiple-choice', label: 'Choices' },

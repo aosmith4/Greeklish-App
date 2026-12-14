@@ -133,6 +133,6 @@ test('picking case and number: every reading of the spelling counts, and the rev
   expect(shown(again.container)).toBe(onScreen)
   expect(verdict(again.container)).toBe('Not quite.')
   expect(again.container.querySelector('.answer-button.incorrect')!.getAttribute('aria-label')).toBe(CASES[wrongCase])
-  await click(again.container, 'Study')
-  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Name the form: Chapter 1, ${CHAPTER_1_NOUNS.prompts} forms`)
+  await click(again.container, 'Pause')
+  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Name the form in chapter 1, 2 of ${Math.min(20, CHAPTER_1_NOUNS.prompts)} answered`)
 })

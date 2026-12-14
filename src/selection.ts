@@ -139,6 +139,9 @@ export function countStudyOptions(entries: readonly VocabularyEntry[], selection
   }
 }
 
+/** "Chapter 5" → "chapter 5" and "All chapters" → "all chapters", to follow "in"; a named chapter keeps its capital. */
+export const inChapters = (described: string) => /^(All c|C)hapters?\b/.test(described) ? described.charAt(0).toLowerCase() + described.slice(1) : described
+
 /** "1–3, 5" style ranges for chapter numbers; named chapters are listed by title after them. */
 export function describeChapters(chapterIds: readonly string[], options: VocabularyFilterOptions): string {
   if (chapterIds.length === 0) return 'All chapters'

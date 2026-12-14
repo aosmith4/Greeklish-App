@@ -43,6 +43,10 @@ export type HintPreference = 'always' | 'tap'
 export type Activity = 'recall' | 'articles' | 'forms' | 'name' | 'spelling' | 'accent' | 'agreement'
 export const ACTIVITIES: readonly Activity[] = ['recall', 'articles', 'forms', 'name', 'spelling', 'accent', 'agreement']
 
+/** Prompts in a review: it ends after this many answers and shows what was missed. 0 means no limit. */
+export const SESSION_LENGTHS = [10, 20, 50, 0] as const
+export type SessionLength = (typeof SESSION_LENGTHS)[number]
+
 /** Activities answered by Choices, Typing or Exact typing; the others are always answered by tapping. */
 export const usesAnswerBy = (activity: Activity) => activity === 'recall' || activity === 'forms' || activity === 'agreement'
 
@@ -76,6 +80,8 @@ export interface LearnerSettings {
   readonly activity: Activity
   /** Forms and Answer by of the activities not chosen now, so going back to one brings back what it last used. */
   readonly practiceByActivity: Partial<Record<Activity, PracticeChoices>>
+  /** How many prompts a new review has, capped at the forms it can use; 0 for no limit. */
+  readonly sessionLength: SessionLength
 }
 
 export const defaultLearnerSettings: LearnerSettings = {
@@ -92,10 +98,11 @@ export const defaultLearnerSettings: LearnerSettings = {
   lastChapters: [],
   activity: 'recall',
   practiceByActivity: {},
+  sessionLength: 20,
 }
 
 /** Fields added after settings were first stored; a stored record may lack them and gets their defaults. */
-const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters', 'activity', 'practiceByActivity'] as const
+const LATER_SETTINGS = ['formsPreset', 'hintPreference', 'palettePreference', 'selectedTags', 'customForms', 'lastChapters', 'activity', 'practiceByActivity', 'sessionLength'] as const
 type LaterSetting = (typeof LATER_SETTINGS)[number]
 
 export type AttemptSource = 'normal-cycle' | 'reintroduced'
@@ -187,6 +194,21 @@ export interface SavedSession {
   readonly queue: unknown
   /** Present only when the displayed prompt has been answered and awaits "Next". */
   readonly feedback?: SavedFeedback
+  /** The prompts the review ends after. Absent for no limit, and in reviews saved before reviews had a length. */
+  readonly limit?: number
+  /** How the review has gone, for its end screen. Absent in reviews saved before reviews had results. */
+  readonly results?: SessionResults
+  /**
+   * The entries prompts are drawn from, when that is only some of `eligibleEntryIds`: a review of the forms missed in
+   * another review keeps that review's entries for wrong choices, hints and accepted answers. Absent means all of them.
+   */
+  readonly queueEntryIds?: readonly string[]
+}
+
+/** First answers right so far, and the entries answered wrong at least once, in the order they were first missed. */
+export interface SessionResults {
+  readonly correct: number
+  readonly missed: readonly string[]
 }
 
 export interface StorageLike {
@@ -446,6 +468,7 @@ function isStoredSettings(value: unknown): value is Omit<LearnerSettings, LaterS
     && (value.lastChapters === undefined || isStringArray(value.lastChapters))
     && (value.activity === undefined || isOneOf(value.activity, ACTIVITIES))
     && (value.practiceByActivity === undefined || isPracticeByActivity(value.practiceByActivity))
+    && (value.sessionLength === undefined || (SESSION_LENGTHS as readonly unknown[]).includes(value.sessionLength))
     && isStringArray(value.selectedChapters)
     && isStringArray(value.selectedWordTypes)
     && isOneOf(value.challengeLevel, ['multiple-choice', 'loose-answer', 'strict-answer'])
@@ -489,6 +512,12 @@ function isSavedSession(value: unknown): value is SavedSession {
   if (value.queue === undefined || value.queue === null) return false
   if (new Set(value.eligibleEntryIds).size !== value.eligibleEntryIds.length) return false
   if (value.feedback !== undefined && !isSavedFeedback(value.feedback)) return false
+  if (value.limit !== undefined && !(Number.isSafeInteger(value.limit) && (value.limit as number) > 0)) return false
+  const ids = new Set(value.eligibleEntryIds)
+  const within = (list: readonly string[]) => new Set(list).size === list.length && list.every((id) => ids.has(id))
+  if (value.results !== undefined && !(isRecord(value.results) && Number.isSafeInteger(value.results.correct) && (value.results.correct as number) >= 0
+    && isStringArray(value.results.missed) && within(value.results.missed))) return false
+  if (value.queueEntryIds !== undefined && !(isStringArray(value.queueEntryIds) && value.queueEntryIds.length > 0 && within(value.queueEntryIds))) return false
   return value.compatibilityFingerprint === sessionCompatibilityFingerprint(value.eligibleEntryIds, value.selection)
 }
 

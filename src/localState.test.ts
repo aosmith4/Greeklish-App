@@ -261,6 +261,15 @@ describe('local learner state', () => {
     })
   })
 
+  test('the session length is kept, defaults to 20, and must be one the Study screen offers', () => {
+    const storage = new MemoryStorage()
+    expect(defaultLearnerSettings.sessionLength).toBe(20)
+    expect(saveSettings({ ...defaultLearnerSettings, sessionLength: 0 }, storage)).toBe(true)
+    expect(loadSettings(storage).sessionLength).toBe(0)
+    storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...defaultLearnerSettings, sessionLength: 15 } }))
+    expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+  })
+
   describe('activities', () => {
     test('settings saved before activities existed load as Meaning (recall), and Articles is kept', () => {
       const storage = new MemoryStorage()

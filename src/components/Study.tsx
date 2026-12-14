@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
-import { chooseActivity, presetUsable, usesAnswerBy, type Activity, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference } from '../localState'
-import { countStudyOptions, describeChapters, type VocabularyFilterOptions } from '../selection'
+import { chooseActivity, presetUsable, usesAnswerBy, type Activity, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference, type SessionLength } from '../localState'
+import { countStudyOptions, describeChapters, inChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
 import { ChipGroup, Segmented, Tiles, toggleValue } from './controls'
-import { activities, activityNotes, activityTiles, agreementLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, wordTypeLabel } from './types'
+import { activities, activityNotes, activityTiles, agreementLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, sessionLengths, tagLabel, wordTypeLabel } from './types'
 
 interface StudyProps {
   settings: LearnerSettings
@@ -45,8 +45,6 @@ const NOTHING_FOR: Record<Activity, string> = {
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-/** "Chapter 5" → "chapter 5" and "All chapters" → "all chapters", to follow "in"; a named chapter keeps its capital. */
-const inChapters = (described: string) => /^(All c|C)hapters?\b/.test(described) ? described.charAt(0).toLowerCase() + described.slice(1) : described
 
 /**
  * The Study screen, in the order the choices depend on each other: what to practise, which chapters, which words
@@ -68,8 +66,10 @@ export function Study({ settings, options, entries, count, update, start, resuma
     ? capitalise([typeNames.join(', '), tagNames.length ? `tags: ${tagNames.join(', ')}` : ''].filter(Boolean).join('; '))
     : options.tags.length ? 'All word types and tags' : 'All word types'
   const activityLabel = activities.find(item => item.value === settings.activity)?.label ?? ''
+  // A review has the session length, or one pass through fewer forms: "20 of 198 prompts", or "12 prompts".
+  const prompts = settings.sessionLength && count > settings.sessionLength ? `${settings.sessionLength} of ${plural(count, 'prompt')}` : plural(count, 'prompt')
   // The whole setup, including the answer mode, which is usually off screen when Start is pressed.
-  const setup = [kinds, formsPresetSummary[settings.formsPreset], answerSummary(settings.activity, settings.challengeLevel, settings.promptDirectionPreference), plural(count, 'prompt')]
+  const setup = [kinds, formsPresetSummary[settings.formsPreset], answerSummary(settings.activity, settings.challengeLevel, settings.promptDirectionPreference), prompts]
   const presetOffNote = formsPresets.some(preset => !presetUsable(settings.activity, preset.value)) ? PRESET_OFF_NOTES[settings.activity] : undefined
 
   return (
@@ -197,6 +197,14 @@ export function Study({ settings, options, entries, count, update, start, resuma
           )}
         </section>
       )}
+
+      <section className="study-section" aria-labelledby="length-title">
+        <div className="section-head"><h2 id="length-title">Session length</h2></div>
+        <Segmented legend="Session length" hideLegend name="length" value={String(settings.sessionLength)} options={sessionLengths} change={v => set('sessionLength', Number(v) as SessionLength)} />
+        <p className="note">{settings.sessionLength
+          ? 'A review ends after this many prompts and lists what you missed, ready to practise again. Missed forms come back during it and count as prompts.'
+          : 'A review goes on until you pause it.'}</p>
+      </section>
 
       <div className="start-bar">
         <div className="start-summary" aria-live="polite">

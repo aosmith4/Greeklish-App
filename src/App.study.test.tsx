@@ -54,7 +54,8 @@ test('chapter tiles show word counts, and choosing chapters updates the summary'
   expect(summary(container)).toContain('Meaning in all chapters')
   // Every word has exactly one dictionary form, so the default selection has one prompt per word in words.csv.
   const wordCount = file('words.csv').trim().split('\n').length - 1
-  expect(summary(container)).toContain(`All words, dictionary form, choices in mixed directions, ${wordCount} prompts`)
+  // A review is the session length (20 by default) out of every prompt the choices allow.
+  expect(summary(container)).toContain(`All words, dictionary form, choices in mixed directions, 20 of ${wordCount} prompts`)
   await toggleChapter(container, 'Welcome')
   await toggleChapter(container, 'Numbers')
   expect(summary(container)).toContain('Meaning in chapter 1 and Numbers')
@@ -72,16 +73,19 @@ test('the Start bar names the activity and how it is answered', async () => {
   expect(summary(container)).toMatch(/^Meaning in chapter 1All words, dictionary form, typing to Greek, \d+ prompts$/)
   await chooseOption(container, 'Forms', 'common')
   await chooseOption(container, 'Practise', 'forms')
-  expect(summary(container)).toMatch(/^Form building in chapter 1All words, common forms, typing, \d+ prompts$/)
+  expect(summary(container)).toMatch(/^Form building in chapter 1All words, common forms, typing, 20 of \d+ prompts$/)
   // Accent is always answered by tapping, so the summary names no answer mode.
   await chooseOption(container, 'Practise', 'accent')
+  expect(summary(container)).toMatch(/^Accent in chapter 1All words, common forms, 20 of \d+ prompts$/)
+  // With no limit the review goes on through every prompt.
+  await chooseOption(container, 'Session length', '0')
   expect(summary(container)).toMatch(/^Accent in chapter 1All words, common forms, \d+ prompts$/)
 })
 
 test('Practise comes first, and each activity keeps its own Forms and Answer by', async () => {
   const { container, storage } = await mount()
   const headings = () => Array.from(container.querySelectorAll('.study h2')).map(h => h.textContent)
-  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'How to answer'])
+  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'How to answer', 'Session length'])
   await chooseOption(container, 'Answer by', 'loose-answer')
 
   await chooseOption(container, 'Practise', 'forms')
@@ -92,7 +96,7 @@ test('Practise comes first, and each activity keeps its own Forms and Answer by'
 
   // Accent is answered by tapping, so How to answer goes, and its Forms preset is its own.
   await chooseOption(container, 'Practise', 'accent')
-  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms'])
+  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'Session length'])
   await chooseOption(container, 'Forms', 'dictionary')
 
   await chooseOption(container, 'Practise', 'recall')
@@ -140,8 +144,8 @@ test('starting remembers the chapters, and "Last used" brings them back', async 
   await toggleChapter(container, 'Communicate')
   await click(container, 'Start')
   expect(loadSettings(storage).lastChapters).toEqual(['2'])
-  await click(container, 'Study')
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+  await click(container, 'Pause')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
   await click(container, 'Clear')
   await click(container, 'Last used')
   expect(chapterTile(container, 'Communicate').getAttribute('aria-pressed')).toBe('true')
@@ -156,8 +160,8 @@ test('the Resume strip follows the saved review, and taps on Study do not read i
   expect(container.querySelector('.resume-strip')).toBeNull()
   await toggleChapter(container, 'Communicate')
   await click(container, 'Start')
-  await click(container, 'Study')
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+  await click(container, 'Pause')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
 
   // Changing the choices on Study neither reads the saved review nor changes the strip.
   reads.length = 0
@@ -165,12 +169,12 @@ test('the Resume strip follows the saved review, and taps on Study do not read i
   await openWords(container)
   await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   expect(reads.filter(key => key === LOCAL_STATE_KEYS.savedSession)).toEqual([])
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
 
   // A new review replaces the saved one, and the strip describes the new one.
   await click(container, 'Start')
-  await click(container, 'Study')
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapters 1, 2, 25 forms')
+  await click(container, 'Pause')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapters 1, 2, 0 of 20 answered')
 
   // Once the saved review is gone, the strip goes too.
   storage.removeItem(LOCAL_STATE_KEYS.savedSession)

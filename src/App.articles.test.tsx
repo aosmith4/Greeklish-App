@@ -121,13 +121,14 @@ test('an Articles review resumes after a reload, and Statistics counts it by act
   expect(second.container.querySelector('.feedback-verdict')!.textContent).toBe('Correct!')
   expect(second.container.querySelector('.answer-button.correct')!.textContent).toBe(CHAPTER_1_ARTICLES[shown])
 
+  await click(second.container, 'Pause')
   await click(second.container, 'Statistics')
   expect(second.container.querySelector('[aria-label="By activity"]')!.textContent).toBe('By activityMeaningNo answers yetArticles & pronounsInsufficient data (1 answered)Form buildingNo answers yetName the formNo answers yetSpellingNo answers yetAccentNo answers yetAgreementNo answers yet')
   expect(second.container.querySelector('[aria-label="By challenge level"]')!.textContent).not.toContain('answered')
 
   // Study shows what the saved review covers, activity included.
   await click(second.container, 'Study')
-  expect(second.container.querySelector('.resume-strip')!.textContent).toContain('Articles & pronouns: Chapter 1, 12 forms')
+  expect(second.container.querySelector('.resume-strip')!.textContent).toContain('Articles & pronouns in chapter 1, 1 of 12 answered')
 })
 
 test('verb forms are answered with the subject pronoun; every pronoun that fits counts', async () => {
@@ -157,5 +158,8 @@ test('verb forms are answered with the subject pronoun; every pronoun that fits 
   }
   const totals = Object.values(loadProgress(storage).forms).reduce((sum, form) => sum + (form.counts.amg?.[0] ?? 0), 0)
   expect(totals).toBe(15)
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
+  // Fifteen forms make a review of 15 prompts: after the last, it ends with how it went, and is no longer saved.
+  expect(container.querySelector('.summary-score')!.textContent).toBe('15 of 15right first time')
+  expect(container.textContent).toContain('Nothing missed.')
+  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })

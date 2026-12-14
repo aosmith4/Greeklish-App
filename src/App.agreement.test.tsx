@@ -117,8 +117,8 @@ test('typing the phrase: every letter counts, the article is required, and the r
   const again = await mount(storage)
   expect(shown(again.container)).toBe(onScreen)
   expect(verdict(again.container)).toBe('Not quite.')
-  await click(again.container, 'Study')
-  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Agreement: Chapter 11, ${CHAPTER_11.length} forms`)
+  await click(again.container, 'Pause')
+  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Agreement in chapter 11, 2 of ${Math.min(20, CHAPTER_11.length)} answered`)
 })
 
 test('with Choices, one of three phrases is right and they differ in the adjective', async () => {

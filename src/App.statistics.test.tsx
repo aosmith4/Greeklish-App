@@ -137,6 +137,7 @@ test('confirmed reset clears progress only and shows the empty state', async () 
   const sessionBefore = storage.getItem(LOCAL_STATE_KEYS.savedSession)
   const cacheBefore = storage.getItem('greek-learning-app.vocabulary-cache.v2')
   const settingsBefore = storage.getItem(LOCAL_STATE_KEYS.settings)
+  await click(first.container, 'Pause')
   await click(first.container, 'Statistics')
   await click(first.container, 'Reset progress')
   await click(first.container, 'Delete progress')
@@ -171,6 +172,8 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
   const saved = storage.getItem(LOCAL_STATE_KEYS.savedSession)
   expect(saved).toContain('feedback')
 
+  // A review shows Pause in place of the tabs.
+  await click(container, 'Pause')
   await click(container, 'Settings')
   await click(container, 'Statistics')
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(saved)
@@ -190,7 +193,7 @@ test('Exercises tab keeps the session; Begin review replaces it; no Resume witho
   expect(button(container, 'Resume')).toBeUndefined()
   await startStrict(container)
   const first = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId
-  await click(container, 'Study')
+  await click(container, 'Pause')
   expect(button(container, 'Resume')).toBeDefined()
   await click(container, 'Start')
   expect(JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId).not.toBe(first)
@@ -201,7 +204,7 @@ test('a settings change after leaving a review does not stop Resume from working
   const { container } = await mount(storage)
   await startStrict(container)
   const prompt = container.querySelector('#review-title')!.textContent
-  await click(container, 'Study')
+  await click(container, 'Pause')
   await choose(container, 'Answer by', 'loose-answer')
   await click(container, 'Resume')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
@@ -220,9 +223,11 @@ test('pressing the tab you are on resumes the saved review', async () => {
   const { container } = await mount(storage)
   await startStrict(container)
   const prompt = container.querySelector('#review-title')!.textContent
-  await click(container, 'Study')
+  // Pause goes to Study; the Study tab there resumes.
+  await click(container, 'Pause')
   await click(container, 'Study')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
+  await click(container, 'Pause')
   await click(container, 'Statistics')
   await click(container, 'Statistics')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)

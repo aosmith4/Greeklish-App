@@ -100,6 +100,6 @@ test('tapping the letters: one button is right, the gap shows the answer after, 
   expect(again.container.querySelector('.prompt-text')!.textContent).toBe(onScreen)
   expect(verdict(again.container)).toBe('Not quite.')
   expect(again.container.querySelector('.answer-button.incorrect')!.textContent).toBe(wrong)
-  await click(again.container, 'Study')
-  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Spelling: Chapter 1, ${CHAPTER_1.length} forms`)
+  await click(again.container, 'Pause')
+  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Spelling in chapter 1, 2 of ${Math.min(20, CHAPTER_1.length)} answered`)
 })
