@@ -55,7 +55,7 @@ export function AccentReview({ prompt, feedback, choose, next }: AccentReviewPro
           <strong className="feedback-verdict">{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
           {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{entry.greek}</span></span>}
           {entry.wordGreek !== entry.greek && <span className="feedback-form"> From <span lang="el">{entry.wordGreek}</span></span>}
-          <button className="primary-action" onClick={next}>Next</button>
+          <button className="primary-action" onClick={next} autoFocus>Next</button>
         </div>
       )}
     </section>

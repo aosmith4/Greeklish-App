@@ -91,6 +91,7 @@ test('Dictionary forms practise gender: one prompt per noun, answered with ο η
   await tap(container, CHAPTER_1_ARTICLES[first])
   expect(container.querySelector('.feedback-verdict')!.textContent).toBe('Correct!')
   expect(answerButtons(container).every(b => b.disabled)).toBe(true)
+  expect(document.activeElement?.textContent).toBe('Next')
   const counts = Object.values(loadProgress(storage).forms).map(form => form.counts)
   expect(counts).toEqual([{ amg: [1, 1] }])
 

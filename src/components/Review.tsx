@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { missingPhraseArticle } from '../agreement'
 import { missingArticle } from '../formBuilding'
 import type { HintPreference } from '../localState'
@@ -40,6 +40,9 @@ function formInstruction(prompt: ReviewPrompt): string | undefined {
 
 export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, submit, choose, next, exercises, hintPreference = 'always' }: ReviewProps) {
   const [revealedFor, setRevealedFor] = useState<number>()
+  // The typed answer field stays mounted, focused and read-only through feedback, so a phone keeps its keyboard up
+  // from one prompt to the next: Enter, or a tap on Next, moves on without leaving the field.
+  const field = useRef<HTMLInputElement>(null)
   const hintVisible = Boolean(prompt.hint) && (prompt.hintRequired || hintPreference === 'always' || revealedFor === prompt.attempt || Boolean(feedback))
   const choice = prompt.challengeLevel === 'multiple-choice'
   const unavailable = choice && prompt.multipleChoice?.status === 'unavailable'
@@ -52,6 +55,12 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
   const noArticle = feedback && !feedback.correct && level !== 'multiple-choice' && (agreement
     ? missingPhraseArticle(answer, prompt.acceptedAnswers, level)
     : forms && missingArticle(answer, prompt.entry, level))
+  // Focus the field inside the tap itself (iOS raises the keyboard only then); the next render makes it editable again.
+  const goNext = () => {
+    const input = field.current
+    if (input) { input.readOnly = false; input.focus() }
+    next()
+  }
   return (
     <section className="card review-card" aria-labelledby="review-title">
       <p className="eyebrow">{agreement ? 'Agreement' : forms ? 'Form building' : prompt.direction === 'greek-to-english' ? 'Greek to English' : 'English to Greek'} · {LEVEL_NAMES[prompt.challengeLevel]}</p>
@@ -77,10 +86,24 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
           ))}
         </div>
       ) : (
-        <form onSubmit={e => { e.preventDefault(); if (!feedback) submit() }}>
+        <form onSubmit={e => { e.preventDefault(); if (!feedback) { submit(); field.current?.focus() } }}>
           <label className="field-label" htmlFor="typed-answer">
             Your answer in {prompt.requiredAnswerLanguage}
-            <input id="typed-answer" value={answer} disabled={Boolean(feedback)} lang={greek ? 'el' : undefined} inputMode="text" onFocus={greek ? onHint : undefined} onChange={e => setAnswer(e.target.value)} autoComplete="off" />
+            <input
+              id="typed-answer"
+              ref={field}
+              value={answer}
+              readOnly={Boolean(feedback)}
+              lang={greek ? 'el' : undefined}
+              inputMode="text"
+              onFocus={greek ? onHint : undefined}
+              onChange={e => { if (!feedback) setAnswer(e.target.value) }}
+              onKeyDown={e => {
+                // The Submit button is disabled during feedback, so Enter would do nothing: make it go to the next prompt.
+                if (e.key === 'Enter' && feedback && !e.repeat && !e.nativeEvent.isComposing) { e.preventDefault(); goNext() }
+              }}
+              autoComplete="off"
+            />
           </label>
           {greek && !hintSeen && <p className="keyboard-hint">Switch to your Greek keyboard to enter Greek letters.</p>}
           <button className="primary-action" type="submit" disabled={Boolean(feedback) || !answer.trim()}>Submit answer</button>
@@ -96,7 +119,8 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
             : <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{forms || prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>}
           {prompt.alsoAccepted.length > 0 && <span className="feedback-alternatives" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}> Also accepted: {prompt.alsoAccepted.join(', ')}</span>}
           {forms && <span className="feedback-alternatives"> Meaning: {agreement && prompt.partner ? `${prompt.entry.wordEnglish} + ${prompt.partner.wordEnglish}` : prompt.entry.english}</span>}
-          <button className="primary-action" onClick={next}>Next</button>
+          {/* After a choice, focus moves to Next; after typing it stays in the field, where Enter also goes on. */}
+          <button className="primary-action" onClick={choice ? next : goNext} autoFocus={choice}>Next</button>
         </div>
       )}
     </section>

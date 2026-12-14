@@ -96,7 +96,7 @@ test('submitting records one progress record, and a remount after the answer kee
 
   const second = await mount(storage)
   expect(second.container.querySelector('.feedback')!.textContent).toBe(expected)
-  expect((second.container.querySelector('#typed-answer') as HTMLInputElement).disabled).toBe(true)
+  expect((second.container.querySelector('#typed-answer') as HTMLInputElement).readOnly).toBe(true)
   expect(button(second.container, 'Submit answer').disabled).toBe(true)
   expect(answeredCount(loadProgress(storage))).toBe(1)
 

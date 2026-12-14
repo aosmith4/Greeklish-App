@@ -104,6 +104,46 @@ test('starts a strict Greek typed review and exposes the language hint and acces
   expect(container.textContent).toContain('Next')
 })
 
+test('a typed answer keeps the field focused, and Enter or Next moves on without leaving it', async () => {
+  const { container } = await renderApp(new MemoryStorage())
+  await chooseOption(container, 'Answer by', 'loose-answer')
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Start') as HTMLButtonElement).click() })
+  const input = container.querySelector('#typed-answer') as HTMLInputElement
+  // The prototype's setter, so React sees the change (setting input.value directly hides it from React).
+  const typeText = (text: string) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, text); input.dispatchEvent(new Event('input', { bubbles: true })) }
+  const typeAndSubmit = async () => {
+    await act(async () => { input.focus(); typeText('wrong') })
+    await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+  }
+
+  await typeAndSubmit()
+  expect(container.querySelector('.feedback')).not.toBeNull()
+  // Read-only, not disabled: the field keeps focus (and a phone its keyboard) and still shows what was typed.
+  expect(input.readOnly).toBe(true)
+  expect(input.disabled).toBe(false)
+  expect(input.value).toBe('wrong')
+  expect(document.activeElement).toBe(input)
+  // Typing during feedback changes nothing.
+  await act(async () => { typeText('changed') })
+  expect(input.value).toBe('wrong')
+
+  await act(async () => { input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })) })
+  expect(container.querySelector('.feedback')).toBeNull()
+  expect(container.querySelector('#typed-answer')).toBe(input)
+  expect(input.readOnly).toBe(false)
+  expect(input.value).toBe('')
+  expect(document.activeElement).toBe(input)
+
+  // A tap on Next also leaves focus in the field. A held-down Enter (a key repeat) does not skip the feedback.
+  await typeAndSubmit()
+  await act(async () => { input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat: true, bubbles: true, cancelable: true })) })
+  expect(container.querySelector('.feedback')).not.toBeNull()
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Next') as HTMLButtonElement).click() })
+  expect(container.querySelector('.feedback')).toBeNull()
+  expect(document.activeElement).toBe(input)
+  expect(input.readOnly).toBe(false)
+})
+
 test('multiple choice unavailable explains the limitation and keeps a route to exercises', async () => {
   const { container } = await renderApp(new MemoryStorage())
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Start') as HTMLButtonElement).click() })
@@ -120,6 +160,8 @@ test('multiple choice submits from its choice value and locks choices after feed
   await act(async () => { (choices[0] as HTMLButtonElement).click() })
   expect(Array.from(container.querySelectorAll('.choice')).every((button) => (button as HTMLButtonElement).disabled)).toBe(true)
   expect(container.querySelector('[role="status"]')?.textContent).toMatch(/Correct|Not quite/)
+  // Focus moves to Next, so Enter or Space goes on.
+  expect(document.activeElement?.textContent).toBe('Next')
 })
 
 test('opens settings and persists the light appearance preference', async () => {

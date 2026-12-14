@@ -63,7 +63,7 @@ export function SpellingReview({ prompt, feedback, choose, next }: SpellingRevie
           <strong className="feedback-verdict">{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
           {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{prompt.expectedAnswer}</span></span>}
           <span className="feedback-form"> <span lang="el">{entry.greek}</span>{entry.wordGreek !== entry.greek && <>, from <span lang="el">{entry.wordGreek}</span></>}</span>
-          <button className="primary-action" onClick={next}>Next</button>
+          <button className="primary-action" onClick={next} autoFocus>Next</button>
         </div>
       )}
     </section>

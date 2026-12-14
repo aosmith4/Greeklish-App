@@ -94,7 +94,7 @@ export function NameFormReview({ prompt, feedback, choose, next }: NameFormRevie
           {feedback.correct && labels.length > 1 && <span className="feedback-alternatives"> It can be {labels.join(' or ')}.</span>}
           <span className="feedback-form"> <span lang="el">{prompt.entry.greek}</span>{prompt.entry.wordGreek !== prompt.entry.greek && <>, from <span lang="el">{prompt.entry.wordGreek}</span></>}</span>
           <span className="feedback-alternatives"> Meaning: {prompt.entry.english}</span>
-          <button className="primary-action" onClick={next}>Next</button>
+          <button className="primary-action" onClick={next} autoFocus>Next</button>
         </div>
       )}
     </section>

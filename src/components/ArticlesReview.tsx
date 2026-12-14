@@ -50,7 +50,7 @@ export function ArticlesReview({ prompt, feedback, choose, next }: ArticlesRevie
           {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{prompt.acceptedAnswers.join(' or ')}</span></span>}
           <span className="feedback-form" lang="el"> {readings.map(reading => reading.label ? `${reading.phrase}, ${reading.label}` : reading.phrase).join(' · ')}</span>
           <span className="feedback-alternatives"> Meaning: {meaning}</span>
-          <button className="primary-action" onClick={next}>Next</button>
+          <button className="primary-action" onClick={next} autoFocus>Next</button>
         </div>
       )}
     </section>
