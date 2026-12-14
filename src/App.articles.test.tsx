@@ -121,7 +121,7 @@ test('an Articles review resumes after a reload, and Statistics counts it by act
   expect(second.container.querySelector('.answer-button.correct')!.textContent).toBe(CHAPTER_1_ARTICLES[shown])
 
   await click(second.container, 'Statistics')
-  expect(second.container.querySelector('[aria-label="By activity"]')!.textContent).toBe('By activityMeaningNo answers yetArticles & pronounsInsufficient data (1 answered)Form buildingNo answers yetName the formNo answers yet')
+  expect(second.container.querySelector('[aria-label="By activity"]')!.textContent).toBe('By activityMeaningNo answers yetArticles & pronounsInsufficient data (1 answered)Form buildingNo answers yetName the formNo answers yetSpellingNo answers yet')
   expect(second.container.querySelector('[aria-label="By challenge level"]')!.textContent).not.toContain('answered')
 
   // Study shows what the saved review covers, activity included.

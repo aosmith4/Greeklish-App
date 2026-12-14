@@ -8,6 +8,7 @@ export const activities: readonly { value: Activity; label: string }[] = [
   { value: 'articles', label: 'Articles & pronouns' },
   { value: 'forms', label: 'Form building' },
   { value: 'name', label: 'Name the form' },
+  { value: 'spelling', label: 'Spelling' },
 ]
 
 export const activityNotes: Record<Activity, string> = {
@@ -15,6 +16,7 @@ export const activityNotes: Record<Activity, string> = {
   articles: 'Tap the article for a noun form, or the pronoun for a verb form. Every article that fits the spelling counts.',
   forms: 'See a word and a grammar label, and give that form: nouns with their article; a verb’s pronoun is optional.',
   name: 'See a form and tap its grammar: case and number, or tense and person. Where a spelling fits more than one form, any of them counts.',
+  spelling: 'See a word with one vowel sound left out, and tap the letters that fill it: ι, η, υ, ει or οι; ο or ω; ε or αι.',
 }
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [

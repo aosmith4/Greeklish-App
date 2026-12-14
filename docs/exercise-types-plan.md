@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: step 1 (Articles and pronouns, and the activity plumbing) is built; step 2 (Form building and Name the form) is built; step 3 is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: step 1 (Articles and pronouns, and the activity plumbing) is built; step 2 (Form building and Name the form) is built; in step 3, Spelling is built and Accent is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 ## Where the app is today
 
@@ -88,7 +88,7 @@ Answers from the learner, 14 December 2026:
 |---|---|---|
 | 1 (done) | Activity plumbing (changes 1–5) + **A1 Articles and pronouns** | Matching articles and pronouns. Also the smallest exercise that proves the plumbing, snapshot migration and stats. |
 | 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
-| 3 | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
+| 3 (Spelling done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 | **A6 Agreement** | Declining and articles together, on top of step 2. |
 | 5 | Per-word rollup in Statistics | Shows when a word's meaning is known but its forms are not. |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
@@ -145,3 +145,17 @@ Built in `src/nameTheForm.ts` (groups, readings, which forms), `createNamePrompt
 - **Settings:** Answer by and Direction are hidden and stay saved for Meaning.
 - **Progress key:** `nmg`. Statistics lists Name the form under By activity.
 - **Study:** with four activities, Practise is shown two by two.
+
+## Step 3 in detail: Spelling (A5)
+
+Built in `src/spelling.ts` (gaps, options, the vocabulary check, which forms), `createSpellingPrompt` in `src/reviewEngine.ts`, `src/components/SpellingReview.tsx`, and the `spelling` activity in `src/localState.ts` and `src/activeReview.ts`. No storage format changed: saved reviews are still version 4.
+
+- **Prompt:** the form with one vowel sound left out, *κ\_λός*, then its meaning ("good"), with the grammar label for forms other than the dictionary form ("good · fem. nom. pl."), because the label decides the ending. "Which letters fill the gap?"
+- **Gaps:** every vowel sound with more than one spelling: /i/ (ι, η, υ, ει, οι), /o/ (ο, ω) and /e/ (ε, αι). Digraphs are one gap. α, ου, αυ and ευ have one spelling and are never gaps; υι is passed over (no form uses it). An accent on the first letter (ρολόι) or a diaeresis (πρωτεΐνη) splits a pair. Capitals, and letters with or next to a diaeresis, are left alone. A gap is also left out when an option would join a neighbouring letter into another sound: in βοηθάω, ι or υ after ο would read as οι or ου.
+- **Answers:** one row of buttons for the gap's sound, in a fixed order, accented when the gap carries the accent (ί ή ύ εί οί). The plan listed ι / η / υ / ει / οι; ο/ω and ε/αι were added because they are the same kind of error.
+- **Grading (principle 4):** exactly one button is right. A gap is left out when another option spells, anywhere in the vocabulary, the form itself (an alternative spelling) or a form with the same meaning that the shown label cannot rule out. A dictionary form shows no label, so there any form with its meaning counts. On the current vocabulary this removes 19 of 25,846 gaps, all alternative spellings (εταιρεία/εταιρία, κάθισα/κάθησα). Real Greek words that are not in the vocabulary are not checked.
+- **Which gap:** drawn at random from the form's gaps on each prompt; a saved review stores the gapped text and resumes only if that gap is still one of the form's gaps.
+- **Eligible:** the chosen forms with at least one gap; forms of one word spelled alike are shown once. Works with the Dictionary preset: 1,303 of the 1,358 dictionary forms have a gap; the rest are spelled only with α and ου (γάτα, μπαμπάς) or are interjections (χμ!). Across all forms, 6,746 distinct spellings have a gap.
+- **Settings:** Answer by and Direction are hidden and stay saved for Meaning.
+- **Progress key:** `pmg` (p, because s already means Exact typing). Statistics lists Spelling under By activity.
+
