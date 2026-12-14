@@ -125,7 +125,7 @@ Selection dimensions: chapters, tags, part of speech, and a Forms control:
 
 Custom lists only the grammar groups (case, number, gender, tense, person, pronoun form) that occur in the chosen chapters, word types and tags. An empty group allows every value. A form must have at least one of the groups that has a choice, and match every one it has: choosing Genitive and Past gives genitive nouns and adjectives and past verbs, and leaves out adverbs and other words with neither.
 
-The Study screen shows these in this order: Chapters, Forms, Words, Tags, then How to practise. Activities other than vocabulary practice (accents, declension and the like) will be chosen under How to practise; see [exercise-types-plan.md](exercise-types-plan.md).
+The Study screen shows these in this order: Practise (the activity), Chapters, a Words row holding the word types and tags, Forms, then How to answer. The activity comes first because it decides which Forms presets work (Form building and Name the form turn Dictionary off) and whether Answer by and Direction apply; each activity keeps its own Forms preset and Answer by. See [exercise-types-plan.md](exercise-types-plan.md).
 
 ## Hints and ambiguity
 
@@ -133,7 +133,7 @@ The Study screen shows these in this order: Chapters, Forms, Words, Tags, then H
 - Greek noun prompts carry the article (*η ηθοποιός*, *του φίλου*; none for the vocative), which shows the gender and the case and tells apart a masculine and a feminine noun spelled alike.
 - Setting: show hints **always** or **on tap**.
 - A hint is always shown, regardless of the setting, when the prompt is ambiguous: more than one form in the current selection shares the prompt text but has a different expected answer (for example "friends" for nominative, accusative and vocative plural). The dictionary form never needs one.
-- Multiple-choice wrong options may be other forms of the same word, but never an option that would also be correct for the prompt as shown, hint included.
+- Multiple-choice wrong options in Meaning come from other words, so a choice tests the meaning: first words of the same type with the same grammar label (*of the beers* is offered beside *of the friends*), then other words of the same type, then any other word. Other forms of the prompt's own word come last, only when nothing else is left, because the article and label would give them away. An option that would also be correct for the prompt as shown, hint included, is never offered.
 
 ## Accepted answers
 

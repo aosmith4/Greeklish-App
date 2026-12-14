@@ -123,7 +123,7 @@ describe('update-ready banner', () => {
     await click(container, 'Study')
     await click(container, 'Start')
     expect(container.textContent).toContain(REVIEW_UPDATE_NOTE)
-    await click(container, 'Study')
+    await click(container, 'Pause')
     expect(container.textContent).not.toContain(REVIEW_UPDATE_NOTE)
   })
 

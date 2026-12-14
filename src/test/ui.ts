@@ -22,3 +22,10 @@ export function chapterTile(container: HTMLElement, title: string): HTMLButtonEl
 export async function toggleChapter(container: HTMLElement, title: string) {
   await act(async () => { chapterTile(container, title).click() })
 }
+
+/** Opens the Study screen's Words row, which holds the word-type and tag chips. */
+export async function openWords(container: HTMLElement) {
+  const row = container.querySelector<HTMLButtonElement>('.disclosure-row')
+  if (!row) throw new Error('no Words row')
+  if (row.getAttribute('aria-expanded') !== 'true') await act(async () => { row.click() })
+}

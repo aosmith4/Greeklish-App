@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { loadProgress, type StorageLike } from './localState'
-import { accentPool, candidateTargets } from './accent'
+import { accentPool, accentTargets, accentWord, candidateTargets } from './accent'
 import { spellingLookup } from './spelling'
 import { chooseOption, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
@@ -75,10 +75,14 @@ test('tapping a syllable: one is right, the accent is shown after, and the revie
   const unaccented = first.container.querySelector('.prompt-text')!.textContent!
   expect(unaccented.normalize('NFD')).not.toContain('\u0301')
   expect(answerButtons(first.container).length).toBeGreaterThan(1)
+  // The word itself is the control: its syllables are the buttons, in place, and it is not printed twice.
+  expect(first.container.querySelectorAll('.prompt-text .answer-button')).toHaveLength(answerButtons(first.container).length)
+  expect(first.container.querySelector('.answer-rows')).toBeNull()
 
   await act(async () => { answerButtons(first.container)[rightAnswer(first.container)].click() })
   expect(verdict(first.container)).toBe('Correct!')
   expect(answerButtons(first.container).filter(b => b.classList.contains('correct'))).toHaveLength(1)
+  expect(first.container.querySelector('.prompt-text .correct')!.textContent!.normalize('NFD')).toContain('\u0301')
   // After an answer the word is shown with its accent.
   expect(first.container.querySelector('.prompt-text')!.textContent!.normalize('NFD')).toContain('\u0301')
   expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ tmg: [1, 1] }])
@@ -98,6 +102,22 @@ test('tapping a syllable: one is right, the accent is shown after, and the revie
   expect(again.container.querySelector('.prompt-text')!.textContent).toBe(accented)
   expect(verdict(again.container)).toBe('Not quite.')
   expect(answerButtons(again.container)[wrong].classList).toContain('incorrect')
-  await click(again.container, 'Study')
-  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Accent: Chapter 1, ${CHAPTER_1.length} forms`)
+  expect(again.container.querySelector('.review-count')!.textContent).toBe(`2 of ${Math.min(20, CHAPTER_1.length)}`)
+  await click(again.container, 'Pause')
+  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Accent in chapter 1, 2 of ${Math.min(20, CHAPTER_1.length)} answered`)
+})
+
+test('every word Accent can ask, in the whole vocabulary, is found in place and spelled back with its accent', () => {
+  const all = buildVocabularyEntries(published()).entries
+  const spellings = spellingLookup(all)
+  let asked = 0
+  for (const entry of all) {
+    for (const target of accentTargets(entry, spellings)) {
+      const word = accentWord(target.display, entry.greek, target.syllables)
+      expect(word, `${entry.id} ${target.display}`).toBeDefined()
+      expect(`${word!.before}${word!.accented.join('')}${word!.after}`).toBe(entry.greek.normalize('NFC'))
+      asked += 1
+    }
+  }
+  expect(asked).toBeGreaterThan(1000)
 })

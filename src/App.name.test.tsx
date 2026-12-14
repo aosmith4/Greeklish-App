@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { loadProgress, type StorageLike } from './localState'
-import { chooseOption, toggleChapter } from './test/ui'
+import { chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
 
@@ -75,20 +75,23 @@ const answer = async (container: HTMLElement, [grammaticalCase, number]: readonl
 const start = async (container: HTMLElement) => {
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'name')
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   await chooseOption(container, 'Forms', 'common')
   await click(container, 'Start')
 }
 
-test('Name the form hides Answer by and Direction, and needs more than the dictionary form', async () => {
+test('Name the form hides Answer by and Direction, and turns Dictionary off', async () => {
   const { container } = await mount()
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'name')
   expect(legends(container)).not.toContain('Answer by')
   expect(legends(container)).not.toContain('Direction')
-  expect(summary(container)).toContain('Name the form needs words with more than one form')
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
-  await chooseOption(container, 'Forms', 'common')
+  expect(radioFor(container, 'Forms', 'dictionary').disabled).toBe(true)
+  expect(radioFor(container, 'Forms', 'common').checked).toBe(true)
+  expect(container.textContent).toContain('Dictionary is off: Name the form leaves out the dictionary form')
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   expect(summary(container)).toContain(`${CHAPTER_1_NOUNS.prompts} prompts`)
 })
 
@@ -106,8 +109,12 @@ test('picking case and number: every reading of the spelling counts, and the rev
   // The last reading of the spelling, which is not always the form that was drawn.
   await answer(first.container, readings.at(-1)!)
   expect(check().disabled).toBe(false)
+  // Check waits in the action bar; picks are marked as pressed until it is tapped.
+  expect(check().closest('.action-bar')).not.toBeNull()
+  expect(first.container.querySelectorAll('.answer-button[aria-pressed="true"]')).toHaveLength(readings.at(-1)!.length)
   await click(first.container, 'Check')
   expect(verdict(first.container)).toBe('Correct!')
+  expect(first.container.querySelector('.action-bar')!.textContent).toBe('Next')
   expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ nmg: [1, 1] }])
 
   await click(first.container, 'Next')
@@ -126,6 +133,6 @@ test('picking case and number: every reading of the spelling counts, and the rev
   expect(shown(again.container)).toBe(onScreen)
   expect(verdict(again.container)).toBe('Not quite.')
   expect(again.container.querySelector('.answer-button.incorrect')!.getAttribute('aria-label')).toBe(CASES[wrongCase])
-  await click(again.container, 'Study')
-  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Name the form: Chapter 1, ${CHAPTER_1_NOUNS.prompts} forms`)
+  await click(again.container, 'Pause')
+  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Name the form in chapter 1, 2 of ${Math.min(20, CHAPTER_1_NOUNS.prompts)} answered`)
 })

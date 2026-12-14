@@ -91,7 +91,11 @@ export function filterEligibleEntries(
 
 export function reconcileLearnerSettings(settings: LearnerSettings, options: VocabularyFilterOptions): LearnerSettings {
   const chapters = new Set(options.chapters)
-  return { ...settings, ...reconcileVocabularySelection(settings, options), lastChapters: settings.lastChapters.filter((chapter) => chapters.has(chapter)) }
+  // A recent setup keeps what still exists; one whose chapters are all gone would quietly become every chapter, so it goes.
+  const recentSetups = settings.recentSetups
+    .map((setup) => ({ ...setup, ...reconcileVocabularySelection(setup, options) }))
+    .filter((setup, index) => setup.selectedChapters.length > 0 || settings.recentSetups[index].selectedChapters.length === 0)
+  return { ...settings, ...reconcileVocabularySelection(settings, options), lastChapters: settings.lastChapters.filter((chapter) => chapters.has(chapter)), recentSetups }
 }
 
 /** Counts of distinct words, for the Study screen's tiles and chips. */
@@ -138,6 +142,9 @@ export function countStudyOptions(entries: readonly VocabularyEntry[], selection
     })),
   }
 }
+
+/** "Chapter 5" → "chapter 5" and "All chapters" → "all chapters", to follow "in"; a named chapter keeps its capital. */
+export const inChapters = (described: string) => /^(All c|C)hapters?\b/.test(described) ? described.charAt(0).toLowerCase() + described.slice(1) : described
 
 /** "1–3, 5" style ranges for chapter numbers; named chapters are listed by title after them. */
 export function describeChapters(chapterIds: readonly string[], options: VocabularyFilterOptions): string {

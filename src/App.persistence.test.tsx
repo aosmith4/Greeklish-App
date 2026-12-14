@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { chooseOption } from './test/ui'
-import { LOCAL_STATE_KEYS, answeredCount, emptyProgress, progressFromAttempts, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
+import { setupOf, LOCAL_STATE_KEYS, answeredCount, emptyProgress, progressFromAttempts, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type LearnerSettings, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
 
 ;(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -64,7 +64,7 @@ test('a remount restores the same unanswered typed prompt and ignores the typed 
   const second = await mount(storage)
   expect(second.container.querySelector('#review-title')!.textContent).toBe(promptText)
   expect((second.container.querySelector('#typed-answer') as HTMLInputElement).value).toBe('')
-  expect(second.container.textContent).not.toContain('How to practise')
+  expect(second.container.querySelector('.study')).toBeNull()
   expect(loadProgress(storage)).toEqual(emptyProgress)
 })
 
@@ -91,13 +91,16 @@ test('submitting records one progress record, and a remount after the answer kee
   await submit(first.container)
   expect(answeredCount(loadProgress(storage))).toBe(1)
   expect(Object.values(loadProgress(storage).forms)).toEqual([{ counts: { sg: [1, 0] }, lastSeen: '2026-02-03T04:05:06.000Z', lastCorrect: false }])
-  const expected = first.container.querySelector('.feedback')!.textContent
+  // The typed answer is marked against the expected one; it is never saved, so after a remount only the expected answer shows.
+  expect(first.container.querySelector('.feedback')!.textContent).toBe('Not quite.Your answer: wrongExpected answer: βιβλίο το βιβλίο, nom. sg.')
   await unmount(first)
 
   const second = await mount(storage)
-  expect(second.container.querySelector('.feedback')!.textContent).toBe(expected)
-  expect((second.container.querySelector('#typed-answer') as HTMLInputElement).disabled).toBe(true)
-  expect(button(second.container, 'Submit answer').disabled).toBe(true)
+  expect(second.container.querySelector('.feedback')!.textContent).toBe('Not quite. Expected answer: βιβλίο το βιβλίο, nom. sg.')
+  expect((second.container.querySelector('#typed-answer') as HTMLInputElement).readOnly).toBe(true)
+  // During feedback the action bar holds Next in place of Submit answer.
+  expect(button(second.container, 'Submit answer')).toBeUndefined()
+  expect(second.container.querySelector('.action-bar')!.textContent).toBe('Next')
   expect(answeredCount(loadProgress(storage))).toBe(1)
 
   await act(async () => { button(second.container, 'Next').click() })
@@ -113,6 +116,8 @@ test('submitting records one progress record, and a remount after the answer kee
 test('a missed prompt reappears as a new attempt with its own record', async () => {
   const storage = new MemoryStorage()
   const { container } = await mount(storage, threeRows.slice(0, 1))
+  // One form, so a review with a length would end after one prompt: this one has no limit.
+  await choose(container, 'Session length', '0')
   await startStrict(container)
   const prompt = container.querySelector('#review-title')!.textContent
   await type(container, 'wrong'); await submit(container)
@@ -129,7 +134,7 @@ test('leaving the review keeps the saved session, progress and settings', async 
   const first = await mount(storage)
   await startStrict(first.container)
   await type(first.container, 'wrong'); await submit(first.container)
-  await act(async () => { button(first.container, 'Study').click() })
+  await act(async () => { button(first.container, 'Pause').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   expect(answeredCount(loadProgress(storage))).toBe(1)
   expect(loadSettings(storage)).toMatchObject({ challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
@@ -148,7 +153,7 @@ test('starting a new session replaces the saved session and keeps progress', asy
   await unmount(first)
 
   const second = await mount(storage) // restores the first session
-  await act(async () => { button(second.container, 'Study').click() })
+  await act(async () => { button(second.container, 'Pause').click() })
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).not.toBeNull()
   await act(async () => { button(second.container, 'Start').click() })
   const saved = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value
@@ -166,7 +171,7 @@ test.each([
   const storage = new MemoryStorage()
   storage.setItem(LOCAL_STATE_KEYS.savedSession, stored)
   const { container } = await mount(storage)
-  expect(container.textContent).toContain('How to practise')
+  expect(container.querySelector('.study')).not.toBeNull()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
   await act(async () => { button(container, 'Start').click() })
   expect(container.querySelector('#review-title')).not.toBeNull()
@@ -178,7 +183,7 @@ test('discards a saved session when its vocabulary entry no longer exists', asyn
   await startStrict(first.container)
   await unmount(first)
   const second = await mount(storage, threeRows.slice(0, 2))
-  expect(second.container.textContent).toContain('How to practise')
+  expect(second.container.querySelector('.study')).not.toBeNull()
   expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
 })
 
@@ -216,7 +221,9 @@ test('settings behavior is unchanged by session persistence', async () => {
   saveSettings(original, storage)
   const { container } = await mount(storage)
   await startStrict(container)
-  expect(loadSettings(storage)).toEqual({ ...original, challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
+  // Starting keeps the chosen level and direction, and the setup for Start again; nothing else changes.
+  const chosen = { ...original, challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' } as const
+  expect(loadSettings(storage)).toEqual({ ...chosen, recentSetups: [setupOf(chosen)] })
 })
 
 test('warns when an answer cannot be saved, and clears the warning once saving works again', async () => {

@@ -82,7 +82,7 @@
 }
 
 /* ---------- Base ---------- */
-:root { background: #FAF5EF; }
+:root { background: #FAF5EF; scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 @media (prefers-color-scheme: dark) { :root { background: #181411; } }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
@@ -96,7 +96,8 @@ button:disabled { cursor: not-allowed; }
   font: 400 1rem/1.5 var(--ui);
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 0 1rem 2rem;
+  /* viewport-fit=cover: keep clear of the iPhone's rounded corners, notch and home indicator. */
+  padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 2rem max(1rem, env(safe-area-inset-left, 0px));
   -webkit-font-smoothing: antialiased;
 }
 .app-shell > * { margin-inline: auto; max-width: 34rem; }
@@ -113,6 +114,13 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 
 /* ---------- Header: text tabs, the accent underline marks the current view ---------- */
 .site-header { border-bottom: 1px solid var(--rule); margin-bottom: 1.25rem; }
+/* Review header, in place of the tabs: Pause (the review stays saved), the count, and a thin progress bar. */
+.review-header { padding: .35rem 0 .7rem; }
+.review-header-row { align-items: center; display: flex; gap: 1rem; justify-content: space-between; }
+.pause-button { background: none; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--ink); font-weight: 600; min-height: 44px; padding: .3rem 1.1rem; }
+.review-count { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-weight: 500; }
+.review-progress { background: var(--track); border-radius: 2px; height: 4px; margin-top: .6rem; overflow: hidden; }
+.review-progress span { background: var(--accent); border-radius: 2px; display: block; height: 100%; }
 .site-header nav { display: flex; gap: 1.5rem; }
 .nav-button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--ink-soft); font-weight: 500; margin-bottom: -1px; min-height: 44px; padding: .75rem 0 .55rem; }
 .nav-button[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 650; }
@@ -156,6 +164,26 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .segment:has(input:checked) span { color: var(--ink); font-weight: 650; }
 .segment:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 1px; }
 .two-columns .segments { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+/* A preset the chosen activity cannot use is turned off, with the reason in a note under the control. */
+.segment:has(input:disabled) span { opacity: .4; }
+.segment input:disabled { cursor: not-allowed; }
+
+/* Start again: the last setups started from Study, other than the one chosen now; a tap applies it and starts. */
+.recent-setups { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.recent-setup { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; display: flex; flex-direction: column; gap: .15rem; min-height: 44px; padding: .6rem .8rem; text-align: left; }
+.recent-activity { font-weight: 600; }
+.recent-detail { color: var(--ink-soft); font-size: .8125rem; line-height: 1.35; overflow-wrap: anywhere; }
+
+/* ---------- Practise tiles: one per activity, two to a row, each with a one-line example ---------- */
+.tiles { border: 0; display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; min-width: 0; padding: 0; }
+.tile { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; display: flex; flex-direction: column; gap: .2rem; justify-content: center; min-height: 44px; padding: .6rem .8rem; position: relative; }
+.tile.wide { grid-column: 1 / -1; }
+.tile input { cursor: pointer; inset: 0; margin: 0; opacity: 0; position: absolute; }
+.tile-label { font-weight: 600; line-height: 1.25; pointer-events: none; }
+.tile-example { color: var(--ink-soft); font-size: .875rem; line-height: 1.3; overflow-wrap: anywhere; pointer-events: none; }
+.tile:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tile:has(input:checked) .tile-example { color: var(--on-accent); opacity: .85; }
+.tile:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- Chips and chapter tiles: the accent means "chosen" ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -184,13 +212,22 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .tile-count { color: var(--ink-soft); font-size: .6875rem; font-variant-numeric: tabular-nums; margin-top: .35rem; white-space: nowrap; }
 .picked { color: var(--ink-soft); font-size: .875rem; margin: .75rem 0 0; min-height: 1.3em; }
 
+/* Words: one row that opens the word-type and tag chips. It says what they allow, so a choice is never hidden. */
+.disclosure-row { align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; display: flex; gap: .75rem; margin-top: 1rem; min-height: 48px; padding: .6rem .9rem; text-align: left; width: 100%; }
+.disclosure-label { font-weight: 600; }
+.disclosure-value { color: var(--ink-soft); flex: 1; font-size: .9375rem; min-width: 0; overflow-wrap: anywhere; text-align: right; }
+.disclosure-row::after { border-bottom: 2px solid var(--ink-soft); border-right: 2px solid var(--ink-soft); content: ""; flex: none; height: .5rem; margin-top: -.25rem; transform: rotate(45deg); width: .5rem; }
+.disclosure-row[aria-expanded="true"]::after { margin-top: .25rem; transform: rotate(-135deg); }
+.words-panel { margin-top: .75rem; }
+.words-panel .field-caption + .chips + .field-caption { margin-top: 1rem; }
+
 .custom-forms { border: 1px dashed var(--rule-strong); border-radius: 14px; margin-top: 1rem; padding: 1rem; }
 .custom-group + .custom-group { margin-top: 1rem; }
 .custom-forms .chips { gap: .4rem; }
 .custom-forms .chip { min-height: 40px; padding: .4rem .85rem; }
 
 .start-bar {
-  align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; bottom: .75rem;
+  align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
   box-shadow: 0 4px 20px rgb(0 0 0 / 12%); display: flex; gap: 1rem; margin-top: 2rem; padding: .75rem .75rem .75rem 1rem;
   position: sticky; z-index: 1;
 }
@@ -200,31 +237,75 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .start-action { background: var(--accent); border: 0; color: var(--on-accent); flex: none; font-size: 1rem; padding: 0 1.6rem; }
 
 /* ---------- Review ---------- */
-.review-card { padding: 1.5rem 1.25rem; }
+.review-card { margin-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); padding: 1.5rem 1.25rem; }
+/* One action area pinned to the bottom of the screen: Check, Submit answer and Next always appear here, at the same
+   size, so the thumb learns where to go. The review card's bottom margin and the root's scroll padding leave room for it. */
+.action-bar {
+  background: var(--paper); border-top: 1px solid var(--rule); bottom: 0; left: 0; position: fixed; right: 0; z-index: 2;
+  padding: .75rem max(1rem, env(safe-area-inset-right, 0px)) calc(.75rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+}
+.action-bar .primary-action { margin: 0 auto; max-width: 34rem; }
+.action-bar .secondary-action { display: block; margin: .5rem auto 0; max-width: 34rem; }
+
+/* End of a review: the score, then the forms missed, which Practise these again starts on. The bar holds two buttons. */
+.summary-card { margin-bottom: calc(9rem + env(safe-area-inset-bottom, 0px)); }
+.summary-score { font: 500 clamp(2.5rem, 12vw, 3.25rem)/1 var(--greek); margin-bottom: .6rem; }
+.summary-score small { color: var(--ink-soft); display: block; font: 500 1rem/1.4 var(--ui); margin-top: .5rem; }
+.summary-setup { color: var(--ink-soft); margin: 0; }
+.summary-heading { margin: 1.5rem 0 .4rem; }
+.missed-list { border-top: 1px solid var(--rule); list-style: none; margin: 0; padding: 0; }
+.missed-list li { border-bottom: 1px solid var(--rule); padding: .6rem 0; }
+.missed-greek { display: block; font-size: 1.2rem; overflow-wrap: anywhere; }
+.missed-detail { color: var(--ink-soft); display: block; font-size: .875rem; overflow-wrap: anywhere; }
+.summary-none { margin: 1.25rem 0 0; }
 .prompt-text { font-size: clamp(1.6rem, 8vw, 2.25rem); font-weight: 600; line-height: 1.2; margin-bottom: .75rem; overflow-wrap: anywhere; }
 .prompt-text[lang="el"] { font-weight: 500; }
 .form-hint { color: var(--accent-text); font-size: .9375rem; font-weight: 600; margin: 0 0 1.25rem; }
-.form-hint abbr { text-decoration: none; }
+/* A grammar label a tap spells out; its hit area reaches past the text without moving it. */
+.grammar-label { background: none; border: 0; color: inherit; font: inherit; margin: -.55rem -.25rem; padding: .55rem .25rem; }
+.grammar-label abbr { text-decoration: underline dotted; text-underline-offset: 3px; }
+/* Agreement: the adjective and "+ the noun" on their own lines, a little smaller than one word. */
+.agreement-prompt { font-size: clamp(1.45rem, 7vw, 1.9rem); }
+.agree-part { display: block; }
 .hint-button { background: transparent; border: 1px dashed var(--rule-strong); border-radius: 999px; color: var(--ink-soft); margin: 0 0 1.25rem; min-height: 44px; padding: .3rem 1rem; }
 .choices { display: grid; gap: .6rem; }
 .choice { background: var(--card); border: 1px solid var(--rule-strong); border-radius: 12px; font-size: 1.125rem; min-height: 52px; overflow-wrap: anywhere; padding: .75rem 1rem; text-align: left; width: 100%; }
 .choice:disabled { cursor: default; }
-.choice.correct, .correct-feedback { background: var(--correct-bg); border-color: var(--correct-rule); color: var(--correct-ink); }
-.choice.incorrect, .incorrect-feedback { background: var(--wrong-bg); border-color: var(--wrong-rule); color: var(--wrong-ink); }
+.choice.correct { background: var(--correct-bg); border-color: var(--correct-rule); color: var(--correct-ink); }
+.choice.incorrect { background: var(--wrong-bg); border-color: var(--wrong-rule); color: var(--wrong-ink); }
 .field-label { display: block; font-weight: 600; }
 input[type="text"], input:not([type]), #typed-answer, select {
   background: var(--card); border: 1px solid var(--rule-strong); border-radius: 12px; display: block; font-size: 1.125rem;
   margin-top: .45rem; min-height: 52px; padding: .5rem .85rem; width: 100%;
 }
 #typed-answer[lang="el"] { font-family: var(--greek); }
+/* After an answer the field is read-only, not disabled, so it keeps focus and the phone keeps its keyboard. */
+#typed-answer[readonly] { background: var(--track); border-color: var(--rule); }
+#typed-answer.answer-correct { background: var(--correct-bg); border-color: var(--correct-rule); }
+#typed-answer.answer-wrong { background: var(--wrong-bg); border-color: var(--wrong-rule); }
 .keyboard-hint, .empty-state { background: var(--track); border-radius: 12px; line-height: 1.45; margin: 1rem 0 0; padding: .75rem 1rem; overflow-wrap: anywhere; }
 /* Articles & pronouns: fixed rows of answer buttons that keep their places for a whole review. */
 .articles-question { color: var(--ink-soft); margin: 0 0 1rem; }
 .form-instruction { color: var(--ink-soft); margin: -.75rem 0 1rem; }
-/* Name the form: one row of buttons per grammar group; a picked button is outlined until Check. */
+/* Accent: the word itself is the control; its syllables are buttons in place, close enough to read as one word. */
+.accent-word { line-height: 1.6; }
+.syllables { display: inline-flex; flex-wrap: wrap; gap: .12em; vertical-align: baseline; }
+.syllable { background: var(--card); border: 1px solid var(--rule-strong); border-radius: 10px; color: inherit; font: inherit; line-height: 1.15; min-height: 44px; min-width: 44px; padding: .08em .2em; }
+.syllable:disabled { cursor: default; }
+.syllable.correct { background: var(--correct-bg); border-color: var(--correct-rule); color: var(--correct-ink); }
+.syllable.incorrect { background: var(--wrong-bg); border-color: var(--wrong-rule); color: var(--wrong-ink); }
+/* Articles: the twelve articles as the article table, singular above plural, cases down and genders across. */
+.article-tables { display: grid; gap: .6rem; }
+.article-table { border-collapse: separate; border-spacing: .35rem; margin: -.35rem; table-layout: fixed; width: calc(100% + .7rem); }
+.article-table caption { color: var(--ink-soft); font: 500 .8125rem/1.3 var(--ui); padding: 0 .35rem; text-align: left; }
+.article-table th { color: var(--ink-soft); font: 500 .75rem/1.2 var(--ui); padding: 0; }
+.article-table th abbr { text-decoration: none; }
+.article-table tbody th { text-align: left; width: 2.6rem; }
+.article-table td { padding: 0; }
+.article-table .answer-button { width: 100%; }
+/* Name the form: one row of buttons per grammar group; a picked button is outlined in the accent until Check. */
 .name-source { color: var(--ink-soft); margin: -.25rem 0 1rem; }
-.choice.answer-button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 650; }
-.name-check { margin-top: 1.1rem; }
+.choice.answer-button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent-text); font-weight: 650; }
 .answer-rows { display: grid; gap: .9rem; }
 .answer-row-label { color: var(--ink-soft); display: block; font-family: var(--ui); font-size: .8125rem; font-weight: 500; margin-bottom: .35rem; }
 .answer-buttons { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr)); }
@@ -235,20 +316,33 @@ input[type="text"], input:not([type]), #typed-answer, select {
 .spelling-meaning { color: var(--ink-soft); margin: -.25rem 0 .5rem; }
 .spelling-gap { border-bottom: 3px solid var(--accent); display: inline-block; min-width: 1.1em; text-align: center; }
 .spelling-gap.filled { color: var(--accent); }
+.gap-wrong { color: var(--wrong-ink); margin-right: .1em; text-decoration: line-through; text-decoration-thickness: 2px; }
 .choice.answer-button { padding: .6rem .4rem; text-align: center; }
 .choice.answer-button.long { font-size: min(.9375rem, 4.3vw); padding-inline: .2rem; white-space: nowrap; }
-.feedback { border: 1px solid; border-radius: 14px; line-height: 1.45; margin-top: 1.25rem; overflow-wrap: anywhere; padding: 1rem; }
+/* Feedback: the verdict and a rule beside it carry the colour; the details are in ordinary text, so they stay easy to read. */
+.feedback { border-left: 3px solid; line-height: 1.45; margin-top: 1.25rem; overflow-wrap: anywhere; padding: .1rem 0 .1rem .85rem; }
+.correct-feedback { border-left-color: var(--correct-rule); }
+.incorrect-feedback { border-left-color: var(--wrong-rule); }
 .feedback-verdict { display: block; font-size: 1.125rem; }
+.correct-feedback .feedback-verdict { color: var(--correct-ink); }
+.incorrect-feedback .feedback-verdict { color: var(--wrong-ink); }
 .feedback-expected, .feedback-form, .feedback-alternatives { display: block; margin-top: .25rem; }
-.feedback-expected span[lang="el"] { font-size: 1.125rem; font-weight: 600; }
-.feedback .primary-action { margin-top: 1rem; }
+.feedback-form, .feedback-alternatives { color: var(--ink-soft); }
+.feedback-expected span[lang="el"] { font-size: 1.25rem; font-weight: 600; }
+/* A wrong typed answer in an activity that grades every letter: the two rows with the letters that differ marked. */
+.diff-row { display: block; margin-top: .25rem; }
+.diff-row span[lang] { font-size: 1.25rem; font-weight: 600; }
+.diff-row:first-child span[lang] { font-weight: 500; }
+.feedback-diff del, .feedback-diff ins { border-bottom: 2px solid; border-radius: 3px; padding: 0 .1em; text-decoration: none; white-space: pre-wrap; }
+.feedback-diff del { background: var(--wrong-bg); color: var(--wrong-ink); }
+.feedback-diff ins { background: var(--correct-bg); color: var(--correct-ink); }
 
 /* ---------- Settings ---------- */
 .palette-picker { border: 0; margin: 1rem 0 0; padding: 0; }
 .palette-options { display: grid; gap: .5rem; grid-template-columns: 1fr 1fr; }
 .palette-option { align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; display: flex; gap: .6rem; min-height: 52px; padding: .5rem .75rem; position: relative; }
 .palette-option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.palette-option:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 650; }
+.palette-option:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 650; }
 .palette-option:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .swatch { border-radius: 50%; flex: none; height: 1.5rem; width: 1.5rem; }
 .palette-option[data-palette="blue"] .swatch { background: linear-gradient(135deg, #4F76A3 50%, #93B0CF 50%); }
@@ -269,7 +363,8 @@ input[type="text"], input:not([type]), #typed-answer, select {
 .confirm-panel p { line-height: 1.5; overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .chip, .chapter-tile, .segment { transition: background-color .12s ease, color .12s ease; }
+  .chip, .chapter-tile, .segment, .tile { transition: background-color .12s ease, color .12s ease; }
+  .review-progress span { transition: width .2s ease; }
 }
 
 @media (max-width: 359px) {

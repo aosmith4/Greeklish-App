@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { loadProgress, loadSettings, type StorageLike } from './localState'
-import { chooseOption, toggleChapter } from './test/ui'
+import { chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import { definiteArticle, type Case, type GrammaticalNumber, type Gender } from './vocab/grammar'
 import { formLabel } from './vocab/hints'
@@ -81,25 +81,30 @@ const submit = async (container: HTMLElement) => { await act(async () => { (cont
 const startNouns = async (container: HTMLElement, level: string) => {
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'forms')
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   await chooseOption(container, 'Forms', 'common')
   await chooseOption(container, 'Answer by', level)
   await click(container, 'Start')
 }
 
-test('Form building keeps Answer by, hides Direction, and needs more than the dictionary form', async () => {
+test('Form building keeps Answer by, hides Direction, and turns Dictionary off', async () => {
   const { container, storage } = await mount()
   await toggleChapter(container, 'Welcome')
+  expect(radioFor(container, 'Forms', 'dictionary').checked).toBe(true)
   await chooseOption(container, 'Practise', 'forms')
   expect(loadSettings(storage).activity).toBe('forms')
   expect(legends(container)).toContain('Answer by')
   expect(legends(container)).not.toContain('Direction')
   expect(container.textContent).toContain('Pick the form from three forms of the same word.')
-  expect(summary(container)).toContain('Form building needs words with more than one form')
-  expect(buttons(container).find(b => b.textContent === 'Start')!.disabled).toBe(true)
+  // Dictionary gives Form building nothing to ask, so it is turned off and Common takes its place.
+  expect(radioFor(container, 'Forms', 'dictionary').disabled).toBe(true)
+  expect(radioFor(container, 'Forms', 'common').checked).toBe(true)
+  expect(container.textContent).toContain('Dictionary is off: Form building never asks for the dictionary form')
+  expect(buttons(container).find(b => b.textContent === 'Start')!.disabled).toBe(false)
 
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
-  await chooseOption(container, 'Forms', 'common')
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   // Chapter 1's 12 nouns, each in 5 forms besides the dictionary form (no vocative under Common).
   expect(summary(container)).toContain('60 prompts')
 })
@@ -146,8 +151,21 @@ test('Choices offer three forms of the same word, and the review resumes after a
   const second = await mount(storage)
   expect(second.container.querySelector('.prompt-text')!.textContent).toBe(shown)
   expect(verdict(second.container)).toBe('Correct!')
+  await click(second.container, 'Pause')
   await click(second.container, 'Statistics')
   expect(second.container.querySelector('[aria-label="By activity"]')!.textContent).toContain('Form buildingInsufficient data (1 answered)')
   await click(second.container, 'Study')
-  expect(second.container.querySelector('.resume-strip')!.textContent).toContain('Form building: Chapter 1, 60 forms')
+  expect(second.container.querySelector('.resume-strip')!.textContent).toContain('Form building in chapter 1, 1 of 20 answered')
+})
+
+test('the instruction is shown on the first three prompts of a review, then left out', async () => {
+  const { container } = await mount()
+  await startNouns(container, 'multiple-choice')
+  for (let index = 1; index <= 3; index += 1) {
+    expect(container.querySelector('.form-instruction')!.textContent).toBe('Give it with its article.')
+    await act(async () => { (container.querySelector('.choices .choice') as HTMLButtonElement).click() })
+    await click(container, 'Next')
+  }
+  expect(container.querySelector('.prompt-text')).not.toBeNull()
+  expect(container.querySelector('.form-instruction')).toBeNull()
 })

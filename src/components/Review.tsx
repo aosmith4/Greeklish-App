@@ -1,15 +1,18 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { missingPhraseArticle } from '../agreement'
+import { diffAnswer, type DiffPart } from '../answerDiff'
 import { missingArticle } from '../formBuilding'
 import type { HintPreference } from '../localState'
 import type { ReviewPrompt } from '../reviewEngine'
 import { definiteArticle } from '../vocab/grammar'
 import { formLabel, formLabelLong } from '../vocab/hints'
-import type { Feedback } from './types'
+import { ActionBar, Feedback, NextButton } from './ActionBar'
+import { GrammarLabel } from './controls'
+import type { Feedback as FeedbackState } from './types'
 
 interface ReviewProps {
   prompt: ReviewPrompt
-  feedback?: Feedback
+  feedback?: FeedbackState
   answer: string
   hintSeen: boolean
   setAnswer: (answer: string) => void
@@ -30,6 +33,11 @@ function withArticle(prompt: ReviewPrompt): string {
 
 const LEVEL_NAMES = { 'multiple-choice': 'Choices', 'loose-answer': 'Typing', 'strict-answer': 'Exact typing' } as const
 
+/** The letters of a typed answer, with those that differ marked: wrong or extra ones in `del`, the right ones in `ins`. */
+function marked(parts: readonly DiffPart[], Tag: 'del' | 'ins') {
+  return parts.map((part, index) => (part.changed ? <Tag key={index}>{part.text}</Tag> : part.text))
+}
+
 /** Form building: what the answer must include. Nouns need their article (the vocative has none); verbs may add a pronoun. */
 function formInstruction(prompt: ReviewPrompt): string | undefined {
   const { entry } = prompt
@@ -40,6 +48,9 @@ function formInstruction(prompt: ReviewPrompt): string | undefined {
 
 export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, submit, choose, next, exercises, hintPreference = 'always' }: ReviewProps) {
   const [revealedFor, setRevealedFor] = useState<number>()
+  // The typed answer field stays mounted, focused and read-only through feedback, so a phone keeps its keyboard up
+  // from one prompt to the next: Enter, or a tap on Next, moves on without leaving the field.
+  const field = useRef<HTMLInputElement>(null)
   const hintVisible = Boolean(prompt.hint) && (prompt.hintRequired || hintPreference === 'always' || revealedFor === prompt.attempt || Boolean(feedback))
   const choice = prompt.challengeLevel === 'multiple-choice'
   const unavailable = choice && prompt.multipleChoice?.status === 'unavailable'
@@ -47,58 +58,97 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
   const agreement = prompt.activity === 'agreement'
   // Form building and Agreement are both answered in Greek with a grammar label that is the question.
   const forms = prompt.activity === 'forms' || agreement
-  const instruction = agreement ? 'Give the phrase: article, adjective, noun.' : forms ? formInstruction(prompt) : undefined
+  // What the answer must include, on a review's first few prompts: after that it is known, and a missing article is still explained.
+  const instruction = prompt.attempt > 3 ? undefined : agreement ? 'Give the phrase: article, adjective, noun.' : forms ? formInstruction(prompt) : undefined
+  // Agreement's adjective and noun on their own lines, so a long pair does not break mid-phrase: "καινούριος" / "+ το μουσείο".
+  const [adjective, noun] = agreement ? prompt.promptText.split(' + ') : []
   const level = prompt.challengeLevel
   const noArticle = feedback && !feedback.correct && level !== 'multiple-choice' && (agreement
     ? missingPhraseArticle(answer, prompt.acceptedAnswers, level)
     : forms && missingArticle(answer, prompt.entry, level))
+  // Activities that grade every letter mark the letters that differ: Form building and Agreement, and Exact typing.
+  const diff = feedback && !feedback.correct && level !== 'multiple-choice' && (forms || level === 'strict-answer')
+    ? diffAnswer(answer, prompt.acceptedAnswers, level)
+    : undefined
+  const answerLang = prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined
+  // Focus the field inside the tap itself (iOS raises the keyboard only then); the next render makes it editable again.
+  const goNext = () => {
+    const input = field.current
+    if (input) { input.readOnly = false; input.focus() }
+    next()
+  }
   return (
-    <section className="card review-card" aria-labelledby="review-title">
-      <p className="eyebrow">{agreement ? 'Agreement' : forms ? 'Form building' : prompt.direction === 'greek-to-english' ? 'Greek to English' : 'English to Greek'} · {LEVEL_NAMES[prompt.challengeLevel]}</p>
-      <h2 id="review-title" className="prompt-text" lang={forms || prompt.direction === 'greek-to-english' ? 'el' : undefined}>{prompt.promptText}</h2>
-      {prompt.hint && (hintVisible
-        ? <p className="form-hint"><abbr title={formLabelLong(prompt.entry.features, prompt.entry.pos)}>{prompt.hint}</abbr></p>
-        : <button type="button" className="hint-button" onClick={() => setRevealedFor(prompt.attempt)}>Show hint</button>)}
-      {instruction && <p className="form-instruction">{instruction}</p>}
-      {unavailable ? (
-        <>
-          <p className="empty-state" role="status">Multiple choice is not available for this prompt because there are not enough distinct options in this selection.</p>
-          <button className="primary-action" onClick={exercises}>Change challenge level</button>
-        </>
-      ) : choice && prompt.multipleChoice?.status === 'available' ? (
-        <div className="choices" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}>
-          {prompt.multipleChoice.choices.map(c => (
-            <button
-              key={c.text}
-              className={`choice ${feedback && c.isCorrect ? 'correct' : ''} ${feedback?.selected === c.text && !c.isCorrect ? 'incorrect' : ''}`}
-              disabled={Boolean(feedback)}
-              onClick={() => choose(c)}
-            >{c.text}</button>
-          ))}
-        </div>
-      ) : (
-        <form onSubmit={e => { e.preventDefault(); if (!feedback) submit() }}>
-          <label className="field-label" htmlFor="typed-answer">
-            Your answer in {prompt.requiredAnswerLanguage}
-            <input id="typed-answer" value={answer} disabled={Boolean(feedback)} lang={greek ? 'el' : undefined} inputMode="text" onFocus={greek ? onHint : undefined} onChange={e => setAnswer(e.target.value)} autoComplete="off" />
-          </label>
-          {greek && !hintSeen && <p className="keyboard-hint">Switch to your Greek keyboard to enter Greek letters.</p>}
-          <button className="primary-action" type="submit" disabled={Boolean(feedback) || !answer.trim()}>Submit answer</button>
-        </form>
-      )}
-      {feedback && (
-        <div className={feedback.correct ? 'feedback correct-feedback' : 'feedback incorrect-feedback'} role="status">
-          <strong className="feedback-verdict">{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
-          {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}>{prompt.expectedAnswer}</span></span>}
-          {noArticle && <span className="feedback-alternatives"> The article is part of the answer.</span>}
-          {agreement
-            ? <span className="feedback-form" lang="el"> {prompt.expectedAnswer}, {prompt.hint}</span>
-            : <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{forms || prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>}
-          {prompt.alsoAccepted.length > 0 && <span className="feedback-alternatives" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}> Also accepted: {prompt.alsoAccepted.join(', ')}</span>}
-          {forms && <span className="feedback-alternatives"> Meaning: {agreement && prompt.partner ? `${prompt.entry.wordEnglish} + ${prompt.partner.wordEnglish}` : prompt.entry.english}</span>}
-          <button className="primary-action" onClick={next}>Next</button>
-        </div>
-      )}
-    </section>
+    <>
+      <section className="card review-card" aria-labelledby="review-title">
+        <p className="eyebrow">{agreement ? 'Agreement' : forms ? 'Form building' : prompt.direction === 'greek-to-english' ? 'Greek to English' : 'English to Greek'} · {LEVEL_NAMES[prompt.challengeLevel]}</p>
+        <h2 id="review-title" className={agreement && noun ? 'prompt-text agreement-prompt' : 'prompt-text'} lang={forms || prompt.direction === 'greek-to-english' ? 'el' : undefined}>
+          {agreement && noun ? <><span className="agree-part">{adjective}</span> <span className="agree-part">+ {noun}</span></> : prompt.promptText}
+        </h2>
+        {prompt.hint && (hintVisible
+          ? <p className="form-hint"><GrammarLabel key={prompt.attempt} short={prompt.hint} long={formLabelLong(prompt.entry.features, prompt.entry.pos)} /></p>
+          : <button type="button" className="hint-button" onClick={() => setRevealedFor(prompt.attempt)}>Show hint</button>)}
+        {instruction && <p className="form-instruction">{instruction}</p>}
+        {unavailable ? (
+          <>
+            <p className="empty-state" role="status">Multiple choice is not available for this prompt because there are not enough distinct options in this selection.</p>
+            <button className="primary-action" onClick={exercises}>Change challenge level</button>
+          </>
+        ) : choice && prompt.multipleChoice?.status === 'available' ? (
+          <div className="choices" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}>
+            {prompt.multipleChoice.choices.map(c => (
+              <button
+                key={c.text}
+                className={`choice ${feedback && c.isCorrect ? 'correct' : ''} ${feedback?.selected === c.text && !c.isCorrect ? 'incorrect' : ''}`}
+                disabled={Boolean(feedback)}
+                onClick={() => choose(c)}
+              >{c.text}</button>
+            ))}
+          </div>
+        ) : (
+          <form id="answer-form" onSubmit={e => { e.preventDefault(); if (!feedback) { submit(); field.current?.focus() } }}>
+            <label className="field-label" htmlFor="typed-answer">
+              Your answer in {prompt.requiredAnswerLanguage}
+              <input
+                id="typed-answer"
+                ref={field}
+                value={answer}
+                readOnly={Boolean(feedback)}
+                className={feedback ? (feedback.correct ? 'answer-correct' : 'answer-wrong') : undefined}
+                lang={greek ? 'el' : undefined}
+                inputMode="text"
+                onFocus={greek ? onHint : undefined}
+                onChange={e => { if (!feedback) setAnswer(e.target.value) }}
+                onKeyDown={e => {
+                  // During feedback the action bar holds Next, not Submit: Enter goes to the next prompt.
+                  if (e.key === 'Enter' && feedback && !e.repeat && !e.nativeEvent.isComposing) { e.preventDefault(); goNext() }
+                }}
+                autoComplete="off"
+              />
+            </label>
+            {greek && !hintSeen && <p className="keyboard-hint">Switch to your Greek keyboard to enter Greek letters.</p>}
+          </form>
+        )}
+        {feedback && (
+          <Feedback correct={feedback.correct}>
+            {!feedback.correct && (diff ? (
+              <span className="feedback-diff">
+                <span className="diff-row"><span className="diff-label">Your answer:</span> <span lang={answerLang}>{marked(diff.typed, 'del')}</span></span>
+                <span className="diff-row feedback-expected"><span className="diff-label">Expected answer:</span> <span lang={answerLang}>{marked(diff.expected, 'ins')}</span></span>
+              </span>
+            ) : <span className="feedback-expected"> Expected answer: <span lang={answerLang}>{prompt.expectedAnswer}</span></span>)}
+            {noArticle && <span className="feedback-alternatives"> The article is part of the answer.</span>}
+            {agreement
+              ? <span className="feedback-form" lang="el"> {prompt.expectedAnswer}, {prompt.hint}</span>
+              : <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{forms || prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>}
+            {prompt.alsoAccepted.length > 0 && <span className="feedback-alternatives" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}> Also accepted: {prompt.alsoAccepted.join(', ')}</span>}
+            {forms && <span className="feedback-alternatives"> Meaning: {agreement && prompt.partner ? `${prompt.entry.wordEnglish} + ${prompt.partner.wordEnglish}` : prompt.entry.english}</span>}
+          </Feedback>
+        )}
+      </section>
+      {/* After a choice, focus moves to Next; after typing it stays in the field, where Enter also goes on. */}
+      {feedback
+        ? <NextButton onNext={choice ? next : goNext} autoFocus={choice} />
+        : !choice && <ActionBar><button className="primary-action" type="submit" form="answer-form" disabled={!answer.trim()}>Submit answer</button></ActionBar>}
+    </>
   )
 }

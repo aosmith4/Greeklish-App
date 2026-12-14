@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { LOCAL_STATE_KEYS, loadSettings, type StorageLike } from './localState'
-import { chapterTile, chooseOption, toggleChapter } from './test/ui'
+import { chapterTile, chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
 
@@ -51,32 +51,82 @@ test('chapter tiles show word counts, and choosing chapters updates the summary'
   const { container, storage } = await mount()
   expect(chapterTile(container, 'Welcome').getAttribute('aria-label')).toBe('Chapter 1, Welcome, 19 words')
   expect(chapterTile(container, 'Numbers').textContent).toBe('Numbers71 words')
-  expect(summary(container)).toContain('All chapters')
+  expect(summary(container)).toContain('Meaning in all chapters')
   // Every word has exactly one dictionary form, so the default selection has one prompt per word in words.csv.
   const wordCount = file('words.csv').trim().split('\n').length - 1
-  expect(summary(container)).toContain(`All words, dictionary form, ${wordCount} prompts`)
+  // A review is the session length (20 by default) out of every prompt the choices allow.
+  expect(summary(container)).toContain(`All words, dictionary form, choices in mixed directions, 20 of ${wordCount} prompts`)
   await toggleChapter(container, 'Welcome')
   await toggleChapter(container, 'Numbers')
-  expect(summary(container)).toContain('Chapter 1 and Numbers')
+  expect(summary(container)).toContain('Meaning in chapter 1 and Numbers')
   expect(container.querySelector('.picked')!.textContent).toBe('Welcome · Numbers')
   expect(loadSettings(storage).selectedChapters).toEqual(['1', 'numbers'])
   await click(container, 'Clear')
-  expect(summary(container)).toContain('All chapters')
+  expect(summary(container)).toContain('Meaning in all chapters')
+})
+
+test('the Start bar names the activity and how it is answered', async () => {
+  const { container } = await mount()
+  await toggleChapter(container, 'Welcome')
+  await chooseOption(container, 'Answer by', 'loose-answer')
+  await chooseOption(container, 'Direction', 'english-to-greek')
+  expect(summary(container)).toMatch(/^Meaning in chapter 1All words, dictionary form, typing to Greek, \d+ prompts$/)
+  await chooseOption(container, 'Forms', 'common')
+  await chooseOption(container, 'Practise', 'forms')
+  expect(summary(container)).toMatch(/^Form building in chapter 1All words, common forms, typing, 20 of \d+ prompts$/)
+  // Accent is always answered by tapping, so the summary names no answer mode.
+  await chooseOption(container, 'Practise', 'accent')
+  expect(summary(container)).toMatch(/^Accent in chapter 1All words, common forms, 20 of \d+ prompts$/)
+  // With no limit the review goes on through every prompt.
+  await chooseOption(container, 'Session length', '0')
+  expect(summary(container)).toMatch(/^Accent in chapter 1All words, common forms, \d+ prompts$/)
+})
+
+test('Practise comes first, and each activity keeps its own Forms and Answer by', async () => {
+  const { container, storage } = await mount()
+  const headings = () => Array.from(container.querySelectorAll('.study h2')).map(h => h.textContent)
+  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'How to answer', 'Session length'])
+  await chooseOption(container, 'Answer by', 'loose-answer')
+
+  await chooseOption(container, 'Practise', 'forms')
+  expect(radioFor(container, 'Forms', 'common').checked).toBe(true)
+  expect(radioFor(container, 'Answer by', 'loose-answer').checked).toBe(true)
+  await chooseOption(container, 'Forms', 'all')
+  await chooseOption(container, 'Answer by', 'strict-answer')
+
+  // Accent is answered by tapping, so How to answer goes, and its Forms preset is its own.
+  await chooseOption(container, 'Practise', 'accent')
+  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'Session length'])
+  await chooseOption(container, 'Forms', 'dictionary')
+
+  await chooseOption(container, 'Practise', 'recall')
+  expect(radioFor(container, 'Forms', 'dictionary').checked).toBe(true)
+  expect(radioFor(container, 'Answer by', 'loose-answer').checked).toBe(true)
+  await chooseOption(container, 'Practise', 'forms')
+  expect(radioFor(container, 'Forms', 'all').checked).toBe(true)
+  expect(radioFor(container, 'Answer by', 'strict-answer').checked).toBe(true)
+  expect(loadSettings(storage).practiceByActivity).toEqual({
+    recall: { formsPreset: 'dictionary', challengeLevel: 'loose-answer' },
+    accent: { formsPreset: 'dictionary' },
+    forms: { formsPreset: 'all', challengeLevel: 'strict-answer' },
+  })
 })
 
 test('word chips count words in the chosen chapters and hide types with none', async () => {
   const { container } = await mount()
   await toggleChapter(container, 'Welcome')
-  expect(chip(container, 'Words', 'Nouns').textContent).toBe('Nouns12')
-  expect(chip(container, 'Words', 'Numbers')).toBeUndefined()
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
-  expect(summary(container)).toContain('Nouns, dictionary form, 12 prompts')
-  expect(chip(container, 'Words', 'All').getAttribute('aria-pressed')).toBe('false')
+  await openWords(container)
+  expect(chip(container, 'Word types', 'Nouns').textContent).toBe('Nouns12')
+  expect(chip(container, 'Word types', 'Numbers')).toBeUndefined()
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
+  expect(summary(container)).toContain('Nouns, dictionary form, choices in mixed directions, 12 prompts')
+  expect(chip(container, 'Word types', 'All').getAttribute('aria-pressed')).toBe('false')
 })
 
 test('Custom shows only the grammar in the chosen words and narrows to it', async () => {
   const { container, storage } = await mount()
-  await act(async () => { chip(container, 'Words', 'Verbs').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Verbs').click() })
   await chooseOption(container, 'Forms', 'custom')
   const groups = Array.from(container.querySelectorAll('.custom-forms [role="group"]')).map(g => g.getAttribute('aria-label'))
   expect(groups).toEqual(['Number', 'Tense', 'Person'])
@@ -94,12 +144,37 @@ test('starting remembers the chapters, and "Last used" brings them back', async 
   await toggleChapter(container, 'Communicate')
   await click(container, 'Start')
   expect(loadSettings(storage).lastChapters).toEqual(['2'])
-  await click(container, 'Study')
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+  await click(container, 'Pause')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
   await click(container, 'Clear')
   await click(container, 'Last used')
   expect(chapterTile(container, 'Communicate').getAttribute('aria-pressed')).toBe('true')
   expect(button(container, 'Last used')).toBeUndefined()
+})
+
+test('Start again offers the last setups other than the one chosen now, and starts one in a tap', async () => {
+  const { container, storage } = await mount()
+  const tiles = () => Array.from(container.querySelectorAll('.recent-setup')).map(tile => tile.textContent)
+  await toggleChapter(container, 'Welcome')
+  await click(container, 'Start')
+  await click(container, 'Pause')
+  // The setup just started is the one chosen now, so it is not offered.
+  expect(container.textContent).not.toContain('Start again')
+
+  await chooseOption(container, 'Practise', 'accent')
+  await toggleChapter(container, 'Welcome')
+  await toggleChapter(container, 'Communicate')
+  expect(tiles()).toEqual(['MeaningChapter 1, dictionary form, choices in mixed directions, 20 prompts'])
+  await click(container, 'Start')
+  await click(container, 'Pause')
+  expect(tiles()).toEqual(['MeaningChapter 1, dictionary form, choices in mixed directions, 20 prompts'])
+
+  // One tap brings back every choice of that setup and starts it; the Accent setup is offered in its place.
+  await act(async () => { (container.querySelector('.recent-setup') as HTMLButtonElement).click() })
+  expect(container.querySelector('.review-header')).not.toBeNull()
+  expect(loadSettings(storage)).toMatchObject({ activity: 'recall', selectedChapters: ['1'] })
+  await click(container, 'Pause')
+  expect(tiles()).toEqual(['AccentChapter 2, dictionary form, 20 prompts'])
 })
 
 test('the Resume strip follows the saved review, and taps on Study do not read it', async () => {
@@ -110,20 +185,21 @@ test('the Resume strip follows the saved review, and taps on Study do not read i
   expect(container.querySelector('.resume-strip')).toBeNull()
   await toggleChapter(container, 'Communicate')
   await click(container, 'Start')
-  await click(container, 'Study')
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+  await click(container, 'Pause')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
 
   // Changing the choices on Study neither reads the saved review nor changes the strip.
   reads.length = 0
   await toggleChapter(container, 'Welcome')
-  await act(async () => { chip(container, 'Words', 'Nouns').click() })
+  await openWords(container)
+  await act(async () => { chip(container, 'Word types', 'Nouns').click() })
   expect(reads.filter(key => key === LOCAL_STATE_KEYS.savedSession)).toEqual([])
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapter 2, 29 forms')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
 
   // A new review replaces the saved one, and the strip describes the new one.
   await click(container, 'Start')
-  await click(container, 'Study')
-  expect(container.querySelector('.resume-strip')!.textContent).toContain('Chapters 1, 2, 25 forms')
+  await click(container, 'Pause')
+  expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapters 1, 2, 0 of 20 answered')
 
   // Once the saved review is gone, the strip goes too.
   storage.removeItem(LOCAL_STATE_KEYS.savedSession)
@@ -133,13 +209,20 @@ test('the Resume strip follows the saved review, and taps on Study do not read i
 })
 
 test('Tags appear only when the vocabulary has tags, and narrow the words', async () => {
-  expect((await mount(new MemoryStorage(), untagged())).container.textContent).not.toContain('Tags')
+  const plain = (await mount(new MemoryStorage(), untagged())).container
+  expect(plain.querySelector('.disclosure-row')!.textContent).toBe('WordsAll word types')
+  await openWords(plain)
+  expect(plain.textContent).not.toContain('Tags')
   document.body.replaceChildren()
   const { container, storage } = await mount(new MemoryStorage(), tagged())
+  expect(container.querySelector('.disclosure-row')!.textContent).toBe('WordsAll word types and tags')
+  await openWords(container)
   expect(chip(container, 'Tags', 'At home').textContent).toBe('At home2')
   await act(async () => { chip(container, 'Tags', 'At home').click() })
   expect(summary(container)).toContain('2 prompts')
   expect(loadSettings(storage).selectedTags).toEqual(['at-home'])
+  // The row says what the closed panel holds, so a choice there is never hidden.
+  expect(container.querySelector('.disclosure-row')!.textContent).toBe('WordsTags: At home')
 })
 
 test('the colour setting switches the palette and persists', async () => {

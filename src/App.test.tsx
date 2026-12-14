@@ -2,7 +2,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { defaultLearnerSettings, loadSettings, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadSettings, saveSettings, type LearnerSettings, type StorageLike } from './localState'
 import { chooseOption } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 
@@ -104,12 +104,107 @@ test('starts a strict Greek typed review and exposes the language hint and acces
   expect(container.textContent).toContain('Next')
 })
 
+test('a typed answer keeps the field focused, and Enter or Next moves on without leaving it', async () => {
+  const { container } = await renderApp(new MemoryStorage())
+  await chooseOption(container, 'Answer by', 'loose-answer')
+  // Two forms: a review with a length would end after two prompts, and this one runs three.
+  await chooseOption(container, 'Session length', '0')
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Start') as HTMLButtonElement).click() })
+  const input = container.querySelector('#typed-answer') as HTMLInputElement
+  // The prototype's setter, so React sees the change (setting input.value directly hides it from React).
+  const typeText = (text: string) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, text); input.dispatchEvent(new Event('input', { bubbles: true })) }
+  const typeAndSubmit = async () => {
+    await act(async () => { input.focus(); typeText('wrong') })
+    await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+  }
+
+  // Submit answer waits in the action bar at the bottom of the screen; after an answer, Next takes its place.
+  expect(container.querySelector('.action-bar')!.textContent).toBe('Submit answer')
+  await typeAndSubmit()
+  expect(container.querySelector('.feedback')).not.toBeNull()
+  expect(container.querySelector('.action-bar')!.textContent).toBe('Next')
+  expect(container.querySelector('.feedback button')).toBeNull()
+  expect(input.className).toBe('answer-wrong')
+  // Read-only, not disabled: the field keeps focus (and a phone its keyboard) and still shows what was typed.
+  expect(input.readOnly).toBe(true)
+  expect(input.disabled).toBe(false)
+  expect(input.value).toBe('wrong')
+  expect(document.activeElement).toBe(input)
+  // Typing during feedback changes nothing.
+  await act(async () => { typeText('changed') })
+  expect(input.value).toBe('wrong')
+
+  await act(async () => { input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })) })
+  expect(container.querySelector('.feedback')).toBeNull()
+  expect(container.querySelector('#typed-answer')).toBe(input)
+  expect(input.readOnly).toBe(false)
+  expect(input.value).toBe('')
+  expect(document.activeElement).toBe(input)
+
+  // A tap on Next also leaves focus in the field. A held-down Enter (a key repeat) does not skip the feedback.
+  await typeAndSubmit()
+  await act(async () => { input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat: true, bubbles: true, cancelable: true })) })
+  expect(container.querySelector('.feedback')).not.toBeNull()
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Next') as HTMLButtonElement).click() })
+  expect(container.querySelector('.feedback')).toBeNull()
+  expect(document.activeElement).toBe(input)
+  expect(input.readOnly).toBe(false)
+})
+
+test('a review shows how far it has got, ends with what was missed, and practises it again', async () => {
+  const storage = new MemoryStorage()
+  const { container } = await renderApp(storage)
+  await chooseOption(container, 'Answer by', 'loose-answer')
+  await chooseOption(container, 'Direction', 'greek-to-english')
+  const button = (text: string) => Array.from(container.querySelectorAll('button')).find((item) => item.textContent === text)
+  const click = async (text: string) => { await act(async () => { button(text)!.click() }) }
+  const input = () => container.querySelector('#typed-answer') as HTMLInputElement
+  const meaning: Record<string, string> = { γεια: 'hello', τρέχω: 'run' }
+  const reply = async (right: boolean) => {
+    const text = right ? meaning[container.querySelector('#review-title')!.textContent!] : 'wrong'
+    await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input(), text); input().dispatchEvent(new Event('input', { bubbles: true })) })
+    await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+  }
+  const count = () => container.querySelector('.review-count')!.textContent
+
+  // Two forms make a review of two prompts. The header replaces the tabs with Pause and the count.
+  await click('Start')
+  expect(container.querySelector('nav')).toBeNull()
+  expect(count()).toBe('0 of 2')
+  const missed = container.querySelector('#review-title')!.textContent!
+  await reply(false)
+  expect(count()).toBe('1 of 2')
+  expect(container.querySelector('[role="progressbar"]')!.getAttribute('aria-valuenow')).toBe('1')
+  await click('Next')
+  await reply(true)
+  await click('Next')
+
+  // The end: the score, the form missed with its meaning, and no saved review to resume.
+  expect(container.querySelector('.summary-score')!.textContent).toBe('1 of 2right first time')
+  expect(container.querySelector('.missed-list')!.textContent).toBe(`${missed}${meaning[missed]}`)
+  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+  expect(document.activeElement?.textContent).toBe('Practise this one again')
+
+  // Practising what was missed is a review of that form alone.
+  await click('Practise this one again')
+  expect(count()).toBe('0 of 1')
+  expect(container.querySelector('#review-title')!.textContent).toBe(missed)
+  await reply(true)
+  await click('Next')
+  expect(container.querySelector('.summary-score')!.textContent).toBe('1 of 1right first time')
+  expect(container.textContent).toContain('Nothing missed.')
+  expect(button('Start another')).toBeDefined()
+  await click('Back to Study')
+  expect(container.querySelector('.study')).not.toBeNull()
+  expect(container.querySelector('.resume-strip')).toBeNull()
+})
+
 test('multiple choice unavailable explains the limitation and keeps a route to exercises', async () => {
   const { container } = await renderApp(new MemoryStorage())
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Start') as HTMLButtonElement).click() })
   expect(container.textContent).toContain('Multiple choice is not available')
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Change challenge level') as HTMLButtonElement).click() })
-  expect(container.textContent).toContain('How to practise')
+  expect(container.querySelector('.study')).not.toBeNull()
 })
 
 test('multiple choice submits from its choice value and locks choices after feedback', async () => {
@@ -117,9 +212,14 @@ test('multiple choice submits from its choice value and locks choices after feed
   await act(async () => { (Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'Start') as HTMLButtonElement).click() })
   const choices = container.querySelectorAll('.choice')
   expect(choices.length).toBe(3)
+  // A choice is the answer, so the action bar appears only with Next.
+  expect(container.querySelector('.action-bar')).toBeNull()
   await act(async () => { (choices[0] as HTMLButtonElement).click() })
+  expect(container.querySelector('.action-bar')!.textContent).toBe('Next')
   expect(Array.from(container.querySelectorAll('.choice')).every((button) => (button as HTMLButtonElement).disabled)).toBe(true)
   expect(container.querySelector('[role="status"]')?.textContent).toMatch(/Correct|Not quite/)
+  // Focus moves to Next, so Enter or Space goes on.
+  expect(document.activeElement?.textContent).toBe('Next')
 })
 
 test('opens settings and persists the light appearance preference', async () => {

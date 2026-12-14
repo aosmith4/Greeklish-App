@@ -47,3 +47,12 @@ test('in always mode an optional hint is shown at once', async () => {
   const container = await render(genPl, 'always')
   expect(container.querySelector('.form-hint')?.textContent).toBe('gen. pl.')
 })
+
+test('a tap spells the grammar label out, and another tap shortens it again', async () => {
+  const container = await render(genPl, 'always')
+  const label = () => container.querySelector('.form-hint .grammar-label') as HTMLButtonElement
+  await act(async () => { label().click() })
+  expect(container.querySelector('.form-hint')?.textContent).toBe('genitive plural')
+  await act(async () => { label().click() })
+  expect(container.querySelector('.form-hint')?.textContent).toBe('gen. pl.')
+})

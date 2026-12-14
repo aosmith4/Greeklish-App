@@ -219,13 +219,48 @@ describe('forms, hints and accepted answers', () => {
     expect(createReviewPrompt(accSg, forms, 'loose-answer', 'english-to-greek').acceptedAnswers).toEqual(['φίλο'])
   })
 
-  it('prefers other forms of the same word as wrong options, and never offers an option that would also be correct', () => {
-    const others = [testEntry('x', { pos: 'noun', greek: 'σκύλος' }), testEntry('y', { pos: 'noun', greek: 'γάτα' })]
-    const result = createMultipleChoiceOptions(genPl, [...forms, ...others], 'english-to-greek', alwaysLow)
-    expect(result.status).toBe('available')
-    if (result.status !== 'available') return
+  it('prefers other words with the same grammar as wrong options, so a choice tests the meaning', () => {
+    const genitive = { case: 'gen', number: 'pl', gender: 'f' } as const
+    const others = [
+      testEntry('skylos:nom.sg.m', { wordId: 'skylos', pos: 'noun', greek: 'σκύλος', english: 'dog', features: { case: 'nom', number: 'sg', gender: 'm' } }),
+      testEntry('bira:gen.pl.f', { wordId: 'bira', pos: 'noun', greek: 'μπιρών', english: 'of the beers', features: genitive }),
+      testEntry('gata:gen.pl.f', { wordId: 'gata', pos: 'noun', greek: 'γατών', english: 'of the cats', features: genitive }),
+    ]
+    for (let seed = 0; seed < 10; seed += 1) {
+      for (const direction of ['english-to-greek', 'greek-to-english'] as const) {
+        const result = createMultipleChoiceOptions(genPl, [...forms, ...others], direction, () => seed / 10)
+        if (result.status !== 'available') throw new Error('expected choices')
+        const wrong = result.choices.filter((choice) => !choice.isCorrect).map((choice) => choice.text)
+        expect(wrong.sort()).toEqual(direction === 'english-to-greek' ? ['γατών', 'μπιρών'] : ['of the beers', 'of the cats'])
+      }
+    }
+  })
+
+  it('counts an answer shared by two forms of another word under the form with the same grammar', () => {
+    // "dogs" is the nom. and the acc. pl. of σκύλος; listed nom. first, it must still count as acc. pl.
+    const noun = (word: string, id: string, greek: string, english: string, c: 'nom' | 'acc', n: 'sg' | 'pl') =>
+      testEntry(`${word}:${id}`, { wordId: word, pos: 'noun', greek, english, features: { case: c, number: n, gender: 'm' } })
+    const accPl = noun('filos', 'acc.pl.m', 'φίλους', 'friends (acc.)', 'acc', 'pl')
+    const others = [
+      noun('skylos', 'nom.sg.m', 'σκύλος', 'dog', 'nom', 'sg'), noun('skylos', 'nom.pl.m', 'σκύλοι', 'dogs', 'nom', 'pl'), noun('skylos', 'acc.pl.m', 'σκύλους', 'dogs', 'acc', 'pl'),
+      noun('gatos', 'nom.sg.m', 'γάτος', 'cat', 'nom', 'sg'), noun('gatos', 'nom.pl.m', 'γάτοι', 'cats', 'nom', 'pl'), noun('gatos', 'acc.pl.m', 'γάτους', 'cats', 'acc', 'pl'),
+    ]
+    for (let seed = 0; seed < 10; seed += 1) {
+      const result = createMultipleChoiceOptions(accPl, [accPl, ...others], 'greek-to-english', () => seed / 10)
+      if (result.status !== 'available') throw new Error('expected choices')
+      expect(result.choices.filter((choice) => !choice.isCorrect).map((choice) => choice.text).sort()).toEqual(['cats', 'dogs'])
+    }
+  })
+
+  it('uses other forms of the same word only when nothing else is left, and never an option that would also be correct', () => {
+    const result = createMultipleChoiceOptions(genPl, [...forms, testEntry('x', { pos: 'noun', greek: 'σκύλος' })], 'english-to-greek', alwaysLow)
+    if (result.status !== 'available') throw new Error('expected choices')
     const wrong = result.choices.filter((choice) => !choice.isCorrect).map((choice) => choice.text)
-    expect(wrong.every((text) => ['φίλος', 'φίλο', 'φίλοι'].includes(text))).toBe(true)
+    expect(wrong).toContain('σκύλος')
+    expect(wrong.filter((text) => ['φίλος', 'φίλο', 'φίλοι'].includes(text))).toHaveLength(1)
+
+    const own = createMultipleChoiceOptions(genPl, forms, 'english-to-greek', alwaysLow)
+    expect(own.status).toBe('available')
 
     const english = createMultipleChoiceOptions(nomPl, [...forms, testEntry('z', { english: 'dog' })], 'greek-to-english', alwaysLow)
     if (english.status !== 'available') throw new Error('expected choices')

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
 import { describe, expect, test } from 'vitest'
-import { advanceActiveReview, hasResumableReview, resumeActiveReview, startActiveReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { advanceActiveReview, answeredCount as answeredInReview, hasResumableReview, isFinished, resumeActiveReview, startActiveReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { LOCAL_STATE_KEYS, answeredCount, defaultLearnerSettings, emptyProgress, loadProgress, loadSavedSession, loadSettings, saveProgress, saveSettings, totalsKey, type LearnerSettings, type StorageLike } from './localState'
 import { testEntry } from './test/vocabFixture'
 import type { PartOfSpeech } from './vocab/grammar'
@@ -37,6 +37,107 @@ const start = (context: ReviewContext, level: LearnerSettings = settings()) => {
 }
 const restore = (context: ReviewContext, pool = entries) => resumeActiveReview(pool, { ...context, random: () => { throw new Error('restore must not use random') } })
 const answer = (active: ActiveReview, correct: boolean, context: ReviewContext) => submitActiveReview(active, { correct }, context)
+
+describe('review length, results and practising what was missed', () => {
+  const many = Array.from({ length: 12 }, (_, index) => entry(`w${index}`))
+  /** Answers the prompt on screen and moves on, unless the review has finished. */
+  const step = (active: ActiveReview, correct: boolean, context: ReviewContext) => {
+    const answered = answer(active, correct, context)
+    return isFinished(answered) ? answered : advanceActiveReview(answered, context)!
+  }
+
+  test('a review has the session length, capped at the forms it can use, and finishes after that many answers', () => {
+    const { context } = setup()
+    expect(startActiveReview(many, settings({ sessionLength: 10 }), context)!.limit).toBe(10)
+    expect(startActiveReview(entries, settings({ sessionLength: 10 }), context)!.limit).toBe(5)
+    expect(startActiveReview(entries, settings({ sessionLength: 0 }), context)!.limit).toBeUndefined()
+
+    let active = startActiveReview(entries, settings({ sessionLength: 10 }), context)!
+    expect(answeredInReview(active)).toBe(0)
+    for (let index = 1; index <= 5; index += 1) {
+      active = answer(active, true, context)
+      expect(answeredInReview(active)).toBe(index)
+      expect(isFinished(active)).toBe(index === 5)
+      if (index < 5) active = advanceActiveReview(active, context)!
+    }
+  })
+
+  test('results count first answers right, and list each missed entry once, in the order it was first missed', () => {
+    const { context } = setup()
+    let active = startActiveReview(entries, settings({ sessionLength: 0 }), context)!
+    const firstMissed = active.prompt.entry.id
+    active = step(active, false, context)
+    active = step(active, true, context)
+    const secondMissed = active.prompt.entry.id
+    active = step(active, false, context)
+    expect(active.results).toEqual({ correct: 1, missed: [firstMissed, secondMissed] })
+    // A missed entry that comes back and is missed again is listed once.
+    while (active.prompt.entry.id !== firstMissed) active = step(active, true, context)
+    active = answer(active, false, context)
+    expect(active.results.missed).toEqual([firstMissed, secondMissed])
+  })
+
+  test('the limit, results and queue survive a reload; a review saved before reviews had a length resumes with no limit', () => {
+    const { context, storage } = setup()
+    let active = startActiveReview(entries, settings({ sessionLength: 10 }), context)!
+    active = step(active, false, context)
+    active = answer(active, true, context)
+    const restored = restore(context)!
+    expect(restored).toMatchObject({ limit: 5, results: active.results, feedback: { correct: true } })
+    expect(answeredInReview(restored)).toBe(2)
+
+    const stored = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!)
+    delete stored.value.limit
+    delete stored.value.results
+    storage.setItem(LOCAL_STATE_KEYS.savedSession, JSON.stringify(stored))
+    const older = restore(context)!
+    expect(older.limit).toBeUndefined()
+    expect(older.results).toEqual({ correct: 0, missed: [] })
+    expect(answeredInReview(older)).toBe(2)
+  })
+
+  test.each([
+    ['a missed entry outside the review', (value: any) => { value.results.missed = ['elsewhere'] }],
+    ['a negative count', (value: any) => { value.results.correct = -1 }],
+    ['a limit of 0', (value: any) => { value.limit = 0 }],
+    ['an empty queue', (value: any) => { value.queueEntryIds = [] }],
+    ['a queue entry outside the review', (value: any) => { value.queueEntryIds = ['elsewhere'] }],
+  ])('a saved review with %s is discarded', (_name, change) => {
+    const { context, storage } = setup()
+    step(startActiveReview(entries, settings({ sessionLength: 10 }), context)!, false, context)
+    const stored = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!)
+    change(stored.value)
+    storage.setItem(LOCAL_STATE_KEYS.savedSession, JSON.stringify(stored))
+    expect(restore(context)).toBeUndefined()
+    expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+  })
+
+  test('practising what was missed draws only those forms, once each, with the whole review behind its choices', () => {
+    const { context } = setup()
+    let done = startActiveReview(entries, settings({ sessionLength: 10, challengeLevel: 'multiple-choice' }), context)!
+    for (let index = 0; index < 5; index += 1) done = step(done, index < 3, context)
+    expect(isFinished(done)).toBe(true)
+    const missed = done.results.missed
+    expect(missed).toHaveLength(2)
+
+    let again = startMissedReview(done, entries, context)!
+    expect(again).toMatchObject({ limit: 2, queueEntryIds: missed, eligibleEntryIds: done.eligibleEntryIds, selection: done.selection, results: { correct: 0, missed: [] } })
+    const shown: string[] = []
+    for (let index = 0; index < 2; index += 1) {
+      shown.push(again.prompt.entry.id)
+      // Two wrong choices come from the whole review; the two missed forms alone could not supply them.
+      expect(again.prompt.multipleChoice?.status).toBe('available')
+      if (index === 1) expect(restore(context)).toMatchObject({ queueEntryIds: missed, limit: 2 })
+      again = step(again, true, context)
+    }
+    expect(shown.sort()).toEqual([...missed].sort())
+    expect(isFinished(again)).toBe(true)
+
+    // Nothing missed, or a missed form gone from the vocabulary: nothing to practise.
+    expect(startMissedReview(again, entries, context)).toBeUndefined()
+    expect(startMissedReview(done, entries.filter(item => item.id !== missed[0]), context)).toBeUndefined()
+  })
+})
 
 describe('active review persistence', () => {
   test('restores an unanswered typed prompt with the same entry, direction, answer, attempt, and queue state', () => {

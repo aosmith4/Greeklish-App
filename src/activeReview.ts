@@ -13,6 +13,7 @@ import {
   type LearnerSettings,
   type SavedFeedback,
   type SavedSessionSelection,
+  type SessionResults,
   type StorageLike,
 } from './localState'
 import { articlesPool, wordFormsLookup } from './articles'
@@ -35,6 +36,23 @@ export interface ActiveReview {
   readonly feedback?: ReviewFeedback
   readonly selection: SavedSessionSelection
   readonly eligibleEntryIds: readonly string[]
+  /** The prompts the review ends after; undefined for no limit. */
+  readonly limit?: number
+  readonly results: SessionResults
+  /** The entries prompts are drawn from, when only some of `eligibleEntryIds` are practised (see `startMissedReview`). */
+  readonly queueEntryIds?: readonly string[]
+}
+
+const NO_RESULTS: SessionResults = { correct: 0, missed: [] }
+
+/** Prompts answered so far in the review, including the one on screen once it has feedback. */
+export function answeredCount(active: ActiveReview): number {
+  return active.prompt.attempt - (active.feedback ? 0 : 1)
+}
+
+/** True once the last prompt of a review with a limit has been answered: Next then ends it. */
+export function isFinished(active: ActiveReview): boolean {
+  return active.feedback !== undefined && active.limit !== undefined && answeredCount(active) >= active.limit
 }
 
 export interface ReviewContext {
@@ -101,8 +119,35 @@ function sessionOptions(eligibleEntries: readonly VocabularyEntry[], selection: 
  * session, and keeps settings and progress.
  */
 export function startActiveReview(eligible: readonly VocabularyEntry[], settings: LearnerSettings, context: ReviewContext, allEntries: readonly VocabularyEntry[] = eligible): ActiveReview | undefined {
-  const selection = selectionOf(settings)
-  const session = createReviewSession(sessionOptions(eligible, selection, context.random, allEntries))
+  // The length is capped at the forms the review can use, so a small selection is one pass through it.
+  const limit = settings.sessionLength ? Math.min(settings.sessionLength, eligible.length) : undefined
+  return begin(eligible, undefined, selectionOf(settings), limit, context, allEntries)
+}
+
+/**
+ * Starts a review of the forms missed in `done`, one prompt each. It keeps `done`'s selection and entries, so wrong
+ * choices, hints and accepted answers are exactly those of the review they were missed in. Returns `undefined`
+ * when nothing was missed or a missed form is no longer in the vocabulary.
+ */
+export function startMissedReview(done: ActiveReview, allEntries: readonly VocabularyEntry[], context: ReviewContext): ActiveReview | undefined {
+  const byId = new Map(allEntries.map((entry) => [entry.id, entry]))
+  const eligible = done.eligibleEntryIds.map((id) => byId.get(id))
+  const missed = done.results.missed.map((id) => byId.get(id))
+  if (!missed.length || !eligible.every(isEntry) || !missed.every(isEntry)) return undefined
+  return begin(eligible, missed, done.selection, missed.length, context, allEntries)
+}
+
+const isEntry = (entry: VocabularyEntry | undefined): entry is VocabularyEntry => entry !== undefined
+
+function begin(
+  eligible: readonly VocabularyEntry[],
+  queue: readonly VocabularyEntry[] | undefined,
+  selection: SavedSessionSelection,
+  limit: number | undefined,
+  context: ReviewContext,
+  allEntries: readonly VocabularyEntry[],
+): ActiveReview | undefined {
+  const session = createReviewSession({ ...sessionOptions(eligible, selection, context.random, allEntries), ...(queue ? { queueEntries: queue } : {}) })
   const first = session.nextPrompt()
   if (first.status !== 'ready') {
     clearSavedSession(context.storage)
@@ -114,6 +159,9 @@ export function startActiveReview(eligible: readonly VocabularyEntry[], settings
     prompt: first.prompt,
     selection,
     eligibleEntryIds: eligible.map((entry) => entry.id),
+    ...(limit ? { limit } : {}),
+    results: NO_RESULTS,
+    ...(queue ? { queueEntryIds: queue.map((entry) => entry.id) } : {}),
   }
   const saved = persist(active, context)
   context.onSaved?.(saved)
@@ -141,7 +189,11 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
     ...(prompt.activity === 'recall' ? {} : { activity: prompt.activity }),
   }, context.storage)
   active.session.recordAnswer(prompt, answer.correct ? 'correct' : 'incorrect')
-  const answered: ActiveReview = { ...active, feedback: { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) } }
+  const { correct, missed } = active.results
+  const results: SessionResults = answer.correct
+    ? { correct: correct + 1, missed }
+    : { correct, missed: missed.includes(prompt.entry.id) ? missed : [...missed, prompt.entry.id] }
+  const answered: ActiveReview = { ...active, results, feedback: { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) } }
   const saved = persist(answered, context)
   context.onSaved?.(recorded !== 'failed' && saved)
   return answered
@@ -154,7 +206,17 @@ export function advanceActiveReview(active: ActiveReview, context: ReviewContext
     clearSavedSession(context.storage)
     return undefined
   }
-  const advanced: ActiveReview = { sessionId: active.sessionId, session: active.session, prompt: next.prompt, selection: active.selection, eligibleEntryIds: active.eligibleEntryIds }
+  // The same review on its next prompt, without the last prompt's feedback.
+  const advanced: ActiveReview = {
+    sessionId: active.sessionId,
+    session: active.session,
+    prompt: next.prompt,
+    selection: active.selection,
+    eligibleEntryIds: active.eligibleEntryIds,
+    ...(active.limit ? { limit: active.limit } : {}),
+    results: active.results,
+    ...(active.queueEntryIds ? { queueEntryIds: active.queueEntryIds } : {}),
+  }
   const saved = persist(advanced, context)
   context.onSaved?.(saved)
   return advanced
@@ -177,15 +239,21 @@ export function hasResumableReview(entries: readonly VocabularyEntry[], context:
   return tryRestore(entries, context) !== undefined
 }
 
+/** The saved session, rebuilt but not resumed, for Study's Resume strip. It reads storage and never changes it. */
+export function resumableReview(entries: readonly VocabularyEntry[], context: ReviewContext): ActiveReview | undefined {
+  return tryRestore(entries, context)
+}
+
 /** Validates and rebuilds the saved session without changing storage. */
 function tryRestore(entries: readonly VocabularyEntry[], context: ReviewContext): ActiveReview | undefined {
   const byId = new Map(entries.map((entry) => [entry.id, entry]))
   const saved = loadSavedSession({ validEntryIds: new Set(byId.keys()) }, context.storage)
   if (!saved) return undefined
   // The saved queue is restored for the saved entry IDs. New CSV rows do not change it.
-  const eligible = saved.eligibleEntryIds.map((id) => byId.get(id)).filter((entry): entry is VocabularyEntry => entry !== undefined)
+  const eligible = saved.eligibleEntryIds.map((id) => byId.get(id)).filter(isEntry)
+  const queue = saved.queueEntryIds?.map((id) => byId.get(id)).filter(isEntry)
   const restored = eligible.length === saved.eligibleEntryIds.length
-    ? hydrateReviewSession(sessionOptions(eligible, saved.selection, context.random, entries), saved.queue)
+    ? hydrateReviewSession({ ...sessionOptions(eligible, saved.selection, context.random, entries), ...(queue ? { queueEntries: queue } : {}) }, saved.queue)
     : undefined
   if (!restored?.currentPrompt || !feedbackMatches(restored.currentPrompt, restored.currentPromptRecorded, saved.feedback)) return undefined
   return {
@@ -195,6 +263,10 @@ function tryRestore(entries: readonly VocabularyEntry[], context: ReviewContext)
     selection: saved.selection,
     eligibleEntryIds: saved.eligibleEntryIds,
     ...(saved.feedback ? { feedback: saved.feedback } : {}),
+    // A review saved before reviews had a length has no limit, and its results start now.
+    ...(saved.limit ? { limit: saved.limit } : {}),
+    results: saved.results ?? NO_RESULTS,
+    ...(saved.queueEntryIds ? { queueEntryIds: saved.queueEntryIds } : {}),
   }
 }
 
@@ -226,6 +298,9 @@ function persist(active: ActiveReview, context: ReviewContext): boolean {
     compatibilityFingerprint: sessionCompatibilityFingerprint(active.eligibleEntryIds, active.selection),
     queue: active.session.snapshot(),
     ...(active.feedback ? { feedback: active.feedback } : {}),
+    ...(active.limit ? { limit: active.limit } : {}),
+    results: active.results,
+    ...(active.queueEntryIds ? { queueEntryIds: active.queueEntryIds } : {}),
   }, context.storage)
 }
 

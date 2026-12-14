@@ -47,6 +47,8 @@ test('one eligible typed entry continues with a clean next prompt', async () => 
   const { container } = await renderApp(undefined, oneEntry)
   await select(container, 0, 'strict-answer')
   await select(container, 1, 'english-to-greek')
+  // One form, so a review with a length would end after it: this one has no limit.
+  await chooseOption(container, 'Session length', '0')
   await begin(container)
   const input = container.querySelector('#typed-answer') as HTMLInputElement
   await typeAnswer(input, 'wrong')
@@ -65,6 +67,8 @@ test('beginning again and primary navigation discard review state without changi
   const input = container.querySelector('#typed-answer') as HTMLInputElement
   await typeAnswer(input, 'wrong')
   await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+  // A review shows Pause in place of the tabs; Pause goes to Study, where the tabs are.
+  await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Pause') as HTMLButtonElement).click() })
   await act(async () => { (Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Settings') as HTMLButtonElement).click() })
   expect(container.textContent).toContain('Vocabulary status')
   expect(container.querySelector('#typed-answer')).toBeNull()

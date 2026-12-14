@@ -2,6 +2,10 @@ import { describe, expect, test } from 'vitest'
 import {
   LOCAL_STATE_KEYS,
   defaultLearnerSettings,
+  applySetup,
+  chooseActivity,
+  setupOf,
+  withRecentSetup,
   addAttempt,
   answeredCount,
   emptyProgress,
@@ -218,6 +222,88 @@ describe('local learner state', () => {
       expect(loadSavedSession({}, storage)).toBeUndefined()
     }
     expect(saveSavedSession({ ...session(), feedback: { correct: true, selected: 'x' } }, storage)).toBe(true)
+  })
+
+  describe('choosing an activity', () => {
+    test('each activity keeps its own Forms and Answer by; a new one starts from the current ones', () => {
+      const meaning: LearnerSettings = { ...defaultLearnerSettings, formsPreset: 'dictionary', challengeLevel: 'loose-answer' }
+      // Form building cannot use Dictionary, so it starts on Common; it takes Typing over from Meaning.
+      const forms = chooseActivity(meaning, 'forms')
+      expect(forms).toMatchObject({ activity: 'forms', formsPreset: 'common', challengeLevel: 'loose-answer' })
+      expect(forms.practiceByActivity).toEqual({ recall: { formsPreset: 'dictionary', challengeLevel: 'loose-answer' } })
+
+      // Accent is answered by tapping: it keeps a Forms preset but never takes or changes Answer by.
+      const accent = chooseActivity({ ...forms, formsPreset: 'all', challengeLevel: 'strict-answer' }, 'accent')
+      expect(accent).toMatchObject({ activity: 'accent', formsPreset: 'all', challengeLevel: 'strict-answer' })
+      const backToMeaning = chooseActivity({ ...accent, formsPreset: 'custom' }, 'recall')
+      expect(backToMeaning).toMatchObject({ activity: 'recall', formsPreset: 'dictionary', challengeLevel: 'loose-answer' })
+      expect(backToMeaning.practiceByActivity.accent).toEqual({ formsPreset: 'custom' })
+
+      // Going back to Form building brings back what it last used.
+      expect(chooseActivity(backToMeaning, 'forms')).toMatchObject({ formsPreset: 'all', challengeLevel: 'strict-answer' })
+      expect(chooseActivity(backToMeaning, 'recall')).toBe(backToMeaning)
+    })
+
+    test('keeps the choices of other activities across a reload, and repairs a preset an activity cannot use', () => {
+      const storage = new MemoryStorage()
+      const chosen = chooseActivity({ ...defaultLearnerSettings, challengeLevel: 'strict-answer' }, 'name')
+      expect(saveSettings(chosen, storage)).toBe(true)
+      expect(loadSettings(storage)).toEqual(chosen)
+
+      // Saved before Dictionary could be turned off: Form building with Dictionary gives no prompts, so it reads as Common.
+      storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...defaultLearnerSettings, activity: 'forms', formsPreset: 'dictionary' } }))
+      expect(loadSettings(storage)).toMatchObject({ activity: 'forms', formsPreset: 'common' })
+      // Saved before activities kept their own choices.
+      const older: Record<string, unknown> = { ...defaultLearnerSettings }
+      delete older.practiceByActivity
+      storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: older }))
+      expect(loadSettings(storage).practiceByActivity).toEqual({})
+      // An unknown activity or preset makes the record invalid, like any other bad setting.
+      storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...defaultLearnerSettings, practiceByActivity: { recall: { formsPreset: 'some' } } } }))
+      expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+    })
+  })
+
+  test('the session length is kept, defaults to 20, and must be one the Study screen offers', () => {
+    const storage = new MemoryStorage()
+    expect(defaultLearnerSettings.sessionLength).toBe(20)
+    expect(saveSettings({ ...defaultLearnerSettings, sessionLength: 0 }, storage)).toBe(true)
+    expect(loadSettings(storage).sessionLength).toBe(0)
+    storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...defaultLearnerSettings, sessionLength: 15 } }))
+    expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+  })
+
+  describe('recent setups for Start again', () => {
+    const base: LearnerSettings = { ...defaultLearnerSettings, selectedChapters: ['2', '1'] }
+    test('a started setup goes first, once whatever the order of its lists, and only the last three are kept', () => {
+      const first = withRecentSetup(base)
+      expect(first.recentSetups).toEqual([setupOf(base)])
+      expect(first.recentSetups[0].selectedChapters).toEqual(['1', '2'])
+      // The same chapters chosen in another order are the same setup.
+      expect(withRecentSetup({ ...first, selectedChapters: ['1', '2'] }).recentSetups).toHaveLength(1)
+      let settings = first
+      for (const chapter of ['3', '4', '5']) settings = withRecentSetup({ ...settings, selectedChapters: [chapter] })
+      expect(settings.recentSetups.map(setup => setup.selectedChapters)).toEqual([['5'], ['4'], ['3']])
+    })
+
+    test('applying a setup brings back every Study choice, and the activity left keeps its own', () => {
+      const accent = withRecentSetup({ ...defaultLearnerSettings, activity: 'accent', formsPreset: 'all', selectedChapters: ['3'], sessionLength: 10 })
+      const meaning = chooseActivity({ ...accent, challengeLevel: 'loose-answer' }, 'recall')
+      const applied = applySetup({ ...meaning, selectedChapters: ['1'] }, accent.recentSetups[0])
+      expect(setupOf(applied)).toEqual(accent.recentSetups[0])
+      expect(applied.practiceByActivity.recall).toEqual({ formsPreset: 'all', challengeLevel: 'loose-answer' })
+    })
+
+    test('stored setups must be valid, and at most three', () => {
+      const storage = new MemoryStorage()
+      const setup = setupOf(defaultLearnerSettings)
+      expect(saveSettings({ ...defaultLearnerSettings, recentSetups: [setup] }, storage)).toBe(true)
+      expect(loadSettings(storage).recentSetups).toEqual([setup])
+      for (const recentSetups of [[setup, setup, setup, setup], [{ ...setup, activity: 'cloze' }], [{ ...setup, sessionLength: 15 }]]) {
+        storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...defaultLearnerSettings, recentSetups } }))
+        expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+      }
+    })
   })
 
   describe('activities', () => {

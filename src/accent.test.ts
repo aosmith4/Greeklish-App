@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { activityEntries } from './activeReview'
 import { wordFormsLookup } from './articles'
-import { accentPool, accentTargets, candidateTargets } from './accent'
+import { accentPool, accentTargets, accentWord, candidateTargets } from './accent'
 import { createAccentPrompt, createReviewSession, hydrateReviewSession, type ReviewSessionOptions } from './reviewEngine'
 import { spellingLookup } from './spelling'
 import { testEntry } from './test/vocabFixture'
@@ -119,5 +119,21 @@ describe('Accent prompts', () => {
     const tampered = { ...snapshot, currentPrompt: { ...snapshot.currentPrompt!, promptText: 'γυναικες' } }
     expect(hydrateReviewSession(options, tampered)).toBeUndefined()
     expect(hydrateReviewSession({ ...options, activity: 'spelling' }, snapshot)).toBeUndefined()
+  })
+})
+
+describe('the asked word in place', () => {
+  test('finds the word in a phrase, keeps its punctuation, and cuts the accented word at the same syllables', () => {
+    const [target] = candidateTargets('τεχνική εταιρεία').filter((candidate) => candidate.part === 2)
+    const word = accentWord(target.display, 'τεχνική εταιρεία', target.syllables)!
+    expect(word.before).toBe('τεχνική ')
+    expect(word.after).toBe('')
+    expect(word.accented.join('')).toBe('εταιρεία')
+    expect(word.accented).toHaveLength(target.syllables.length)
+    // An accent that kept two vowels apart is shown as a diaeresis; the accented word puts the accent back.
+    const [tsai] = candidateTargets('τσάι')
+    expect(accentWord(tsai.display, 'τσάι', tsai.syllables)!.accented).toEqual(['τσά', 'ι'])
+    expect(accentWord('καλημερα!', 'καλημέρα!', ['κα', 'λη', 'με', 'ρα'])).toEqual({ before: '', after: '!', accented: ['κα', 'λη', 'μέ', 'ρα'] })
+    expect(accentWord('κατι αλλο', 'κάτι άλλο', ['ε', 'να'])).toBeUndefined()
   })
 })

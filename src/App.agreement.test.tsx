@@ -108,7 +108,9 @@ test('typing the phrase: every letter counts, the article is required, and the r
   const second = rightAnswer(first.container)
   await type(first.container, second.split(' ').slice(1).join(' '))
   expect(verdict(first.container)).toBe('Not quite.')
-  expect(first.container.querySelector('.feedback-expected')!.textContent).toBe(` Expected answer: ${second}`)
+  // The phrase typed without its article: the article is marked as missing in the expected answer.
+  expect(first.container.querySelector('.feedback-expected')!.textContent).toBe(`Expected answer: ${second}`)
+  expect(first.container.querySelector('.feedback-expected ins')!.textContent).toBe(`${second.split(' ')[0]} `)
   expect(first.container.textContent).toContain('The article is part of the answer.')
   const onScreen = shown(first.container)
   await act(async () => { first.root.unmount() })
@@ -117,8 +119,8 @@ test('typing the phrase: every letter counts, the article is required, and the r
   const again = await mount(storage)
   expect(shown(again.container)).toBe(onScreen)
   expect(verdict(again.container)).toBe('Not quite.')
-  await click(again.container, 'Study')
-  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Agreement: Chapter 11, ${CHAPTER_11.length} forms`)
+  await click(again.container, 'Pause')
+  expect(again.container.querySelector('.resume-strip')!.textContent).toContain(`Agreement in chapter 11, 2 of ${Math.min(20, CHAPTER_11.length)} answered`)
 })
 
 test('with Choices, one of three phrases is right and they differ in the adjective', async () => {
@@ -132,4 +134,15 @@ test('with Choices, one of three phrases is right and they differ in the adjecti
   await act(async () => { choices[0].click() })
   expect(container.querySelectorAll('.choices .choice.correct')).toHaveLength(1)
   expect(Object.values(loadProgress(storage).forms).map(form => Object.keys(form.counts))).toEqual([['cmg']])
+})
+
+test('the adjective and "+ the noun" are set on their own lines, and read as one phrase', async () => {
+  const { container } = await mount()
+  await toggleChapter(container, 'Greengrocer')
+  await chooseOption(container, 'Practise', 'agreement')
+  await click(container, 'Start')
+  const parts = Array.from(container.querySelectorAll('.agreement-prompt .agree-part')).map(part => part.textContent)
+  expect(parts).toHaveLength(2)
+  expect(parts[1]!.startsWith('+ ')).toBe(true)
+  expect(container.querySelector('.prompt-text')!.textContent).toBe(`${parts[0]} ${parts[1]}`)
 })

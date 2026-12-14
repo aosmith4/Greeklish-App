@@ -99,6 +99,12 @@ export interface ReviewQueueState {
 
 export interface ReviewSessionOptions {
   readonly eligibleEntries: readonly VocabularyEntry[]
+  /**
+   * The entries prompts are drawn from, when that is only some of `eligibleEntries` (the forms missed in a review).
+   * `eligibleEntries` still decide wrong choices, hints, accepted answers and answer buttons, so practising the
+   * missed forms grades them exactly as the review they were missed in. Defaults to `eligibleEntries`.
+   */
+  readonly queueEntries?: readonly VocabularyEntry[]
   readonly challengeLevel: ChallengeLevel
   readonly promptDirectionPreference: PromptDirectionPreference
   readonly random?: RandomSource
@@ -208,10 +214,13 @@ export function createReviewRotation(entries: readonly VocabularyEntry[], random
 const INITIAL_REPEAT_DELAY = 4
 const MAX_INITIAL_REPEAT_DELAY = 6
 
+/** The entries a session draws prompts from. */
+const queueOf = (options: ReviewSessionOptions) => options.queueEntries ?? options.eligibleEntries
+
 /** Creates an unbounded, in-memory review queue with no browser or UI dependencies. */
 export function createReviewSession(options: ReviewSessionOptions): ReviewSession {
   const random = options.random ?? Math.random
-  const normalCycle = createReviewRotation(options.eligibleEntries, random)
+  const normalCycle = createReviewRotation(queueOf(options), random)
   return buildSession(options, {
     normalCycle,
     rotation: normalCycle,
@@ -245,10 +254,10 @@ interface SessionState {
 function buildSession(options: ReviewSessionOptions, state: SessionState): ReviewSession {
   const random = options.random ?? Math.random
   const { pending, missStreaks, recordedAttempts, displayedEntries } = state
-  const positionOf = new Map(options.eligibleEntries.map((entry, index) => [entry.id, index]))
+  const positionOf = new Map(queueOf(options).map((entry, index) => [entry.id, index]))
 
   const startNextCycle = () => {
-    state.normalCycle = createReviewRotation(options.eligibleEntries, random)
+    state.normalCycle = createReviewRotation(queueOf(options), random)
     state.normalPosition = 0
     state.cycle += 1
   }
@@ -383,16 +392,18 @@ function hydrate(options: ReviewSessionOptions, value: unknown): HydratedReviewS
   if (!isRecord(value) || ![REVIEW_SNAPSHOT_VERSION, PRE_ACTIVITY_SNAPSHOT_VERSION, LEGACY_SNAPSHOT_VERSION].includes(value.version as number)) return undefined
   const activity = value.version === REVIEW_SNAPSHOT_VERSION ? value.activity : 'recall'
   if (activity !== (options.activity ?? 'recall')) return undefined
-  const byId = new Map(options.eligibleEntries.map((entry) => [entry.id, entry]))
-  if (byId.size !== options.eligibleEntries.length) return undefined
+  // The queue, its pending repeats and the prompt on screen are all drawn from the queue's entries.
+  const queue = queueOf(options)
+  const byId = new Map(queue.map((entry) => [entry.id, entry]))
+  if (byId.size !== queue.length) return undefined
 
   const { cycle, attempts, normalSinceRepeat, normalPosition } = value
   if (![cycle, attempts, normalSinceRepeat, normalPosition].every(isCount)) return undefined
   if (typeof value.currentPromptRecorded !== 'boolean') return undefined
 
-  const cycleIds = value.version === LEGACY_SNAPSHOT_VERSION ? value.normalCycleIds : readCyclePositions(value.normalCycle, options.eligibleEntries)
+  const cycleIds = value.version === LEGACY_SNAPSHOT_VERSION ? value.normalCycleIds : readCyclePositions(value.normalCycle, queue)
   if (!Array.isArray(cycleIds) || !cycleIds.every((id) => typeof id === 'string')) return undefined
-  // The saved normal cycle must be a permutation of exactly the eligible entries.
+  // The saved normal cycle must be a permutation of exactly the queue's entries.
   if (cycleIds.length !== byId.size || new Set(cycleIds).size !== byId.size || !cycleIds.every((id) => byId.has(id))) return undefined
   if ((normalPosition as number) > cycleIds.length) return undefined
   if (cycleIds.length > 0 ? (cycle as number) < 1 : cycle !== 0) return undefined
@@ -921,10 +932,13 @@ function isAmbiguous(entry: VocabularyEntry, eligibleEntries: readonly Vocabular
 }
 
 /**
- * Picks one correct answer and two unique wrong displayed answers. Other forms of the same word
- * come first, then words of the same part of speech, then the rest. An option that would also be
- * accepted for this prompt is never offered. When that leaves too few options, the explicit
- * unavailable result lets the UI choose a safe fallback.
+ * Picks one correct answer and two unique wrong displayed answers, so that choosing tests the meaning.
+ * Other words of the same part of speech with the same grammar label come first ("of the friends" is
+ * offered beside "of the beers", not beside "friends"), then other words of the same part of speech,
+ * then the rest. Forms of the prompt's own word come last: the article and grammar label would give
+ * them away, so they are used only when nothing else is left. An option that would also be accepted
+ * for this prompt is never offered. When that leaves too few options, the explicit unavailable result
+ * lets the UI choose a safe fallback.
  */
 export function createMultipleChoiceOptions(
   entry: VocabularyEntry,
@@ -935,14 +949,22 @@ export function createMultipleChoiceOptions(
 ): MultipleChoiceResult {
   const expectedAnswer = answerForDirection(entry, direction)
   const seen = new Set(acceptedAnswers.map(normalizeLooseAnswer))
-  const tiers: string[][] = [[], [], []]
+  const label = formLabel(entry.features, entry.pos)
+  // Each distinct displayed answer goes in the best tier any of its forms reaches: "squares" is both the nom. and
+  // the acc. pl. of a word, and must count as acc. pl. for an acc. pl. prompt, whichever form comes first.
+  const best = new Map<string, { answer: string; tier: number }>()
   for (const candidate of eligibleEntries) {
     const answer = answerForDirection(candidate, direction)
     const key = normalizeLooseAnswer(answer)
     if (seen.has(key)) continue
-    seen.add(key)
-    tiers[candidate.wordId === entry.wordId ? 0 : candidate.pos === entry.pos ? 1 : 2].push(answer)
+    const tier = candidate.wordId === entry.wordId ? 3
+      : candidate.pos !== entry.pos ? 2
+        : formLabel(candidate.features, candidate.pos) === label ? 0 : 1
+    const known = best.get(key)
+    if (!known || tier < known.tier) best.set(key, { answer, tier })
   }
+  const tiers: string[][] = [[], [], [], []]
+  for (const { answer, tier } of best.values()) tiers[tier].push(answer)
   const distractors = tiers.flatMap((tier) => shuffle(tier, random)).slice(0, 2)
 
   if (distractors.length !== 2) return { status: 'unavailable', reason: 'insufficient-distinct-options' }
