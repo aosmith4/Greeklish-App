@@ -157,3 +157,15 @@ test('Choices offer three forms of the same word, and the review resumes after a
   await click(second.container, 'Study')
   expect(second.container.querySelector('.resume-strip')!.textContent).toContain('Form building in chapter 1, 1 of 20 answered')
 })
+
+test('the instruction is shown on the first three prompts of a review, then left out', async () => {
+  const { container } = await mount()
+  await startNouns(container, 'multiple-choice')
+  for (let index = 1; index <= 3; index += 1) {
+    expect(container.querySelector('.form-instruction')!.textContent).toBe('Give it with its article.')
+    await act(async () => { (container.querySelector('.choices .choice') as HTMLButtonElement).click() })
+    await click(container, 'Next')
+  }
+  expect(container.querySelector('.prompt-text')).not.toBeNull()
+  expect(container.querySelector('.form-instruction')).toBeNull()
+})

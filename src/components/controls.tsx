@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 /** One choice out of a few, as native radios styled as a segmented control. `twoColumns` puts them in rows of two. An option can be turned off. */
 export function Segmented<T extends string>({ legend, name, value, options, change, hideLegend = false, twoColumns = false }: {
@@ -47,6 +47,19 @@ export function Tiles<T extends string>({ legend, name, value, options, change }
         </label>
       ))}
     </fieldset>
+  )
+}
+
+/**
+ * A grammar label such as "acc. pl.". A tap spells it out ("accusative plural") and back, since a phone shows no
+ * tooltip; the title still shows it on hover. Give it a `key` per prompt so each prompt starts short.
+ */
+export function GrammarLabel({ short, long }: { short: string; long: string }) {
+  const [spelledOut, setSpelledOut] = useState(false)
+  return (
+    <button type="button" className="grammar-label" onClick={() => setSpelledOut(open => !open)}>
+      {spelledOut ? long : <abbr title={long}>{short}</abbr>}
+    </button>
   )
 }
 

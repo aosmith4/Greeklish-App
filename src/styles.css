@@ -261,7 +261,12 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .prompt-text { font-size: clamp(1.6rem, 8vw, 2.25rem); font-weight: 600; line-height: 1.2; margin-bottom: .75rem; overflow-wrap: anywhere; }
 .prompt-text[lang="el"] { font-weight: 500; }
 .form-hint { color: var(--accent-text); font-size: .9375rem; font-weight: 600; margin: 0 0 1.25rem; }
-.form-hint abbr { text-decoration: none; }
+/* A grammar label a tap spells out; its hit area reaches past the text without moving it. */
+.grammar-label { background: none; border: 0; color: inherit; font: inherit; margin: -.55rem -.25rem; padding: .55rem .25rem; }
+.grammar-label abbr { text-decoration: underline dotted; text-underline-offset: 3px; }
+/* Agreement: the adjective and "+ the noun" on their own lines, a little smaller than one word. */
+.agreement-prompt { font-size: clamp(1.45rem, 7vw, 1.9rem); }
+.agree-part { display: block; }
 .hint-button { background: transparent; border: 1px dashed var(--rule-strong); border-radius: 999px; color: var(--ink-soft); margin: 0 0 1.25rem; min-height: 44px; padding: .3rem 1rem; }
 .choices { display: grid; gap: .6rem; }
 .choice { background: var(--card); border: 1px solid var(--rule-strong); border-radius: 12px; font-size: 1.125rem; min-height: 52px; overflow-wrap: anywhere; padding: .75rem 1rem; text-align: left; width: 100%; }
@@ -311,6 +316,7 @@ input[type="text"], input:not([type]), #typed-answer, select {
 .spelling-meaning { color: var(--ink-soft); margin: -.25rem 0 .5rem; }
 .spelling-gap { border-bottom: 3px solid var(--accent); display: inline-block; min-width: 1.1em; text-align: center; }
 .spelling-gap.filled { color: var(--accent); }
+.gap-wrong { color: var(--wrong-ink); margin-right: .1em; text-decoration: line-through; text-decoration-thickness: 2px; }
 .choice.answer-button { padding: .6rem .4rem; text-align: center; }
 .choice.answer-button.long { font-size: min(.9375rem, 4.3vw); padding-inline: .2rem; white-space: nowrap; }
 /* Feedback: the verdict and a rule beside it carry the colour; the details are in ordinary text, so they stay easy to read. */

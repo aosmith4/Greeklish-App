@@ -135,3 +135,14 @@ test('with Choices, one of three phrases is right and they differ in the adjecti
   expect(container.querySelectorAll('.choices .choice.correct')).toHaveLength(1)
   expect(Object.values(loadProgress(storage).forms).map(form => Object.keys(form.counts))).toEqual([['cmg']])
 })
+
+test('the adjective and "+ the noun" are set on their own lines, and read as one phrase', async () => {
+  const { container } = await mount()
+  await toggleChapter(container, 'Greengrocer')
+  await chooseOption(container, 'Practise', 'agreement')
+  await click(container, 'Start')
+  const parts = Array.from(container.querySelectorAll('.agreement-prompt .agree-part')).map(part => part.textContent)
+  expect(parts).toHaveLength(2)
+  expect(parts[1]!.startsWith('+ ')).toBe(true)
+  expect(container.querySelector('.prompt-text')!.textContent).toBe(`${parts[0]} ${parts[1]}`)
+})

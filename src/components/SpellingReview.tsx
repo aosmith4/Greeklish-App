@@ -2,6 +2,7 @@ import type { ReviewPrompt } from '../reviewEngine'
 import { GAP, meaningOf } from '../spelling'
 import { formLabelLong } from '../vocab/hints'
 import { Feedback, NextButton } from './ActionBar'
+import { GrammarLabel } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 interface SpellingReviewProps {
@@ -20,11 +21,15 @@ export function SpellingReview({ prompt, feedback, choose, next }: SpellingRevie
   const [before, after] = prompt.promptText.split(GAP)
   const accepted = new Set(prompt.acceptedAnswers)
   const { entry } = prompt
+  // After a wrong tap the gap keeps the letters tapped, struck through, beside the right ones.
+  const tapped = feedback && !feedback.correct
+    ? prompt.answerRows?.flatMap(row => row.buttons).find(button => button.value === feedback.selected)?.label
+    : undefined
   const word = (filled: boolean) => (
     <>
       {before}
       <span className={filled ? 'spelling-gap filled' : 'spelling-gap'}>
-        {filled ? prompt.expectedAnswer : <span className="visually-hidden">gap</span>}
+        {filled ? <>{tapped && <del className="gap-wrong">{tapped}</del>}{prompt.expectedAnswer}</> : <span className="visually-hidden">gap</span>}
       </span>
       {after}
     </>
@@ -36,7 +41,7 @@ export function SpellingReview({ prompt, feedback, choose, next }: SpellingRevie
         <h2 id="review-title" className="prompt-text" lang="el">{word(Boolean(feedback))}</h2>
         <p className="spelling-meaning">
           {meaningOf(entry)}
-          {prompt.hint && <> · <abbr title={formLabelLong(entry.features, entry.pos)}>{prompt.hint}</abbr></>}
+          {prompt.hint && <> · <GrammarLabel key={prompt.attempt} short={prompt.hint} long={formLabelLong(entry.features, entry.pos)} /></>}
         </p>
         <p className="articles-question">Which letters fill the gap?</p>
         <div className="answer-rows" lang="el">

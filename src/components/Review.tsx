@@ -7,6 +7,7 @@ import type { ReviewPrompt } from '../reviewEngine'
 import { definiteArticle } from '../vocab/grammar'
 import { formLabel, formLabelLong } from '../vocab/hints'
 import { ActionBar, Feedback, NextButton } from './ActionBar'
+import { GrammarLabel } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 interface ReviewProps {
@@ -57,7 +58,10 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
   const agreement = prompt.activity === 'agreement'
   // Form building and Agreement are both answered in Greek with a grammar label that is the question.
   const forms = prompt.activity === 'forms' || agreement
-  const instruction = agreement ? 'Give the phrase: article, adjective, noun.' : forms ? formInstruction(prompt) : undefined
+  // What the answer must include, on a review's first few prompts: after that it is known, and a missing article is still explained.
+  const instruction = prompt.attempt > 3 ? undefined : agreement ? 'Give the phrase: article, adjective, noun.' : forms ? formInstruction(prompt) : undefined
+  // Agreement's adjective and noun on their own lines, so a long pair does not break mid-phrase: "καινούριος" / "+ το μουσείο".
+  const [adjective, noun] = agreement ? prompt.promptText.split(' + ') : []
   const level = prompt.challengeLevel
   const noArticle = feedback && !feedback.correct && level !== 'multiple-choice' && (agreement
     ? missingPhraseArticle(answer, prompt.acceptedAnswers, level)
@@ -77,9 +81,11 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
     <>
       <section className="card review-card" aria-labelledby="review-title">
         <p className="eyebrow">{agreement ? 'Agreement' : forms ? 'Form building' : prompt.direction === 'greek-to-english' ? 'Greek to English' : 'English to Greek'} · {LEVEL_NAMES[prompt.challengeLevel]}</p>
-        <h2 id="review-title" className="prompt-text" lang={forms || prompt.direction === 'greek-to-english' ? 'el' : undefined}>{prompt.promptText}</h2>
+        <h2 id="review-title" className={agreement && noun ? 'prompt-text agreement-prompt' : 'prompt-text'} lang={forms || prompt.direction === 'greek-to-english' ? 'el' : undefined}>
+          {agreement && noun ? <><span className="agree-part">{adjective}</span> <span className="agree-part">+ {noun}</span></> : prompt.promptText}
+        </h2>
         {prompt.hint && (hintVisible
-          ? <p className="form-hint"><abbr title={formLabelLong(prompt.entry.features, prompt.entry.pos)}>{prompt.hint}</abbr></p>
+          ? <p className="form-hint"><GrammarLabel key={prompt.attempt} short={prompt.hint} long={formLabelLong(prompt.entry.features, prompt.entry.pos)} /></p>
           : <button type="button" className="hint-button" onClick={() => setRevealedFor(prompt.attempt)}>Show hint</button>)}
         {instruction && <p className="form-instruction">{instruction}</p>}
         {unavailable ? (

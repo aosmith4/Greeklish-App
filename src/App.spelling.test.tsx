@@ -90,7 +90,9 @@ test('tapping the letters: one button is right, the gap shows the answer after, 
   await click(first.container, wrong)
   expect(verdict(first.container)).toBe('Not quite.')
   expect(first.container.querySelector('.feedback-expected')!.textContent).toBe(` Expected answer: ${answer}`)
-  expect(first.container.querySelector('.spelling-gap.filled')!.textContent).toBe(answer)
+  // The gap keeps the letters tapped, struck through, beside the right ones.
+  expect(first.container.querySelector('.spelling-gap.filled')!.textContent).toBe(`${wrong}${answer}`)
+  expect(first.container.querySelector('.spelling-gap del')!.textContent).toBe(wrong)
   expect(first.container.querySelector('.answer-button.incorrect')!.textContent).toBe(wrong)
   const onScreen = first.container.querySelector('.prompt-text')!.textContent
   await act(async () => { first.root.unmount() })

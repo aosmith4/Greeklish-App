@@ -3,6 +3,7 @@ import type { ReviewPrompt } from '../reviewEngine'
 import { meaningOf } from '../spelling'
 import { formLabelLong } from '../vocab/hints'
 import { Feedback, NextButton } from './ActionBar'
+import { GrammarLabel } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 interface AccentReviewProps {
@@ -51,7 +52,7 @@ export function AccentReview({ prompt, feedback, choose, next }: AccentReviewPro
         ) : <h2 id="review-title" className="prompt-text" lang="el">{feedback ? entry.greek : prompt.promptText}</h2>}
         <p className="spelling-meaning">
           {meaningOf(entry)}
-          {prompt.hint && <> · <abbr title={formLabelLong(entry.features, entry.pos)}>{prompt.hint}</abbr></>}
+          {prompt.hint && <> · <GrammarLabel key={prompt.attempt} short={prompt.hint} long={formLabelLong(entry.features, entry.pos)} /></>}
         </p>
         <p className="articles-question">{word ? 'Tap the syllable that takes the accent.' : 'Which syllable takes the accent?'}</p>
         {!word && (
