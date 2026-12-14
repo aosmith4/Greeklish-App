@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { missingPhraseArticle } from '../agreement'
+import { diffAnswer, type DiffPart } from '../answerDiff'
 import { missingArticle } from '../formBuilding'
 import type { HintPreference } from '../localState'
 import type { ReviewPrompt } from '../reviewEngine'
@@ -31,6 +32,11 @@ function withArticle(prompt: ReviewPrompt): string {
 
 const LEVEL_NAMES = { 'multiple-choice': 'Choices', 'loose-answer': 'Typing', 'strict-answer': 'Exact typing' } as const
 
+/** The letters of a typed answer, with those that differ marked: wrong or extra ones in `del`, the right ones in `ins`. */
+function marked(parts: readonly DiffPart[], Tag: 'del' | 'ins') {
+  return parts.map((part, index) => (part.changed ? <Tag key={index}>{part.text}</Tag> : part.text))
+}
+
 /** Form building: what the answer must include. Nouns need their article (the vocative has none); verbs may add a pronoun. */
 function formInstruction(prompt: ReviewPrompt): string | undefined {
   const { entry } = prompt
@@ -56,6 +62,11 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
   const noArticle = feedback && !feedback.correct && level !== 'multiple-choice' && (agreement
     ? missingPhraseArticle(answer, prompt.acceptedAnswers, level)
     : forms && missingArticle(answer, prompt.entry, level))
+  // Activities that grade every letter mark the letters that differ: Form building and Agreement, and Exact typing.
+  const diff = feedback && !feedback.correct && level !== 'multiple-choice' && (forms || level === 'strict-answer')
+    ? diffAnswer(answer, prompt.acceptedAnswers, level)
+    : undefined
+  const answerLang = prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined
   // Focus the field inside the tap itself (iOS raises the keyboard only then); the next render makes it editable again.
   const goNext = () => {
     const input = field.current
@@ -113,7 +124,12 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
         )}
         {feedback && (
           <Feedback correct={feedback.correct}>
-            {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}>{prompt.expectedAnswer}</span></span>}
+            {!feedback.correct && (diff ? (
+              <span className="feedback-diff">
+                <span className="diff-row"><span className="diff-label">Your answer:</span> <span lang={answerLang}>{marked(diff.typed, 'del')}</span></span>
+                <span className="diff-row feedback-expected"><span className="diff-label">Expected answer:</span> <span lang={answerLang}>{marked(diff.expected, 'ins')}</span></span>
+              </span>
+            ) : <span className="feedback-expected"> Expected answer: <span lang={answerLang}>{prompt.expectedAnswer}</span></span>)}
             {noArticle && <span className="feedback-alternatives"> The article is part of the answer.</span>}
             {agreement
               ? <span className="feedback-form" lang="el"> {prompt.expectedAnswer}, {prompt.hint}</span>

@@ -91,11 +91,12 @@ test('submitting records one progress record, and a remount after the answer kee
   await submit(first.container)
   expect(answeredCount(loadProgress(storage))).toBe(1)
   expect(Object.values(loadProgress(storage).forms)).toEqual([{ counts: { sg: [1, 0] }, lastSeen: '2026-02-03T04:05:06.000Z', lastCorrect: false }])
-  const expected = first.container.querySelector('.feedback')!.textContent
+  // The typed answer is marked against the expected one; it is never saved, so after a remount only the expected answer shows.
+  expect(first.container.querySelector('.feedback')!.textContent).toBe('Not quite.Your answer: wrongExpected answer: βιβλίο το βιβλίο, nom. sg.')
   await unmount(first)
 
   const second = await mount(storage)
-  expect(second.container.querySelector('.feedback')!.textContent).toBe(expected)
+  expect(second.container.querySelector('.feedback')!.textContent).toBe('Not quite. Expected answer: βιβλίο το βιβλίο, nom. sg.')
   expect((second.container.querySelector('#typed-answer') as HTMLInputElement).readOnly).toBe(true)
   // During feedback the action bar holds Next in place of Submit answer.
   expect(button(second.container, 'Submit answer')).toBeUndefined()

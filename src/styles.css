@@ -301,6 +301,13 @@ input[type="text"], input:not([type]), #typed-answer, select {
 .feedback-expected, .feedback-form, .feedback-alternatives { display: block; margin-top: .25rem; }
 .feedback-form, .feedback-alternatives { color: var(--ink-soft); }
 .feedback-expected span[lang="el"] { font-size: 1.25rem; font-weight: 600; }
+/* A wrong typed answer in an activity that grades every letter: the two rows with the letters that differ marked. */
+.diff-row { display: block; margin-top: .25rem; }
+.diff-row span[lang] { font-size: 1.25rem; font-weight: 600; }
+.diff-row:first-child span[lang] { font-weight: 500; }
+.feedback-diff del, .feedback-diff ins { border-bottom: 2px solid; border-radius: 3px; padding: 0 .1em; text-decoration: none; white-space: pre-wrap; }
+.feedback-diff del { background: var(--wrong-bg); color: var(--wrong-ink); }
+.feedback-diff ins { background: var(--correct-bg); color: var(--correct-ink); }
 
 /* ---------- Settings ---------- */
 .palette-picker { border: 0; margin: 1rem 0 0; padding: 0; }

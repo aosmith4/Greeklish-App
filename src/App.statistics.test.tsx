@@ -168,7 +168,7 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
   await startStrict(container)
   await type(container, 'wrong'); await submit(container)
   const prompt = container.querySelector('#review-title')!.textContent
-  const feedback = container.querySelector('.feedback')!.textContent
+  expect(container.querySelector('.feedback')!.textContent).toContain('Your answer: wrong')
   const saved = storage.getItem(LOCAL_STATE_KEYS.savedSession)
   expect(saved).toContain('feedback')
 
@@ -181,7 +181,8 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
   expect(button(container, 'Resume')).toBeDefined()
   await click(container, 'Resume')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
-  expect(container.querySelector('.feedback')!.textContent).toBe(feedback)
+  // The verdict and expected answer come back; the typed answer is never saved, so it is not marked again.
+  expect(container.querySelector('.feedback')!.textContent).toBe('Not quite. Expected answer: βιβλίο το βιβλίο, nom. sg.')
   expect(answeredCount(loadProgress(storage))).toBe(1)
   await click(container, 'Next')
   expect(container.querySelector('.feedback')).toBeNull()

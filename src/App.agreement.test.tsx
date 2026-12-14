@@ -108,7 +108,9 @@ test('typing the phrase: every letter counts, the article is required, and the r
   const second = rightAnswer(first.container)
   await type(first.container, second.split(' ').slice(1).join(' '))
   expect(verdict(first.container)).toBe('Not quite.')
-  expect(first.container.querySelector('.feedback-expected')!.textContent).toBe(` Expected answer: ${second}`)
+  // The phrase typed without its article: the article is marked as missing in the expected answer.
+  expect(first.container.querySelector('.feedback-expected')!.textContent).toBe(`Expected answer: ${second}`)
+  expect(first.container.querySelector('.feedback-expected ins')!.textContent).toBe(`${second.split(' ')[0]} `)
   expect(first.container.textContent).toContain('The article is part of the answer.')
   const onScreen = shown(first.container)
   await act(async () => { first.root.unmount() })
