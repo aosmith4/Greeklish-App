@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { missingPhraseArticle } from '../agreement'
 import { missingArticle } from '../formBuilding'
 import type { HintPreference } from '../localState'
 import type { ReviewPrompt } from '../reviewEngine'
@@ -43,12 +44,17 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
   const choice = prompt.challengeLevel === 'multiple-choice'
   const unavailable = choice && prompt.multipleChoice?.status === 'unavailable'
   const greek = !choice && prompt.requiredAnswerLanguage === 'Greek'
-  const forms = prompt.activity === 'forms'
-  const instruction = forms ? formInstruction(prompt) : undefined
-  const noArticle = forms && feedback && !feedback.correct && prompt.challengeLevel !== 'multiple-choice' && missingArticle(answer, prompt.entry, prompt.challengeLevel)
+  const agreement = prompt.activity === 'agreement'
+  // Form building and Agreement are both answered in Greek with a grammar label that is the question.
+  const forms = prompt.activity === 'forms' || agreement
+  const instruction = agreement ? 'Give the phrase: article, adjective, noun.' : forms ? formInstruction(prompt) : undefined
+  const level = prompt.challengeLevel
+  const noArticle = feedback && !feedback.correct && level !== 'multiple-choice' && (agreement
+    ? missingPhraseArticle(answer, prompt.acceptedAnswers, level)
+    : forms && missingArticle(answer, prompt.entry, level))
   return (
     <section className="card review-card" aria-labelledby="review-title">
-      <p className="eyebrow">{forms ? 'Form building' : prompt.direction === 'greek-to-english' ? 'Greek to English' : 'English to Greek'} · {LEVEL_NAMES[prompt.challengeLevel]}</p>
+      <p className="eyebrow">{agreement ? 'Agreement' : forms ? 'Form building' : prompt.direction === 'greek-to-english' ? 'Greek to English' : 'English to Greek'} · {LEVEL_NAMES[prompt.challengeLevel]}</p>
       <h2 id="review-title" className="prompt-text" lang={forms || prompt.direction === 'greek-to-english' ? 'el' : undefined}>{prompt.promptText}</h2>
       {prompt.hint && (hintVisible
         ? <p className="form-hint"><abbr title={formLabelLong(prompt.entry.features, prompt.entry.pos)}>{prompt.hint}</abbr></p>
@@ -85,9 +91,11 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
           <strong className="feedback-verdict">{feedback.correct ? 'Correct!' : 'Not quite.'}</strong>
           {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}>{prompt.expectedAnswer}</span></span>}
           {noArticle && <span className="feedback-alternatives"> The article is part of the answer.</span>}
-          <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{forms || prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>
+          {agreement
+            ? <span className="feedback-form" lang="el"> {prompt.expectedAnswer}, {prompt.hint}</span>
+            : <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{forms || prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>}
           {prompt.alsoAccepted.length > 0 && <span className="feedback-alternatives" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}> Also accepted: {prompt.alsoAccepted.join(', ')}</span>}
-          {forms && <span className="feedback-alternatives"> Meaning: {prompt.entry.english}</span>}
+          {forms && <span className="feedback-alternatives"> Meaning: {agreement && prompt.partner ? `${prompt.entry.wordEnglish} + ${prompt.partner.wordEnglish}` : prompt.entry.english}</span>}
           <button className="primary-action" onClick={next}>Next</button>
         </div>
       )}

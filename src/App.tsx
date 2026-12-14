@@ -58,7 +58,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
   const wordForms = useMemo(() => wordFormsLookup(entries ?? []), [entries])
   const spellings = useMemo(() => spellingLookup(entries ?? []), [entries])
   // The forms the next review would practise: the Study choices, narrowed to what the chosen activity can use.
-  const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings, wordForms, spellings) : [], [entries, settings, wordForms, spellings])
+  const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings, wordForms, spellings, entries) : [], [entries, settings, wordForms, spellings])
 
   useEffect(() => {
     let mounted = true
@@ -155,8 +155,8 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
     const prompt = active?.prompt
     if (!active || !prompt || prompt.challengeLevel === 'multiple-choice') return
     const { challengeLevel } = prompt
-    // Form building checks every letter (see normalizeFormAnswer); Meaning forgives sound-alike vowels in Typing.
-    const correct = prompt.activity === 'forms'
+    // Form building and Agreement check every letter (see normalizeFormAnswer); Meaning forgives sound-alike vowels in Typing.
+    const correct = prompt.activity === 'forms' || prompt.activity === 'agreement'
       ? formAnswerMatches(answer, prompt.acceptedAnswers, challengeLevel)
       : prompt.acceptedAnswers.some(expectedAnswer => evaluateAnswer({ challengeLevel, expectedAnswer, submittedAnswer: answer, expectedAnswerLanguage: prompt.requiredAnswerLanguage }).correct)
     if (prompt.requiredAnswerLanguage === 'Greek') setHintSeen(true)
@@ -186,7 +186,7 @@ export function App({ storage, loadOptions, now, random, createSessionId, pwaUpd
       {view === 'review' && active && active.prompt.activity === 'accent' && (
         <AccentReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
       )}
-      {view === 'review' && active && (active.prompt.activity === 'recall' || active.prompt.activity === 'forms') && (
+      {view === 'review' && active && (active.prompt.activity === 'recall' || active.prompt.activity === 'forms' || active.prompt.activity === 'agreement') && (
         <Review
           prompt={active.prompt}
           feedback={active.feedback}

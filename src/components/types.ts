@@ -10,6 +10,7 @@ export const activities: readonly { value: Activity; label: string }[] = [
   { value: 'name', label: 'Name the form' },
   { value: 'spelling', label: 'Spelling' },
   { value: 'accent', label: 'Accent' },
+  { value: 'agreement', label: 'Agreement' },
 ]
 
 export const activityNotes: Record<Activity, string> = {
@@ -19,6 +20,7 @@ export const activityNotes: Record<Activity, string> = {
   name: 'See a form and tap its grammar: case and number, or tense and person. Where a spelling fits more than one form, any of them counts.',
   spelling: 'See a word with one vowel sound left out, and tap the letters that fill it: ι, η, υ, ει or οι; ο or ω; ε or αι.',
   accent: 'See a word without its accent, split into syllables, and tap the one that takes the accent.',
+  agreement: 'See an adjective, a noun and a case and number, and give the phrase: article, adjective, noun. Any adjective goes with any noun.',
 }
 
 export const levels: readonly { value: ChallengeLevel; label: string }[] = [
@@ -38,6 +40,13 @@ export const formLevelNotes: Record<ChallengeLevel, string> = {
   'multiple-choice': 'Pick the form from three forms of the same word.',
   'loose-answer': 'Type the form. Every letter counts; accents, capitals and punctuation do not.',
   'strict-answer': 'Type the form exactly: every letter and accent counts, capitals and punctuation do not.',
+}
+
+/** Agreement checks every letter, like Form building. */
+export const agreementLevelNotes: Record<ChallengeLevel, string> = {
+  'multiple-choice': 'Pick the phrase from three that differ in the adjective’s ending.',
+  'loose-answer': 'Type the phrase. Every letter counts; accents, capitals and punctuation do not.',
+  'strict-answer': 'Type the phrase exactly: every letter and accent counts, capitals and punctuation do not.',
 }
 
 export const formsPresets: readonly { value: FormsPreset; label: string }[] = [
