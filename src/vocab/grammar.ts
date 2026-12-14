@@ -88,6 +88,8 @@ export const PARADIGMS = {
   noun: { slots: product({ case: CASES, number: NUMBERS }), dictionary: { case: 'nom', number: 'sg' } },
   /** Nouns with no plural: proper names and compass points such as Αθήνα, Ελλάδα, Βορράς. */
   'noun-sg': { slots: product({ case: CASES, number: ['sg'] }), dictionary: { case: 'nom', number: 'sg' } },
+  /** Nouns with no singular, such as τα ρέστα (change) and τα ψιλά (small change). */
+  'noun-pl': { slots: product({ case: CASES, number: ['pl'] }), dictionary: { case: 'nom', number: 'pl' } },
   adjective: { slots: product({ case: CASES, number: NUMBERS, gender: GENDERS }), dictionary: { case: 'nom', number: 'sg', gender: 'm' } },
   verb: {
     slots: product({ tense: TENSES, voice: VOICES, mood: MOODS, person: PERSONS, number: NUMBERS }),

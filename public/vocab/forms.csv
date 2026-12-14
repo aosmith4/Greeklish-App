@@ -1152,7 +1152,7 @@ pairno,θα πάρει,,,sg,,future,active,ind,3,,he/she/it will take
 pairno,θα πάρουμε,,,pl,,future,active,ind,1,,we will take
 pairno,θα πάρετε,,,pl,,future,active,ind,2,,you will take
 pairno,θα πάρουν,,,pl,,future,active,ind,3,,they will take
-parakalo,παρακαλώ,,,sg,,present,active,ind,1,,I beg
+parakalo,παρακαλώ,,,sg,,present,active,ind,1,,I beg / please / you're welcome
 parakalo,παρακαλείς,,,sg,,present,active,ind,2,,you beg
 parakalo,παρακαλεί,,,sg,,present,active,ind,3,,he/she/it begs
 parakalo,παρακαλούμε,,,pl,,present,active,ind,1,,we beg
@@ -4466,14 +4466,14 @@ lexiko,λεξικά,,nom,pl,n,,,,,,dictionaries
 lexiko,λεξικά,,acc,pl,n,,,,,,dictionaries
 lexiko,λεξικών,,gen,pl,n,,,,,,of the dictionaries
 lexiko,λεξικά,,voc,pl,n,,,,,,dictionaries!
-lepto,λεπτό,,nom,sg,n,,,,,,minute
-lepto,λεπτό,,acc,sg,n,,,,,,minute
-lepto,λεπτού,,gen,sg,n,,,,,,of the minute
-lepto,λεπτό,,voc,sg,n,,,,,,minute!
-lepto,λεπτά,,nom,pl,n,,,,,,minutes
-lepto,λεπτά,,acc,pl,n,,,,,,minutes
-lepto,λεπτών,,gen,pl,n,,,,,,of the minutes
-lepto,λεπτά,,voc,pl,n,,,,,,minutes!
+lepto,λεπτό,,nom,sg,n,,,,,,minute / cent
+lepto,λεπτό,,acc,sg,n,,,,,,minute / cent
+lepto,λεπτού,,gen,sg,n,,,,,,of the minute / of the cent
+lepto,λεπτό,,voc,sg,n,,,,,,minute! / cent!
+lepto,λεπτά,,nom,pl,n,,,,,,minutes / cents
+lepto,λεπτά,,acc,pl,n,,,,,,minutes / cents
+lepto,λεπτών,,gen,pl,n,,,,,,of the minutes / of the cents
+lepto,λεπτά,,voc,pl,n,,,,,,minutes! / cents!
 lychnari,λυχνάρι,,nom,sg,n,,,,,,oil lamp
 lychnari,λυχνάρι,,acc,sg,n,,,,,,oil lamp
 lychnari,λυχναριού,,gen,sg,n,,,,,,of the oil lamp
@@ -5787,3 +5787,759 @@ gyro,γύρω,,,,,,,,,,around
 gyro-mas,γύρω μας,,,,,,,,,,around us
 episis,επίσης,,,,,,,,,,also
 kyrios-adverb,κυρίως,,,,,,,,,,mainly
+mpanana,μπανάνα,,nom,sg,f,,,,,,banana
+mpanana,μπανάνα,,acc,sg,f,,,,,,banana
+mpanana,μπανάνας,,gen,sg,f,,,,,,of the banana
+mpanana,μπανάνα,,voc,sg,f,,,,,,banana!
+mpanana,μπανάνες,,nom,pl,f,,,,,,bananas
+mpanana,μπανάνες,,acc,pl,f,,,,,,bananas
+mpanana,μπανανών,,gen,pl,f,,,,,,of the bananas
+mpanana,μπανάνες,,voc,pl,f,,,,,,bananas!
+fraoula,φράουλα,,nom,sg,f,,,,,,strawberry
+fraoula,φράουλα,,acc,sg,f,,,,,,strawberry
+fraoula,φράουλας,,gen,sg,f,,,,,,of the strawberry
+fraoula,φράουλα,,voc,sg,f,,,,,,strawberry!
+fraoula,φράουλες,,nom,pl,f,,,,,,strawberries
+fraoula,φράουλες,,acc,pl,f,,,,,,strawberries
+fraoula,φραουλών,,gen,pl,f,,,,,,of the strawberries
+fraoula,φράουλες,,voc,pl,f,,,,,,strawberries!
+achladi,αχλάδι,,nom,sg,n,,,,,,pear
+achladi,αχλάδι,,acc,sg,n,,,,,,pear
+achladi,αχλαδιού,,gen,sg,n,,,,,,of the pear
+achladi,αχλάδι,,voc,sg,n,,,,,,pear!
+achladi,αχλάδια,,nom,pl,n,,,,,,pears
+achladi,αχλάδια,,acc,pl,n,,,,,,pears
+achladi,αχλαδιών,,gen,pl,n,,,,,,of the pears
+achladi,αχλάδια,,voc,pl,n,,,,,,pears!
+verikoko,βερίκοκο,,nom,sg,n,,,,,,apricot
+verikoko,βερίκοκο,,acc,sg,n,,,,,,apricot
+verikoko,βερίκοκου,βερικόκου,gen,sg,n,,,,,,of the apricot
+verikoko,βερίκοκο,,voc,sg,n,,,,,,apricot!
+verikoko,βερίκοκα,,nom,pl,n,,,,,,apricots
+verikoko,βερίκοκα,,acc,pl,n,,,,,,apricots
+verikoko,βερικόκων,βερίκοκων,gen,pl,n,,,,,,of the apricots
+verikoko,βερίκοκα,,voc,pl,n,,,,,,apricots!
+karpouzi,καρπούζι,,nom,sg,n,,,,,,watermelon
+karpouzi,καρπούζι,,acc,sg,n,,,,,,watermelon
+karpouzi,καρπουζιού,,gen,sg,n,,,,,,of the watermelon
+karpouzi,καρπούζι,,voc,sg,n,,,,,,watermelon!
+karpouzi,καρπούζια,,nom,pl,n,,,,,,watermelons
+karpouzi,καρπούζια,,acc,pl,n,,,,,,watermelons
+karpouzi,καρπουζιών,,gen,pl,n,,,,,,of the watermelons
+karpouzi,καρπούζια,,voc,pl,n,,,,,,watermelons!
+kerasi,κεράσι,,nom,sg,n,,,,,,cherry
+kerasi,κεράσι,,acc,sg,n,,,,,,cherry
+kerasi,κερασιού,,gen,sg,n,,,,,,of the cherry
+kerasi,κεράσι,,voc,sg,n,,,,,,cherry!
+kerasi,κεράσια,,nom,pl,n,,,,,,cherries
+kerasi,κεράσια,,acc,pl,n,,,,,,cherries
+kerasi,κερασιών,,gen,pl,n,,,,,,of the cherries
+kerasi,κεράσια,,voc,pl,n,,,,,,cherries!
+lemoni,λεμόνι,,nom,sg,n,,,,,,lemon
+lemoni,λεμόνι,,acc,sg,n,,,,,,lemon
+lemoni,λεμονιού,,gen,sg,n,,,,,,of the lemon
+lemoni,λεμόνι,,voc,sg,n,,,,,,lemon!
+lemoni,λεμόνια,,nom,pl,n,,,,,,lemons
+lemoni,λεμόνια,,acc,pl,n,,,,,,lemons
+lemoni,λεμονιών,,gen,pl,n,,,,,,of the lemons
+lemoni,λεμόνια,,voc,pl,n,,,,,,lemons!
+mantarini,μανταρίνι,,nom,sg,n,,,,,,tangerine
+mantarini,μανταρίνι,,acc,sg,n,,,,,,tangerine
+mantarini,μανταρινιού,,gen,sg,n,,,,,,of the tangerine
+mantarini,μανταρίνι,,voc,sg,n,,,,,,tangerine!
+mantarini,μανταρίνια,,nom,pl,n,,,,,,tangerines
+mantarini,μανταρίνια,,acc,pl,n,,,,,,tangerines
+mantarini,μανταρινιών,,gen,pl,n,,,,,,of the tangerines
+mantarini,μανταρίνια,,voc,pl,n,,,,,,tangerines!
+milo,μήλο,,nom,sg,n,,,,,,apple
+milo,μήλο,,acc,sg,n,,,,,,apple
+milo,μήλου,,gen,sg,n,,,,,,of the apple
+milo,μήλο,,voc,sg,n,,,,,,apple!
+milo,μήλα,,nom,pl,n,,,,,,apples
+milo,μήλα,,acc,pl,n,,,,,,apples
+milo,μήλων,,gen,pl,n,,,,,,of the apples
+milo,μήλα,,voc,pl,n,,,,,,apples!
+peponi,πεπόνι,,nom,sg,n,,,,,,melon
+peponi,πεπόνι,,acc,sg,n,,,,,,melon
+peponi,πεπονιού,,gen,sg,n,,,,,,of the melon
+peponi,πεπόνι,,voc,sg,n,,,,,,melon!
+peponi,πεπόνια,,nom,pl,n,,,,,,melons
+peponi,πεπόνια,,acc,pl,n,,,,,,melons
+peponi,πεπονιών,,gen,pl,n,,,,,,of the melons
+peponi,πεπόνια,,voc,pl,n,,,,,,melons!
+portokali,πορτοκάλι,,nom,sg,n,,,,,,orange
+portokali,πορτοκάλι,,acc,sg,n,,,,,,orange
+portokali,πορτοκαλιού,,gen,sg,n,,,,,,of the orange
+portokali,πορτοκάλι,,voc,sg,n,,,,,,orange!
+portokali,πορτοκάλια,,nom,pl,n,,,,,,oranges
+portokali,πορτοκάλια,,acc,pl,n,,,,,,oranges
+portokali,πορτοκαλιών,,gen,pl,n,,,,,,of the oranges
+portokali,πορτοκάλια,,voc,pl,n,,,,,,oranges!
+rodakino,ροδάκινο,,nom,sg,n,,,,,,peach
+rodakino,ροδάκινο,,acc,sg,n,,,,,,peach
+rodakino,ροδάκινου,ροδακίνου,gen,sg,n,,,,,,of the peach
+rodakino,ροδάκινο,,voc,sg,n,,,,,,peach!
+rodakino,ροδάκινα,,nom,pl,n,,,,,,peaches
+rodakino,ροδάκινα,,acc,pl,n,,,,,,peaches
+rodakino,ροδακίνων,ροδάκινων,gen,pl,n,,,,,,of the peaches
+rodakino,ροδάκινα,,voc,pl,n,,,,,,peaches!
+stafyli,σταφύλι,,nom,sg,n,,,,,,grape
+stafyli,σταφύλι,,acc,sg,n,,,,,,grape
+stafyli,σταφυλιού,,gen,sg,n,,,,,,of the grape
+stafyli,σταφύλι,,voc,sg,n,,,,,,grape!
+stafyli,σταφύλια,,nom,pl,n,,,,,,grapes
+stafyli,σταφύλια,,acc,pl,n,,,,,,grapes
+stafyli,σταφυλιών,,gen,pl,n,,,,,,of the grapes
+stafyli,σταφύλια,,voc,pl,n,,,,,,grapes!
+syko,σύκο,,nom,sg,n,,,,,,fig
+syko,σύκο,,acc,sg,n,,,,,,fig
+syko,σύκου,,gen,sg,n,,,,,,of the fig
+syko,σύκο,,voc,sg,n,,,,,,fig!
+syko,σύκα,,nom,pl,n,,,,,,figs
+syko,σύκα,,acc,pl,n,,,,,,figs
+syko,σύκων,,gen,pl,n,,,,,,of the figs
+syko,σύκα,,voc,pl,n,,,,,,figs!
+melitzana,μελιτζάνα,,nom,sg,f,,,,,,aubergine
+melitzana,μελιτζάνα,,acc,sg,f,,,,,,aubergine
+melitzana,μελιτζάνας,,gen,sg,f,,,,,,of the aubergine
+melitzana,μελιτζάνα,,voc,sg,f,,,,,,aubergine!
+melitzana,μελιτζάνες,,nom,pl,f,,,,,,aubergines
+melitzana,μελιτζάνες,,acc,pl,f,,,,,,aubergines
+melitzana,μελιτζανών,,gen,pl,f,,,,,,of the aubergines
+melitzana,μελιτζάνες,,voc,pl,f,,,,,,aubergines!
+ntomata,ντομάτα,τομάτα,nom,sg,f,,,,,,tomato
+ntomata,ντομάτα,τομάτα,acc,sg,f,,,,,,tomato
+ntomata,ντομάτας,τομάτας,gen,sg,f,,,,,,of the tomato
+ntomata,ντομάτα,τομάτα,voc,sg,f,,,,,,tomato!
+ntomata,ντομάτες,τομάτες,nom,pl,f,,,,,,tomatoes
+ntomata,ντομάτες,τομάτες,acc,pl,f,,,,,,tomatoes
+ntomata,ντοματών,τοματών,gen,pl,f,,,,,,of the tomatoes
+ntomata,ντομάτες,τομάτες,voc,pl,f,,,,,,tomatoes!
+patata,πατάτα,,nom,sg,f,,,,,,potato
+patata,πατάτα,,acc,sg,f,,,,,,potato
+patata,πατάτας,,gen,sg,f,,,,,,of the potato
+patata,πατάτα,,voc,sg,f,,,,,,potato!
+patata,πατάτες,,nom,pl,f,,,,,,potatoes
+patata,πατάτες,,acc,pl,f,,,,,,potatoes
+patata,πατατών,,gen,pl,f,,,,,,of the potatoes
+patata,πατάτες,,voc,pl,f,,,,,,potatoes!
+angouri,αγγούρι,,nom,sg,n,,,,,,cucumber
+angouri,αγγούρι,,acc,sg,n,,,,,,cucumber
+angouri,αγγουριού,,gen,sg,n,,,,,,of the cucumber
+angouri,αγγούρι,,voc,sg,n,,,,,,cucumber!
+angouri,αγγούρια,,nom,pl,n,,,,,,cucumbers
+angouri,αγγούρια,,acc,pl,n,,,,,,cucumbers
+angouri,αγγουριών,,gen,pl,n,,,,,,of the cucumbers
+angouri,αγγούρια,,voc,pl,n,,,,,,cucumbers!
+karoto,καρότο,,nom,sg,n,,,,,,carrot
+karoto,καρότο,,acc,sg,n,,,,,,carrot
+karoto,καρότου,,gen,sg,n,,,,,,of the carrot
+karoto,καρότο,,voc,sg,n,,,,,,carrot!
+karoto,καρότα,,nom,pl,n,,,,,,carrots
+karoto,καρότα,,acc,pl,n,,,,,,carrots
+karoto,καρότων,,gen,pl,n,,,,,,of the carrots
+karoto,καρότα,,voc,pl,n,,,,,,carrots!
+kolokythaki,κολοκυθάκι,,nom,sg,n,,,,,,courgette / zucchini
+kolokythaki,κολοκυθάκι,,acc,sg,n,,,,,,courgette / zucchini
+kolokythaki,κολοκυθακιού,,gen,sg,n,,,,,,of the courgette / of the zucchini
+kolokythaki,κολοκυθάκι,,voc,sg,n,,,,,,courgette! / zucchini!
+kolokythaki,κολοκυθάκια,,nom,pl,n,,,,,,courgettes / zucchinis
+kolokythaki,κολοκυθάκια,,acc,pl,n,,,,,,courgettes / zucchinis
+kolokythaki,κολοκυθακιών,,gen,pl,n,,,,,,of the courgettes / of the zucchinis
+kolokythaki,κολοκυθάκια,,voc,pl,n,,,,,,courgettes! / zucchinis!
+kremmydi,κρεμμύδι,,nom,sg,n,,,,,,onion
+kremmydi,κρεμμύδι,,acc,sg,n,,,,,,onion
+kremmydi,κρεμμυδιού,,gen,sg,n,,,,,,of the onion
+kremmydi,κρεμμύδι,,voc,sg,n,,,,,,onion!
+kremmydi,κρεμμύδια,,nom,pl,n,,,,,,onions
+kremmydi,κρεμμύδια,,acc,pl,n,,,,,,onions
+kremmydi,κρεμμυδιών,,gen,pl,n,,,,,,of the onions
+kremmydi,κρεμμύδια,,voc,pl,n,,,,,,onions!
+lachano,λάχανο,,nom,sg,n,,,,,,cabbage
+lachano,λάχανο,,acc,sg,n,,,,,,cabbage
+lachano,λάχανου,λαχάνου,gen,sg,n,,,,,,of the cabbage
+lachano,λάχανο,,voc,sg,n,,,,,,cabbage!
+lachano,λάχανα,,nom,pl,n,,,,,,cabbages
+lachano,λάχανα,,acc,pl,n,,,,,,cabbages
+lachano,λαχάνων,λάχανων,gen,pl,n,,,,,,of the cabbages
+lachano,λάχανα,,voc,pl,n,,,,,,cabbages!
+manitari,μανιτάρι,,nom,sg,n,,,,,,mushroom
+manitari,μανιτάρι,,acc,sg,n,,,,,,mushroom
+manitari,μανιταριού,,gen,sg,n,,,,,,of the mushroom
+manitari,μανιτάρι,,voc,sg,n,,,,,,mushroom!
+manitari,μανιτάρια,,nom,pl,n,,,,,,mushrooms
+manitari,μανιτάρια,,acc,pl,n,,,,,,mushrooms
+manitari,μανιταριών,,gen,pl,n,,,,,,of the mushrooms
+manitari,μανιτάρια,,voc,pl,n,,,,,,mushrooms!
+marouli,μαρούλι,,nom,sg,n,,,,,,lettuce
+marouli,μαρούλι,,acc,sg,n,,,,,,lettuce
+marouli,μαρουλιού,,gen,sg,n,,,,,,of the lettuce
+marouli,μαρούλι,,voc,sg,n,,,,,,lettuce!
+marouli,μαρούλια,,nom,pl,n,,,,,,lettuces
+marouli,μαρούλια,,acc,pl,n,,,,,,lettuces
+marouli,μαρουλιών,,gen,pl,n,,,,,,of the lettuces
+marouli,μαρούλια,,voc,pl,n,,,,,,lettuces!
+skordo,σκόρδο,,nom,sg,n,,,,,,garlic
+skordo,σκόρδο,,acc,sg,n,,,,,,garlic
+skordo,σκόρδου,,gen,sg,n,,,,,,of the garlic
+skordo,σκόρδο,,voc,sg,n,,,,,,garlic!
+skordo,σκόρδα,,nom,pl,n,,,,,,garlics
+skordo,σκόρδα,,acc,pl,n,,,,,,garlics
+skordo,σκόρδων,,gen,pl,n,,,,,,of the garlics
+skordo,σκόρδα,,voc,pl,n,,,,,,garlics!
+kosmos,κόσμος,,nom,sg,m,,,,,,people / crowd
+kosmos,κόσμο,,acc,sg,m,,,,,,people / crowd
+kosmos,κόσμου,,gen,sg,m,,,,,,of the people / of the crowd
+kosmos,κόσμε,,voc,sg,m,,,,,,people! / crowd!
+kosmos,κόσμοι,,nom,pl,m,,,,,,crowds
+kosmos,κόσμους,,acc,pl,m,,,,,,crowds
+kosmos,κόσμων,,gen,pl,m,,,,,,of the crowds
+kosmos,κόσμοι,,voc,pl,m,,,,,,crowds!
+mousakas,μουσακάς,,nom,sg,m,,,,,,moussaka
+mousakas,μουσακά,,acc,sg,m,,,,,,moussaka
+mousakas,μουσακά,,gen,sg,m,,,,,,of the moussaka
+mousakas,μουσακά,,voc,sg,m,,,,,,moussaka!
+mousakas,μουσακάδες,,nom,pl,m,,,,,,moussakas
+mousakas,μουσακάδες,,acc,pl,m,,,,,,moussakas
+mousakas,μουσακάδων,,gen,pl,m,,,,,,of the moussakas
+mousakas,μουσακάδες,,voc,pl,m,,,,,,moussakas!
+chymos,χυμός,,nom,sg,m,,,,,,juice
+chymos,χυμό,,acc,sg,m,,,,,,juice
+chymos,χυμού,,gen,sg,m,,,,,,of the juice
+chymos,χυμέ,,voc,sg,m,,,,,,juice!
+chymos,χυμοί,,nom,pl,m,,,,,,juices
+chymos,χυμούς,,acc,pl,m,,,,,,juices
+chymos,χυμών,,gen,pl,m,,,,,,of the juices
+chymos,χυμοί,,voc,pl,m,,,,,,juices!
+agora,αγορά,,nom,sg,f,,,,,,market
+agora,αγορά,,acc,sg,f,,,,,,market
+agora,αγοράς,,gen,sg,f,,,,,,of the market
+agora,αγορά,,voc,sg,f,,,,,,market!
+agora,αγορές,,nom,pl,f,,,,,,markets
+agora,αγορές,,acc,pl,f,,,,,,markets
+agora,αγορών,,gen,pl,f,,,,,,of the markets
+agora,αγορές,,voc,pl,f,,,,,,markets!
+apodeixi,απόδειξη,,nom,sg,f,,,,,,receipt
+apodeixi,απόδειξη,,acc,sg,f,,,,,,receipt
+apodeixi,απόδειξης,,gen,sg,f,,,,,,of the receipt
+apodeixi,απόδειξη,,voc,sg,f,,,,,,receipt!
+apodeixi,αποδείξεις,,nom,pl,f,,,,,,receipts
+apodeixi,αποδείξεις,,acc,pl,f,,,,,,receipts
+apodeixi,αποδείξεων,,gen,pl,f,,,,,,of the receipts
+apodeixi,αποδείξεις,,voc,pl,f,,,,,,receipts!
+idea,ιδέα,,nom,sg,f,,,,,,idea
+idea,ιδέα,,acc,sg,f,,,,,,idea
+idea,ιδέας,,gen,sg,f,,,,,,of the idea
+idea,ιδέα,,voc,sg,f,,,,,,idea!
+idea,ιδέες,,nom,pl,f,,,,,,ideas
+idea,ιδέες,,acc,pl,f,,,,,,ideas
+idea,ιδεών,,gen,pl,f,,,,,,of the ideas
+idea,ιδέες,,voc,pl,f,,,,,,ideas!
+laiki,λαϊκή,,nom,sg,f,,,,,,open market
+laiki,λαϊκή,,acc,sg,f,,,,,,open market
+laiki,λαϊκής,,gen,sg,f,,,,,,of the open market
+laiki,λαϊκή,,voc,sg,f,,,,,,open market!
+laiki,λαϊκές,,nom,pl,f,,,,,,open markets
+laiki,λαϊκές,,acc,pl,f,,,,,,open markets
+laiki,λαϊκών,,gen,pl,f,,,,,,of the open markets
+laiki,λαϊκές,,voc,pl,f,,,,,,open markets!
+synecheia-noun,συνέχεια,,nom,sg,f,,,,,,continuation
+synecheia-noun,συνέχεια,,acc,sg,f,,,,,,continuation
+synecheia-noun,συνέχειας,,gen,sg,f,,,,,,of the continuation
+synecheia-noun,συνέχεια,,voc,sg,f,,,,,,continuation!
+synecheia-noun,συνέχειες,,nom,pl,f,,,,,,continuations
+synecheia-noun,συνέχειες,,acc,pl,f,,,,,,continuations
+synecheia-noun,συνεχειών,,gen,pl,f,,,,,,of the continuations
+synecheia-noun,συνέχειες,,voc,pl,f,,,,,,continuations!
+tyropita,τυρόπιτα,,nom,sg,f,,,,,,cheese pie
+tyropita,τυρόπιτα,,acc,sg,f,,,,,,cheese pie
+tyropita,τυρόπιτας,,gen,sg,f,,,,,,of the cheese pie
+tyropita,τυρόπιτα,,voc,sg,f,,,,,,cheese pie!
+tyropita,τυρόπιτες,,nom,pl,f,,,,,,cheese pies
+tyropita,τυρόπιτες,,acc,pl,f,,,,,,cheese pies
+tyropita,τυροπιτών,,gen,pl,f,,,,,,of the cheese pies
+tyropita,τυρόπιτες,,voc,pl,f,,,,,,cheese pies!
+faki,φακή,,nom,sg,f,,,,,,lentil
+faki,φακή,,acc,sg,f,,,,,,lentil
+faki,φακής,,gen,sg,f,,,,,,of the lentil
+faki,φακή,,voc,sg,f,,,,,,lentil!
+faki,φακές,,nom,pl,f,,,,,,lentils
+faki,φακές,,acc,pl,f,,,,,,lentils
+faki,φακών,,gen,pl,f,,,,,,of the lentils
+faki,φακές,,voc,pl,f,,,,,,lentils!
+fora,φορά,,nom,sg,f,,,,,,time
+fora,φορά,,acc,sg,f,,,,,,time
+fora,φοράς,,gen,sg,f,,,,,,of the time
+fora,φορά,,voc,sg,f,,,,,,time!
+fora,φορές,,nom,pl,f,,,,,,times
+fora,φορές,,acc,pl,f,,,,,,times
+fora,φορών,,gen,pl,f,,,,,,of the times
+fora,φορές,,voc,pl,f,,,,,,times!
+grammario,γραμμάριο,,nom,sg,n,,,,,,gram
+grammario,γραμμάριο,,acc,sg,n,,,,,,gram
+grammario,γραμμαρίου,,gen,sg,n,,,,,,of the gram
+grammario,γραμμάριο,,voc,sg,n,,,,,,gram!
+grammario,γραμμάρια,,nom,pl,n,,,,,,grams
+grammario,γραμμάρια,,acc,pl,n,,,,,,grams
+grammario,γραμμαρίων,,gen,pl,n,,,,,,of the grams
+grammario,γραμμάρια,,voc,pl,n,,,,,,grams!
+kaiki,καΐκι,,nom,sg,n,,,,,,sailing boat
+kaiki,καΐκι,,acc,sg,n,,,,,,sailing boat
+kaiki,καϊκιού,,gen,sg,n,,,,,,of the sailing boat
+kaiki,καΐκι,,voc,sg,n,,,,,,sailing boat!
+kaiki,καΐκια,,nom,pl,n,,,,,,sailing boats
+kaiki,καΐκια,,acc,pl,n,,,,,,sailing boats
+kaiki,καϊκιών,,gen,pl,n,,,,,,of the sailing boats
+kaiki,καΐκια,,voc,pl,n,,,,,,sailing boats!
+kilo,κιλό,,nom,sg,n,,,,,,kilo
+kilo,κιλό,,acc,sg,n,,,,,,kilo
+kilo,κιλού,,gen,sg,n,,,,,,of the kilo
+kilo,κιλό,,voc,sg,n,,,,,,kilo!
+kilo,κιλά,,nom,pl,n,,,,,,kilos
+kilo,κιλά,,acc,pl,n,,,,,,kilos
+kilo,κιλών,,gen,pl,n,,,,,,of the kilos
+kilo,κιλά,,voc,pl,n,,,,,,kilos!
+koulouraki,κουλουράκι,,nom,sg,n,,,,,,cookie
+koulouraki,κουλουράκι,,acc,sg,n,,,,,,cookie
+koulouraki,κουλουρακιού,,gen,sg,n,,,,,,of the cookie
+koulouraki,κουλουράκι,,voc,sg,n,,,,,,cookie!
+koulouraki,κουλουράκια,,nom,pl,n,,,,,,cookies
+koulouraki,κουλουράκια,,acc,pl,n,,,,,,cookies
+koulouraki,κουλουρακιών,,gen,pl,n,,,,,,of the cookies
+koulouraki,κουλουράκια,,voc,pl,n,,,,,,cookies!
+lachaniko,λαχανικό,,nom,sg,n,,,,,,vegetable
+lachaniko,λαχανικό,,acc,sg,n,,,,,,vegetable
+lachaniko,λαχανικού,,gen,sg,n,,,,,,of the vegetable
+lachaniko,λαχανικό,,voc,sg,n,,,,,,vegetable!
+lachaniko,λαχανικά,,nom,pl,n,,,,,,vegetables
+lachaniko,λαχανικά,,acc,pl,n,,,,,,vegetables
+lachaniko,λαχανικών,,gen,pl,n,,,,,,of the vegetables
+lachaniko,λαχανικά,,voc,pl,n,,,,,,vegetables!
+paximadi,παξιμάδι,,nom,sg,n,,,,,,rusk
+paximadi,παξιμάδι,,acc,sg,n,,,,,,rusk
+paximadi,παξιμαδιού,,gen,sg,n,,,,,,of the rusk
+paximadi,παξιμάδι,,voc,sg,n,,,,,,rusk!
+paximadi,παξιμάδια,,nom,pl,n,,,,,,rusks
+paximadi,παξιμάδια,,acc,pl,n,,,,,,rusks
+paximadi,παξιμαδιών,,gen,pl,n,,,,,,of the rusks
+paximadi,παξιμάδια,,voc,pl,n,,,,,,rusks!
+telos,τέλος,,nom,sg,n,,,,,,end
+telos,τέλος,,acc,sg,n,,,,,,end
+telos,τέλους,,gen,sg,n,,,,,,of the end
+telos,τέλος,,voc,sg,n,,,,,,end!
+telos,τέλη,,nom,pl,n,,,,,,ends
+telos,τέλη,,acc,pl,n,,,,,,ends
+telos,τελών,,gen,pl,n,,,,,,of the ends
+telos,τέλη,,voc,pl,n,,,,,,ends!
+tetarto,τέταρτο,,nom,sg,n,,,,,,quarter
+tetarto,τέταρτο,,acc,sg,n,,,,,,quarter
+tetarto,τετάρτου,,gen,sg,n,,,,,,of the quarter
+tetarto,τέταρτο,,voc,sg,n,,,,,,quarter!
+tetarto,τέταρτα,,nom,pl,n,,,,,,quarters
+tetarto,τέταρτα,,acc,pl,n,,,,,,quarters
+tetarto,τετάρτων,,gen,pl,n,,,,,,of the quarters
+tetarto,τέταρτα,,voc,pl,n,,,,,,quarters!
+frouto,φρούτο,,nom,sg,n,,,,,,fruit
+frouto,φρούτο,,acc,sg,n,,,,,,fruit
+frouto,φρούτου,,gen,sg,n,,,,,,of the fruit
+frouto,φρούτο,,voc,sg,n,,,,,,fruit!
+frouto,φρούτα,,nom,pl,n,,,,,,fruits
+frouto,φρούτα,,acc,pl,n,,,,,,fruits
+frouto,φρούτων,,gen,pl,n,,,,,,of the fruits
+frouto,φρούτα,,voc,pl,n,,,,,,fruits!
+psygeio,ψυγείο,,nom,sg,n,,,,,,refrigerator
+psygeio,ψυγείο,,acc,sg,n,,,,,,refrigerator
+psygeio,ψυγείου,,gen,sg,n,,,,,,of the refrigerator
+psygeio,ψυγείο,,voc,sg,n,,,,,,refrigerator!
+psygeio,ψυγεία,,nom,pl,n,,,,,,refrigerators
+psygeio,ψυγεία,,acc,pl,n,,,,,,refrigerators
+psygeio,ψυγείων,,gen,pl,n,,,,,,of the refrigerators
+psygeio,ψυγεία,,voc,pl,n,,,,,,refrigerators!
+psomi,ψωμί,,nom,sg,n,,,,,,bread
+psomi,ψωμί,,acc,sg,n,,,,,,bread
+psomi,ψωμιού,,gen,sg,n,,,,,,of the bread
+psomi,ψωμί,,voc,sg,n,,,,,,bread!
+psomi,ψωμιά,,nom,pl,n,,,,,,breads
+psomi,ψωμιά,,acc,pl,n,,,,,,breads
+psomi,ψωμιών,,gen,pl,n,,,,,,of the breads
+psomi,ψωμιά,,voc,pl,n,,,,,,breads!
+resta,ρέστα,,nom,pl,n,,,,,,change
+resta,ρέστα,,acc,pl,n,,,,,,change
+resta,ρέστων,,gen,pl,n,,,,,,of the change
+resta,ρέστα,,voc,pl,n,,,,,,change!
+psila,ψιλά,,nom,pl,n,,,,,,small change
+psila,ψιλά,,acc,pl,n,,,,,,small change
+psila,ψιλών,,gen,pl,n,,,,,,of the small change
+psila,ψιλά,,voc,pl,n,,,,,,small change!
+akrivos-adjective,ακριβός,,nom,sg,m,,,,,,expensive
+akrivos-adjective,ακριβό,,acc,sg,m,,,,,,expensive
+akrivos-adjective,ακριβού,,gen,sg,m,,,,,,of the expensive
+akrivos-adjective,ακριβέ,,voc,sg,m,,,,,,expensive!
+akrivos-adjective,ακριβοί,,nom,pl,m,,,,,,expensive
+akrivos-adjective,ακριβούς,,acc,pl,m,,,,,,expensive
+akrivos-adjective,ακριβών,,gen,pl,m,,,,,,of the expensive
+akrivos-adjective,ακριβοί,,voc,pl,m,,,,,,expensive!
+akrivos-adjective,ακριβή,,nom,sg,f,,,,,,expensive
+akrivos-adjective,ακριβή,,acc,sg,f,,,,,,expensive
+akrivos-adjective,ακριβής,,gen,sg,f,,,,,,of the expensive
+akrivos-adjective,ακριβή,,voc,sg,f,,,,,,expensive!
+akrivos-adjective,ακριβές,,nom,pl,f,,,,,,expensive
+akrivos-adjective,ακριβές,,acc,pl,f,,,,,,expensive
+akrivos-adjective,ακριβών,,gen,pl,f,,,,,,of the expensive
+akrivos-adjective,ακριβές,,voc,pl,f,,,,,,expensive!
+akrivos-adjective,ακριβό,,nom,sg,n,,,,,,expensive
+akrivos-adjective,ακριβό,,acc,sg,n,,,,,,expensive
+akrivos-adjective,ακριβού,,gen,sg,n,,,,,,of the expensive
+akrivos-adjective,ακριβό,,voc,sg,n,,,,,,expensive!
+akrivos-adjective,ακριβά,,nom,pl,n,,,,,,expensive
+akrivos-adjective,ακριβά,,acc,pl,n,,,,,,expensive
+akrivos-adjective,ακριβών,,gen,pl,n,,,,,,of the expensive
+akrivos-adjective,ακριβά,,voc,pl,n,,,,,,expensive!
+kalos,καλός,,nom,sg,m,,,,,,good
+kalos,καλό,,acc,sg,m,,,,,,good
+kalos,καλού,,gen,sg,m,,,,,,of the good
+kalos,καλέ,,voc,sg,m,,,,,,good!
+kalos,καλοί,,nom,pl,m,,,,,,good
+kalos,καλούς,,acc,pl,m,,,,,,good
+kalos,καλών,,gen,pl,m,,,,,,of the good
+kalos,καλοί,,voc,pl,m,,,,,,good!
+kalos,καλή,,nom,sg,f,,,,,,good
+kalos,καλή,,acc,sg,f,,,,,,good
+kalos,καλής,,gen,sg,f,,,,,,of the good
+kalos,καλή,,voc,sg,f,,,,,,good!
+kalos,καλές,,nom,pl,f,,,,,,good
+kalos,καλές,,acc,pl,f,,,,,,good
+kalos,καλών,,gen,pl,f,,,,,,of the good
+kalos,καλές,,voc,pl,f,,,,,,good!
+kalos,καλό,,nom,sg,n,,,,,,good
+kalos,καλό,,acc,sg,n,,,,,,good
+kalos,καλού,,gen,sg,n,,,,,,of the good
+kalos,καλό,,voc,sg,n,,,,,,good!
+kalos,καλά,,nom,pl,n,,,,,,good
+kalos,καλά,,acc,pl,n,,,,,,good
+kalos,καλών,,gen,pl,n,,,,,,of the good
+kalos,καλά,,voc,pl,n,,,,,,good!
+laikos,λαϊκός,,nom,sg,m,,,,,,popular / folk
+laikos,λαϊκό,,acc,sg,m,,,,,,popular / folk
+laikos,λαϊκού,,gen,sg,m,,,,,,of the popular / of the folk
+laikos,λαϊκέ,,voc,sg,m,,,,,,popular! / folk!
+laikos,λαϊκοί,,nom,pl,m,,,,,,popular / folk
+laikos,λαϊκούς,,acc,pl,m,,,,,,popular / folk
+laikos,λαϊκών,,gen,pl,m,,,,,,of the popular / of the folk
+laikos,λαϊκοί,,voc,pl,m,,,,,,popular! / folk!
+laikos,λαϊκή,,nom,sg,f,,,,,,popular / folk
+laikos,λαϊκή,,acc,sg,f,,,,,,popular / folk
+laikos,λαϊκής,,gen,sg,f,,,,,,of the popular / of the folk
+laikos,λαϊκή,,voc,sg,f,,,,,,popular! / folk!
+laikos,λαϊκές,,nom,pl,f,,,,,,popular / folk
+laikos,λαϊκές,,acc,pl,f,,,,,,popular / folk
+laikos,λαϊκών,,gen,pl,f,,,,,,of the popular / of the folk
+laikos,λαϊκές,,voc,pl,f,,,,,,popular! / folk!
+laikos,λαϊκό,,nom,sg,n,,,,,,popular / folk
+laikos,λαϊκό,,acc,sg,n,,,,,,popular / folk
+laikos,λαϊκού,,gen,sg,n,,,,,,of the popular / of the folk
+laikos,λαϊκό,,voc,sg,n,,,,,,popular! / folk!
+laikos,λαϊκά,,nom,pl,n,,,,,,popular / folk
+laikos,λαϊκά,,acc,pl,n,,,,,,popular / folk
+laikos,λαϊκών,,gen,pl,n,,,,,,of the popular / of the folk
+laikos,λαϊκά,,voc,pl,n,,,,,,popular! / folk!
+misos,μισός,,nom,sg,m,,,,,,half
+misos,μισό,,acc,sg,m,,,,,,half
+misos,μισού,,gen,sg,m,,,,,,of the half
+misos,μισέ,,voc,sg,m,,,,,,half!
+misos,μισοί,,nom,pl,m,,,,,,half
+misos,μισούς,,acc,pl,m,,,,,,half
+misos,μισών,,gen,pl,m,,,,,,of the half
+misos,μισοί,,voc,pl,m,,,,,,half!
+misos,μισή,,nom,sg,f,,,,,,half
+misos,μισή,,acc,sg,f,,,,,,half
+misos,μισής,,gen,sg,f,,,,,,of the half
+misos,μισή,,voc,sg,f,,,,,,half!
+misos,μισές,,nom,pl,f,,,,,,half
+misos,μισές,,acc,pl,f,,,,,,half
+misos,μισών,,gen,pl,f,,,,,,of the half
+misos,μισές,,voc,pl,f,,,,,,half!
+misos,μισό,,nom,sg,n,,,,,,half
+misos,μισό,,acc,sg,n,,,,,,half
+misos,μισού,,gen,sg,n,,,,,,of the half
+misos,μισό,,voc,sg,n,,,,,,half!
+misos,μισά,,nom,pl,n,,,,,,half
+misos,μισά,,acc,pl,n,,,,,,half
+misos,μισών,,gen,pl,n,,,,,,of the half
+misos,μισά,,voc,pl,n,,,,,,half!
+sklyros,σκληρός,,nom,sg,m,,,,,,hard
+sklyros,σκληρό,,acc,sg,m,,,,,,hard
+sklyros,σκληρού,,gen,sg,m,,,,,,of the hard
+sklyros,σκληρέ,,voc,sg,m,,,,,,hard!
+sklyros,σκληροί,,nom,pl,m,,,,,,hard
+sklyros,σκληρούς,,acc,pl,m,,,,,,hard
+sklyros,σκληρών,,gen,pl,m,,,,,,of the hard
+sklyros,σκληροί,,voc,pl,m,,,,,,hard!
+sklyros,σκληρή,,nom,sg,f,,,,,,hard
+sklyros,σκληρή,,acc,sg,f,,,,,,hard
+sklyros,σκληρής,,gen,sg,f,,,,,,of the hard
+sklyros,σκληρή,,voc,sg,f,,,,,,hard!
+sklyros,σκληρές,,nom,pl,f,,,,,,hard
+sklyros,σκληρές,,acc,pl,f,,,,,,hard
+sklyros,σκληρών,,gen,pl,f,,,,,,of the hard
+sklyros,σκληρές,,voc,pl,f,,,,,,hard!
+sklyros,σκληρό,,nom,sg,n,,,,,,hard
+sklyros,σκληρό,,acc,sg,n,,,,,,hard
+sklyros,σκληρού,,gen,sg,n,,,,,,of the hard
+sklyros,σκληρό,,voc,sg,n,,,,,,hard!
+sklyros,σκληρά,,nom,pl,n,,,,,,hard
+sklyros,σκληρά,,acc,pl,n,,,,,,hard
+sklyros,σκληρών,,gen,pl,n,,,,,,of the hard
+sklyros,σκληρά,,voc,pl,n,,,,,,hard!
+strongylos,στρογγυλός,,nom,sg,m,,,,,,round
+strongylos,στρογγυλό,,acc,sg,m,,,,,,round
+strongylos,στρογγυλού,,gen,sg,m,,,,,,of the round
+strongylos,στρογγυλέ,,voc,sg,m,,,,,,round!
+strongylos,στρογγυλοί,,nom,pl,m,,,,,,round
+strongylos,στρογγυλούς,,acc,pl,m,,,,,,round
+strongylos,στρογγυλών,,gen,pl,m,,,,,,of the round
+strongylos,στρογγυλοί,,voc,pl,m,,,,,,round!
+strongylos,στρογγυλή,,nom,sg,f,,,,,,round
+strongylos,στρογγυλή,,acc,sg,f,,,,,,round
+strongylos,στρογγυλής,,gen,sg,f,,,,,,of the round
+strongylos,στρογγυλή,,voc,sg,f,,,,,,round!
+strongylos,στρογγυλές,,nom,pl,f,,,,,,round
+strongylos,στρογγυλές,,acc,pl,f,,,,,,round
+strongylos,στρογγυλών,,gen,pl,f,,,,,,of the round
+strongylos,στρογγυλές,,voc,pl,f,,,,,,round!
+strongylos,στρογγυλό,,nom,sg,n,,,,,,round
+strongylos,στρογγυλό,,acc,sg,n,,,,,,round
+strongylos,στρογγυλού,,gen,sg,n,,,,,,of the round
+strongylos,στρογγυλό,,voc,sg,n,,,,,,round!
+strongylos,στρογγυλά,,nom,pl,n,,,,,,round
+strongylos,στρογγυλά,,acc,pl,n,,,,,,round
+strongylos,στρογγυλών,,gen,pl,n,,,,,,of the round
+strongylos,στρογγυλά,,voc,pl,n,,,,,,round!
+ftinos,φτηνός,φθηνός,nom,sg,m,,,,,,cheap
+ftinos,φτηνό,φθηνό,acc,sg,m,,,,,,cheap
+ftinos,φτηνού,φθηνού,gen,sg,m,,,,,,of the cheap
+ftinos,φτηνέ,φθηνέ,voc,sg,m,,,,,,cheap!
+ftinos,φτηνοί,φθηνοί,nom,pl,m,,,,,,cheap
+ftinos,φτηνούς,φθηνούς,acc,pl,m,,,,,,cheap
+ftinos,φτηνών,φθηνών,gen,pl,m,,,,,,of the cheap
+ftinos,φτηνοί,φθηνοί,voc,pl,m,,,,,,cheap!
+ftinos,φτηνή,φθηνή,nom,sg,f,,,,,,cheap
+ftinos,φτηνή,φθηνή,acc,sg,f,,,,,,cheap
+ftinos,φτηνής,φθηνής,gen,sg,f,,,,,,of the cheap
+ftinos,φτηνή,φθηνή,voc,sg,f,,,,,,cheap!
+ftinos,φτηνές,φθηνές,nom,pl,f,,,,,,cheap
+ftinos,φτηνές,φθηνές,acc,pl,f,,,,,,cheap
+ftinos,φτηνών,φθηνών,gen,pl,f,,,,,,of the cheap
+ftinos,φτηνές,φθηνές,voc,pl,f,,,,,,cheap!
+ftinos,φτηνό,φθηνό,nom,sg,n,,,,,,cheap
+ftinos,φτηνό,φθηνό,acc,sg,n,,,,,,cheap
+ftinos,φτηνού,φθηνού,gen,sg,n,,,,,,of the cheap
+ftinos,φτηνό,φθηνό,voc,sg,n,,,,,,cheap!
+ftinos,φτηνά,φθηνά,nom,pl,n,,,,,,cheap
+ftinos,φτηνά,φθηνά,acc,pl,n,,,,,,cheap
+ftinos,φτηνών,φθηνών,gen,pl,n,,,,,,of the cheap
+ftinos,φτηνά,φθηνά,voc,pl,n,,,,,,cheap!
+freskos,φρέσκος,,nom,sg,m,,,,,,fresh
+freskos,φρέσκο,,acc,sg,m,,,,,,fresh
+freskos,φρέσκου,,gen,sg,m,,,,,,of the fresh
+freskos,φρέσκε,,voc,sg,m,,,,,,fresh!
+freskos,φρέσκοι,,nom,pl,m,,,,,,fresh
+freskos,φρέσκους,,acc,pl,m,,,,,,fresh
+freskos,φρέσκων,,gen,pl,m,,,,,,of the fresh
+freskos,φρέσκοι,,voc,pl,m,,,,,,fresh!
+freskos,φρέσκια,,nom,sg,f,,,,,,fresh
+freskos,φρέσκια,,acc,sg,f,,,,,,fresh
+freskos,φρέσκιας,,gen,sg,f,,,,,,of the fresh
+freskos,φρέσκια,,voc,sg,f,,,,,,fresh!
+freskos,φρέσκιες,,nom,pl,f,,,,,,fresh
+freskos,φρέσκιες,,acc,pl,f,,,,,,fresh
+freskos,φρέσκων,,gen,pl,f,,,,,,of the fresh
+freskos,φρέσκιες,,voc,pl,f,,,,,,fresh!
+freskos,φρέσκο,,nom,sg,n,,,,,,fresh
+freskos,φρέσκο,,acc,sg,n,,,,,,fresh
+freskos,φρέσκου,,gen,sg,n,,,,,,of the fresh
+freskos,φρέσκο,,voc,sg,n,,,,,,fresh!
+freskos,φρέσκα,,nom,pl,n,,,,,,fresh
+freskos,φρέσκα,,acc,pl,n,,,,,,fresh
+freskos,φρέσκων,,gen,pl,n,,,,,,of the fresh
+freskos,φρέσκα,,voc,pl,n,,,,,,fresh!
+kati,κάτι,,,,,,,,,,something
+tipota,τίποτα,τίποτε,,,,,,,,,anything / nothing
+posos,πόσος,,nom,sg,m,,,,,,how much?
+posos,πόσο,πόσον,acc,sg,m,,,,,,how much?
+posos,πόσου,,gen,sg,m,,,,,,of how much?
+posos,πόσοι,,nom,pl,m,,,,,,how many?
+posos,πόσους,,acc,pl,m,,,,,,how many?
+posos,πόσων,,gen,pl,m,,,,,,of how many?
+posos,πόση,,nom,sg,f,,,,,,how much?
+posos,πόση,,acc,sg,f,,,,,,how much?
+posos,πόσης,,gen,sg,f,,,,,,of how much?
+posos,πόσες,,nom,pl,f,,,,,,how many?
+posos,πόσες,,acc,pl,f,,,,,,how many?
+posos,πόσων,,gen,pl,f,,,,,,of how many?
+posos,πόσο,,nom,sg,n,,,,,,how much?
+posos,πόσο,,acc,sg,n,,,,,,how much?
+posos,πόσου,,gen,sg,n,,,,,,of how much?
+posos,πόσα,,nom,pl,n,,,,,,how many?
+posos,πόσα,,acc,pl,n,,,,,,how many?
+posos,πόσων,,gen,pl,n,,,,,,of how many?
+agorazo,αγοράζω,,,sg,,present,active,ind,1,,I buy
+agorazo,αγοράζεις,,,sg,,present,active,ind,2,,you buy
+agorazo,αγοράζει,,,sg,,present,active,ind,3,,he/she/it buys
+agorazo,αγοράζουμε,,,pl,,present,active,ind,1,,we buy
+agorazo,αγοράζετε,,,pl,,present,active,ind,2,,you buy
+agorazo,αγοράζουν,αγοράζουνε,,pl,,present,active,ind,3,,they buy
+agorazo,αγόρασα,,,sg,,past,active,ind,1,,I bought
+agorazo,αγόρασες,,,sg,,past,active,ind,2,,you bought
+agorazo,αγόρασε,,,sg,,past,active,ind,3,,he/she/it bought
+agorazo,αγοράσαμε,,,pl,,past,active,ind,1,,we bought
+agorazo,αγοράσατε,,,pl,,past,active,ind,2,,you bought
+agorazo,αγόρασαν,αγοράσανε,,pl,,past,active,ind,3,,they bought
+agorazo,θα αγοράσω,,,sg,,future,active,ind,1,,I will buy
+agorazo,θα αγοράσεις,,,sg,,future,active,ind,2,,you will buy
+agorazo,θα αγοράσει,,,sg,,future,active,ind,3,,he/she/it will buy
+agorazo,θα αγοράσουμε,,,pl,,future,active,ind,1,,we will buy
+agorazo,θα αγοράσετε,,,pl,,future,active,ind,2,,you will buy
+agorazo,θα αγοράσουν,θα αγοράσουνε,,pl,,future,active,ind,3,,they will buy
+archizo,αρχίζω,,,sg,,present,active,ind,1,,I start
+archizo,αρχίζεις,,,sg,,present,active,ind,2,,you start
+archizo,αρχίζει,,,sg,,present,active,ind,3,,he/she/it starts
+archizo,αρχίζουμε,,,pl,,present,active,ind,1,,we start
+archizo,αρχίζετε,,,pl,,present,active,ind,2,,you start
+archizo,αρχίζουν,αρχίζουνε,,pl,,present,active,ind,3,,they start
+archizo,άρχισα,,,sg,,past,active,ind,1,,I started
+archizo,άρχισες,,,sg,,past,active,ind,2,,you started
+archizo,άρχισε,,,sg,,past,active,ind,3,,he/she/it started
+archizo,αρχίσαμε,,,pl,,past,active,ind,1,,we started
+archizo,αρχίσατε,,,pl,,past,active,ind,2,,you started
+archizo,άρχισαν,αρχίσανε,,pl,,past,active,ind,3,,they started
+archizo,θα αρχίσω,,,sg,,future,active,ind,1,,I will start
+archizo,θα αρχίσεις,,,sg,,future,active,ind,2,,you will start
+archizo,θα αρχίσει,,,sg,,future,active,ind,3,,he/she/it will start
+archizo,θα αρχίσουμε,,,pl,,future,active,ind,1,,we will start
+archizo,θα αρχίσετε,,,pl,,future,active,ind,2,,you will start
+archizo,θα αρχίσουν,θα αρχίσουνε,,pl,,future,active,ind,3,,they will start
+dialego,διαλέγω,,,sg,,present,active,ind,1,,I choose
+dialego,διαλέγεις,,,sg,,present,active,ind,2,,you choose
+dialego,διαλέγει,,,sg,,present,active,ind,3,,he/she/it chooses
+dialego,διαλέγουμε,,,pl,,present,active,ind,1,,we choose
+dialego,διαλέγετε,,,pl,,present,active,ind,2,,you choose
+dialego,διαλέγουν,διαλέγουνε,,pl,,present,active,ind,3,,they choose
+dialego,διάλεξα,,,sg,,past,active,ind,1,,I chose
+dialego,διάλεξες,,,sg,,past,active,ind,2,,you chose
+dialego,διάλεξε,,,sg,,past,active,ind,3,,he/she/it chose
+dialego,διαλέξαμε,,,pl,,past,active,ind,1,,we chose
+dialego,διαλέξατε,,,pl,,past,active,ind,2,,you chose
+dialego,διάλεξαν,διαλέξανε,,pl,,past,active,ind,3,,they chose
+dialego,θα διαλέξω,,,sg,,future,active,ind,1,,I will choose
+dialego,θα διαλέξεις,,,sg,,future,active,ind,2,,you will choose
+dialego,θα διαλέξει,,,sg,,future,active,ind,3,,he/she/it will choose
+dialego,θα διαλέξουμε,,,pl,,future,active,ind,1,,we will choose
+dialego,θα διαλέξετε,,,pl,,future,active,ind,2,,you will choose
+dialego,θα διαλέξουν,θα διαλέξουνε,,pl,,future,active,ind,3,,they will choose
+zygizo,ζυγίζω,,,sg,,present,active,ind,1,,I weigh
+zygizo,ζυγίζεις,,,sg,,present,active,ind,2,,you weigh
+zygizo,ζυγίζει,,,sg,,present,active,ind,3,,he/she/it weighs
+zygizo,ζυγίζουμε,,,pl,,present,active,ind,1,,we weigh
+zygizo,ζυγίζετε,,,pl,,present,active,ind,2,,you weigh
+zygizo,ζυγίζουν,ζυγίζουνε,,pl,,present,active,ind,3,,they weigh
+zygizo,ζύγισα,,,sg,,past,active,ind,1,,I weighed
+zygizo,ζύγισες,,,sg,,past,active,ind,2,,you weighed
+zygizo,ζύγισε,,,sg,,past,active,ind,3,,he/she/it weighed
+zygizo,ζυγίσαμε,,,pl,,past,active,ind,1,,we weighed
+zygizo,ζυγίσατε,,,pl,,past,active,ind,2,,you weighed
+zygizo,ζύγισαν,ζυγίσανε,,pl,,past,active,ind,3,,they weighed
+zygizo,θα ζυγίσω,,,sg,,future,active,ind,1,,I will weigh
+zygizo,θα ζυγίσεις,,,sg,,future,active,ind,2,,you will weigh
+zygizo,θα ζυγίσει,,,sg,,future,active,ind,3,,he/she/it will weigh
+zygizo,θα ζυγίσουμε,,,pl,,future,active,ind,1,,we will weigh
+zygizo,θα ζυγίσετε,,,pl,,future,active,ind,2,,you will weigh
+zygizo,θα ζυγίσουν,θα ζυγίσουνε,,pl,,future,active,ind,3,,they will weigh
+plirono,πληρώνω,,,sg,,present,active,ind,1,,I pay
+plirono,πληρώνεις,,,sg,,present,active,ind,2,,you pay
+plirono,πληρώνει,,,sg,,present,active,ind,3,,he/she/it pays
+plirono,πληρώνουμε,,,pl,,present,active,ind,1,,we pay
+plirono,πληρώνετε,,,pl,,present,active,ind,2,,you pay
+plirono,πληρώνουν,πληρώνουνε,,pl,,present,active,ind,3,,they pay
+plirono,πλήρωσα,,,sg,,past,active,ind,1,,I paid
+plirono,πλήρωσες,,,sg,,past,active,ind,2,,you paid
+plirono,πλήρωσε,,,sg,,past,active,ind,3,,he/she/it paid
+plirono,πληρώσαμε,,,pl,,past,active,ind,1,,we paid
+plirono,πληρώσατε,,,pl,,past,active,ind,2,,you paid
+plirono,πλήρωσαν,πληρώσανε,,pl,,past,active,ind,3,,they paid
+plirono,θα πληρώσω,,,sg,,future,active,ind,1,,I will pay
+plirono,θα πληρώσεις,,,sg,,future,active,ind,2,,you will pay
+plirono,θα πληρώσει,,,sg,,future,active,ind,3,,he/she/it will pay
+plirono,θα πληρώσουμε,,,pl,,future,active,ind,1,,we will pay
+plirono,θα πληρώσετε,,,pl,,future,active,ind,2,,you will pay
+plirono,θα πληρώσουν,θα πληρώσουνε,,pl,,future,active,ind,3,,they will pay
+teleiono,τελειώνω,,,sg,,present,active,ind,1,,I finish
+teleiono,τελειώνεις,,,sg,,present,active,ind,2,,you finish
+teleiono,τελειώνει,,,sg,,present,active,ind,3,,he/she/it finishes
+teleiono,τελειώνουμε,,,pl,,present,active,ind,1,,we finish
+teleiono,τελειώνετε,,,pl,,present,active,ind,2,,you finish
+teleiono,τελειώνουν,τελειώνουνε,,pl,,present,active,ind,3,,they finish
+teleiono,τελείωσα,,,sg,,past,active,ind,1,,I finished
+teleiono,τελείωσες,,,sg,,past,active,ind,2,,you finished
+teleiono,τελείωσε,,,sg,,past,active,ind,3,,he/she/it finished
+teleiono,τελειώσαμε,,,pl,,past,active,ind,1,,we finished
+teleiono,τελειώσατε,,,pl,,past,active,ind,2,,you finished
+teleiono,τελείωσαν,τελειώσανε,,pl,,past,active,ind,3,,they finished
+teleiono,θα τελειώσω,,,sg,,future,active,ind,1,,I will finish
+teleiono,θα τελειώσεις,,,sg,,future,active,ind,2,,you will finish
+teleiono,θα τελειώσει,,,sg,,future,active,ind,3,,he/she/it will finish
+teleiono,θα τελειώσουμε,,,pl,,future,active,ind,1,,we will finish
+teleiono,θα τελειώσετε,,,pl,,future,active,ind,2,,you will finish
+teleiono,θα τελειώσουν,θα τελειώσουνε,,pl,,future,active,ind,3,,they will finish
+poulao,πουλάω,πουλώ,,sg,,present,active,ind,1,,I sell
+poulao,πουλάς,,,sg,,present,active,ind,2,,you sell
+poulao,πουλάει,πουλά,,sg,,present,active,ind,3,,he/she/it sells
+poulao,πουλάμε,,,pl,,present,active,ind,1,,we sell
+poulao,πουλάτε,,,pl,,present,active,ind,2,,you sell
+poulao,πουλάνε,πουλούν;πουλούνε,,pl,,present,active,ind,3,,they sell
+poulao,πούλησα,,,sg,,past,active,ind,1,,I sold
+poulao,πούλησες,,,sg,,past,active,ind,2,,you sold
+poulao,πούλησε,,,sg,,past,active,ind,3,,he/she/it sold
+poulao,πουλήσαμε,,,pl,,past,active,ind,1,,we sold
+poulao,πουλήσατε,,,pl,,past,active,ind,2,,you sold
+poulao,πούλησαν,πουλήσανε,,pl,,past,active,ind,3,,they sold
+poulao,θα πουλήσω,,,sg,,future,active,ind,1,,I will sell
+poulao,θα πουλήσεις,,,sg,,future,active,ind,2,,you will sell
+poulao,θα πουλήσει,,,sg,,future,active,ind,3,,he/she/it will sell
+poulao,θα πουλήσουμε,,,pl,,future,active,ind,1,,we will sell
+poulao,θα πουλήσετε,,,pl,,future,active,ind,2,,you will sell
+poulao,θα πουλήσουν,θα πουλήσουνε,,pl,,future,active,ind,3,,they will sell
+protimao,προτιμάω,προτιμώ,,sg,,present,active,ind,1,,I prefer
+protimao,προτιμάς,,,sg,,present,active,ind,2,,you prefer
+protimao,προτιμάει,προτιμά,,sg,,present,active,ind,3,,he/she/it prefers
+protimao,προτιμάμε,,,pl,,present,active,ind,1,,we prefer
+protimao,προτιμάτε,,,pl,,present,active,ind,2,,you prefer
+protimao,προτιμάνε,προτιμούν;προτιμούνε,,pl,,present,active,ind,3,,they prefer
+protimao,προτίμησα,,,sg,,past,active,ind,1,,I preferred
+protimao,προτίμησες,,,sg,,past,active,ind,2,,you preferred
+protimao,προτίμησε,,,sg,,past,active,ind,3,,he/she/it preferred
+protimao,προτιμήσαμε,,,pl,,past,active,ind,1,,we preferred
+protimao,προτιμήσατε,,,pl,,past,active,ind,2,,you preferred
+protimao,προτίμησαν,προτιμήσανε,,pl,,past,active,ind,3,,they preferred
+protimao,θα προτιμήσω,,,sg,,future,active,ind,1,,I will prefer
+protimao,θα προτιμήσεις,,,sg,,future,active,ind,2,,you will prefer
+protimao,θα προτιμήσει,,,sg,,future,active,ind,3,,he/she/it will prefer
+protimao,θα προτιμήσουμε,,,pl,,future,active,ind,1,,we will prefer
+protimao,θα προτιμήσετε,,,pl,,future,active,ind,2,,you will prefer
+protimao,θα προτιμήσουν,θα προτιμήσουνε,,pl,,future,active,ind,3,,they will prefer
+amesos,αμέσως,,,,,,,,,,"right away, immediately"
+dystychos,δυστυχώς,,,,,,,,,,unfortunately
+noris,νωρίς,,,,,,,,,,early
+prota,πρώτα,,,,,,,,,,firstly
+tsampa,τσάμπα,,,,,,,,,,for free
+sti-synecheia,στη συνέχεια,,,,,,,,,,afterwards
+sto-telos,στο τέλος,,,,,,,,,,in the end
+den-peirazei,δεν πειράζει,,,,,,,,,,never mind
+kalo-mesimeri,καλό μεσημέρι!,,,,,,,,,,have a nice afternoon!
+kalos-ton,καλώς τον/την/το!,,,,,,,,,,welcome!
+kati-allo,κάτι άλλο,,,,,,,,,,something else
+mia-fora-tin-evdomada,μία φορά την εβδομάδα,μια φορά την εβδομάδα,,,,,,,,,once a week
+poso-echei,πόσο έχει;,,,,,,,,,,how much does it cost?
+prota-prota,πρώτα-πρώτα,,,,,,,,,,first of all
+tipote-allo,τίποτε άλλο,τίποτα άλλο,,,,,,,,,nothing else
+chairetismous-se,χαιρετισμούς σε...,,,,,,,,,,my regards to...

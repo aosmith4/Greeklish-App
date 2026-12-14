@@ -184,7 +184,7 @@ efcharisto,ευχαριστώ,to thank; thank you,,verb,,,4,
 kano,κάνω,to do,,verb,,,4,
 katalavaino,καταλαβαίνω,to understand,,verb,,,4,
 pairno,παίρνω,to take,,verb,,,4,
-parakalo,παρακαλώ,please; to beg,,verb,,,4,
+parakalo,παρακαλώ,please; to beg; you're welcome,,verb,,,4,
 perimeno,περιμένω,to wait,,verb,,,4,
 pino,πίνω,to drink,,verb,,,4,
 legomai,λέγομαι,to be called (my name is),I am called,verb,,,4,
@@ -619,7 +619,7 @@ stasi,στάση,bus stop,,noun,f,,9,in-the-city
 dialeimma,διάλειμμα,break,,noun,n,,9,
 katastima,κατάστημα,shop,,noun,n,,9,shops
 lexiko,λεξικό,dictionary,,noun,n,,9,
-lepto,λεπτό,minute,,noun,n,,9,
+lepto,λεπτό,minute; cent,,noun,n,,9,
 lychnari,λυχνάρι,oil lamp,,noun,n,,9,
 mpriki,μπρίκι,coffee-pot,,noun,n,,9,
 rafi,ράφι,shelf,,noun,n,,9,
@@ -744,3 +744,87 @@ gyro,γύρω,around,,adverb,,,10,
 gyro-mas,γύρω μας,around us,,expression,,,10,
 episis,επίσης,also,,adverb,,,10,
 kyrios-adverb,κυρίως,mainly,,adverb,,,10,
+mpanana,μπανάνα,banana,,noun,f,,11,fruit
+fraoula,φράουλα,strawberry,,noun,f,,11,fruit
+achladi,αχλάδι,pear,,noun,n,,11,fruit
+verikoko,βερίκοκο,apricot,,noun,n,,11,fruit
+karpouzi,καρπούζι,watermelon,,noun,n,,11,fruit
+kerasi,κεράσι,cherry,,noun,n,,11,fruit
+lemoni,λεμόνι,lemon,,noun,n,,11,fruit
+mantarini,μανταρίνι,tangerine,,noun,n,,11,fruit
+milo,μήλο,apple,,noun,n,,11,fruit
+peponi,πεπόνι,melon,,noun,n,,11,fruit
+portokali,πορτοκάλι,orange,fruit,noun,n,,11,fruit
+rodakino,ροδάκινο,peach,,noun,n,,11,fruit
+stafyli,σταφύλι,grape,,noun,n,,11,fruit
+syko,σύκο,fig,,noun,n,,11,fruit
+melitzana,μελιτζάνα,aubergine,,noun,f,,11,vegetables
+ntomata,ντομάτα,tomato,,noun,f,,11,vegetables
+patata,πατάτα,potato,,noun,f,,11,vegetables
+angouri,αγγούρι,cucumber,,noun,n,,11,vegetables
+karoto,καρότο,carrot,,noun,n,,11,vegetables
+kolokythaki,κολοκυθάκι,"zucchini, courgette",,noun,n,,11,vegetables
+kremmydi,κρεμμύδι,onion,,noun,n,,11,vegetables
+lachano,λάχανο,cabbage,,noun,n,,11,vegetables
+manitari,μανιτάρι,mushroom,,noun,n,,11,vegetables
+marouli,μαρούλι,lettuce,,noun,n,,11,vegetables
+skordo,σκόρδο,garlic,,noun,n,,11,vegetables
+kosmos,κόσμος,"people, crowd",,noun,m,,11,
+mousakas,μουσακάς,moussaka,,noun,m,,11,
+chymos,χυμός,juice,,noun,m,,11,
+agora,αγορά,market,,noun,f,,11,
+apodeixi,απόδειξη,receipt,,noun,f,,11,
+idea,ιδέα,idea,,noun,f,,11,
+laiki,λαϊκή,open market,,noun,f,,11,
+synecheia-noun,συνέχεια,continuation,,noun,f,,11,
+tyropita,τυρόπιτα,cheese pie,,noun,f,,11,
+faki,φακή,lentil,,noun,f,,11,
+fora,φορά,time,as in two times a week,noun,f,,11,
+grammario,γραμμάριο,gram,,noun,n,,11,
+kaiki,καΐκι,sailing boat,,noun,n,,11,
+kilo,κιλό,kilo,,noun,n,,11,
+koulouraki,κουλουράκι,cookie,,noun,n,,11,
+lachaniko,λαχανικό,vegetable,,noun,n,,11,
+paximadi,παξιμάδι,rusk,,noun,n,,11,
+telos,τέλος,the end,,noun,n,,11,
+tetarto,τέταρτο,quarter,,noun,n,,11,
+frouto,φρούτο,fruit,,noun,n,,11,
+psygeio,ψυγείο,refrigerator,,noun,n,,11,
+psomi,ψωμί,bread,,noun,n,,11,
+resta,ρέστα,change,,noun,n,noun-pl,11,
+psila,ψιλά,small change,,noun,n,noun-pl,11,
+akrivos-adjective,ακριβός,expensive,,adjective,,,11,
+kalos,καλός,good,,adjective,,,11,
+laikos,λαϊκός,"popular, folk",,adjective,,,11,
+misos,μισός,half,,adjective,,,11,
+sklyros,σκληρός,hard,,adjective,,,11,
+strongylos,στρογγυλός,round,,adjective,,,11,
+ftinos,φτηνός,cheap,,adjective,,,11,
+freskos,φρέσκος,fresh,,adjective,,,11,
+kati,κάτι,something,,pronoun,,,11,
+tipota,τίποτα,"anything, nothing",,pronoun,,,11,
+posos,πόσος,how many / how much?,,pronoun,,pronoun-gendered,11,
+agorazo,αγοράζω,to buy,,verb,,,11,
+archizo,αρχίζω,to start,,verb,,,11,
+dialego,διαλέγω,to choose,,verb,,,11,
+zygizo,ζυγίζω,to weigh,,verb,,,11,
+plirono,πληρώνω,to pay,,verb,,,11,
+teleiono,τελειώνω,to finish,,verb,,,11,
+poulao,πουλάω,to sell,,verb,,,11,
+protimao,προτιμάω,to prefer,,verb,,,11,
+amesos,αμέσως,"right away, immediately",,adverb,,,11,
+dystychos,δυστυχώς,unfortunately,,adverb,,,11,
+noris,νωρίς,early,,adverb,,,11,
+prota,πρώτα,firstly,,adverb,,,11,
+tsampa,τσάμπα,for free,,adverb,,,11,
+sti-synecheia,στη συνέχεια,afterwards,,expression,,,11,
+sto-telos,στο τέλος,in the end,,expression,,,11,
+den-peirazei,δεν πειράζει,never mind,,expression,,,11,
+kalo-mesimeri,καλό μεσημέρι!,have a nice afternoon!,,expression,,,11,
+kalos-ton,καλώς τον/την/το!,welcome!,,expression,,,11,
+kati-allo,κάτι άλλο,something else,,expression,,,11,
+mia-fora-tin-evdomada,μία φορά την εβδομάδα,once a week,,expression,,,11,
+poso-echei,πόσο έχει;,how much does it cost?,,expression,,,11,
+prota-prota,πρώτα-πρώτα,first of all,,expression,,,11,
+tipote-allo,τίποτε άλλο,nothing else,,expression,,,11,
+chairetismous-se,χαιρετισμούς σε...,my regards to...,,expression,,,11,
