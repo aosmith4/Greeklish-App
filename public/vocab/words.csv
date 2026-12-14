@@ -217,7 +217,7 @@ pos-to-lene-afto-ellinika,πώς το λένε αυτό ελληνικά;,how do
 arithmos,αριθμός,number,,noun,m,,5,
 kipos,κήπος,garden,,noun,m,,5,
 markadoros,μαρκαδόρος,marker,,noun,m,,5,
-xenonas,ξενώνας,guest house,,noun,m,,5,
+xenonas,ξενώνας,"guest house, guest room",,noun,m,,5,
 orofos,όροφος,floor,,noun,m,,5,
 ouranoxystis,ουρανοξύστης,skyscraper,,noun,m,,5,
 charakas,χάρακας,ruler,,noun,m,,5,
@@ -309,7 +309,7 @@ organismos,οργανισμός,organization,,noun,m,,6,
 pateras,πατέρας,father,,noun,m,,6,
 foititis,φοιτητής,university student,male,noun,m,,6,
 foititria,φοιτήτρια,university student,female,noun,f,,6,
-fournos,φούρνος,bakery,,noun,m,,6,
+fournos,φούρνος,"bakery, oven",,noun,m,,6,
 ethniki-trapeza,Εθνική Τράπεζα,National Bank,,noun,f,noun-sg,6,
 epicheirisi,επιχείρηση,business,,noun,f,,6,
 etaireia,εταιρεία,company,,noun,f,,6,
@@ -373,7 +373,7 @@ kagiak,καγιάκ,kayak,,noun,n,,7,sports
 kryo,κρύο,cold,,noun,n,noun-sg,7,
 mesimeri,μεσημέρι,noon,,noun,n,,7,
 motokros,μοτοκρός,motocross,,noun,n,noun-sg,7,sports
-mpanio,μπάνιο,"bath, swim",,noun,n,,7,
+mpanio,μπάνιο,"bath, swim, bathroom",,noun,n,,7,
 mpasket,μπάσκετ,basketball,,noun,n,noun-sg,7,sports
 mpritz,μπριτζ,bridge (card game),,noun,n,noun-sg,7,games
 periodiko,περιοδικό,magazine,,noun,n,,7,
@@ -604,7 +604,7 @@ peripteras,περιπτεράς,kiosk owner,male,noun,m,,9,professions
 peripterou,περιπτερού,kiosk owner,female,noun,f,,9,professions
 nomos,νομός,county,,noun,m,,9,
 avli,αυλή,yard,,noun,f,,9,
-vivliothiki,βιβλιοθήκη,library,,noun,f,,9,in-the-city
+vivliothiki,βιβλιοθήκη,"library, bookcase",,noun,f,,9,in-the-city
 karamela,καραμέλα,candy,,noun,f,,9,
 lexi,λέξη,word,,noun,f,,9,
 periochi,περιοχή,area,,noun,f,,9,
@@ -1181,3 +1181,122 @@ oute-oute,ούτε... ούτε...,neither... nor...,,expression,,,15,
 pio-apo,πιο... από...,more... than...,,expression,,,15,
 ti-les,τι λες;,what do you think?,to one person,expression,,,15,
 ti-lete,τι λέτε;,what do you think?,"to several people, or polite",expression,,,15,
+apothiki,αποθήκη,store room,,noun,f,,16,house
+eisodos,είσοδος,entrance,,noun,f,,16,house
+exoporta,εξώπορτα,front door,,noun,f,,16,house
+porta,πόρτα,door,,noun,f,,16,house
+skala,σκάλα,"stairs, ladder",,noun,f,,16,house
+toualeta,τουαλέτα,"toilet, WC",,noun,f,,16,house
+trapezaria,τραπεζαρία,dining room,,noun,f,,16,house
+gkaraz,γκαράζ,garage,,noun,n,,16,house
+grafeio,γραφείο,"office, desk",,noun,n,,16,house;furniture
+kathistiko,καθιστικό,"sitting room, den",,noun,n,,16,house
+mpalkoni,μπαλκόνι,balcony,,noun,n,,16,house
+parathyro,παράθυρο,window,,noun,n,,16,house
+saloni,σαλόνι,living room,,noun,n,,16,house
+ypnodomatio,υπνοδωμάτιο,bedroom,,noun,n,,16,house
+ypogeio,υπόγειο,basement,,noun,n,,16,house
+chol,χολ,hall,,noun,n,,16,house
+kanapes,καναπές,sofa,,noun,m,,16,furniture
+karekla,καρέκλα,chair,,noun,f,,16,furniture
+ntoulapa,ντουλάπα,"cupboard, wardrobe",,noun,f,,16,furniture
+polythrona,πολυθρόνα,armchair,,noun,f,,16,furniture
+krevati,κρεβάτι,bed,,noun,n,,16,furniture
+fotistiko,φωτιστικό,lamp,,noun,n,,16,furniture
+chali,χαλί,carpet,,noun,n,,16,furniture
+vrastiras,βραστήρας,kettle,,noun,m,,16,appliances
+kafetiera,καφετιέρα,coffee machine,,noun,f,,16,appliances
+plyntirio,πλυντήριο,washing machine,,noun,n,,16,appliances
+sidero,σίδερο,iron,,noun,n,,16,appliances
+petseta,πετσέτα,"napkin, towel",,noun,f,,16,at-the-table
+chartopetseta,χαρτοπετσέτα,paper napkin,,noun,f,,16,at-the-table
+koutalaki,κουταλάκι,teaspoon,,noun,n,,16,at-the-table
+koutali,κουτάλι,spoon,,noun,n,,16,at-the-table
+machairi,μαχαίρι,knife,,noun,n,,16,at-the-table
+pirouni,πιρούνι,fork,,noun,n,,16,at-the-table
+trapezomantilo,τραπεζομάντιλο,tablecloth,,noun,n,,16,at-the-table
+machairopirouna,μαχαιροπίρουνα,cutlery,,noun,n,noun-pl,16,at-the-table
+proi,πρωί,morning,,noun,n,noun-sg,16,meals
+proino,πρωινό,breakfast,,noun,n,,16,meals
+mesimeriano,μεσημεριανό,lunch,,noun,n,,16,meals
+gevma,γεύμα,"meal, lunch",,noun,n,,16,meals
+vradi,βράδυ,"evening, night",,noun,n,,16,meals
+vradino,βραδινό,dinner,,noun,n,,16,meals
+deipno,δείπνο,dinner,formal,noun,n,,16,meals
+kafes,καφές,coffee,,noun,m,,16,
+pinakas,πίνακας,"picture, painting",,noun,m,,16,
+zografiki,ζωγραφική,painting,the art,noun,f,,16,
+thea,θέα,view,,noun,f,,16,
+koupa,κούπα,mug,,noun,f,,16,
+orexi,όρεξη,appetite,,noun,f,,16,
+syntagi,συνταγή,"recipe, prescription",,noun,f,,16,
+tourta,τούρτα,cake,,noun,f,,16,
+doro,δώρο,"present, gift",,noun,n,,16,
+koudouni,κουδούνι,"bell, doorbell",,noun,n,,16,
+mystiko,μυστικό,secret,,noun,n,,16,
+syrtari,συρτάρι,drawer,,noun,n,,16,
+treximo,τρέξιμο,"running, jogging",,noun,n,,16,
+fos,φως,light,,noun,n,,16,
+lefta,λεφτά,money,,noun,n,noun-pl,16,
+ypnos,ύπνος,sleep,,noun,m,,16,
+palios,παλιός,old,,adjective,,,16,
+periergos,περίεργος,"curious, strange",,adjective,,,16,
+yperochos,υπέροχος,wonderful,,adjective,,,16,
+aplono,απλώνω,to hang out (washing),,verb,,,16,chores
+katharizo,καθαρίζω,to clean,,verb,,,16,chores
+xeskonizo,ξεσκονίζω,to dust,,verb,,,16,chores
+siderono,σιδερώνω,to iron,,verb,,,16,chores
+skoupizo,σκουπίζω,to sweep; to wipe,,verb,,,16,chores
+sfouggarizo,σφουγγαρίζω,to mop,,verb,,,16,chores
+strono,στρώνω,to set (the table); to make (the bed),,verb,,,16,chores
+taktopoio,τακτοποιώ,to tidy up,,verb,,,16,chores
+kathomai,κάθομαι,to sit,,verb,,,16,daily-routine
+louzomai,λούζομαι,to wash my hair,,verb,,,16,daily-routine
+louzo,λούζω,to wash (someone's) hair,,verb,,,16,daily-routine
+ntynomai,ντύνομαι,to get dressed,,verb,,,16,daily-routine
+ntyno,ντύνω,to dress (someone),,verb,,,16,daily-routine
+xypnao,ξυπνάω,to wake up,,verb,,,16,daily-routine
+xyrizomai,ξυρίζομαι,to shave,,verb,,,16,daily-routine
+plenomai,πλένομαι,to wash (myself),,verb,,,16,daily-routine
+pleno,πλένω,to wash,,verb,,,16,daily-routine
+sikonomai,σηκώνομαι,to get up,,verb,,,16,daily-routine
+chtenizomai,χτενίζομαι,to comb my hair,,verb,,,16,daily-routine
+chtenizo,χτενίζω,to comb (someone's) hair,,verb,,,16,daily-routine
+anavo,ανάβω,to light; to turn on,,verb,,,16,
+anevaino,ανεβαίνω,to go up,,verb,,,16,
+apantao,απαντάω,to answer,,verb,,,16,
+deichno,δείχνω,to show,,verb,,,16,
+dino,δίνω,to give,,verb,,,16,
+katevaino,κατεβαίνω,to go down,,verb,,,16,
+kleino,κλείνω,to close,,verb,,,16,
+kolympao,κολυμπάω,to swim,,verb,,,16,
+kratao,κρατάω,to hold,,verb,,,16,
+mpaino,μπαίνω,"to enter, to go in",,verb,,,16,
+peinao,πεινάω,to be hungry,,verb,,,16,
+perpatao,περπατάω,to walk,,verb,,,16,
+pigaino,πηγαίνω,to go,,verb,,,16,
+rotao,ρωτάω,to ask,,verb,,,16,
+svino,σβήνω,to turn off; to put out,,verb,,,16,
+taxidevo,ταξιδεύω,to travel,,verb,,,16,
+tilefono-verb,τηλεφωνώ,to phone,,verb,,,16,
+tragoudao,τραγουδάω,to sing,,verb,,,16,
+trecho,τρέχω,to run,,verb,,,16,
+ftano,φτάνω,"to reach, to arrive",,verb,,,16,
+chorevo,χορεύω,to dance,,verb,,,16,
+psonizo,ψωνίζω,to shop,,verb,,,16,
+aristera,αριστερά,left,,adverb,,,16,
+dexia,δεξιά,right,,adverb,,,16,
+empros,εμπρός,"forward, in front",,adverb,,,16,
+efcharistos,ευχαρίστως,with pleasure,,adverb,,,16,
+prin,πριν,before,,adverb,,,16,
+ilektriki-kouzina,ηλεκτρική κουζίνα,electric cooker,,expression,,,16,appliances
+ilektriki-skoupa,ηλεκτρική σκούπα,vacuum cleaner,,expression,,,16,appliances
+plyntirio-piaton,πλυντήριο πιάτων,dishwasher,,expression,,,16,appliances
+plyntirio-rouchon,πλυντήριο ρούχων,washing machine (for clothes),,expression,,,16,appliances
+vazo-plyntirio,βάζω πλυντήριο,I do the laundry,,expression,,,16,chores
+pao-gia-ypno,πάω για ύπνο,I go to bed,,expression,,,16,daily-routine
+strono-to-trapezi,στρώνω το τραπέζι,I set the table,,expression,,,16,chores
+vazo-trapezi,βάζω τραπέζι,"I lay the table, I host a meal",,expression,,,16,
+echo-ora,έχω ώρα,I have time (for something),,expression,,,16,
+kala-les,καλά λες,you are right,,expression,,,16,
+kali-orexi,καλή όρεξη!,bon appetit!,,expression,,,16,
