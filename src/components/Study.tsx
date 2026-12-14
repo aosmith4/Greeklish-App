@@ -3,7 +3,7 @@ import type { Activity, ChallengeLevel, CustomFormFeature, FormsPreset, LearnerS
 import { countStudyOptions, describeChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
 import { ChipGroup, Segmented, toggleValue } from './controls'
-import { activities, activityNotes, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, wordTypeLabel } from './types'
+import { activities, activityNotes, agreementLevelNotes, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, tagLabel, wordTypeLabel } from './types'
 
 interface StudyProps {
   settings: LearnerSettings
@@ -33,6 +33,7 @@ const NOTHING_FOR: Record<Activity, string> = {
   name: 'Name the form needs words with more than one form, and Forms other than Dictionary. Change a choice above.',
   spelling: 'Spelling needs words with an ι, η, υ, ει, οι, ο, ω, ε or αι sound. Change a choice above.',
   accent: 'Accent needs words of more than one syllable. Change a choice above.',
+  agreement: 'Agreement needs adjectives other than the vocative: choose chapters or Words with adjectives. Change a choice above.',
 }
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
@@ -144,11 +145,11 @@ export function Study({ settings, options, entries, count, update, start, resuma
         <div className="section-head"><h2 id="how-title">How to practise</h2></div>
         <Segmented legend="Practise" name="activity" value={settings.activity} options={activities} change={(v: Activity) => set('activity', v)} twoColumns />
         <p className="note">{activityNotes[settings.activity]}</p>
-        {/* Articles, Name the form, Spelling and Accent are always answered by tapping, and Form building in Greek; these stay saved for Meaning. */}
-        {(settings.activity === 'recall' || settings.activity === 'forms') && (
+        {/* Articles, Name the form, Spelling and Accent are always answered by tapping, and Form building and Agreement in Greek; these stay saved for Meaning. */}
+        {(settings.activity === 'recall' || settings.activity === 'forms' || settings.activity === 'agreement') && (
           <>
             <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
-            <p className="note">{(settings.activity === 'forms' ? formLevelNotes : levelNotes)[settings.challengeLevel]}</p>
+            <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : levelNotes)[settings.challengeLevel]}</p>
           </>
         )}
         {settings.activity === 'recall' && (

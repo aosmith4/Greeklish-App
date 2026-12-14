@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form) and 3 (Spelling and Accent) are built; step 4 (Agreement) is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; step 5 (the per-word rollup in Statistics) is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 ## Where the app is today
 
@@ -89,7 +89,7 @@ Answers from the learner, 14 December 2026:
 | 1 (done) | Activity plumbing (changes 1–5) + **A1 Articles and pronouns** | Matching articles and pronouns. Also the smallest exercise that proves the plumbing, snapshot migration and stats. |
 | 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
 | 3 (done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
-| 4 | **A6 Agreement** | Declining and articles together, on top of step 2. |
+| 4 (done) | **A6 Agreement** | Declining and articles together, on top of step 2. |
 | 5 | Per-word rollup in Statistics | Shows when a word's meaning is known but its forms are not. |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
 | later | A9 Table, A10 Listening, B1–B4 | Future improvements, or waiting on content. |
@@ -171,4 +171,17 @@ Built in `src/accent.ts` (which words, the vocabulary check, which forms), `writ
 - **Eligible:** the chosen forms with a word to ask; forms of one word spelled alike are shown once. Works with the Dictionary preset: 1,309 of the 1,358 dictionary forms. A saved review resumes only if the word its text shows is still one the form can ask.
 - **Settings:** Answer by and Direction are hidden and stay saved for Meaning.
 - **Progress key:** `tmg` (t for tonos). Statistics lists Accent under By activity.
+
+## Step 4 in detail: Agreement (A6)
+
+Built in `src/agreement.ts` (nouns, phrases, wrong choices, which forms), `createAgreementPrompt` in `src/reviewEngine.ts`, the `agreement` activity in `src/localState.ts` and `src/activeReview.ts`, and the Form building screen (`src/components/Review.tsx`), which Agreement shares. No storage format changed.
+
+- **What is practised:** the adjective forms the Study choices select, other than the vocative (which takes no article). Progress is recorded against the adjective form, because its ending is what agreement tests. The 8 invariable colours (μπλε, μοβ) have one form and are left out. Adjectives are in chapters 6, 8–16 and both reviews; a selection without adjectives says "Agreement needs adjectives". The Forms preset applies as usual: Dictionary gives only the masculine nominative singular (ο καλός φίλος), so Common is the useful choice.
+- **The noun:** drawn at random for each prompt from the nouns with the adjective form's gender, case and number, in the chosen chapters (every chapter when none is chosen), or in the whole vocabulary when those chapters have none. Any adjective goes with any noun (decision 4): "ο λίγος κιμάς" is fine. Proper names (Αθήνα) and nouns of more than one word are left out.
+- **Prompt:** the adjective's dictionary form and the noun's with its article, "καλός + η γυναίκα", and the case and number, "acc. sg.", always shown because it is the question. "Give the phrase: article, adjective, noun." Feedback names the phrase and label, and the meaning ("good + woman").
+- **Answers:** the article, the adjective and the noun, in that order: την καλή γυναίκα. Alternative spellings of either word count. Typing checks every letter and forgives accents, as Form building does; Exact typing counts accents. A phrase typed without its article is wrong, and feedback says the article is part of the answer.
+- **Choices:** the phrase and two with the same article and noun and another form of the adjective (την καλό γυναίκα), closest in grammar first. A form spelled like the answer (καλή is nom. and acc. sg.) and vocatives are never wrong choices. A restored session checks its saved choices.
+- **Saved review:** the noun is found again from the saved prompt text and answer; if the vocabulary no longer has it, the saved review is discarded.
+- **Settings:** Answer by applies, with notes of its own; Direction is hidden and stays saved for Meaning.
+- **Progress keys:** `c` (concord) + answer mode + `g`: `cmg`, `clg`, `csg`. Statistics lists Agreement under By activity.
 

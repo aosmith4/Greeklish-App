@@ -4,6 +4,7 @@ import { acceptedFormAnswers, dictionaryPrompt, distractorTiers, formAnswer } fr
 import { groupsFor, namedReadings, type GroupChoice } from './nameTheForm'
 import { answerRowFor, labelOf, spellingGaps, spellingLookup, type Gap, type SpellingLookup } from './spelling'
 import { accentTargets, syllableRow, type AccentTarget } from './accent'
+import { acceptedPhrases, agreementDistractorTiers, agreementLabel, agreementPromptText, phrase, type AgreementNouns } from './agreement'
 import { definiteArticle } from './vocab/grammar'
 import type { Activity, ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
@@ -65,6 +66,8 @@ export interface ReviewPrompt {
   readonly readings?: readonly Reading[]
   /** Name the form only: the grammar groups to pick from. An answer is one value per group, joined by spaces. */
   readonly grammarGroups?: readonly GroupChoice[]
+  /** Agreement only: the noun form the adjective form (`entry`) goes with. */
+  readonly partner?: VocabularyEntry
 }
 
 export type NextReviewPrompt =
@@ -113,6 +116,8 @@ export interface ReviewSessionOptions {
    * `eligibleEntries`.
    */
   readonly spellings?: SpellingLookup
+  /** Agreement: the nouns an adjective form can go with. Defaults to the nouns among `eligibleEntries`. */
+  readonly agreementNouns?: AgreementNouns
 }
 
 export interface ReviewSession {
@@ -289,7 +294,9 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
                 ? createSpellingPrompt(queued.entry, options, random)
                 : activity === 'accent'
                   ? createAccentPrompt(queued.entry, options, random)
-                  : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
+                  : activity === 'agreement'
+                    ? createAgreementPrompt(queued.entry, options, random)
+                    : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
         attempt: state.attempts,
         cycle: state.cycle,
         source: queued.source,
@@ -471,6 +478,7 @@ function readPrompt(
   if (options.activity === 'forms') return readFormsPrompt(options, entry, value, attempts)
   if (options.activity === 'spelling') return readSpellingPrompt(options, entry, value, attempts)
   if (options.activity === 'accent') return readAccentPrompt(options, entry, value, attempts)
+  if (options.activity === 'agreement') return readAgreementPrompt(options, entry, value, attempts)
   if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
   if (value.challengeLevel !== options.challengeLevel) return undefined
 
@@ -523,6 +531,31 @@ function readSpellingPrompt(options: ReviewSessionOptions, entry: VocabularyEntr
 function readAccentPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
   const target = accentTargets(entry, spellingsOf(options)).find((candidate) => candidate.display === value.promptText)
   return target && readFixedPrompt(accentPromptFor(entry, target), value, attempts)
+}
+
+/**
+ * An Agreement prompt is rebuilt from its adjective form and the noun its saved text and answer show; saved choices
+ * must be the expected phrase and two phrases with other forms of the adjective that are not accepted.
+ */
+function readAgreementPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
+  const noun = nounsOf(entry, options).find((candidate) => agreementPromptText(wordFormsOf(entry, options), candidate, wordFormsOf(candidate, options)) === value.promptText
+    && phrase(entry, candidate) === value.expectedAnswer)
+  if (!noun || value.direction !== 'english-to-greek' || value.challengeLevel !== options.challengeLevel || value.requiredAnswerLanguage !== 'Greek') return undefined
+  const expected = agreementPromptFor(entry, noun, { ...options, challengeLevel: 'loose-answer' }, Math.random)
+  const multipleChoice = readMultipleChoice(value.multipleChoice, options.challengeLevel, expected.expectedAnswer)
+  if (multipleChoice === null) return undefined
+  if (multipleChoice?.status === 'available') {
+    const wrong = new Set(agreementDistractorTiers(entry, noun, wordFormsOf(entry, options)).flat())
+    if (!multipleChoice.choices.every((choice) => choice.isCorrect || wrong.has(choice.text))) return undefined
+  }
+  return {
+    ...expected,
+    attempt: attempts,
+    cycle: value.cycle as number,
+    source: value.source as ReviewPrompt['source'],
+    challengeLevel: options.challengeLevel,
+    ...(multipleChoice ? { multipleChoice } : {}),
+  }
 }
 
 /**
@@ -737,6 +770,60 @@ function accentPromptFor(entry: VocabularyEntry, target: AccentTarget | undefine
     activity: 'accent',
     answerRows: target ? [syllableRow(target)] : [],
   }
+}
+
+/**
+ * An Agreement prompt: an adjective, a noun and a case and number ("καλός + η γυναίκα", "acc. sg."), answered with
+ * the phrase: την καλή γυναίκα. The noun is drawn at random from those with the adjective form's gender, case and
+ * number (`agreementNouns`). Choices are the phrase and two with other forms of the adjective, the closest in grammar
+ * first.
+ */
+export function createAgreementPrompt(
+  entry: VocabularyEntry,
+  options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'wordForms' | 'challengeLevel' | 'agreementNouns'>,
+  random: RandomSource = Math.random,
+): ReviewPrompt {
+  const nouns = nounsOf(entry, options)
+  return agreementPromptFor(entry, nouns[randomIndex(nouns.length, random)], options, random)
+}
+
+function agreementPromptFor(
+  entry: VocabularyEntry,
+  noun: VocabularyEntry | undefined,
+  options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'wordForms' | 'challengeLevel'>,
+  random: RandomSource,
+): ReviewPrompt {
+  const base = {
+    entry,
+    attempt: 0,
+    cycle: 0,
+    source: 'normal-cycle' as const,
+    direction: 'english-to-greek' as const,
+    requiredAnswerLanguage: 'Greek' as const,
+    challengeLevel: options.challengeLevel,
+    activity: 'agreement' as const,
+  }
+  // `agreementPool` keeps only adjective forms with a noun; without one the prompt has no answer rather than a wrong one.
+  if (!noun) return { ...base, promptText: entry.greek, expectedAnswer: '', acceptedAnswers: [], alsoAccepted: [], hintRequired: false }
+  const adjectiveForms = wordFormsOf(entry, options)
+  const acceptedAnswers = acceptedPhrases(entry, noun)
+  const [expectedAnswer] = acceptedAnswers
+  return {
+    ...base,
+    promptText: agreementPromptText(adjectiveForms, noun, wordFormsOf(noun, options)),
+    expectedAnswer,
+    acceptedAnswers,
+    alsoAccepted: acceptedAnswers.slice(1),
+    hint: agreementLabel(noun),
+    hintRequired: true,
+    ...(options.challengeLevel === 'multiple-choice' ? { multipleChoice: formChoices(expectedAnswer, agreementDistractorTiers(entry, noun, adjectiveForms), random) } : {}),
+    partner: noun,
+  }
+}
+
+function nounsOf(entry: VocabularyEntry, options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'agreementNouns'>): readonly VocabularyEntry[] {
+  return options.agreementNouns?.(entry) ?? options.eligibleEntries.filter((other) => other.pos === 'noun'
+    && other.features.gender === entry.features.gender && other.features.case === entry.features.case && other.features.number === entry.features.number)
 }
 
 function spellingsOf(options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'spellings'>): SpellingLookup {
