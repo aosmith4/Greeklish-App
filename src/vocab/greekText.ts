@@ -30,7 +30,7 @@ export function isGreekText(text: string): boolean {
 
 /** Splits text into lowercase words, dropping punctuation. */
 export function greekWords(text: string): string[] {
-  return text.toLocaleLowerCase('el').split(/[\s/]+/).map((word) => word.replace(/[!?;,.'’·()-]/g, '')).filter(Boolean)
+  return text.toLocaleLowerCase('el').split(/[\s/-]+/).map((word) => word.replace(/[!?;,.'’·()-]/g, '')).filter(Boolean)
 }
 
 interface Letter { readonly base: string; readonly accented: boolean; readonly diaeresis: boolean }

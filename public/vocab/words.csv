@@ -184,7 +184,7 @@ efcharisto,ευχαριστώ,to thank; thank you,,verb,,,4,
 kano,κάνω,to do,,verb,,,4,
 katalavaino,καταλαβαίνω,to understand,,verb,,,4,
 pairno,παίρνω,to take,,verb,,,4,
-parakalo,παρακαλώ,please; to beg,,verb,,,4,
+parakalo,παρακαλώ,please; to beg; you're welcome,,verb,,,4,
 perimeno,περιμένω,to wait,,verb,,,4,
 pino,πίνω,to drink,,verb,,,4,
 legomai,λέγομαι,to be called (my name is),I am called,verb,,,4,
@@ -554,7 +554,7 @@ filo,φιλώ,to kiss,,verb,,,review-1,
 zografizo,ζωγραφίζω,to paint,,verb,,,review-1,
 genika,γενικά,generally,,adverb,,,review-1,
 epitelous,επιτέλους,"at last, finally",,adverb,,,review-1,
-synecheia,συνέχεια,continuously,,adverb,,,review-1,
+synecheia,συνέχεια,"continuously, all the time",,adverb,,,review-1,
 anamesa,ανάμεσα,"between, among",,adverb,,,review-1,
 pote-adverb,ποτέ,never,,adverb,,,review-1,
 idi,ήδη,already,,adverb,,,review-1,
@@ -608,7 +608,7 @@ vivliothiki,βιβλιοθήκη,library,,noun,f,,9,in-the-city
 karamela,καραμέλα,candy,,noun,f,,9,
 lexi,λέξη,word,,noun,f,,9,
 periochi,περιοχή,area,,noun,f,,9,
-piperia,πιπεριά,pepper,,noun,f,,9,
+piperia,πιπεριά,pepper,vegetable,noun,f,,9,
 syngnomi,συγγνώμη,apology,,noun,f,,9,
 toulipa,τουλίπα,tulip,,noun,f,,9,
 astynomia,αστυνομία,police,,noun,f,,9,in-the-city
@@ -619,7 +619,7 @@ stasi,στάση,bus stop,,noun,f,,9,in-the-city
 dialeimma,διάλειμμα,break,,noun,n,,9,
 katastima,κατάστημα,shop,,noun,n,,9,shops
 lexiko,λεξικό,dictionary,,noun,n,,9,
-lepto,λεπτό,minute,,noun,n,,9,
+lepto,λεπτό,minute; cent,,noun,n,,9,
 lychnari,λυχνάρι,oil lamp,,noun,n,,9,
 mpriki,μπρίκι,coffee-pot,,noun,n,,9,
 rafi,ράφι,shelf,,noun,n,,9,
@@ -665,3 +665,288 @@ tha-ithela,θα ήθελα,I would like,,expression,,,9,
 tha-thelate,θα θέλατε...;,would you like…?,,expression,,,9,
 yparchei,υπάρχει,there is,,expression,,,9,
 chm,χμ!,hmm!,,interjection,,,9,
+aspros,άσπρος,white,everyday word,adjective,,,10,colours
+lefkos,λευκός,white,formal word,adjective,,,10,colours
+galazios,γαλάζιος,light blue,,adjective,,,10,colours
+gkrizos,γκρίζος,grey,,adjective,,,10,colours
+kokkinos,κόκκινος,red,,adjective,,,10,colours
+kitrinos,κίτρινος,yellow,,adjective,,,10,colours
+mavros,μαύρος,black,,adjective,,,10,colours
+prasinos,πράσινος,green,,adjective,,,10,colours
+portokalis,πορτοκαλής,orange,,adjective,,,10,colours
+kafe,καφέ,brown,,adjective,,invariable,10,colours
+mov,μοβ,purple,,adjective,,invariable,10,colours
+mpez,μπεζ,beige,,adjective,,invariable,10,colours
+mple,μπλε,blue,,adjective,,invariable,10,colours
+mpornto,μπορντό,maroon,,adjective,,invariable,10,colours
+roz,ροζ,pink,,adjective,,invariable,10,colours
+tirkouaz,τιρκουάζ,turquoise,,adjective,,invariable,10,colours
+fouxia,φούξια,fuchsia,,adjective,,invariable,10,colours
+asia,Ασία,Asia,,noun,f,noun-sg,10,
+ameriki,Αμερική,America,,noun,f,noun-sg,10,
+afriki,Αφρική,Africa,,noun,f,noun-sg,10,
+antarktiki,Ανταρκτική,Antarctica,,noun,f,noun-sg,10,
+okeania,Ωκεανία,Oceania,,noun,f,noun-sg,10,
+viotopos,βιότοπος,habitat,,noun,m,,10,
+cheimonas,χειμώνας,winter,,noun,m,,10,
+anemoni,ανεμώνη,"windflower, anemone",,noun,f,,10,
+architektoniki,αρχιτεκτονική,architecture,,noun,f,,10,
+katagogi,καταγωγή,origin,"of a person, ancestry",noun,f,,10,
+dimokratia,δημοκρατία,democracy,,noun,f,,10,
+margarita,μαργαρίτα,daisy,,noun,f,,10,
+mythologia,μυθολογία,mythology,,noun,f,,10,
+paparouna,παπαρούνα,poppy,,noun,f,,10,
+protevousa,πρωτεύουσα,capital city,,noun,f,,10,
+simaia,σημαία,flag,,noun,f,,10,
+ypikootita,υπηκοότητα,citizenship,,noun,f,,10,
+enosi,ένωση,union,,noun,f,,10,
+proelefsi,προέλευση,origin,where a thing comes from,noun,f,,10,
+fysi,φύση,nature,,noun,f,,10,
+evropaiki-enosi,Ευρωπαϊκή Ένωση,European Union,,noun,f,noun-sg,10,
+peloponnisos,Πελοπόννησος,Peloponnese,,noun,f,noun-sg,10,
+agriolouloudo,αγριολούλουδο,wild flower,,noun,n,,10,
+dentro,δέντρο,tree,,noun,n,,10,
+epitheto,επίθετο,adjective,,noun,n,,10,
+kyklamino,κυκλάμινο,cyclamen,,noun,n,,10,
+triantafyllo,τριαντάφυλλο,rose,,noun,n,,10,
+fyllo,φύλλο,leaf,,noun,n,,10,
+fyto,φυτό,plant,,noun,n,,10,
+chiliometro,χιλιόμετρο,kilometre,,noun,n,,10,
+louloudi,λουλούδι,flower,,noun,n,,10,
+potami,ποτάμι,river,neuter word,noun,n,,10,
+pouli,πουλί,bird,,noun,n,,10,
+klima,κλίμα,climate,,noun,n,,10,
+chroma,χρώμα,colour,,noun,n,,10,
+delta,δέλτα,(river) delta,,noun,n,,10,
+voreios,βόρειος,"north, northern",,adjective,,,10,
+notios,νότιος,"south, southern",,adjective,,,10,
+gnostos,γνωστός,"well known, famous",,adjective,,,10,
+grafikos,γραφικός,picturesque,,adjective,,,10,
+ellinikos,ελληνικός,Greek,,adjective,,,10,
+evropaikos,ευρωπαϊκός,European,,adjective,,,10,
+zestos,ζεστός,"hot, warm",,adjective,,,10,
+idiaiteros,ιδιαίτερος,particular,,adjective,,,10,
+malakos,μαλακός,soft,,adjective,,,10,
+megalos,μεγάλος,big,,adjective,,,10,
+mesogeiakos,μεσογειακός,Mediterranean,,adjective,,,10,
+mikros,μικρός,"small, little",,adjective,,,10,
+xenos,ξένος,foreign,,adjective,,,10,
+omorfos,όμορφος,"nice, beautiful",good-looking,adjective,,,10,
+oraios,ωραίος,"nice, beautiful","lovely, fine",adjective,,,10,
+paradosiakos,παραδοσιακός,traditional,,adjective,,,10,
+psilos,ψηλός,"high, tall",,adjective,,,10,
+polys,πολύς,"a lot, much; many",,adjective,,,10,
+aniko,ανήκω,to belong,,verb,,,10,
+apecho,απέχω,to be far from,,verb,,,10,
+vriskomai,βρίσκομαι,to be (located),I am located,verb,,,10,
+synorevo,συνορεύω,to border,,verb,,,10,
+gyro,γύρω,around,,adverb,,,10,
+gyro-mas,γύρω μας,around us,,expression,,,10,
+episis,επίσης,also,,adverb,,,10,
+kyrios-adverb,κυρίως,mainly,,adverb,,,10,
+mpanana,μπανάνα,banana,,noun,f,,11,fruit
+fraoula,φράουλα,strawberry,,noun,f,,11,fruit
+achladi,αχλάδι,pear,,noun,n,,11,fruit
+verikoko,βερίκοκο,apricot,,noun,n,,11,fruit
+karpouzi,καρπούζι,watermelon,,noun,n,,11,fruit
+kerasi,κεράσι,cherry,,noun,n,,11,fruit
+lemoni,λεμόνι,lemon,,noun,n,,11,fruit
+mantarini,μανταρίνι,tangerine,,noun,n,,11,fruit
+milo,μήλο,apple,,noun,n,,11,fruit
+peponi,πεπόνι,melon,,noun,n,,11,fruit
+portokali,πορτοκάλι,orange,fruit,noun,n,,11,fruit
+rodakino,ροδάκινο,peach,,noun,n,,11,fruit
+stafyli,σταφύλι,grape,,noun,n,,11,fruit
+syko,σύκο,fig,,noun,n,,11,fruit
+melitzana,μελιτζάνα,aubergine,,noun,f,,11,vegetables
+ntomata,ντομάτα,tomato,,noun,f,,11,vegetables
+patata,πατάτα,potato,,noun,f,,11,vegetables
+angouri,αγγούρι,cucumber,,noun,n,,11,vegetables
+karoto,καρότο,carrot,,noun,n,,11,vegetables
+kolokythaki,κολοκυθάκι,"zucchini, courgette",,noun,n,,11,vegetables
+kremmydi,κρεμμύδι,onion,,noun,n,,11,vegetables
+lachano,λάχανο,cabbage,,noun,n,,11,vegetables
+manitari,μανιτάρι,mushroom,,noun,n,,11,vegetables
+marouli,μαρούλι,lettuce,,noun,n,,11,vegetables
+skordo,σκόρδο,garlic,,noun,n,,11,vegetables
+kosmos,κόσμος,"people, crowd",,noun,m,,11,
+mousakas,μουσακάς,moussaka,,noun,m,,11,
+chymos,χυμός,juice,,noun,m,,11,
+agora,αγορά,market,,noun,f,,11,
+apodeixi,απόδειξη,receipt,,noun,f,,11,
+idea,ιδέα,idea,,noun,f,,11,
+laiki,λαϊκή,open market,,noun,f,,11,
+synecheia-noun,συνέχεια,continuation,,noun,f,,11,
+tyropita,τυρόπιτα,cheese pie,,noun,f,,11,
+faki,φακή,lentil,,noun,f,,11,
+fora,φορά,time,as in two times a week,noun,f,,11,
+grammario,γραμμάριο,gram,,noun,n,,11,
+kaiki,καΐκι,sailing boat,,noun,n,,11,
+kilo,κιλό,kilo,,noun,n,,11,
+koulouraki,κουλουράκι,cookie,,noun,n,,11,
+lachaniko,λαχανικό,vegetable,,noun,n,,11,
+paximadi,παξιμάδι,rusk,,noun,n,,11,
+telos,τέλος,the end,,noun,n,,11,
+tetarto,τέταρτο,quarter,,noun,n,,11,
+frouto,φρούτο,fruit,,noun,n,,11,
+psygeio,ψυγείο,refrigerator,,noun,n,,11,
+psomi,ψωμί,bread,,noun,n,,11,
+resta,ρέστα,change,,noun,n,noun-pl,11,
+psila,ψιλά,small change,,noun,n,noun-pl,11,
+akrivos-adjective,ακριβός,expensive,,adjective,,,11,
+kalos,καλός,good,,adjective,,,11,
+laikos,λαϊκός,"popular, folk",,adjective,,,11,
+misos,μισός,half,,adjective,,,11,
+sklyros,σκληρός,hard,,adjective,,,11,
+strongylos,στρογγυλός,round,,adjective,,,11,
+ftinos,φτηνός,cheap,,adjective,,,11,
+freskos,φρέσκος,fresh,,adjective,,,11,
+kati,κάτι,something,,pronoun,,,11,
+tipota,τίποτα,"anything, nothing",,pronoun,,,11,
+posos,πόσος,how many / how much?,,pronoun,,pronoun-gendered,11,
+agorazo,αγοράζω,to buy,,verb,,,11,
+archizo,αρχίζω,to start,,verb,,,11,
+dialego,διαλέγω,to choose,,verb,,,11,
+zygizo,ζυγίζω,to weigh,,verb,,,11,
+plirono,πληρώνω,to pay,,verb,,,11,
+teleiono,τελειώνω,to finish,,verb,,,11,
+poulao,πουλάω,to sell,,verb,,,11,
+protimao,προτιμάω,to prefer,,verb,,,11,
+amesos,αμέσως,"right away, immediately",,adverb,,,11,
+dystychos,δυστυχώς,unfortunately,,adverb,,,11,
+noris,νωρίς,early,,adverb,,,11,
+prota,πρώτα,firstly,,adverb,,,11,
+tsampa,τσάμπα,for free,,adverb,,,11,
+sti-synecheia,στη συνέχεια,afterwards,,expression,,,11,
+sto-telos,στο τέλος,in the end,,expression,,,11,
+den-peirazei,δεν πειράζει,never mind,,expression,,,11,
+kalo-mesimeri,καλό μεσημέρι!,have a nice afternoon!,,expression,,,11,
+kalos-ton,καλώς τον/την/το!,welcome!,,expression,,,11,
+kati-allo,κάτι άλλο,something else,,expression,,,11,
+mia-fora-tin-evdomada,μία φορά την εβδομάδα,once a week,,expression,,,11,
+poso-echei,πόσο έχει;,how much does it cost?,,expression,,,11,
+prota-prota,πρώτα-πρώτα,first of all,,expression,,,11,
+tipote-allo,τίποτε άλλο,nothing else,,expression,,,11,
+chairetismous-se,χαιρετισμούς σε...,my regards to...,,expression,,,11,
+galopoula,γαλοπούλα,turkey,,noun,f,,12,meat
+mprizola,μπριζόλα,steak,,noun,f,,12,meat
+kimas,κιμάς,minced meat,,noun,m,,12,meat
+arni,αρνί,lamb,,noun,n,,12,meat
+kotopoulo,κοτόπουλο,chicken,,noun,n,,12,meat
+kreas,κρέας,meat,,noun,n,,12,meat
+moschari,μοσχάρι,beef,,noun,n,,12,meat
+choirino,χοιρινό,pork,,noun,n,,12,meat
+mpifteki,μπιφτέκι,burger,,noun,n,,12,meat
+fileto,φιλέτο,fillet,,noun,n,,12,meat
+moscharisios,μοσχαρίσιος,beef,adjective,adjective,,,12,meat
+choirinos,χοιρινός,pork,adjective,adjective,,,12,meat
+garida,γαρίδα,shrimp,,noun,f,,12,groceries
+zachari,ζάχαρη,sugar,,noun,f,noun-sg,12,groceries
+konserva,κονσέρβα,can,,noun,f,,12,groceries
+marmelada,μαρμελάδα,jam,,noun,f,,12,groceries
+mpira,μπίρα,beer,,noun,f,,12,groceries
+odontovourtsa,οδοντόβουρτσα,toothbrush,,noun,f,,12,groceries
+odontokrema,οδοντόκρεμα,toothpaste,,noun,f,,12,groceries
+portokalada,πορτοκαλάδα,orange juice,,noun,f,,12,groceries
+soda,σόδα,soda water,,noun,f,,12,groceries
+avgo,αβγό,egg,,noun,n,,12,groceries
+alati,αλάτι,salt,,noun,n,,12,groceries
+alevri,αλεύρι,flour,,noun,n,,12,groceries
+ladi,λάδι,oil,,noun,n,,12,groceries
+xidi,ξίδι,vinegar,,noun,n,,12,groceries
+ryzi,ρύζι,rice,,noun,n,,12,groceries
+salami,σαλάμι,salami,,noun,n,,12,groceries
+sapouni,σαπούνι,soap,,noun,n,,12,groceries
+fasoli,φασόλι,bean,,noun,n,,12,groceries
+giaourti,γιαούρτι,yogurt,,noun,n,,12,groceries
+makaroni,μακαρόνι,spaghetti,,noun,n,,12,groceries
+piperi,πιπέρι,pepper,spice,noun,n,,12,groceries
+meli,μέλι,honey,,noun,n,,12,groceries
+tyri,τυρί,cheese,,noun,n,,12,groceries
+psari,ψάρι,fish,,noun,n,,12,groceries
+anapsyktiko,αναψυκτικό,soft drink,,noun,n,,12,groceries
+aporrypantiko,απορρυπαντικό,detergent,,noun,n,,12,groceries
+voutyro,βούτυρο,butter,,noun,n,,12,groceries
+gala,γάλα,milk,,noun,n,,12,groceries
+dimitriako,δημητριακό,cereal,,noun,n,,12,groceries
+zampon,ζαμπόν,ham,,noun,n,,12,groceries
+sampouan,σαμπουάν,shampoo,,noun,n,,12,groceries
+loukaniko,λουκάνικο,sausage,,noun,n,,12,groceries
+mpiskoto,μπισκότο,biscuit,,noun,n,,12,groceries
+poto,ποτό,drink,,noun,n,,12,groceries
+charti-ygeias,χαρτί υγείας,toilet paper,,noun,n,,12,groceries
+allantika,αλλαντικά,processed meat,,noun,n,noun-pl,12,groceries
+galaktokomika,γαλακτοκομικά,dairy products,,noun,n,noun-pl,12,groceries
+eidi-mpaniou,είδη μπάνιου,hygiene products,,noun,n,noun-pl,12,groceries
+zymarika,ζυμαρικά,pasta,,noun,n,noun-pl,12,groceries
+thalassina,θαλασσινά,seafood,,noun,n,noun-pl,12,groceries
+ospria,όσπρια,legumes,,noun,n,noun-pl,12,groceries
+anaptiras,αναπτήρας,lighter,,noun,m,,12,
+dekapentavgoustos,Δεκαπενταύγουστος,15th August,,noun,m,noun-sg,12,
+argia,αργία,holiday,,noun,f,,12,
+graviera,γραβιέρα,gruyere,,noun,f,,12,
+diaita,δίαιτα,diet,,noun,f,,12,
+efkairia,ευκαιρία,opportunity,,noun,f,,12,
+koutalia,κουταλιά,spoonful,,noun,f,,12,
+posotita,ποσότητα,quantity,,noun,f,,12,
+sakoula,σακούλα,bag,,noun,f,,12,
+seira,σειρά,turn,,noun,f,,12,
+sokolata,σοκολάτα,chocolate,,noun,f,,12,
+tilekarta,τηλεκάρτα,phone card,,noun,f,,12,
+tsichla,τσίχλα,chewing gum,,noun,f,,12,
+feta,φέτα,slice; feta cheese,,noun,f,,12,
+fratzola,φρατζόλα,loaf,,noun,f,,12,
+frygania,φρυγανιά,rusk,toast,noun,f,,12,
+aspirini,ασπιρίνη,aspirin,,noun,f,,12,
+giorti,γιορτή,"celebration, holiday",,noun,f,,12,
+kinisi,κίνηση,movement,,noun,f,,12,
+ygeia,υγεία,health,,noun,f,noun-sg,12,
+varos,βάρος,weight,,noun,n,,12,
+dikio,δίκιο,right,,noun,n,noun-sg,12,
+eidos,είδος,kind of article / product,,noun,n,,12,
+kerma,κέρμα,coin,,noun,n,,12,
+pragma,πράγμα,thing,,noun,n,,12,
+tmima,τμήμα,department,,noun,n,,12,
+chrima,χρήμα,money,,noun,n,,12,
+chartonomisma,χαρτονόμισμα,bank note,,noun,n,,12,
+kommati,κομμάτι,piece,,noun,n,,12,
+mpoukali,μπουκάλι,bottle,,noun,n,,12,
+paichnidi,παιχνίδι,"toy, game",,noun,n,,12,
+kouti,κουτί,box,,noun,n,,12,
+neo,νέο,news,,noun,n,,12,
+nero,νερό,water,,noun,n,,12,
+pagoto,παγωτό,ice cream,,noun,n,,12,
+paketo,πακέτο,packet,,noun,n,,12,
+tsigaro,τσιγάρο,cigarette,,noun,n,,12,
+chartomantilo,χαρτομάντιλο,handkerchief,,noun,n,,12,
+psonia,ψώνια,shopping,,noun,n,noun-pl,12,
+adeios,άδειος,empty,,adjective,,,12,
+athlitikos,αθλητικός,athletic,,adjective,,,12,
+aiginitikos,αιγινήτικος,from Aegina,,adjective,,,12,
+almyros,αλμυρός,salty,,adjective,,,12,
+anoichtos,ανοιχτός,open,,adjective,,,12,
+viologikos,βιολογικός,biological,,adjective,,,12,
+vrastos,βραστός,boiled,,adjective,,,12,
+gematos,γεμάτος,full,,adjective,,,12,
+exairetikos,εξαιρετικός,exceptional,,adjective,,,12,
+imerisios,ημερήσιος,daily,formal,adjective,,,12,
+kathimerinos,καθημερινός,"daily, every day",,adjective,,,12,
+kleistos,κλειστός,closed,,adjective,,,12,
+nostimos,νόστιμος,tasty,,adjective,,,12,
+oikonomikos,οικονομικός,financial,,adjective,,,12,
+chrysos,χρυσός,golden,,adjective,,,12,
+politikos-adjective,πολιτικός,political,,adjective,,,12,
+kapnizo,καπνίζω,to smoke,,verb,,,12,
+chano,χάνω,to lose,,verb,,,12,
+peripou,περίπου,almost,,adverb,,,12,
+toulachiston,τουλάχιστον,at least,,adverb,,,12,
+giati,γιατί,"why, because",,conjunction,,,12,
+echei,έχει,there is,,expression,,,12,
+apo-mechri,από... μέχρι...,from... to...,,expression,,,12,
+apo-deftera,από Δευτέρα,as of Monday,,expression,,,12,
+einai-i-seira-mou,είναι η σειρά μου,it is my turn,,expression,,,12,
+echo-dikio,έχω δίκιο,I am right,,expression,,,12,
+logo-zestis,λόγω ζέστης,because of the heat,,expression,,,12,
+mera-nychta,μέρα-νύχτα,day and night,,expression,,,12,
+mechri,μέχρι,until,,preposition,,invariable,12,
+choris,χωρίς,without,,preposition,,invariable,12,

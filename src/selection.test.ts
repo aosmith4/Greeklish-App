@@ -18,8 +18,16 @@ const published = (): readonly VocabularyEntry[] => {
 describe('dynamic vocabulary filters', () => {
   test('lists chapters in chapters.csv order with titles, and parts of speech in a fixed order', () => {
     const options = deriveVocabularyFilterOptions(published())
-    expect(options.chapters).toEqual(['1', '2', '3', '4', '5', '6', '7', 'numbers'])
-    expect(Object.fromEntries(options.chapterTitles)).toEqual({ 1: 'Welcome', 2: 'Communicate', 3: 'Geography', 4: 'In Class', 5: 'Living', 6: 'Get to Know', 7: 'To Do', numbers: 'Numbers' })
+    // Read the expected chapters from chapters.csv, so adding a chapter does not break this test.
+    const rows = readFileSync(resolve(process.cwd(), 'public/vocab/chapters.csv'), 'utf8').trim().split('\n').slice(1)
+      .map((line) => { const [id, ...title] = line.split(','); return [id, title.join(',')] as const })
+    const numbered = rows.filter(([id]) => /^\d+$/.test(id)).sort(([a], [b]) => Number(a) - Number(b))
+    const named = rows.filter(([id]) => !/^\d+$/.test(id))
+    expect(numbered.length).toBeGreaterThan(1)
+    expect(named.length).toBeGreaterThan(0)
+    expect(options.chapters).toEqual([...numbered, ...named].map(([id]) => id))
+    expect(options.chapters.slice(0, 3)).toEqual(['1', '2', '3'])
+    expect(Object.fromEntries(options.chapterTitles)).toEqual(Object.fromEntries(rows))
     expect(options.wordTypes[0]).toBe('noun')
     expect(options.wordTypes).toContain('number')
     expect(new Set(options.wordTypes).size).toBe(options.wordTypes.length)

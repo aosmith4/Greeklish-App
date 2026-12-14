@@ -92,6 +92,7 @@ A config lists, per part of speech, the forms every word must have. The validato
 |---|---|
 | `noun` | case [nom acc gen voc] × number [sg pl] |
 | `noun-sg` | case [nom acc gen voc], singular only, for proper names and compass points (Αθήνα, Βορράς) |
+| `noun-pl` | case [nom acc gen voc], plural only, for nouns with no singular (ρέστα, ψιλά); dictionary form is the nominative plural |
 | `adjective` | gender [m f n] × case [nom acc gen voc] × number [sg pl] |
 | `verb` | tense [present past future] × person [1 2 3] × number [sg pl], voice active, mood ind |
 | `personal-pronoun` | per number: nominative, then strong and weak accusative and genitive (εγώ, εμένα, με, εμένα, μου; εμείς, εμάς, μας, εμάς, μας). One word per person; the person is implied by the word. |
@@ -107,7 +108,7 @@ Pronouns, numbers, adverbs, conjunctions, interjections and expressions default 
 
 **Adding a tense, voice or mood** means adding it to the config. The validator then lists every verb missing those forms, Claude generates only those rows, and existing rows and progress are untouched.
 
-**Dictionary form.** Each paradigm marks one form as the dictionary form: nominative singular (nouns), masculine nominative singular (adjectives, gendered pronouns), present 1st person singular (verbs), the neuter or feminine nominative for numbers, the bare word (prepositions, invariable). It must match `words.greek`.
+**Dictionary form.** Each paradigm marks one form as the dictionary form: nominative singular (nouns; nominative plural for plural-only nouns), masculine nominative singular (adjectives, gendered pronouns), present 1st person singular (verbs), the neuter or feminine nominative for numbers, the bare word (prepositions, invariable). It must match `words.greek`.
 
 ## Practice selection
 
