@@ -188,7 +188,8 @@ export function readVocabularyData(chaptersCsv: string, wordsCsv: string, formsC
     forms.push(form)
   }
 
-  // Completeness against each word's paradigm.
+  // Completeness against each word's paradigm, and one English prompt per dictionary form.
+  const englishPrompts = new Map<string, string>()
   for (const word of wordsById.values()) {
     const paradigm = PARADIGMS[word.paradigm]
     // A noun's forms carry its inherent gender, which the paradigm does not list.
@@ -203,6 +204,13 @@ export function readVocabularyData(chaptersCsv: string, wordsCsv: string, formsC
     const dictionary = actual.get(featureKey(withGender(paradigm.dictionary)))
     if (dictionary && dictionary.form.greek !== word.greek) {
       issues.push({ file: 'forms', line: dictionary.line, message: `Dictionary form "${dictionary.form.greek}" must equal the word's greek "${word.greek}"` })
+    }
+    // Two words that read the same in English cannot be told apart when asked for the Greek: give one an english_note.
+    if (dictionary) {
+      const prompt = word.englishNote ? `${dictionary.form.english} (${word.englishNote})` : dictionary.form.english
+      const clash = englishPrompts.get(prompt.toLowerCase())
+      if (clash) issues.push({ file: 'words', message: `"${word.id}" and "${clash}" both read "${prompt}" in English; add an english_note to tell them apart` })
+      else englishPrompts.set(prompt.toLowerCase(), word.id)
     }
   }
 

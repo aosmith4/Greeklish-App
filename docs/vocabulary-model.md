@@ -37,12 +37,12 @@ Book chapters sort by number; named chapters follow in file order. Every `words.
 | `id` | yes | `filos` | Lowercase Latin slug (transliterated Greek; the part of speech is appended on a clash), assigned once and never changed, even if `greek` is corrected. Unique. |
 | `greek` | yes | φίλος | Dictionary form as printed in the book. |
 | `english` | yes | friend | |
-| `english_note` | no | male | Disambiguates two words with the same English. Shown in prompts. |
+| `english_note` | no | male | Disambiguates two words with the same English. Shown in prompts. Required when two words' dictionary forms would read the same in English (the validator rejects it otherwise). |
 | `pos` | yes | noun | Part of speech. One of: `noun`, `adjective`, `verb`, `pronoun`, `number`, `preposition`, `adverb`, `conjunction`, `interjection`, `expression`. |
 | `gender` | nouns only | m | Inherent gender: `m`, `f`, `n`. |
 | `paradigm` | no | `invariable` | Overrides the default paradigm for the part of speech (see below), e.g. a plural-only noun or an invariable number. |
 | `chapter` | no | 2 | A chapter id from chapters.csv (`2`, `numbers`). A word belongs to at most one chapter. Blank for words learned outside the book. |
-| `tags` | no | greetings;at-the-cafe | Semicolon-separated tags for situations or themes: lowercase Latin letters, digits and hyphens. |
+| `tags` | no | greetings;at-the-cafe | Semicolon-separated tags for situations or themes: lowercase Latin letters, digits and hyphens. Tags link words across chapters (`questions`, `telling-time`, `money`), so reuse an existing tag before making a new one. |
 
 ### forms.csv
 
@@ -82,7 +82,7 @@ The app derives the definite article from gender, case and number, and the subje
 
 Subject pronouns (verb forms only, never pronoun forms): 1 sg εγώ, 2 sg εσύ, 3 sg αυτός/αυτή/αυτό, 1 pl εμείς, 2 pl εσείς, 3 pl αυτοί/αυτές/αυτά.
 
-Preposition and article fusions (στον, στην, στο, στους, στις, στα) are stored as forms of the preposition, with case, number and gender. The app must not add an article to them: articles are shown only for nouns, adjectives, numbers and pronouns.
+Preposition and article fusions (στον, στην, στο, στους, στις, στα) are stored as forms of the preposition, with case, number and gender. The app must not add an article to them: articles are shown only with nouns (on Greek prompts and in feedback) and adjectives (in feedback).
 
 ## Paradigms
 
@@ -130,9 +130,18 @@ The Study screen shows these in this order: Chapters, Forms, Words, Tags, then H
 ## Hints and ambiguity
 
 - A form hint is built from the grammar columns, e.g. *καλές · fem. nom. pl.* or *friend · acc. pl.*
+- Greek noun prompts carry the article (*η ηθοποιός*, *του φίλου*; none for the vocative), which shows the gender and the case and tells apart a masculine and a feminine noun spelled alike.
 - Setting: show hints **always** or **on tap**.
 - A hint is always shown, regardless of the setting, when the prompt is ambiguous: more than one form in the current selection shares the prompt text but has a different expected answer (for example "friends" for nominative, accusative and vocative plural). The dictionary form never needs one.
 - Multiple-choice wrong options may be other forms of the same word, but never an option that would also be correct for the prompt as shown, hint included.
+
+## Accepted answers
+
+- The stored answer and its `alt` spellings.
+- Each part of an English answer listed with commas, semicolons or " / " ("town, city" accepts "city"). A genitive's "of the" applies to every part ("of the town, city" accepts "of the city").
+- One choice of a slashed word: "he/she/it watches" accepts "he watches", "a/an" accepts "a", "καλώς τον/την/το!" accepts "καλώς την".
+- The answer without a bracketed comment: "to be (located)" accepts "to be".
+- The answer of another word in the selection with the same prompt, when the hint cannot tell them apart (both dictionary forms, or the same grammar). The feedback lists it under "Also accepted", and it is never a wrong multiple-choice option. Forms of the same word are not merged: the hint tells them apart.
 
 ## Progress
 
@@ -171,6 +180,7 @@ Checks:
 - Every Greek word of more than one syllable has exactly one accent and every monosyllable none, with short allowlists of known exceptions (ποιος, μιας; ή, πού, πώς) in `src/vocab/greekText.ts`. A word may carry a second accent on its last syllable when the next word is an enclitic pronoun (τα συλλυπητήριά μου, το νούμερό σου).
 - Greek fields contain Greek letters only (plus spaces and punctuation); English fields contain no Greek.
 - Every form has an `english` value.
+- No two words' dictionary forms read the same in English (English plus `english_note`, ignoring case).
 
 ## Migrating the current CSV
 

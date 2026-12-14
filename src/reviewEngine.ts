@@ -1,4 +1,5 @@
-import { normalizeLooseAnswer } from './answerMatching'
+import { answerVariants, normalizeLooseAnswer } from './answerMatching'
+import { definiteArticle } from './vocab/grammar'
 import type { ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
 import type { VocabularyEntry } from './vocabulary'
@@ -38,8 +39,10 @@ export interface ReviewPrompt {
   readonly promptText: string
   readonly requiredAnswerLanguage: AnswerLanguage
   readonly expectedAnswer: string
-  /** Every answer marked correct: the expected answer plus accepted alternatives. */
+  /** Every answer marked correct: the expected answer, its parts and alternative spellings, and same-meaning words. */
   readonly acceptedAnswers: readonly string[]
+  /** For feedback: other accepted answers worth showing (alternative spellings and same-meaning words), not mere parts of the expected answer. */
+  readonly alsoAccepted: readonly string[]
   /** Grammar label for the form, e.g. "acc. pl.". Absent for a dictionary form that needs none. */
   readonly hint?: string
   /**
@@ -421,6 +424,7 @@ function readPrompt(
     requiredAnswerLanguage: expected.requiredAnswerLanguage,
     expectedAnswer: expected.expectedAnswer,
     acceptedAnswers: expected.acceptedAnswers,
+    alsoAccepted: expected.alsoAccepted,
     ...(expected.hint ? { hint: expected.hint } : {}),
     hintRequired: expected.hintRequired,
     challengeLevel: options.challengeLevel,
@@ -459,7 +463,11 @@ export function createReviewPrompt(
   const isEnglishToGreek = direction === 'english-to-greek'
   const promptText = promptTextFor(entry, direction)
   const expectedAnswer = answerForDirection(entry, direction)
-  const hintRequired = isAmbiguous(entry, eligibleEntries, direction)
+  const synonyms = sameMeaningEntries(entry, eligibleEntries, direction)
+  const acceptedAnswers = [...new Set([...acceptedAnswersFor(entry, direction), ...synonyms.flatMap((other) => acceptedAnswersFor(other, direction))])]
+  const alsoAccepted = [...new Set([...(isEnglishToGreek ? entry.alt : []), ...synonyms.map((other) => answerForDirection(other, direction))])]
+    .filter((answer) => answer !== expectedAnswer)
+  const hintRequired = isAmbiguous(entry, eligibleEntries, direction, acceptedAnswers)
   const label = formLabel(entry.features, entry.pos)
   const hint = label && (!entry.isDictionaryForm || hintRequired) ? label : undefined
   return {
@@ -472,34 +480,54 @@ export function createReviewPrompt(
     promptText,
     requiredAnswerLanguage: isEnglishToGreek ? 'Greek' : 'English',
     expectedAnswer,
-    acceptedAnswers: acceptedAnswersFor(entry, direction),
+    acceptedAnswers,
+    alsoAccepted,
     ...(hint ? { hint } : {}),
     hintRequired: hintRequired && hint !== undefined,
     challengeLevel,
     ...(challengeLevel === 'multiple-choice'
-      ? { multipleChoice: createMultipleChoiceOptions(entry, eligibleEntries, direction, random) }
+      ? { multipleChoice: createMultipleChoiceOptions(entry, eligibleEntries, direction, random, acceptedAnswers) }
       : {}),
   }
 }
 
-/** English prompts carry the word's note ("friend (male)") so two words with one English meaning stay distinct. */
-function promptTextFor(entry: VocabularyEntry, direction: ReviewDirection): string {
-  if (direction === 'greek-to-english') return entry.greek
+/**
+ * English prompts carry the word's note ("friend (male)") so two words with one English meaning stay distinct.
+ * Greek noun prompts carry the article ("η ηθοποιός", "του φίλου"), which shows the gender and the case.
+ */
+export function promptTextFor(entry: VocabularyEntry, direction: ReviewDirection): string {
+  if (direction === 'greek-to-english') {
+    const article = entry.pos === 'noun' ? definiteArticle(entry.features) : undefined
+    return article ? `${article} ${entry.greek}` : entry.greek
+  }
   return entry.englishNote ? `${entry.english} (${entry.englishNote})` : entry.english
 }
 
-/** English answers may list alternatives as "he / this"; each part is accepted on its own. */
+/** The entry's own accepted answers: the stored answer, its parts (see `answerVariants`) and alternative spellings. */
 export function acceptedAnswersFor(entry: VocabularyEntry, direction: ReviewDirection): readonly string[] {
   const answers = direction === 'english-to-greek'
-    ? [entry.greek, ...entry.alt]
-    : [entry.english, ...entry.english.split(' / ').map((part) => part.trim())]
+    ? [entry.greek, ...entry.alt].flatMap((answer) => answerVariants(answer, 'Greek'))
+    : answerVariants(entry.english, 'English')
   return [...new Set(answers.filter(Boolean))]
 }
 
-/** True when another eligible form shows the same prompt but expects a different answer. */
-function isAmbiguous(entry: VocabularyEntry, eligibleEntries: readonly VocabularyEntry[], direction: ReviewDirection): boolean {
+/**
+ * Forms of other words that show the same prompt and that the hint cannot tell apart, such as two words that
+ * both mean "until". Their answers are correct too, so they are accepted and never offered as wrong choices.
+ * Forms of the same word are told apart by the hint ("friends" nom. pl. φίλοι, acc. pl. φίλους), so they are not.
+ */
+function sameMeaningEntries(entry: VocabularyEntry, eligibleEntries: readonly VocabularyEntry[], direction: ReviewDirection): readonly VocabularyEntry[] {
   const prompt = promptTextFor(entry, direction)
-  const accepted = new Set(acceptedAnswersFor(entry, direction).map(normalizeLooseAnswer))
+  const label = formLabel(entry.features, entry.pos)
+  return eligibleEntries.filter((other) => other.wordId !== entry.wordId
+    && promptTextFor(other, direction) === prompt
+    && ((other.isDictionaryForm && entry.isDictionaryForm) || formLabel(other.features, other.pos) === label))
+}
+
+/** True when another eligible form shows the same prompt but expects an answer that is not accepted. */
+function isAmbiguous(entry: VocabularyEntry, eligibleEntries: readonly VocabularyEntry[], direction: ReviewDirection, acceptedAnswers: readonly string[]): boolean {
+  const prompt = promptTextFor(entry, direction)
+  const accepted = new Set(acceptedAnswers.map(normalizeLooseAnswer))
   return eligibleEntries.some((other) => other.id !== entry.id
     && promptTextFor(other, direction) === prompt
     && !accepted.has(normalizeLooseAnswer(answerForDirection(other, direction))))
@@ -516,9 +544,10 @@ export function createMultipleChoiceOptions(
   eligibleEntries: readonly VocabularyEntry[],
   direction: ReviewDirection,
   random: RandomSource = Math.random,
+  acceptedAnswers: readonly string[] = acceptedAnswersFor(entry, direction),
 ): MultipleChoiceResult {
   const expectedAnswer = answerForDirection(entry, direction)
-  const seen = new Set(acceptedAnswersFor(entry, direction).map(normalizeLooseAnswer))
+  const seen = new Set(acceptedAnswers.map(normalizeLooseAnswer))
   const tiers: string[][] = [[], [], []]
   for (const candidate of eligibleEntries) {
     const answer = answerForDirection(candidate, direction)

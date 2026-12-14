@@ -39,6 +39,14 @@ describe('readVocabularyData', () => {
     expect(messages(result).some((message) => message.includes('has no form acc.sg.m.past'))).toBe(true)
   })
 
+  it('rejects two words that read the same in English unless a note tells them apart', () => {
+    const forms = ['os,ως,,,,,,,,,,until', 'mechri,μέχρι,,,,,,,,,,until']
+    expect(messages(read(['os,ως,until,,conjunction,,,1,', 'mechri,μέχρι,until,,preposition,,invariable,1,'], forms))).toEqual([
+      '"mechri" and "os" both read "until" in English; add an english_note to tell them apart',
+    ])
+    expect(read(['os,ως,until,formal word,conjunction,,,1,', 'mechri,μέχρι,until,,preposition,,invariable,1,'], forms).issues).toEqual([])
+  })
+
   it('requires the dictionary form to equal the word', () => {
     const forms = [...SKYLOS_FORMS]; forms[0] = 'skylos,σκυλος,,nom,sg,m,,,,,,dog'
     const result = read(['skylos,σκύλος,dog,,noun,m,,1,'], forms)
