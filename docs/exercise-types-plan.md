@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; step 5 (the per-word rollup in Statistics) is next. A plan for reviews over days (Weak words, Problem words, moving storage to IndexedDB, then Due today) was agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; step 5 (the per-word rollup in Statistics) is next, built together with Weak words and Problem words. Those two begin a plan for reviews over days, agreed on 15 December 2026, which then moves storage to IndexedDB and adds Due today: see [Scheduling and storage](#scheduling-and-storage). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 Since step 4, a design review (December 2026) reworked the Study screen and the frame around every activity; the step notes below describe each step as it was built. Today Study goes Practise (activity tiles with an example each), Chapters, a Words row holding word types and tags, Forms, How to answer (only for activities with Answer by), then Session length. Each activity keeps its own Forms preset and Answer by, and presets it cannot use are turned off (Dictionary for Form building and Name the form) rather than giving no prompts. Reviews have a length, a header with Pause and a count, one action bar for Check, Submit and Next, and an end screen with Practise these again; Articles lays all twelve articles out as the article table, and Accent's syllables are buttons in the word itself. The [README](../README.md) describes the current behaviour.
 
@@ -90,6 +90,7 @@ Answers from the learner, 15 December 2026:
 7. **Choices and Due today:** a typed answer is worth more than a multiple-choice one. A right answer by Choices moves a form's schedule no further than 1 week (see S3).
 8. **Problem words:** can be set aside by hand, out of ordinary reviews (see S1).
 9. **Due today's steps:** 1, 3 and 7 days, then 2, 4, 8 and 12 weeks.
+10. **Order:** step 5 and S1 are built together, as one change to Statistics, then S2 and S3.
 
 ## Order
 
@@ -99,8 +100,8 @@ Answers from the learner, 15 December 2026:
 | 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
 | 3 (done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 (done) | **A6 Agreement** | Declining and articles together, on top of step 2. |
-| 5 | Per-word rollup in Statistics | Shows when a word's meaning is known but its forms are not. |
-| S1–S3 | **Weak words** and **Problem words**, storage in IndexedDB, **Due today** ([Scheduling and storage](#scheduling-and-storage)) | Remembering words weeks later, not only within a review. Before or after step 5 is an open question. |
+| 5 + S1 | Per-word rollup in Statistics, with **Weak words** and **Problem words** ([S1](#s1-weak-words-and-problem-words)) | Shows when a word's meaning is known but its forms are not, and gathers the forms that stay hard. One change to Statistics (decision 10). |
+| S2–S3 | Storage in IndexedDB, then **Due today** ([Scheduling and storage](#scheduling-and-storage)) | Remembering words weeks later, not only within a review. |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
 | later | A9 Table, A10 Listening, B1–B4 | Future improvements, or waiting on content. |
 
@@ -203,7 +204,7 @@ A missed form comes back within its review, but nothing brings a word back days 
 
 | Step | Contents | Storage change |
 |---|---|---|
-| S1 | **Weak words** review and **Problem words** | None: both are worked out from the totals saved today. |
+| S1 | **Weak words** review and **Problem words**, built together with step 5, the per-word rollup (decision 10) | None: all three are worked out from the totals saved today. |
 | S2 | Move the vocabulary copy, progress and the saved review to IndexedDB. Progress becomes one record per form and starts recording a schedule. | A new database; the three records are copied over once at launch. |
 | S3 | **Due today** | None beyond S2. |
 
@@ -229,7 +230,7 @@ IndexedDB, the browser's database storage, fixes both. It has room in a share of
 
 ### S1: Weak words and Problem words
 
-Both are worked out from the saved totals (`ProgressTotals` in `src/localState.ts`), so nothing new is stored. Both are per activity, because a word's meaning can be known while its forms are not. The totals already count each activity apart (the first letter of the key); an activity's answer modes and directions are added together.
+S1 is built together with step 5, the per-word rollup, as one change to the Statistics screen (decision 10). Both are worked out from the saved totals (`ProgressTotals` in `src/localState.ts`), so nothing new is stored. Both are per activity, because a word's meaning can be known while its forms are not. The totals already count each activity apart (the first letter of the key); an activity's answer modes and directions are added together.
 
 - **Weak words:** a review of the forms that have been missed at least once in the chosen activity, worst first, up to the session length.
   - **Worst first:** forms are ranked by first-attempt accuracy in that activity, with an allowance for few answers: (right + 1) ÷ (answered + 2). A form missed in its only answer (0.33) then comes after one right in ten (0.17); plain accuracy would put it first, at 0%. Ties go to the form answered longest ago (`lastSeen`; after S2, which drops it, the form due soonest).
@@ -287,7 +288,6 @@ Both are worked out from the saved totals (`ProgressTotals` in `src/localState.t
 
 ### Open questions
 
-Questions 2–4 of the first draft were answered on 15 December 2026 (decisions 7–9).
+The first draft's questions were answered on 15 December 2026 (decisions 7–10). Still open:
 
-1. **Order against step 5.** Step 5 was the next step before this plan. It adds a list of words to Statistics, each with its accuracy in each activity (*φίλος: meaning 90% · forms 62%*), to show a word whose meaning is known but whose forms are not. Problem words (S1) are a short list of forms on the same screen. Proposal: build step 5 and S1 together, as one change to Statistics, then S2 and S3.
-2. **Problem-word threshold.** 6 misses and under half right, to be tuned after some use.
+- **Problem-word threshold:** 6 misses and under half right, to be tuned after some use.
