@@ -937,8 +937,9 @@ function isAmbiguous(entry: VocabularyEntry, eligibleEntries: readonly Vocabular
  * offered beside "of the beers", not beside "friends"), then other words of the same part of speech,
  * then the rest. Forms of the prompt's own word come last: the article and grammar label would give
  * them away, so they are used only when nothing else is left. An option that would also be accepted
- * for this prompt is never offered. When that leaves too few options, the explicit unavailable result
- * lets the UI choose a safe fallback.
+ * for this prompt, whole or in one of its parts ("they know / get to know" beside "they know"), is
+ * never offered. When that leaves too few options, the explicit unavailable result lets the UI choose
+ * a safe fallback.
  */
 export function createMultipleChoiceOptions(
   entry: VocabularyEntry,
@@ -956,7 +957,8 @@ export function createMultipleChoiceOptions(
   for (const candidate of eligibleEntries) {
     const answer = answerForDirection(candidate, direction)
     const key = normalizeLooseAnswer(answer)
-    if (seen.has(key)) continue
+    // "they know / get to know" (γνωρίζουν) also reads "they know", the answer for ξέρουν, so it is not wrong there.
+    if (seen.has(key) || englishPartsOf(candidate, direction).some((part) => seen.has(part))) continue
     const tier = candidate.wordId === entry.wordId ? 3
       : candidate.pos !== entry.pos ? 2
         : formLabel(candidate.features, candidate.pos) === label ? 0 : 1
@@ -1002,6 +1004,23 @@ function chooseDirection(
   if (history.englishToGreek - history.greekToEnglish >= 2) return 'greek-to-english'
   if (history.greekToEnglish - history.englishToGreek >= 2) return 'english-to-greek'
   return random() < 0.5 ? 'english-to-greek' : 'greek-to-english'
+}
+
+/** The parts of each entry's English answer ("they know / get to know": "they know", "get to know"), normalized. */
+const englishParts = new WeakMap<VocabularyEntry, readonly string[]>()
+
+/**
+ * The parts an English answer would be accepted as, kept per entry because a review of every chapter looks at every
+ * other form for each prompt. A Greek answer has no parts.
+ */
+function englishPartsOf(entry: VocabularyEntry, direction: ReviewDirection): readonly string[] {
+  if (direction === 'english-to-greek') return []
+  let parts = englishParts.get(entry)
+  if (!parts) {
+    parts = answerVariants(entry.english, 'English').map(normalizeLooseAnswer)
+    englishParts.set(entry, parts)
+  }
+  return parts
 }
 
 function answerForDirection(entry: VocabularyEntry, direction: ReviewDirection): string {

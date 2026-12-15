@@ -252,6 +252,19 @@ describe('forms, hints and accepted answers', () => {
     }
   })
 
+  it('never offers a wrong choice that one of its parts would make correct', () => {
+    // γνωρίζουν "they know / get to know" also reads "they know", the answer for ξέρουν.
+    const verb = (word: string, greek: string, english: string) =>
+      testEntry(`${word}:pres.3pl`, { wordId: word, pos: 'verb', greek, english, isDictionaryForm: false, features: { tense: 'present', person: '3', number: 'pl' } })
+    const xeroun = verb('xero', 'ξέρουν', 'they know')
+    const pool = [xeroun, verb('gnorizo', 'γνωρίζουν', 'they know / get to know'), verb('pairno', 'παίρνουν', 'they take'), verb('trogo', 'τρώνε', 'they eat')]
+    for (let seed = 0; seed < 10; seed += 1) {
+      const result = createMultipleChoiceOptions(xeroun, pool, 'greek-to-english', () => seed / 10)
+      if (result.status !== 'available') throw new Error('expected choices')
+      expect(result.choices.filter((choice) => !choice.isCorrect).map((choice) => choice.text).sort()).toEqual(['they eat', 'they take'])
+    }
+  })
+
   it('uses other forms of the same word only when nothing else is left, and never an option that would also be correct', () => {
     const result = createMultipleChoiceOptions(genPl, [...forms, testEntry('x', { pos: 'noun', greek: 'σκύλος' })], 'english-to-greek', alwaysLow)
     if (result.status !== 'available') throw new Error('expected choices')
