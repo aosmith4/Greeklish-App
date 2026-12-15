@@ -82,7 +82,7 @@
 }
 
 /* ---------- Base ---------- */
-:root { background: #FAF5EF; scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+:root { background: #FAF5EF; scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px)); }
 @media (prefers-color-scheme: dark) { :root { background: #181411; } }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
@@ -96,8 +96,8 @@ button:disabled { cursor: not-allowed; }
   font: 400 1rem/1.5 var(--ui);
   min-height: 100vh;
   min-height: 100dvh;
-  /* viewport-fit=cover: keep clear of the iPhone's rounded corners, notch and home indicator. */
-  padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 2rem max(1rem, env(safe-area-inset-left, 0px));
+  /* viewport-fit=cover: keep clear of the iPhone's rounded corners, notch and home indicator. The header keeps clear of the top. */
+  padding: 0 max(1rem, env(safe-area-inset-right, 0px)) 2rem max(1rem, env(safe-area-inset-left, 0px));
   -webkit-font-smoothing: antialiased;
 }
 .app-shell > * { margin-inline: auto; max-width: 34rem; }
@@ -113,7 +113,19 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .field-caption { color: var(--ink-soft); display: block; font-size: .875rem; font-weight: 500; margin: 0 0 .4rem; padding: 0; }
 
 /* ---------- Header: text tabs, the accent underline marks the current view ---------- */
-.site-header { border-bottom: 1px solid var(--rule); margin-bottom: 1.25rem; }
+/* The header stays at the top, opaque and the full width of the screen. A Home Screen app on iOS 26 and later blurs
+   whatever is under the status bar and a little below it, which softened the header, unless a fixed or sticky box at
+   least 90% of the screen wide, with a solid background, is at the top: then iOS fills the status bar with its colour
+   instead. So no backdrop-filter or translucent background here, and the width comes from cancelling the shell's side
+   padding, while the contents keep the column's width. */
+.site-header {
+  background: var(--paper);
+  margin: 0 calc(-1 * max(1rem, env(safe-area-inset-right, 0px))) 1.25rem calc(-1 * max(1rem, env(safe-area-inset-left, 0px)));
+  max-width: none;
+  padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 0 max(1rem, env(safe-area-inset-left, 0px));
+  position: sticky; top: 0; z-index: 2;
+}
+.site-header > * { border-bottom: 1px solid var(--rule); margin-inline: auto; max-width: 34rem; }
 /* Review header, in place of the tabs: Pause (the review stays saved), the count, and a thin progress bar. */
 .review-header { padding: .35rem 0 .7rem; }
 .review-header-row { align-items: center; display: flex; gap: 1rem; justify-content: space-between; }
