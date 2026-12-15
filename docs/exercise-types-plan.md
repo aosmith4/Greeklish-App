@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; step 5 (the per-word rollup in Statistics) is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; step 5 (the per-word rollup in Statistics) is next, built together with Weak words and Problem words. Those two begin a plan for reviews over days, agreed on 15 December 2026, which then moves storage to IndexedDB and adds Due today: see [Scheduling and storage](#scheduling-and-storage). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 Since step 4, a design review (December 2026) reworked the Study screen and the frame around every activity; the step notes below describe each step as it was built. Today Study goes Practise (activity tiles with an example each), Chapters, a Words row holding word types and tags, Forms, How to answer (only for activities with Answer by), then Session length. Each activity keeps its own Forms preset and Answer by, and presets it cannot use are turned off (Dictionary for Form building and Name the form) rather than giving no prompts. Reviews have a length, a header with Pause and a count, one action bar for Check, Submit and Next, and an end screen with Practise these again; Articles lays all twelve articles out as the article table, and Accent's syllables are buttons in the word itself. The [README](../README.md) describes the current behaviour.
 
@@ -84,6 +84,14 @@ Answers from the learner, 14 December 2026:
 4. **Agreement:** any adjective with any noun, odd phrases included.
 5. **Listening:** a future improvement, not scheduled.
 
+Answers from the learner, 15 December 2026:
+
+6. **Reviews over days:** build Weak words and Problem words, move storage to IndexedDB, then Due today, as planned under [Scheduling and storage](#scheduling-and-storage). Its open questions are listed there.
+7. **Choices and Due today:** a typed answer is worth more than a multiple-choice one. A right answer by Choices moves a form's schedule no further than 1 week (see S3).
+8. **Problem words:** can be set aside by hand, out of ordinary reviews (see S1).
+9. **Due today's steps:** 1, 3 and 7 days, then 2, 4, 8 and 12 weeks.
+10. **Order:** step 5 and S1 are built together, as one change to Statistics, then S2 and S3.
+
 ## Order
 
 | Step | Contents | Priority it serves |
@@ -92,7 +100,8 @@ Answers from the learner, 14 December 2026:
 | 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
 | 3 (done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 (done) | **A6 Agreement** | Declining and articles together, on top of step 2. |
-| 5 | Per-word rollup in Statistics | Shows when a word's meaning is known but its forms are not. |
+| 5 + S1 | Per-word rollup in Statistics, with **Weak words** and **Problem words** ([S1](#s1-weak-words-and-problem-words)) | Shows when a word's meaning is known but its forms are not, and gathers the forms that stay hard. One change to Statistics (decision 10). |
+| S2–S3 | Storage in IndexedDB, then **Due today** ([Scheduling and storage](#scheduling-and-storage)) | Remembering words weeks later, not only within a review. |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
 | later | A9 Table, A10 Listening, B1–B4 | Future improvements, or waiting on content. |
 
@@ -187,3 +196,98 @@ Built in `src/agreement.ts` (nouns, phrases, wrong choices, which forms), `creat
 - **Settings:** Answer by applies, with notes of its own; Direction is hidden and stays saved for Meaning.
 - **Progress keys:** `c` (concord) + answer mode + `g`: `cmg`, `clg`, `csg`. Statistics lists Agreement under By activity.
 
+## Scheduling and storage
+
+Status: planned 15 December 2026 (decisions 6–9); nothing is built yet.
+
+A missed form comes back within its review, but nothing brings a word back days later, and nothing gathers the forms that stay hard across reviews. Three steps add that:
+
+| Step | Contents | Storage change |
+|---|---|---|
+| S1 | **Weak words** review and **Problem words**, built together with step 5, the per-word rollup (decision 10) | None: all three are worked out from the totals saved today. |
+| S2 | Move the vocabulary copy, progress and the saved review to IndexedDB. Progress becomes one record per form and starts recording a schedule. | A new database; the three records are copied over once at launch. |
+| S3 | **Due today** | None beyond S2. |
+
+They go in this order because S1 needs no storage change, and Due today needs the schedule that S2 starts recording. S2 changes the progress format anyway, so adding the schedule there means saved progress is converted once, not twice.
+
+### Why storage has to move
+
+Everything is in `localStorage` today. Safari allows about 2.5 million characters there per site: its 5 MB quota is counted at 2 bytes a character ([WebKit bug 245479](https://bugs.webkit.org/show_bug.cgi?id=245479)), and Chrome is similar. Three records share that space. The sizes now were measured with a script against the current vocabulary; the textbook column scales them by the number of forms. All are in millions of characters:
+
+| Record | Now (11,295 forms) | After the rest of the level 1 textbook (about 19,000–23,500 forms) |
+|---|---|---|
+| Vocabulary copy (the three CSV files) | 0.6 | 1.0–1.3 |
+| Progress, with every form answered in 4 activities | 1.6 | 2.7–3.4 |
+| Saved review, when its choices cover every form | 0.3 | 0.5–0.6 |
+
+The textbook estimate assumes 10–12 more chapters at the average of chapters 9–16 (about 770 forms each), plus about 3,000 forms if later chapters add verb tenses. Verbs have only present, past and future today, so a new tense adds forms to every verb, old ones included.
+
+The worst case is already at the limit today. It is unlikely, since it needs every form practised, but with the textbook in, half the forms practised in today's format comes to about the limit too. A failed save shows the saving-problems warning, and answers stop counting until there is room. A smaller progress format would only delay this, because the vocabulary copy alone roughly doubles.
+
+Speed grows with size as well. Each answer rewrites the whole progress record and the whole saved review. With every form practised, turning progress into text took about 11 ms on a development machine. That doubles with the textbook, and a phone is slower.
+
+IndexedDB, the browser's database storage, fixes both. It has room in a share of the device's free disk space ([WebKit storage policy](https://webkit.org/?p=14403)), and it can write one form's progress without rewriting the rest.
+
+### S1: Weak words and Problem words
+
+S1 is built together with step 5, the per-word rollup, as one change to the Statistics screen (decision 10). Both are worked out from the saved totals (`ProgressTotals` in `src/localState.ts`), so nothing new is stored. Both are per activity, because a word's meaning can be known while its forms are not. The totals already count each activity apart (the first letter of the key); an activity's answer modes and directions are added together.
+
+- **Weak words:** a review of the forms that have been missed at least once in the chosen activity, worst first, up to the session length.
+  - **Worst first:** forms are ranked by first-attempt accuracy in that activity, with an allowance for few answers: (right + 1) ÷ (answered + 2). A form missed in its only answer (0.33) then comes after one right in ten (0.17); plain accuracy would put it first, at 0%. Ties go to the form answered longest ago (`lastSeen`; after S2, which drops it, the form due soonest).
+  - **Which forms:** the weak forms among those the Study choices select (chapters, word types, tags, Forms), under the activity's usual rules (Form building leaves out the dictionary form).
+  - **On Study:** an entry beside Start again that names the activity and the count ("Weak words in Form building: 34"). Its exact place is decided when building.
+  - **How it runs:** like Practise these again. The Study choices give the eligible entries, which decide wrong choices, hints and accepted answers; the queue holds only the weak forms (`queueEntryIds`). The activity's Answer by and Direction apply, and misses come back within the review as usual.
+- **Problem words:** a form counts as one in an activity when it has been missed there at least 6 times and fewer than half its first answers there were right.
+  - Statistics lists them in a Problem words group: the form with its article, its grammar label and meaning, the activity, and its counts ("τους φίλους · acc. pl. · friends: Form building, 4 of 11"). Practise these starts a review of them, the way the end of a review does.
+  - **Setting aside (decision 8):** each problem word in that list has Set aside. A form set aside in an activity is left out of that activity's queues: ordinary reviews, Weak words and, from S3, Due today. It is still used for wrong choices, hints and accepted answers, so grading does not change, and the Start bar's count leaves it out. Statistics lists set-aside forms in a group of their own, with Practise these, for a review of only those forms, and Put back for each.
+  - A form is set aside in one activity only: a word set aside in Form building still comes up in Meaning. The list is a small record of its own in `localStorage` (moved to IndexedDB in S2). Reset progress keeps it, a review already saved is not changed, and a form removed from the vocabulary leaves the list.
+- **Cost:** one pass over saved progress when Study or Statistics opens, about 5 ms with every form practised on a development machine. The result is kept until progress or the choices change.
+- **Tests:** the ranking with few answers; activities kept apart; forms outside the Study choices left out; a Weak words review grades against the chosen chapters' forms; both problem-word thresholds at their boundaries; a set-aside form is left out of the queue but still decides accepted answers, in that activity only.
+
+### S2: Storage in IndexedDB
+
+- **What moves:** the vocabulary copy, progress, the saved review and the set-aside list. Settings stay in `localStorage`. They are small, and they are read before the first render, so the palette and appearance are right from the start. The `sessionStorage` update guard does not change.
+- **One module:** a new `src/database.ts` is the only module that touches IndexedDB, as `src/pwaUpdate.ts` is for the service worker. The storage functions take the database as a parameter, as they take `StorageLike` today, so tests can pass their own.
+- **Database:** `greek-learning-app`, with these stores:
+  - `vocabulary`: one record, today's cache record (the three CSV sources, when they were cached, and where from). The cache rules do not change: the validated copy is authoritative, the precached files are only the fallback for an offline first launch, and a failed or invalid fetch never overwrites the copy.
+  - `progress`: one record per form, keyed by entry ID (format below).
+  - `session`: the saved review.
+  - `meta`: `lastAttemptId`, the set-aside list and the format version.
+- **Reading:** progress is read once at launch into memory, which Study, Statistics and the S1 and S3 lists read. Statistics stays as it is, over the copy in memory. If reading about 20,000 records at launch proves slow on the phones, progress is grouped by word instead (about 2,500 records), and a write is still one small record.
+- **Writing an answer:** the form's progress record, `lastAttemptId` and the saved review are written in one transaction. A reload after an answer then finds all three or none of them, which keeps today's rule that an answer is counted once. The write does not hold up the tap: feedback shows at once, and writes are queued so they keep their order. A failed write shows the saving-problems warning, as today.
+- **Progress record:**
+
+  ```
+  filos:acc.pl.m → { c: { fmg: [5, 3], flg: [2, 1] }, s: { f: [1, 20440] } }
+  ```
+
+  - `c` holds the counts as today, keyed by activity, answer mode and direction: [answered, right first time]. Statistics reads them as it does now.
+  - `s` holds the schedule, one entry per activity (`r` for Meaning, the others by their activity letter): [run of right answers, day it is next due]. Keeping the due day, not the day last answered, lets a Choices answer bring a form back in a week without lowering its run (S3). The day is the local calendar day counted from 1 January 1970, so "today" follows the phone's clock and time zone.
+  - `lastSeen` and `lastCorrect` are dropped. Nothing reads them, and the schedule replaces them for each activity. When a form was last answered is no longer kept.
+- **Moving over, at the first launch of the new version:**
+  1. Open the database. If it cannot be opened (some private-browsing modes), keep using `localStorage` as today, and say so in Settings.
+  2. Copy the vocabulary copy, progress and saved review in one transaction. Counts are copied unchanged. Each activity a form has counts in gets an estimated schedule: a run of 1 and a due day 3 days after `lastSeen` if `lastCorrect`, otherwise a run of 0 and a due day 1 day after it. It is a guess for a form answered in several activities, because `lastSeen` and `lastCorrect` describe its latest answer in any of them.
+  3. Read the records back and compare them with the originals. Only then remove the `localStorage` records. If any step fails, they stay, and the move runs again at the next launch.
+- **Persistent storage:** ask once for persistent storage (`navigator.storage.persist()`) where the browser supports it, so the database is not cleared when the device runs short of space.
+- **Tests:** `fake-indexeddb`, as a development dependency only, gives the jsdom tests an IndexedDB. The move keeps every count, writes the estimated schedules, leaves `localStorage` untouched when it fails, and runs again next launch. An interrupted answer write changes neither the count nor the saved review. `e2e:offline` and `e2e:update` still pass.
+- **On the devices:** on the iPhone 15 (Safari and the Home Screen app) and the Pixel 8 Pro (Chrome and the installed app): with progress and a saved review on the current version, update, then check that Statistics, Resume and an offline launch are unchanged.
+
+### S3: Due today
+
+- **What is scheduled:** each form, separately in each activity it has been answered in, using `s` from S2. A form never answered in an activity is never due there; new words come in through ordinary reviews by chapter. A set-aside form is not due until it is put back.
+- **The steps (decision 9):** 1 day after a miss; then 3 days, 1 week, 2 weeks, 4 weeks, 8 weeks and 12 weeks. A form that reaches 12 weeks stays there. The steps are one constant, so they can be tuned later.
+- **The schedule:**
+  - A wrong first answer, however it was given, sets the run to 0, and the form is due the next day.
+  - A right typed answer (Typing or Exact typing) when the form is due, or has no schedule yet, adds 1 to the run and moves the form a step on: due after 3 days at run 1, 1 week at run 2, 2 weeks at run 3, 4 weeks at run 4, 8 weeks at run 5, and 12 weeks from run 6.
+  - A right answer by Choices counts for less (decision 7). It moves a form a step on only as far as 1 week (run 2). A form already past that keeps its run and is due again in 1 week. A word that can only be recognised keeps coming back until it is typed.
+  - Articles & pronouns, Name the form, Spelling and Accent have no Answer by: they are always answered by tapping. Their right answers count as typed ones do; otherwise they could never pass 1 week.
+  - A right answer before the form is due leaves the schedule as it was. Two chapter reviews in one evening, or the right repeat of a form missed earlier in the same review, do not push a word weeks away. A wrong answer always resets the run.
+- **On Study:** a Due today line at the top, above Start again, with a count for each activity that has forms due ("Due today: Meaning 34 · Articles 12"). A tap starts a review of that activity's due forms, most overdue first, up to the session length; the rest stay due. It covers every chapter, whatever Study's chapter choices are, because its purpose is to keep earlier chapters from being forgotten. The activity's Answer by and Direction apply. Every form the activity can use is eligible, for wrong choices, hints and accepted answers; the queue holds only the due forms (`queueEntryIds`). With nothing due, the line says when the next forms are ("8 due tomorrow"). Before any schedule exists, it is hidden.
+- **Cost:** one pass over progress in memory when Study opens. No storage beyond S2.
+- **Tests:** each schedule rule, Choices up to and past 1 week, and the activities that count as typed; a set-aside form never due; the local day around midnight and across a time-zone change; most overdue first; the session length cap; a due review grades against every chapter.
+
+### Open questions
+
+The first draft's questions were answered on 15 December 2026 (decisions 7–10). Still open:
+
+- **Problem-word threshold:** 6 misses and under half right, to be tuned after some use.
