@@ -13,14 +13,16 @@ export const activities: readonly { value: Activity; label: string }[] = [
   { value: 'spelling', label: 'Spelling' },
   { value: 'accent', label: 'Accent' },
   { value: 'agreement', label: 'Agreement' },
+  { value: 'listening', label: 'Listening' },
 ]
 
 /**
- * The Practise tiles on Study, grouped by what they train: Meaning on its own row, then the four grammar activities,
+ * The Practise tiles on Study, grouped by what they train: Meaning and Listening, then the four grammar activities,
  * then Spelling and Accent. Each has a one-line example of its question and answer.
  */
 export const activityTiles: readonly { value: Activity; label: string; example: string; wide?: boolean }[] = [
-  { value: 'recall', label: 'Meaning', example: 'φίλος → friend', wide: true },
+  { value: 'recall', label: 'Meaning', example: 'φίλος → friend' },
+  { value: 'listening', label: 'Listening', example: '🔊 → friend' },
   { value: 'articles', label: 'Articles & pronouns', example: 'φίλους → τους' },
   { value: 'forms', label: 'Form building', example: 'φίλος, acc. pl. → τους φίλους' },
   { value: 'name', label: 'Name the form', example: 'φίλους → acc. pl.' },
@@ -37,6 +39,7 @@ export const activityNotes: Record<Activity, string> = {
   spelling: 'See a word with one vowel sound left out, and tap the letters that fill it: ι, η, υ, ει or οι; ο or ω; ε or αι.',
   accent: 'See a word without its accent, split into syllables, and tap the one that takes the accent.',
   agreement: 'See an adjective, a noun and a case and number, and give the phrase: article, adjective, noun. Any adjective goes with any noun.',
+  listening: 'Hear a Greek form without seeing it, and give its meaning in English. The meaning of any word that sounds the same counts.',
 }
 
 /** Lower-case answer mode and direction for the Start bar summary: "typing", "choices to Greek". */
@@ -73,6 +76,13 @@ export const formLevelNotes: Record<ChallengeLevel, string> = {
   'multiple-choice': 'Pick the form from three forms of the same word.',
   'loose-answer': 'Type the form. Every letter counts; accents, capitals and punctuation do not.',
   'strict-answer': 'Type the form exactly: every letter and accent counts, capitals and punctuation do not.',
+}
+
+/** Listening is answered in English, as Meaning is from Greek; whatever sounds the same counts. */
+export const listeningLevelNotes: Record<ChallengeLevel, string> = {
+  'multiple-choice': 'Pick the meaning from three. A word that sounds the same is never a wrong choice.',
+  'loose-answer': 'Type the meaning in English. Where there are several meanings, one is enough, and so is the meaning of a word that sounds the same.',
+  'strict-answer': 'Type the meaning in English exactly: every letter counts, capitals and punctuation do not. The meaning of a word that sounds the same counts too.',
 }
 
 /** Agreement checks every letter, like Form building. */

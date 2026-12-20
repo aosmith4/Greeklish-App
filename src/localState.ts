@@ -43,17 +43,18 @@ export type HintPreference = 'always' | 'tap'
  * language; `articles` is the article that goes with a noun form, or the subject pronoun of a verb form;
  * `forms` is building a form from the dictionary form and a grammar label;
  * `name` is the reverse, naming the grammar of a form; `spelling` is the letters of one vowel sound in a form;
- * `accent` is the stressed syllable of a form; `agreement` is an article, adjective and noun phrase in a case and number.
+ * `accent` is the stressed syllable of a form; `agreement` is an article, adjective and noun phrase in a case and number;
+ * `listening` is the meaning of a form that is heard, not shown.
  */
-export type Activity = 'recall' | 'articles' | 'forms' | 'name' | 'spelling' | 'accent' | 'agreement'
-export const ACTIVITIES: readonly Activity[] = ['recall', 'articles', 'forms', 'name', 'spelling', 'accent', 'agreement']
+export type Activity = 'recall' | 'articles' | 'forms' | 'name' | 'spelling' | 'accent' | 'agreement' | 'listening'
+export const ACTIVITIES: readonly Activity[] = ['recall', 'articles', 'forms', 'name', 'spelling', 'accent', 'agreement', 'listening']
 
 /** Prompts in a review: it ends after this many answers and shows what was missed. 0 means no limit. */
 export const SESSION_LENGTHS = [10, 20, 50, 0] as const
 export type SessionLength = (typeof SESSION_LENGTHS)[number]
 
 /** Activities answered by Choices, Typing or Exact typing; the others are always answered by tapping. */
-export const usesAnswerBy = (activity: Activity) => activity === 'recall' || activity === 'forms' || activity === 'agreement'
+export const usesAnswerBy = (activity: Activity) => activity === 'recall' || activity === 'forms' || activity === 'agreement' || activity === 'listening'
 
 /**
  * Forms presets an activity cannot use, so Study turns them off: Form building never asks for the dictionary form
@@ -183,14 +184,15 @@ export interface AttemptRecord {
  * the mode (m = Choices, l = Typing, s = Exact typing) then the answer language (g = Greek, e = English).
  * Recall keys have no activity letter, as before activities existed, so stored progress never needs rewriting.
  * Other activities put their letter first (a = articles, f = forms, n = name, p = spelling, as s is Exact typing,
- * t = accent, for tonos, c = agreement, for concord), so Articles answered by tapping is `amg`.
+ * t = accent, for tonos, c = agreement, for concord, h = listening, for hear), so Articles answered by tapping is `amg`.
+ * Listening is answered in English, so its keys end in e (`hme`, `hle`, `hse`).
  */
 type LevelCode = 'm' | 'l' | 's'
 type DirectionCode = 'g' | 'e'
-export type TotalsKey = `${LevelCode}${DirectionCode}` | `${'a' | 'f' | 'n' | 'p' | 't' | 'c'}${LevelCode}${DirectionCode}`
+export type TotalsKey = `${LevelCode}${DirectionCode}` | `${'a' | 'f' | 'n' | 'p' | 't' | 'c' | 'h'}${LevelCode}${DirectionCode}`
 const LEVEL_CODES: Record<ChallengeLevel, LevelCode> = { 'multiple-choice': 'm', 'loose-answer': 'l', 'strict-answer': 's' }
 const DIRECTION_CODES: Record<AttemptDirection, DirectionCode> = { 'english-to-greek': 'g', 'greek-to-english': 'e' }
-const ACTIVITY_CODES: Record<Activity, '' | 'a' | 'f' | 'n' | 'p' | 't' | 'c'> = { recall: '', articles: 'a', forms: 'f', name: 'n', spelling: 'p', accent: 't', agreement: 'c' }
+const ACTIVITY_CODES: Record<Activity, '' | 'a' | 'f' | 'n' | 'p' | 't' | 'c' | 'h'> = { recall: '', articles: 'a', forms: 'f', name: 'n', spelling: 'p', accent: 't', agreement: 'c', listening: 'h' }
 export const totalsKey = (level: ChallengeLevel, direction: AttemptDirection, activity: Activity = 'recall'): TotalsKey =>
   `${ACTIVITY_CODES[activity]}${LEVEL_CODES[level]}${DIRECTION_CODES[direction]}` as TotalsKey
 export const TOTALS_KEYS: readonly { readonly key: TotalsKey; readonly activity: Activity; readonly level: ChallengeLevel; readonly direction: AttemptDirection }[] =
@@ -198,9 +200,9 @@ export const TOTALS_KEYS: readonly { readonly key: TotalsKey; readonly activity:
     (['english-to-greek', 'greek-to-english'] as const).map((direction) => ({ key: totalsKey(level, direction, activity), activity, level, direction }))))
 
 /** The schedule of a form in one activity: `r` for Meaning, the others by their activity letter. */
-export type ScheduleKey = 'r' | 'a' | 'f' | 'n' | 'p' | 't' | 'c'
+export type ScheduleKey = 'r' | 'a' | 'f' | 'n' | 'p' | 't' | 'c' | 'h'
 export const scheduleKey = (activity: Activity = 'recall'): ScheduleKey => ACTIVITY_CODES[activity] || 'r'
-const SCHEDULE_KEYS: readonly string[] = ['r', 'a', 'f', 'n', 'p', 't', 'c']
+const SCHEDULE_KEYS: readonly string[] = ['r', 'a', 'f', 'n', 'p', 't', 'c', 'h']
 
 /** One form's progress, as stored: one record per form. Its size depends on how many activities, never on how often. */
 export interface FormProgress {

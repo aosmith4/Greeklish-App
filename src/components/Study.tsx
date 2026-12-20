@@ -4,7 +4,8 @@ import { countStudyOptions, describeChapters, inChapters, type VocabularyFilterO
 import type { VocabularyEntry } from '../vocabulary'
 import { describeNext, type DailyStudy } from '../dailyStudy'
 import { ChipGroup, Segmented, Tiles, toggleValue } from './controls'
-import { activities, activityNotes, activityTiles, agreementLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, sessionLengths, tagLabel, wordTypeLabel } from './types'
+import { useGreekVoice } from '../speech'
+import { activities, activityNotes, activityTiles, agreementLevelNotes, listeningLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, sessionLengths, tagLabel, wordTypeLabel } from './types'
 
 interface StudyProps {
   settings: LearnerSettings
@@ -55,7 +56,11 @@ const NOTHING_FOR: Record<Activity, string> = {
   spelling: 'Spelling needs words with an ι, η, υ, ει, οι, ο, ω, ε or αι sound. Change a choice above.',
   accent: 'Accent needs words of more than one syllable. Change a choice above.',
   agreement: 'Agreement needs adjectives other than the vocative: choose chapters or word types with adjectives. Change a choice above.',
+  listening: 'Nothing matches. Change a choice above.',
 }
+
+/** Shown under Practise, and in the Start bar, when Listening is chosen on a device with no Greek voice. */
+const NO_VOICE = 'Listening is off: this device has no Greek voice to play the words. Settings says how to add one.'
 
 /** Shown in the Start bar when forms match but every one is set aside in the activity. */
 const ALL_SET_ASIDE = 'Every form here is set aside. Put some back in Statistics, or change a choice above.'
@@ -74,6 +79,10 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
   const [wordsOpen, setWordsOpen] = useState(false)
   // The Daily Study activity whose due forms could not be asked, for the note under it.
   const [dailyFailed, setDailyFailed] = useState<Activity>()
+  // Listening needs the device's Greek voice; without one it is turned off, as a Forms preset an activity cannot use.
+  const voice = useGreekVoice()
+  const listeningOff = settings.activity === 'listening' && !voice
+  const tiles = activityTiles.map(tile => ({ ...tile, disabled: tile.value === 'listening' && !voice }))
   const chosen = settings.selectedChapters
   const set = <K extends keyof LearnerSettings>(key: K, value: LearnerSettings[K]) => update(s => ({ ...s, [key]: value }))
   const setCustom = (feature: CustomFormFeature, values: readonly string[]) => update(s => ({ ...s, customForms: { ...s.customForms, [feature]: values } }))
@@ -125,7 +134,7 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
                 {daily.due.map(({ activity, count: due }) => {
                   const label = activities.find(item => item.value === activity)?.label ?? activity
                   return (
-                    <button type="button" className="daily-activity" key={activity} aria-label={`${label}, ${due} due`} onClick={() => setDailyFailed(startDaily(activity) ? undefined : activity)}>
+                    <button type="button" className="daily-activity" key={activity} aria-label={`${label}, ${due} due`} disabled={activity === 'listening' && !voice} onClick={() => setDailyFailed(startDaily(activity) ? undefined : activity)}>
                       <span className="daily-label">{label}</span>
                       <span className="daily-count">{due}</span>
                     </button>
@@ -155,7 +164,7 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
         </section>
       )}
 
-      {weakCount > 0 && startWeak && (
+      {weakCount > 0 && startWeak && !listeningOff && (
         <div className="weak-strip">
           <p>
             <strong>{`Weak words in ${activityLabel}: ${weakCount}`}</strong>
@@ -167,8 +176,9 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
 
       <section className="study-section" aria-labelledby="practise-title">
         <div className="section-head"><h2 id="practise-title">Practise</h2></div>
-        <Tiles legend="Practise" name="activity" value={settings.activity} options={activityTiles} change={(v: Activity) => update(s => chooseActivity(s, v))} />
+        <Tiles legend="Practise" name="activity" value={settings.activity} options={tiles} change={(v: Activity) => update(s => chooseActivity(s, v))} />
         <p className="note">{activityNotes[settings.activity]}</p>
+        {!voice && <p className="note">{NO_VOICE}</p>}
       </section>
 
       <section className="study-section" aria-labelledby="chapters-title">
@@ -275,7 +285,7 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
         <section className="study-section" aria-labelledby="answer-title">
           <div className="section-head"><h2 id="answer-title">How to answer</h2></div>
           <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
-          <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : levelNotes)[settings.challengeLevel]}</p>
+          <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : settings.activity === 'listening' ? listeningLevelNotes : levelNotes)[settings.challengeLevel]}</p>
           {settings.activity === 'recall' && (
             <Segmented legend="Direction" name="direction" value={settings.promptDirectionPreference} options={directions} change={(v: PromptDirectionPreference) => set('promptDirectionPreference', v)} />
           )}
@@ -293,9 +303,9 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
       <div className="start-bar">
         <div className="start-summary" aria-live="polite">
           <strong>{`${activityLabel} in ${inChapters(describeChapters(chosen, options))}`}</strong>
-          <span>{count ? setup.filter(Boolean).join(', ') : allSetAside ? ALL_SET_ASIDE : NOTHING_FOR[settings.activity]}</span>
+          <span>{listeningOff ? NO_VOICE : count ? setup.filter(Boolean).join(', ') : allSetAside ? ALL_SET_ASIDE : NOTHING_FOR[settings.activity]}</span>
         </div>
-        <button type="button" className="start-action" disabled={!count} onClick={start}>Start</button>
+        <button type="button" className="start-action" disabled={!count || listeningOff} onClick={start}>Start</button>
       </div>
     </div>
   )
