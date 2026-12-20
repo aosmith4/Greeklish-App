@@ -9,8 +9,14 @@ interface StudyProps {
   settings: LearnerSettings
   options: VocabularyFilterOptions
   entries: readonly VocabularyEntry[]
-  /** Forms that match the current choices. */
+  /** Forms a review of the current choices queues: those that match, but the ones set aside. */
   count: number
+  /** True when forms match but every one is set aside in the activity. */
+  allSetAside?: boolean
+  /** Forms that match the current choices and were missed before in the activity (Weak words). */
+  weakCount?: number
+  /** Starts a review of the weak forms, worst first. */
+  startWeak?: () => void
   update: (fn: (settings: LearnerSettings) => LearnerSettings) => void
   start: () => void
   /** Applies a recent setup and starts it. */
@@ -44,6 +50,9 @@ const NOTHING_FOR: Record<Activity, string> = {
   agreement: 'Agreement needs adjectives other than the vocative: choose chapters or word types with adjectives. Change a choice above.',
 }
 
+/** Shown in the Start bar when forms match but every one is set aside in the activity. */
+const ALL_SET_ASIDE = 'Every form here is set aside. Put some back in Statistics, or change a choice above.'
+
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
@@ -53,7 +62,7 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
  * (word types and tags, folded into one row), which forms, and how to answer. The activity comes first because it
  * decides which Forms presets work and whether Answer by and Direction apply.
  */
-export function Study({ settings, options, entries, count, update, start, startSetup, resumable, resume }: StudyProps) {
+export function Study({ settings, options, entries, count, allSetAside = false, weakCount = 0, startWeak, update, start, startSetup, resumable, resume }: StudyProps) {
   const counts = useMemo(() => countStudyOptions(entries, settings), [entries, settings])
   const [wordsOpen, setWordsOpen] = useState(false)
   const chosen = settings.selectedChapters
@@ -83,6 +92,10 @@ export function Study({ settings, options, entries, count, update, start, startS
     answerSummary(setup.activity, setup.challengeLevel, setup.promptDirectionPreference),
     setup.sessionLength ? `${setup.sessionLength} prompts` : 'no limit',
   ].filter(Boolean).join(', ')
+  const weakWhere = inChapters(describeChapters(chosen, options))
+  const weakDetail = weakCount === 1 ? `A form in ${weakWhere} you have missed before.`
+    : settings.sessionLength && weakCount > settings.sessionLength ? `Forms in ${weakWhere} you have missed before. A review takes the worst ${settings.sessionLength}.`
+      : `Forms in ${weakWhere} you have missed before, worst first.`
   const presetOffNote = formsPresets.some(preset => !presetUsable(settings.activity, preset.value)) ? PRESET_OFF_NOTES[settings.activity] : undefined
 
   return (
@@ -106,6 +119,16 @@ export function Study({ settings, options, entries, count, update, start, startS
             ))}
           </div>
         </section>
+      )}
+
+      {weakCount > 0 && startWeak && (
+        <div className="weak-strip">
+          <p>
+            <strong>{`Weak words in ${activityLabel}: ${weakCount}`}</strong>
+            {weakDetail}
+          </p>
+          <button type="button" className="ghost-action" onClick={startWeak}>Practise</button>
+        </div>
       )}
 
       <section className="study-section" aria-labelledby="practise-title">
@@ -236,7 +259,7 @@ export function Study({ settings, options, entries, count, update, start, startS
       <div className="start-bar">
         <div className="start-summary" aria-live="polite">
           <strong>{`${activityLabel} in ${inChapters(describeChapters(chosen, options))}`}</strong>
-          <span>{count ? setup.filter(Boolean).join(', ') : NOTHING_FOR[settings.activity]}</span>
+          <span>{count ? setup.filter(Boolean).join(', ') : allSetAside ? ALL_SET_ASIDE : NOTHING_FOR[settings.activity]}</span>
         </div>
         <button type="button" className="start-action" disabled={!count} onClick={start}>Start</button>
       </div>

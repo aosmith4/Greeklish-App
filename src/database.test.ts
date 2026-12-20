@@ -212,3 +212,24 @@ test('persistent storage is asked for once, and not when already granted', async
   await requestPersistence(undefined, storage)
   await requestPersistence(database, undefined)
 })
+
+test('the set-aside list is changed as stored, survives a relaunch and is kept by a progress reset', async () => {
+  const database = await testDatabase()
+  expect((await read(database)) as object).not.toHaveProperty('setAside')
+  expect(await database.changeSetAside((current) => ({ ...current, forms: ['a'] }))).toBe(true)
+  // A second connection, as another tab would have, adds to the list instead of writing over it.
+  const other = await testDatabase()
+  expect(await other.changeSetAside((current) => ({ ...current, recall: ['b'] }))).toBe(true)
+  other.close()
+  await database.writeAnswer([answer('a')], 's:x', undefined)
+  expect(await database.clearProgress()).toBe(true)
+  expect((await read(await relaunch(database))) as object).toMatchObject({ forms: {}, setAside: { forms: ['a'], recall: ['b'] } })
+})
+
+test('a stored set-aside list that fails its check reads as none, and is started again', async () => {
+  const database = await testDatabase()
+  await database.writeMeta('setAside', { nonsense: 'x' })
+  expect((await read(database)) as object).not.toHaveProperty('setAside')
+  await database.changeSetAside((current) => ({ ...current, forms: ['a'] }))
+  expect(await database.readMeta('setAside')).toEqual({ forms: ['a'] })
+})

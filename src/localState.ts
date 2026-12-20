@@ -222,6 +222,35 @@ export interface ProgressTotals {
 
 export const emptyProgress: ProgressTotals = { forms: {} }
 
+/**
+ * Forms set aside by hand, per activity (see docs/exercise-types-plan.md, S1): left out of that activity's queues,
+ * but still used for wrong choices, hints and accepted answers. A form is set aside in one activity only. Kept in
+ * the database's `meta` store; Reset progress keeps it.
+ */
+export type SetAside = Readonly<Partial<Record<Activity, readonly string[]>>>
+
+export const noneSetAside: SetAside = {}
+
+export function isSetAside(value: unknown): value is SetAside {
+  return isRecord(value) && Object.entries(value).every(([activity, ids]) => isOneOf(activity, ACTIVITIES) && isStringArray(ids) && new Set(ids).size === ids.length)
+}
+
+/** The list with one form set aside in, or put back into, one activity. Activities left empty are dropped. */
+export function withSetAside(list: SetAside, activity: Activity, entryId: string, aside: boolean): SetAside {
+  const current = list[activity] ?? []
+  const next = aside ? (current.includes(entryId) ? current : [...current, entryId]) : current.filter((id) => id !== entryId)
+  const rest = Object.fromEntries(Object.entries(list).filter(([key]) => key !== activity))
+  return next.length ? { ...rest, [activity]: next } : rest
+}
+
+/** The list without forms that are no longer in the vocabulary. */
+export function retainSetAside(list: SetAside, validEntryIds: ReadonlySet<string>): SetAside {
+  return Object.fromEntries(Object.entries(list).flatMap(([activity, ids]) => {
+    const kept = ids!.filter((id) => validEntryIds.has(id))
+    return kept.length ? [[activity, kept]] : []
+  }))
+}
+
 export interface SavedSessionSelection {
   readonly selectedChapters: readonly string[]
   readonly selectedWordTypes: readonly string[]

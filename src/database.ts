@@ -6,7 +6,7 @@
  * Writes are queued so they complete in order. A write that fails reopens the database and is tried once more:
  * Safari can close the database while the app is in the background, and the next write would otherwise fail.
  */
-import { isFormProgress, withAttempt, type AttemptRecord, type FormProgress, type SavedSession } from './localState'
+import { isFormProgress, isSetAside, noneSetAside, withAttempt, type AttemptRecord, type FormProgress, type SavedSession, type SetAside } from './localState'
 
 export const DATABASE_NAME = 'greek-learning-app'
 /** The format of the records inside the stores, kept in `meta` so a later change can tell old records apart. */
@@ -19,13 +19,15 @@ const STORES: readonly StoreName[] = ['vocabulary', 'progress', 'session', 'meta
 /** The key of the one record in `vocabulary` and in `session`. */
 const CURRENT = 'current'
 
-export type MetaKey = 'formatVersion' | 'lastAttemptId' | 'persistRequested'
+export type MetaKey = 'formatVersion' | 'lastAttemptId' | 'persistRequested' | 'setAside'
 
 /** What is read at launch. Progress records that fail their check are left out; the session is checked by its reader. */
 export interface StoredState {
   readonly forms: Readonly<Record<string, FormProgress>>
   readonly session: unknown
   readonly lastAttemptId?: string
+  /** Forms set aside by hand, when any are; a record that fails its check reads as none. */
+  readonly setAside?: SetAside
 }
 
 /** The one vocabulary record, unvalidated on read: src/vocabulary.ts checks it. */
@@ -47,6 +49,11 @@ export interface Database {
   writeSession(session: SavedSession | undefined): Promise<boolean>
   clearProgress(): Promise<boolean>
   deleteProgress(entryIds: readonly string[]): Promise<boolean>
+  /**
+   * Changes the set-aside list as stored now, in one transaction, so a change made in another tab is kept. A stored
+   * list that fails its check counts as none.
+   */
+  changeSetAside(change: (current: SetAside) => SetAside): Promise<boolean>
   readMeta(key: MetaKey): Promise<unknown>
   writeMeta(key: MetaKey, value: unknown): Promise<boolean>
   /** Resolves once every write queued so far has finished. */
@@ -104,6 +111,7 @@ class IndexedDatabase implements Database {
       const values = progress.getAll()
       const session = tx.objectStore('session').get(CURRENT)
       const lastAttemptId = tx.objectStore('meta').get('lastAttemptId')
+      const setAside = tx.objectStore('meta').get('setAside')
       return () => {
         const forms: Record<string, FormProgress> = {}
         keys.result.forEach((key, index) => {
@@ -111,9 +119,11 @@ class IndexedDatabase implements Database {
           if (typeof key === 'string' && isFormProgress(value)) forms[key] = value
         })
         const attemptId: unknown = lastAttemptId.result
+        const aside: unknown = setAside.result
         return {
           forms,
           session: session.result as unknown,
+          ...(isSetAside(aside) && Object.keys(aside).length ? { setAside: aside } : {}),
           ...(typeof attemptId === 'string' && attemptId ? { lastAttemptId: attemptId } : {}),
         }
       }
@@ -156,6 +166,17 @@ class IndexedDatabase implements Database {
     return this.write(['progress'], (tx) => {
       const store = tx.objectStore('progress')
       for (const entryId of entryIds) store.delete(entryId)
+    })
+  }
+
+  changeSetAside(change: (current: SetAside) => SetAside): Promise<boolean> {
+    return this.write(['meta'], (tx) => {
+      const meta = tx.objectStore('meta')
+      const request = meta.get('setAside')
+      request.onsuccess = () => {
+        const stored: unknown = request.result
+        meta.put(change(isSetAside(stored) ? stored : noneSetAside), 'setAside')
+      }
     })
   }
 

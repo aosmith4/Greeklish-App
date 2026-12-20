@@ -1,5 +1,5 @@
 import type { Database, MetaKey, StoredState } from '../database'
-import { withAttempt, type AttemptRecord, type FormProgress, type ProgressTotals, type SavedSession } from '../localState'
+import { isSetAside, noneSetAside, withAttempt, type AttemptRecord, type FormProgress, type ProgressTotals, type SavedSession, type SetAside } from '../localState'
 
 /**
  * A database kept in plain memory, for unit tests of code that only needs the `Database` interface. Every write is
@@ -18,7 +18,18 @@ export class MemoryDatabase implements Database {
 
   /** What a relaunch would read, synchronously. */
   state(): StoredState {
-    return { forms: structuredClone(this.forms), session: structuredClone(this.session), ...(this.lastAttemptId ? { lastAttemptId: this.lastAttemptId } : {}) }
+    return {
+      forms: structuredClone(this.forms),
+      session: structuredClone(this.session),
+      ...(this.lastAttemptId ? { lastAttemptId: this.lastAttemptId } : {}),
+      ...(Object.keys(this.setAside()).length ? { setAside: this.setAside() } : {}),
+    }
+  }
+
+  /** The stored set-aside list, as a launch reads it. */
+  setAside(): SetAside {
+    const stored = this.meta.setAside
+    return isSetAside(stored) ? structuredClone(stored) : noneSetAside
   }
 
   /** Stored progress, in the shape the app keeps in memory. */
@@ -43,6 +54,7 @@ export class MemoryDatabase implements Database {
   deleteProgress = async (entryIds: readonly string[]) => this.apply(() => {
     this.forms = Object.fromEntries(Object.entries(this.forms).filter(([entryId]) => !entryIds.includes(entryId)))
   })
+  changeSetAside = async (change: (current: SetAside) => SetAside) => this.apply(() => { this.meta.setAside = structuredClone(change(this.setAside())) })
   readMeta = async (key: MetaKey) => this.meta[key]
   writeMeta = async (key: MetaKey, value: unknown) => this.apply(() => { this.meta[key] = value })
   idle = async () => {}

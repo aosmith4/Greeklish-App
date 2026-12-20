@@ -156,7 +156,7 @@ No substitute exists for reading `persisted()` on iOS; the iPhone half of D-e5 c
 
 ### 3.4 Console snippets
 
-Paste into the inspector Console. Settings are in `localStorage` under `greek-learning-app.local-state.settings.v1`. Progress, the saved review and the vocabulary copy are in the IndexedDB database `greek-learning-app`, in the stores `progress` (one record per form), `session`, `vocabulary` and `meta`. Builds before S2 kept these in `localStorage` too (`progress.v1`, `saved-session.v1`, `vocabulary-cache.v2`); the first launch of an S2 build removes those keys and starts progress afresh.
+Paste into the inspector Console. Settings are in `localStorage` under `greek-learning-app.local-state.settings.v1`. Progress, the saved review and the vocabulary copy are in the IndexedDB database `greek-learning-app`, in the stores `progress` (one record per form), `session`, `vocabulary` and `meta` (which also holds the forms set aside from Problem words, under `setAside`). Builds before S2 kept these in `localStorage` too (`progress.v1`, `saved-session.v1`, `vocabulary-cache.v2`); the first launch of an S2 build removes those keys and starts progress afresh.
 
 Snapshot (prints, for settings and each store, the size, a short hash and the record count; two snapshots with equal lines mean the data is identical). Name the snapshots S0, S1, ... in your notes and paste the output into the Result line:
 

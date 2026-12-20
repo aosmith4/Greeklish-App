@@ -115,13 +115,38 @@ function sessionOptions(eligibleEntries: readonly VocabularyEntry[], selection: 
 /**
  * Starts a new session over `eligible`, the forms of the chosen activity (see `activityEntries`). `allEntries` is
  * the whole vocabulary, which Articles uses to accept every article that fits a spelling, and Form building for
- * wrong choices. It replaces the saved
- * session, and keeps settings and progress.
+ * wrong choices. `queue`, when given, is the part of `eligible` prompts are drawn from: the forms not set aside
+ * (see `queueable`). It replaces the saved session, and keeps settings and progress.
  */
-export function startActiveReview(eligible: readonly VocabularyEntry[], settings: LearnerSettings, context: ReviewContext, allEntries: readonly VocabularyEntry[] = eligible): ActiveReview | undefined {
+export function startActiveReview(
+  eligible: readonly VocabularyEntry[],
+  settings: LearnerSettings,
+  context: ReviewContext,
+  allEntries: readonly VocabularyEntry[] = eligible,
+  queue: readonly VocabularyEntry[] = eligible,
+): ActiveReview | undefined {
+  if (!queue.length) return undefined
   // The length is capped at the forms the review can use, so a small selection is one pass through it.
-  const limit = settings.sessionLength ? Math.min(settings.sessionLength, eligible.length) : undefined
-  return begin(eligible, undefined, selectionOf(settings), limit, context, allEntries)
+  const limit = settings.sessionLength ? Math.min(settings.sessionLength, queue.length) : undefined
+  return begin(eligible, queue.length < eligible.length ? queue : undefined, selectionOf(settings), limit, context, allEntries)
+}
+
+/**
+ * Starts a review of only `queue`, one prompt each, like a review of the forms missed in another: Weak words, and
+ * the problem words or set-aside forms listed in Statistics. `eligible` still decides wrong choices, hints and
+ * accepted answers. Forms of `queue` that are not in `eligible` are left out; returns `undefined` when none is left.
+ */
+export function startFocusedReview(
+  eligible: readonly VocabularyEntry[],
+  queue: readonly VocabularyEntry[],
+  settings: LearnerSettings,
+  context: ReviewContext,
+  allEntries: readonly VocabularyEntry[] = eligible,
+): ActiveReview | undefined {
+  const ids = new Set(eligible.map((entry) => entry.id))
+  const kept = queue.filter((entry) => ids.has(entry.id))
+  if (!kept.length) return undefined
+  return begin(eligible, kept, selectionOf(settings), kept.length, context, allEntries)
 }
 
 /**

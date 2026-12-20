@@ -1,9 +1,8 @@
 import { answeredCount, type ActiveReview } from '../activeReview'
 import { describeChapters, inChapters, type VocabularyFilterOptions } from '../selection'
-import { definiteArticle } from '../vocab/grammar'
-import { formLabel } from '../vocab/hints'
 import type { VocabularyEntry } from '../vocabulary'
 import { ActionBar } from './ActionBar'
+import { describeForm } from './describeForm'
 import { activities } from './types'
 
 interface SessionSummaryProps {
@@ -16,16 +15,6 @@ interface SessionSummaryProps {
   /** Starts a new review with the current Study choices. */
   startAnother: () => void
   study: () => void
-}
-
-/**
- * A missed form as the learner met it: with its article for nouns and adjectives, then its grammar and meaning. A
- * dictionary form's grammar is always the same (nom. sg., present 1st sg.), so it shows the meaning alone.
- */
-function describe(entry: VocabularyEntry): { greek: string; detail: string } {
-  const article = entry.pos === 'noun' || entry.pos === 'adjective' ? definiteArticle(entry.features) : undefined
-  const label = entry.isDictionaryForm ? '' : formLabel(entry.features, entry.pos)
-  return { greek: article ? `${article} ${entry.greek}` : entry.greek, detail: label ? `${label}, ${entry.english}` : entry.english }
 }
 
 /**
@@ -50,7 +39,7 @@ export function SessionSummary({ done, entries, options, practiseMissed, startAn
             <h3 className="summary-heading">Missed</h3>
             <ul className="missed-list">
               {missed.map(entry => {
-                const { greek, detail } = describe(entry)
+                const { greek, detail } = describeForm(entry)
                 return <li key={entry.id}><span lang="el" className="missed-greek">{greek}</span><span className="missed-detail">{detail}</span></li>
               })}
             </ul>
