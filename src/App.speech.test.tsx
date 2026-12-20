@@ -168,14 +168,14 @@ test('without a Greek voice there are no speakers, and Settings says how to add 
   expect(container.querySelector('.speaker-button')).toBeNull()
   await click(container, 'Pause')
   await click(container, 'Settings')
-  expect(container.querySelector('.greek-voice')!.textContent).toBe('No Greek voice was found on this device, so the speaker buttons are hidden.')
+  expect(container.querySelector('.greek-voice')!.textContent).toBe('No Greek voice was found on this device, so the speaker buttons are hidden and Listening is off.')
   // A voice installed while the app is open is picked up.
   await act(async () => { fake.setVoices([voice('Melina', 'el-GR')]) })
-  expect(container.querySelector('.greek-voice')!.textContent).toBe('The speaker buttons read Greek with Melina (el-GR).')
+  expect(container.querySelector('.greek-voice')!.textContent).toBe('The speaker buttons and Listening read Greek with Melina (el-GR).')
 })
 
 test('Settings says when the Greek voice needs a connection', async () => {
   const { container } = await mount(createFakeSpeech([voice('Google Ελληνικά', 'el-GR', false)]))
   await click(container, 'Settings')
-  expect(container.querySelector('.greek-voice')!.textContent).toBe('The speaker buttons read Greek with Google Ελληνικά (el-GR), which needs an internet connection.')
+  expect(container.querySelector('.greek-voice')!.textContent).toBe('The speaker buttons and Listening read Greek with Google Ελληνικά (el-GR), which needs an internet connection.')
 })

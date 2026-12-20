@@ -175,16 +175,27 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
   }
 
   /** Starts a review of `pool` with `chosen` Study choices; false when there is nothing to start. */
+  /**
+   * Shows a review, and plays a Listening prompt that is waiting for its answer. Called from the tap that opens it
+   * (Start, Next, Resume), because iOS speaks only in answer to a tap.
+   */
+  const show = (review: ActiveReview | undefined) => {
+    setActive(review)
+    if (review?.prompt.activity === 'listening' && !review.feedback) speech.speak(review.prompt.promptText)
+  }
+  /** Listening needs the device's Greek voice; without one it does not start. */
+  const canStart = (activity: Activity) => activity !== 'listening' || speech.getState().voice !== undefined
+
   const startWith = (chosen: LearnerSettings, pool: readonly VocabularyEntry[]): boolean => {
     const forms = queueable(pool, setAside, chosen.activity)
-    if (!forms.length) return false
+    if (!forms.length || !canStart(chosen.activity)) return false
     const fresh = startActiveReview(pool, chosen, context, entries, forms)
     // A start that finds no prompt clears the saved review.
     if (!fresh) setResumable(undefined)
     // A started setup becomes the latest for Start again, and its chapters the ones Last used brings back.
     if (fresh) update(s => withRecentSetup(s.selectedChapters.length && !sameList(s.lastChapters, s.selectedChapters) ? { ...s, lastChapters: s.selectedChapters } : s))
     setAnswer('')
-    setActive(fresh)
+    show(fresh)
     if (fresh) setView('review')
     return Boolean(fresh)
   }
@@ -198,11 +209,12 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
 
   /** Starts a review of only `forms`, once each, out of `pool`; not a setup for Start again. */
   const startFocused = (chosen: LearnerSettings, pool: readonly VocabularyEntry[], forms: readonly VocabularyEntry[]): boolean => {
+    if (!canStart(chosen.activity)) return false
     const fresh = startFocusedReview(pool, forms, chosen, context, entries)
     if (!fresh) return false
     setAnswer('')
     setDone(undefined)
-    setActive(fresh)
+    show(fresh)
     setView('review')
     return true
   }
@@ -243,7 +255,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
     const restored = resumeActiveReview(entries, context)
     setAnswer('')
     if (!restored) setResumable(undefined)
-    setActive(restored)
+    show(restored)
     if (restored) setView('review')
   }
 
@@ -262,7 +274,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
     }
     const advanced = advanceActiveReview(active, context)
     setAnswer('')
-    if (advanced) setActive(advanced)
+    if (advanced) show(advanced)
     else resetReview()
   }
 
@@ -286,7 +298,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
     const fresh = done && startMissedReview(done, entries, context)
     setDone(undefined)
     setAnswer('')
-    setActive(fresh)
+    show(fresh)
     setView(fresh ? 'review' : 'study')
   }
   const startAnother = () => {
@@ -316,7 +328,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
       {view === 'review' && active && active.prompt.activity === 'accent' && (
         <AccentReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
       )}
-      {view === 'review' && active && (active.prompt.activity === 'recall' || active.prompt.activity === 'forms' || active.prompt.activity === 'agreement') && (
+      {view === 'review' && active && (active.prompt.activity === 'recall' || active.prompt.activity === 'forms' || active.prompt.activity === 'agreement' || active.prompt.activity === 'listening') && (
         <Review
           prompt={active.prompt}
           feedback={active.feedback}

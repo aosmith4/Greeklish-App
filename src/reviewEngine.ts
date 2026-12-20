@@ -5,7 +5,7 @@ import { groupsFor, namedReadings, type GroupChoice } from './nameTheForm'
 import { answerRowFor, labelOf, spellingGaps, spellingLookup, type Gap, type SpellingLookup } from './spelling'
 import { accentTargets, syllableRow, type AccentTarget } from './accent'
 import { acceptedPhrases, agreementDistractorTiers, agreementLabel, agreementPromptText, phrase, type AgreementNouns } from './agreement'
-import { definiteArticle } from './vocab/grammar'
+import { soundsAlikeLookup, spokenText, type SoundsAlike } from './listening'
 import type { Activity, ChallengeLevel, PromptDirectionPreference } from './localState'
 import { formLabel } from './vocab/hints'
 import type { VocabularyEntry } from './vocabulary'
@@ -124,6 +124,11 @@ export interface ReviewSessionOptions {
   readonly spellings?: SpellingLookup
   /** Agreement: the nouns an adjective form can go with. Defaults to the nouns among `eligibleEntries`. */
   readonly agreementNouns?: AgreementNouns
+  /**
+   * Listening: every form in the whole vocabulary that sounds like a given one, whose meanings are all right. Defaults
+   * to the forms among `eligibleEntries`.
+   */
+  readonly soundsAlike?: SoundsAlike
 }
 
 export interface ReviewSession {
@@ -286,8 +291,10 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
       if (!queued) return { status: 'unavailable', reason: 'no-eligible-entries' }
       state.attempts += 1
       const activity = options.activity ?? 'recall'
-      // Other activities are always answered in Greek or by tapping; they are recorded like a to-Greek prompt.
-      const direction = activity === 'recall' ? chooseDirection(options.promptDirectionPreference, state.directions, random) : 'english-to-greek'
+      // Listening is always answered in English. Other activities are always answered in Greek or by tapping; they
+      // are recorded like a to-Greek prompt.
+      const direction = activity === 'recall' ? chooseDirection(options.promptDirectionPreference, state.directions, random)
+        : activity === 'listening' ? 'greek-to-english' : 'english-to-greek'
       state.directions = addDirection(state.directions, direction)
       if (queued.source === 'normal-cycle') state.normalSinceRepeat += 1
       else state.normalSinceRepeat = 0
@@ -305,7 +312,9 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
                   ? createAccentPrompt(queued.entry, options, random)
                   : activity === 'agreement'
                     ? createAgreementPrompt(queued.entry, options, random)
-                    : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
+                    : activity === 'listening'
+                      ? createListeningPrompt(queued.entry, options, options.challengeLevel, random)
+                      : createReviewPrompt(queued.entry, options.eligibleEntries, options.challengeLevel, direction, random)),
         attempt: state.attempts,
         cycle: state.cycle,
         source: queued.source,
@@ -490,6 +499,7 @@ function readPrompt(
   if (options.activity === 'spelling') return readSpellingPrompt(options, entry, value, attempts)
   if (options.activity === 'accent') return readAccentPrompt(options, entry, value, attempts)
   if (options.activity === 'agreement') return readAgreementPrompt(options, entry, value, attempts)
+  if (options.activity === 'listening') return readListeningPrompt(options, entry, value, attempts)
   if (options.promptDirectionPreference !== 'random' && value.direction !== options.promptDirectionPreference) return undefined
   if (value.challengeLevel !== options.challengeLevel) return undefined
 
@@ -516,6 +526,25 @@ function readPrompt(
     challengeLevel: options.challengeLevel,
     ...(multipleChoice ? { multipleChoice } : {}),
     activity: 'recall',
+  }
+}
+
+/** A Listening prompt is rebuilt from its entry, without choices; its saved choices are checked like Meaning's. */
+function readListeningPrompt(options: ReviewSessionOptions, entry: VocabularyEntry, value: Record<string, unknown>, attempts: number): ReviewPrompt | undefined {
+  if (value.direction !== 'greek-to-english' || value.challengeLevel !== options.challengeLevel) return undefined
+  const expected = createListeningPrompt(entry, options, 'loose-answer')
+  if (value.promptText !== expected.promptText || value.expectedAnswer !== expected.expectedAnswer || value.requiredAnswerLanguage !== expected.requiredAnswerLanguage) return undefined
+  const multipleChoice = readMultipleChoice(value.multipleChoice, options.challengeLevel, expected.expectedAnswer)
+  if (multipleChoice === null) return undefined
+  // A saved wrong choice that now sounds like the answer would be right: the review is no longer valid.
+  if (multipleChoice?.status === 'available' && multipleChoice.choices.some((choice) => !choice.isCorrect && expected.acceptedAnswers.includes(choice.text))) return undefined
+  return {
+    ...expected,
+    attempt: attempts,
+    cycle: value.cycle as number,
+    source: value.source as ReviewPrompt['source'],
+    challengeLevel: options.challengeLevel,
+    ...(multipleChoice ? { multipleChoice } : {}),
   }
 }
 
@@ -650,6 +679,42 @@ export function createReviewPrompt(
       ? { multipleChoice: createMultipleChoiceOptions(entry, eligibleEntries, direction, random, acceptedAnswers) }
       : {}),
     activity: 'recall',
+  }
+}
+
+/**
+ * A Listening prompt: the form is spoken, not shown (`promptText` is what is spoken), and its meaning is given in
+ * English, graded as Meaning grades Greek to English. Every meaning of every form in the vocabulary that sounds the
+ * same is right, and none of them is a wrong choice. It has no grammar hint: the ear has to tell the form.
+ */
+export function createListeningPrompt(
+  entry: VocabularyEntry,
+  options: Pick<ReviewSessionOptions, 'eligibleEntries' | 'soundsAlike'>,
+  challengeLevel: ChallengeLevel,
+  random: RandomSource = Math.random,
+): ReviewPrompt {
+  const direction: ReviewDirection = 'greek-to-english'
+  const alike = (options.soundsAlike ?? soundsAlikeLookup(options.eligibleEntries))(entry)
+  const expectedAnswer = entry.english
+  const acceptedAnswers = [...new Set([...acceptedAnswersFor(entry, direction), ...alike.flatMap((other) => acceptedAnswersFor(other, direction))])]
+  const alsoAccepted = [...new Set(alike.map((other) => other.english))].filter((answer) => answer !== expectedAnswer)
+  return {
+    entry,
+    attempt: 0,
+    cycle: 0,
+    source: 'normal-cycle',
+    direction,
+    promptText: spokenText(entry),
+    requiredAnswerLanguage: 'English',
+    expectedAnswer,
+    acceptedAnswers,
+    alsoAccepted,
+    hintRequired: false,
+    challengeLevel,
+    ...(challengeLevel === 'multiple-choice'
+      ? { multipleChoice: createMultipleChoiceOptions(entry, options.eligibleEntries, direction, random, acceptedAnswers) }
+      : {}),
+    activity: 'listening',
   }
 }
 
@@ -894,10 +959,7 @@ function formChoices(expectedAnswer: string, tiers: readonly (readonly string[])
  * Greek noun prompts carry the article ("η ηθοποιός", "του φίλου"), which shows the gender and the case.
  */
 export function promptTextFor(entry: VocabularyEntry, direction: ReviewDirection): string {
-  if (direction === 'greek-to-english') {
-    const article = entry.pos === 'noun' ? definiteArticle(entry.features) : undefined
-    return article ? `${article} ${entry.greek}` : entry.greek
-  }
+  if (direction === 'greek-to-english') return spokenText(entry)
   return entry.englishNote ? `${entry.english} (${entry.englishNote})` : entry.english
 }
 

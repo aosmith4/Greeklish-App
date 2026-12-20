@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built, and so are S2, the move of storage to IndexedDB as a fresh start (decisions 11 and 14), and step 5, the per-word rollup in Statistics, built together with Weak words and Problem words (S1), and Daily Study (S3, the name since decision 12). That completes the plan for reviews over days. Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). L1, the speaker buttons to hear the prompt and the right answer, is built, ahead of the order (decision 15). The Listening activity, L2, comes after Daily Study (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built, and so are S2, the move of storage to IndexedDB as a fresh start (decisions 11 and 14), and step 5, the per-word rollup in Statistics, built together with Weak words and Problem words (S1), and Daily Study (S3, the name since decision 12). That completes the plan for reviews over days. Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). L1, the speaker buttons to hear the prompt and the right answer, was built ahead of the order (decision 15), and L2, the Listening activity, after Daily Study (decision 13; see [Listening](#listening)). Step 6 (Numbers and Matching) is next. The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 Since step 4, a design review (December 2026) reworked the Study screen and the frame around every activity; the step notes below describe each step as it was built. Today Study goes Practise (activity tiles with an example each), Chapters, a Words row holding word types and tags, Forms, How to answer (only for activities with Answer by), then Session length. Each activity keeps its own Forms preset and Answer by, and presets it cannot use are turned off (Dictionary for Form building and Name the form) rather than giving no prompts. Reviews have a length, a header with Pause and a count, one action bar for Check, Submit and Next, and an end screen with Practise these again; Articles lays all twelve articles out as the article table, and Accent's syllables are buttons in the word itself. The [README](../README.md) describes the current behaviour.
 
@@ -112,7 +112,7 @@ Answers from the learner, 20 December 2026:
 | 5 + S1 (done) | Per-word rollup in Statistics, with **Weak words** and **Problem words** ([S1](#s1-weak-words-and-problem-words)) | Shows when a word's meaning is known but its forms are not, and gathers the forms that stay hard. One change to Statistics (decision 10). |
 | S3 (done) | **Daily Study** ([S3](#s3-daily-study)) | Remembering words weeks later, not only within a review. |
 | L1 (done) | **Speaker buttons** ([L1](#l1-speaker-buttons)), built ahead of the order (decision 15) | Hearing how the words are pronounced (decision 13). |
-| L2 | **A10 Listening** ([Listening](#listening)) | Understanding Greek by ear (decision 13). |
+| L2 (done) | **A10 Listening** ([Listening](#listening)) | Understanding Greek by ear (decision 13). |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
 | later | A9 Table, B1–B4 | Future improvements, or waiting on content. |
 
@@ -348,7 +348,7 @@ The first draft's questions were answered on 15 December 2026 (decisions 7–10)
 
 ## Listening
 
-Status: added to the plan on 20 December 2026 (decision 13). L1 is built, ahead of the order (decision 15); L2 comes after S3.
+Status: added to the plan on 20 December 2026 (decision 13). L1 was built ahead of the order (decision 15), and L2 after S3. Both are built.
 
 | Step | Contents | Storage change |
 |---|---|---|
@@ -387,6 +387,21 @@ Built as described below, in `src/speech.ts` (the only module that touches `spee
 - **On the devices:** on the iPhone 15 and the Pixel 8 Pro, in the browser and the installed app: Settings names a Greek voice, the voice is Greek and clear, it works offline (airplane mode), and on the iPhone, whether it plays with the ring/silent switch on silent.
 
 ### L2: Listening (A10)
+
+Built as described below, in `src/listening.ts` (what is spoken, the sound-alike key, the lookup over the whole vocabulary, which forms), `createListeningPrompt` in `src/reviewEngine.ts`, the `listening` activity in `src/localState.ts` and `src/activeReview.ts`, the Meaning screen (`src/components/Review.tsx`), which Listening shares, and `show` in `src/App.tsx`, which plays a prompt from the tap that opens it. No storage format changed. Details settled while building:
+
+- **What is spoken** is the Greek Meaning would show: nouns with their article ("η φίλη", "του φίλου"), since the article is how a case is heard.
+- **Sound-alike key** (`soundKey`): ι η υ ει οι υι are one sound, ο ω one, ε αι one; α, ου, αυ and ευ keep their own. An accent on the first letter of a pair, or a diaeresis, splits it (ρολόι is ο then ι). Doubled consonants are said once, except γγ, which is ng. A final ς is σ; capitals and punctuation do not count; words stay apart. The accent is kept. Two forms sound alike when their spoken texts have one key, articles included, so η φίλη sounds like οι φίλοι. On the current vocabulary, 383 of the 8,843 forms Listening can ask sound like a form of another word (πιο "more" and ποιο "who?", για "for" and γεια "hi", ακριβώς "exactly" and ακριβός "expensive").
+- **Grading** is Meaning's, Greek to English: every meaning of every vocabulary form with the same key is accepted, listed under Also accepted, and never a wrong choice. Wrong choices come from the review's forms as in Meaning. There is no grammar hint before the answer; the ear has to tell the form.
+- **Answer by** applies, with notes of its own; Exact typing is offered too, as Meaning offers it from Greek. Direction is hidden. Progress keys are `hme`, `hle`, `hse` (answered in English), and a right answer by Choices counts for less in Daily Study, as in Meaning.
+- **Which forms:** any the Study choices select, Dictionary preset included; forms of one word that sound alike are asked once (καλές, fem. nom. and acc. pl.). Building the lookup over the whole vocabulary, and the pool over every form, take about 80 ms each on a development machine.
+- **The screen:** Meaning's, with a 96 px speaker and "What does it mean?" in place of the Greek. After the answer the Greek is shown in its place, and in the feedback with its grammar label; the speaker stays and plays it again. Before the answer nothing on the card is Greek.
+- **Playing:** the prompt plays from the tap that opens it: Start, Next (or Enter), Resume, Start again, Practise these, Weak words and Daily Study. A review reopened at launch is not played, since no tap opened it; the speaker plays it.
+- **No Greek voice:** the Listening tile is turned off, Study says why under Practise ("Listening is off: this device has no Greek voice to play the words. Settings says how to add one."), and a setup or saved choice with Listening cannot start: Start is off with the same reason, Daily Study's Listening button is off, and Weak words is hidden. Settings' voice line names Listening too. If the voice goes away during a review, the card says the word can't be played.
+- **Tests:** `src/listening.test.ts` (the key: merged vowels, accents, doubled consonants and γγ, capitals and punctuation; the lookup across words; one form per sound per word; every sound-alike meaning accepted; no sound-alike wrong choice; a saved prompt restored) and `src/App.listening.test.tsx` (turned off without a voice; played from the Start tap and again from the speaker; no Greek before the answer; a sound-alike meaning accepted; the Greek shown after; Next plays the next form; the `hle` key).
+- **On the devices:** that the prompt plays from Start and Next in the Home Screen app on the iPhone (iOS allows speech only from a tap) and in the installed app on the Pixel, and offline.
+
+The design as planned:
 
 - **The prompt:** a large speaker button and no Greek text. The form plays when the prompt appears, from the Start or Next tap that opened it; the button plays it again, as often as wanted.
 - **The answer:** its meaning in English, by Choices or Typing, graded as Meaning grades Greek to English. Answer by applies; Direction is hidden, as it can only go one way.

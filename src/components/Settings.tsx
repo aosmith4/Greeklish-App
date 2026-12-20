@@ -74,13 +74,13 @@ function GreekVoice({ voice }: { voice?: VoiceInfo }) {
   if (voice) {
     return (
       <p className="intro greek-voice" role="status">
-        The speaker buttons read Greek with {voice.name} ({voice.lang}){voice.offline ? '.' : ', which needs an internet connection.'}
+        The speaker buttons and Listening read Greek with {voice.name} ({voice.lang}){voice.offline ? '.' : ', which needs an internet connection.'}
       </p>
     )
   }
   return (
     <>
-      <p className="intro greek-voice" role="status">No Greek voice was found on this device, so the speaker buttons are hidden.</p>
+      <p className="intro greek-voice" role="status">No Greek voice was found on this device, so the speaker buttons are hidden and Listening is off.</p>
       <p className="note">To add one on an iPhone: Settings, Accessibility, Spoken Content, Voices, Greek. On Android: Settings, System, Languages, Text-to-speech output, then install Greek voice data for Speech Services by Google. Then reopen the app.</p>
     </>
   )

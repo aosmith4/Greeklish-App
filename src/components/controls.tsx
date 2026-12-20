@@ -34,7 +34,7 @@ export function Tiles<T extends string>({ legend, name, value, options, change }
   legend: string
   name: string
   value: T
-  options: readonly { value: T; label: string; example: string; wide?: boolean }[]
+  options: readonly { value: T; label: string; example: string; wide?: boolean; disabled?: boolean }[]
   change: (value: T) => void
 }) {
   return (
@@ -42,7 +42,7 @@ export function Tiles<T extends string>({ legend, name, value, options, change }
       <legend className="visually-hidden">{legend}</legend>
       {options.map(option => (
         <label className={option.wide ? 'tile wide' : 'tile'} key={option.value}>
-          <input type="radio" name={name} value={option.value} checked={value === option.value} onChange={() => change(option.value)} />
+          <input type="radio" name={name} value={option.value} checked={value === option.value} disabled={option.disabled} onChange={() => change(option.value)} />
           <span className="tile-label">{option.label}</span>
           <span className="tile-example" lang="el" aria-hidden="true">{option.example}</span>
         </label>
@@ -99,12 +99,12 @@ export function toggleValue(values: readonly string[], value: string) {
  * A speaker that reads Greek aloud with the device's Greek voice, on a tap only (L1). Without a Greek voice it is not
  * shown. A tap while it speaks starts again. Only ever give it Greek text.
  */
-export function SpeakerButton({ text, label = 'Listen' }: { text: string; label?: string }) {
+export function SpeakerButton({ text, label = 'Listen', large = false }: { text: string; label?: string; large?: boolean }) {
   const speech = useSpeech()
   const voice = useGreekVoice()
   if (!voice || !text.trim()) return null
   return (
-    <button type="button" className="speaker-button" lang="en" aria-label={label} title={label} onClick={() => speech.speak(text)}>
+    <button type="button" className={large ? 'speaker-button listen-button' : 'speaker-button'} lang="en" aria-label={label} title={label} onClick={() => speech.speak(text)}>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
         <path d="M15.5 9a4 4 0 0 1 0 6" />

@@ -19,6 +19,7 @@ import { namePool } from './nameTheForm'
 import { spellingLookup, spellingPool, type SpellingLookup } from './spelling'
 import { accentPool } from './accent'
 import { agreementNouns, agreementPool } from './agreement'
+import { listeningPool, soundsAlikeLookup } from './listening'
 import { createReviewSession, hydrateReviewSession, type RandomSource, type ReviewPrompt, type ReviewSession, type ReviewSessionOptions } from './reviewEngine'
 import type { Activity } from './localState'
 import type { VocabularyEntry } from './vocabulary'
@@ -96,6 +97,7 @@ export function activityEntries(
   if (settings.activity === 'name') return namePool(eligible, wordForms)
   if (settings.activity === 'spelling') return spellingPool(eligible, spellings)
   if (settings.activity === 'accent') return accentPool(eligible, spellings)
+  if (settings.activity === 'listening') return listeningPool(eligible)
   return eligible
 }
 
@@ -109,6 +111,8 @@ function sessionOptions(eligibleEntries: readonly VocabularyEntry[], selection: 
   if (activity === 'spelling' || activity === 'accent') return { eligibleEntries, challengeLevel: 'multiple-choice', promptDirectionPreference: 'english-to-greek', random, activity, spellings: spellingLookup(allEntries) }
   if (activity === 'agreement') return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries), agreementNouns: agreementNouns(allEntries, selection.selectedChapters) }
   if (activity === 'forms') return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: 'english-to-greek', random, activity, wordForms: wordFormsLookup(allEntries) }
+  // Listening is always answered in English; every form of the whole vocabulary that sounds alike counts.
+  if (activity === 'listening') return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: 'greek-to-english', random, activity, soundsAlike: soundsAlikeLookup(allEntries) }
   return { eligibleEntries, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference, random, activity }
 }
 
