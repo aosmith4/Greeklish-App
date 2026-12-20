@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; step 5 (the per-word rollup in Statistics) is next, built together with Weak words and Problem words. Those two begin a plan for reviews over days, agreed on 15 December 2026, which then moves storage to IndexedDB as a fresh start (decision 11) and adds Daily Study (the name since decision 12): see [Scheduling and storage](#scheduling-and-storage). Listening comes after that: speaker buttons to hear the prompt and the right answer, then a Listening activity (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; S2, the move of storage to IndexedDB as a fresh start (decision 11), is next (decision 14). Step 5 (the per-word rollup in Statistics), built together with Weak words and Problem words, follows, then Daily Study (the name since decision 12). Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). Listening comes after that: speaker buttons to hear the prompt and the right answer, then a Listening activity (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 Since step 4, a design review (December 2026) reworked the Study screen and the frame around every activity; the step notes below describe each step as it was built. Today Study goes Practise (activity tiles with an example each), Chapters, a Words row holding word types and tags, Forms, How to answer (only for activities with Answer by), then Session length. Each activity keeps its own Forms preset and Answer by, and presets it cannot use are turned off (Dictionary for Form building and Name the form) rather than giving no prompts. Reviews have a length, a header with Pause and a count, one action bar for Check, Submit and Next, and an end screen with Practise these again; Articles lays all twelve articles out as the article table, and Accent's syllables are buttons in the word itself. The [README](../README.md) describes the current behaviour.
 
@@ -90,13 +90,14 @@ Answers from the learner, 15 December 2026:
 7. **Choices and Daily Study:** a typed answer is worth more than a multiple-choice one. A right answer by Choices moves a form's schedule no further than 1 week (see S3).
 8. **Problem words:** can be set aside by hand, out of ordinary reviews (see S1).
 9. **Daily Study's steps:** 1, 3 and 7 days, then 2, 4, 8 and 12 weeks.
-10. **Order:** step 5 and S1 are built together, as one change to Statistics, then S2 and S3.
+10. **Order:** step 5 and S1 are built together, as one change to Statistics, then S2 and S3. S2 now comes first (decision 14).
 
 Answers from the learner, 20 December 2026:
 
 11. **S2 is a fresh start:** move to IndexedDB for long-term growth, without keeping the progress, saved review or set-aside list from before. Nothing is copied over; the database starts empty (see S2). The learner will reset their statistics anyway once the app is close to complete.
 12. **Daily Study:** S3, first planned as Due today, is called Daily Study.
 13. **Listening:** add speaker buttons to hear the prompt and the right answer (L1), then a Listening activity in which the learner hears the prompt without seeing it and gives its meaning (L2, A10). See [Listening](#listening).
+14. **IndexedDB first:** S2 is built before step 5 and S1, as the top priority. Step 5 and S1 are still one change to Statistics, built next, then S3 and L1–L2.
 
 ## Order
 
@@ -106,8 +107,9 @@ Answers from the learner, 20 December 2026:
 | 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
 | 3 (done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 (done) | **A6 Agreement** | Declining and articles together, on top of step 2. |
+| S2 | **Storage in IndexedDB**, a fresh start ([S2](#s2-storage-in-indexeddb)) | Room for the whole textbook, and answers that stay quick as it grows. First, as the top priority (decision 14). |
 | 5 + S1 | Per-word rollup in Statistics, with **Weak words** and **Problem words** ([S1](#s1-weak-words-and-problem-words)) | Shows when a word's meaning is known but its forms are not, and gathers the forms that stay hard. One change to Statistics (decision 10). |
-| S2–S3 | Storage in IndexedDB, then **Daily Study** ([Scheduling and storage](#scheduling-and-storage)) | Remembering words weeks later, not only within a review. |
+| S3 | **Daily Study** ([S3](#s3-daily-study)) | Remembering words weeks later, not only within a review. |
 | L1–L2 | **Speaker buttons**, then **A10 Listening** ([Listening](#listening)) | Hearing the words: how they are pronounced, and understanding Greek by ear (decision 13). |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
 | later | A9 Table, B1–B4 | Future improvements, or waiting on content. |
@@ -211,11 +213,11 @@ A missed form comes back within its review, but nothing brings a word back days 
 
 | Step | Contents | Storage change |
 |---|---|---|
-| S1 | **Weak words** review and **Problem words**, built together with step 5, the per-word rollup (decision 10) | None: all three are worked out from the totals saved today. |
 | S2 | Keep the vocabulary copy, progress and the saved review in IndexedDB. Progress becomes one record per form and records a schedule from the first answer. | A new database, starting empty; the old `localStorage` records are removed, not copied (decision 11). |
+| S1 | **Weak words** review and **Problem words**, built together with step 5, the per-word rollup (decision 10) | Only the set-aside list, kept in the database: all three are worked out from the saved counts. |
 | S3 | **Daily Study** | None beyond S2. |
 
-They go in this order because S1 needs no storage change, and Daily Study needs the schedule that S2 starts recording. S2 replaces the progress format anyway, so the schedule is part of it from the start, and every schedule comes from real answers rather than an estimate.
+S2 goes first (decision 14): the rest build on its storage, and the set-aside list is written to the database from the start instead of to `localStorage` and then moved. S2 replaces the progress format anyway, so the schedule is part of it from the start, and every schedule comes from real answers rather than an estimate. Schedules are recorded from S2 on, so by the time Daily Study is built it has real answers to work from.
 
 ### Why storage has to move
 
@@ -237,17 +239,17 @@ IndexedDB, the browser's database storage, fixes both. It has room in a share of
 
 ### S1: Weak words and Problem words
 
-S1 is built together with step 5, the per-word rollup, as one change to the Statistics screen (decision 10). Both are worked out from the saved totals (`ProgressTotals` in `src/localState.ts`), so nothing new is stored. Both are per activity, because a word's meaning can be known while its forms are not. The totals already count each activity apart (the first letter of the key); an activity's answer modes and directions are added together.
+S1 is built together with step 5, the per-word rollup, as one change to the Statistics screen (decision 10), after S2 (decision 14). Both are worked out from the saved counts (`c` in each progress record, read into memory at launch), so nothing new is stored but the set-aside list. Both are per activity, because a word's meaning can be known while its forms are not. The totals already count each activity apart (the first letter of the key); an activity's answer modes and directions are added together.
 
 - **Weak words:** a review of the forms that have been missed at least once in the chosen activity, worst first, up to the session length.
-  - **Worst first:** forms are ranked by first-attempt accuracy in that activity, with an allowance for few answers: (right + 1) ÷ (answered + 2). A form missed in its only answer (0.33) then comes after one right in ten (0.17); plain accuracy would put it first, at 0%. Ties go to the form answered longest ago (`lastSeen`; after S2, which drops it, the form due soonest).
+  - **Worst first:** forms are ranked by first-attempt accuracy in that activity, with an allowance for few answers: (right + 1) ÷ (answered + 2). A form missed in its only answer (0.33) then comes after one right in ten (0.17); plain accuracy would put it first, at 0%. Ties go to the form due soonest in that activity (S2's schedule, which replaces `lastSeen`).
   - **Which forms:** the weak forms among those the Study choices select (chapters, word types, tags, Forms), under the activity's usual rules (Form building leaves out the dictionary form).
   - **On Study:** an entry beside Start again that names the activity and the count ("Weak words in Form building: 34"). Its exact place is decided when building.
   - **How it runs:** like Practise these again. The Study choices give the eligible entries, which decide wrong choices, hints and accepted answers; the queue holds only the weak forms (`queueEntryIds`). The activity's Answer by and Direction apply, and misses come back within the review as usual.
 - **Problem words:** a form counts as one in an activity when it has been missed there at least 6 times and fewer than half its first answers there were right.
   - Statistics lists them in a Problem words group: the form with its article, its grammar label and meaning, the activity, and its counts ("τους φίλους · acc. pl. · friends: Form building, 4 of 11"). Practise these starts a review of them, the way the end of a review does.
   - **Setting aside (decision 8):** each problem word in that list has Set aside. A form set aside in an activity is left out of that activity's queues: ordinary reviews, Weak words and, from S3, Daily Study. It is still used for wrong choices, hints and accepted answers, so grading does not change, and the Start bar's count leaves it out. Statistics lists set-aside forms in a group of their own, with Practise these, for a review of only those forms, and Put back for each.
-  - A form is set aside in one activity only: a word set aside in Form building still comes up in Meaning. The list is a small record of its own in `localStorage` (in IndexedDB from S2, which starts it empty). Reset progress keeps it, a review already saved is not changed, and a form removed from the vocabulary leaves the list.
+  - A form is set aside in one activity only: a word set aside in Form building still comes up in Meaning. The list is kept in the database's `meta` store (S2). Reset progress keeps it, a review already saved is not changed, and a form removed from the vocabulary leaves the list.
 - **Cost:** one pass over saved progress when Study or Statistics opens, about 5 ms with every form practised on a development machine. The result is kept until progress or the choices change.
 - **Tests:** the ranking with few answers; activities kept apart; forms outside the Study choices left out; a Weak words review grades against the chosen chapters' forms; both problem-word thresholds at their boundaries; a set-aside form is left out of the queue but still decides accepted answers, in that activity only.
 
@@ -272,7 +274,7 @@ S1 is built together with step 5, the per-word rollup, as one change to the Stat
   - `c` holds the counts as today, keyed by activity, answer mode and direction: [answered, right first time]. Statistics reads them as it does now.
   - `s` holds the schedule, one entry per activity (`r` for Meaning, the others by their activity letter): [run of right answers, day it is next due]. Keeping the due day, not the day last answered, lets a Choices answer bring a form back in a week without lowering its run (S3). The day is the local calendar day counted from 1 January 1970, so "today" follows the phone's clock and time zone.
   - `lastSeen` and `lastCorrect` are dropped. Nothing reads them, and the schedule replaces them for each activity. When a form was last answered is no longer kept.
-- **A fresh start, at the first launch of the new version (decision 11):** the database is created empty. The `localStorage` records for the vocabulary copy, progress, the saved review and the set-aside list are removed, not copied, which frees their space; settings are kept. Statistics starts from zero and a review open at the update is gone. The vocabulary copy comes back on its own: an online launch fetches it as on every launch, and an offline one uses the precached files until then. Nothing has to be verified, kept for a rollback or retried.
+- **A fresh start, at the first launch of the new version (decision 11):** the database is created empty. The `localStorage` records for the vocabulary copy, progress and the saved review are removed, not copied, which frees their space; settings are kept. Statistics starts from zero and a review open at the update is gone. The vocabulary copy comes back on its own: an online launch fetches it as on every launch, and an offline one uses the precached files until then. Nothing has to be verified, kept for a rollback or retried.
 - **If the database cannot be opened:** the app says so under the header and in Settings, and answers are not saved. There is no `localStorage` fallback: it would keep a second storage path, and the installed apps on both phones always have IndexedDB, as do current Safari and Chrome in private browsing.
 - **Persistent storage:** ask once for persistent storage (`navigator.storage.persist()`) where the browser supports it, so the database is not cleared when the device runs short of space.
 - **Tests:** `fake-indexeddb`, as a development dependency only, gives the jsdom tests an IndexedDB. The first launch removes the old records and keeps settings; counts and schedules survive a reload; an interrupted answer write changes neither the count nor the saved review; a failed write reopens the database and retries once. `e2e:offline` and `e2e:update` still pass.
