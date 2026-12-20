@@ -4,6 +4,7 @@ import './fonts.css'
 import './styles.css'
 import { App } from './App'
 import { launchApp } from './launch'
+import { openDatabase } from './database'
 import { getDefaultPwaUpdate } from './pwaUpdate'
 import { watchKeyboardInset } from './keyboardInset'
 
@@ -14,6 +15,8 @@ const pwaUpdate = getDefaultPwaUpdate()
 watchKeyboardInset()
 // A waiting update is applied here, before the first render (bounded, no loop, never on first install).
 launchApp(() => {
-  createRoot(rootElement).render(<StrictMode><App pwaUpdate={pwaUpdate} /></StrictMode>)
+  // Opening starts before the first render; the app reads progress and the saved review once it is open.
+  const database = openDatabase()
+  createRoot(rootElement).render(<StrictMode><App pwaUpdate={pwaUpdate} database={database} /></StrictMode>)
   pwaUpdate.start()
 })

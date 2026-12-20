@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { loadProgress, type StorageLike } from './localState'
+import { settle, stored } from './test/database'
+import { type StorageLike } from './localState'
 import { chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
@@ -46,6 +47,7 @@ async function mount(storage: StorageLike = new MemoryStorage()) {
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(published()) }} />) })
+  await settle()
   return { container, root, storage }
 }
 const buttons = (container: HTMLElement) => Array.from(container.querySelectorAll('button'))
@@ -115,7 +117,7 @@ test('picking case and number: every reading of the spelling counts, and the rev
   await click(first.container, 'Check')
   expect(verdict(first.container)).toBe('Correct!')
   expect(first.container.querySelector('.action-bar')!.textContent).toBe('Next')
-  expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ nmg: [1, 1] }])
+  expect(Object.values((await stored()).forms).map(form => form.c)).toEqual([{ nmg: [1, 1] }])
 
   await click(first.container, 'Next')
   const second = CHAPTER_1_NOUNS.readings.get(shown(first.container))!

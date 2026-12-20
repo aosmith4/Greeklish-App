@@ -2,6 +2,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
+import { settle, stored, storedVocabulary } from './test/database'
 import { chooseOption } from './test/ui'
 import { REVIEW_UPDATE_NOTE } from './components/UpdateBanner'
 import { LOCAL_STATE_KEYS, type StorageLike } from './localState'
@@ -17,7 +18,6 @@ class MemoryStorage implements StorageLike {
   removeItem(key: string) { this.values.delete(key) }
 }
 
-const CACHE = 'greek-learning-app.vocabulary-cache.v2'
 const rows = ['hello,γεια,expression,Indeclinable,Base,,γεια,,hello,One', 'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two', 'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three']
 const fetcher = vocabFetcher(rows)
 let sequence = 0
@@ -29,6 +29,7 @@ async function mount(storage: StorageLike, fake: FakeUpdate): Promise<{ root: Ro
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher, now: () => new Date('2026-02-03T04:05:06.000Z') }} random={makeRandom()} pwaUpdate={fake.update} {...base} />) })
+  await settle()
   return { root, container }
 }
 const unmount = async ({ root }: { root: Root }) => { await act(async () => { root.unmount() }) }
@@ -79,11 +80,13 @@ describe('update-ready banner', () => {
   })
 
   test('(e) with a review on screen a waiting worker only shows the banner; it never activates or reloads by itself', async () => {
-    vi.useFakeTimers()
+    // The app launches and saves with real timers: fake ones would also stop the database (setImmediate).
+    const fake = createFakeUpdate()
+    const { container } = await mount(new MemoryStorage(), fake)
+    await click(container, 'Start')
+    await settle()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] })
     try {
-      const fake = createFakeUpdate()
-      const { container } = await mount(new MemoryStorage(), fake)
-      await click(container, 'Start')
       expect(container.querySelector('#review-title')).not.toBeNull()
       await act(async () => { fake.reportWaiting() })
       await act(async () => { await vi.advanceTimersByTimeAsync(10 * 60 * 1000) })
@@ -143,10 +146,12 @@ describe('update-ready banner', () => {
     await chooseOption(first.container, 'Direction', 'greek-to-english') // writes settings
     await click(first.container, 'Start')
     await act(async () => { (first.container.querySelector('.choice') as HTMLButtonElement).click() }) // records one progress row, saves the session
-    const keys = [LOCAL_STATE_KEYS.settings, LOCAL_STATE_KEYS.progress, LOCAL_STATE_KEYS.savedSession, CACHE]
-    const snapshot = () => keys.map(key => storage.getItem(key))
-    const before = snapshot()
-    expect(before.every(value => typeof value === 'string' && value.length > 0)).toBe(true)
+    const snapshot = async () => {
+      const { forms, session } = await stored()
+      return [storage.getItem(LOCAL_STATE_KEYS.settings), JSON.stringify(forms), JSON.stringify(session), JSON.stringify(await storedVocabulary())]
+    }
+    const before = await snapshot()
+    expect(before.every(value => typeof value === 'string' && value.length > 2)).toBe(true)
 
     const fake = createFakeUpdate()
     await unmount(first)
@@ -156,7 +161,7 @@ describe('update-ready banner', () => {
     expect(fake.reload).toHaveBeenCalledTimes(1)
     await unmount(second)
     const third = await mount(storage, createFakeUpdate()) // the reloaded app
-    expect(snapshot()).toEqual(before)
+    expect(await snapshot()).toEqual(before)
     expect(third.container.querySelector('#review-title')).not.toBeNull() // saved session still resumes
   })
 })

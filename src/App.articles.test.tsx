@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { LOCAL_STATE_KEYS, loadProgress, loadSettings, type StorageLike } from './localState'
+import { settle, stored } from './test/database'
+import { loadSettings, type StorageLike } from './localState'
 import { chooseOption, openWords, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
@@ -43,6 +44,7 @@ async function mount(storage: StorageLike = new MemoryStorage()) {
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(published()) }} />) })
+  await settle()
   return { container, root, storage }
 }
 const buttons = (container: HTMLElement) => Array.from(container.querySelectorAll('button'))
@@ -75,7 +77,7 @@ test('choosing Articles & pronouns hides Answer by and Direction, and is saved',
 })
 
 test('Dictionary forms practise gender: one prompt per noun, answered with ο η το', async () => {
-  const { container, storage } = await mount()
+  const { container } = await mount()
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'articles')
   // Chapter 1 has 12 nouns; its verb είμαι has only the dictionary form, which always takes εγώ.
@@ -92,7 +94,7 @@ test('Dictionary forms practise gender: one prompt per noun, answered with ο η
   expect(container.querySelector('.feedback-verdict')!.textContent).toBe('Correct!')
   expect(answerButtons(container).every(b => b.disabled)).toBe(true)
   expect(document.activeElement?.textContent).toBe('Next')
-  const counts = Object.values(loadProgress(storage).forms).map(form => form.counts)
+  const counts = Object.values((await stored()).forms).map(form => form.c)
   expect(counts).toEqual([{ amg: [1, 1] }])
 
   await click(container, 'Next')
@@ -182,7 +184,7 @@ test('with every article in play, the buttons are the article table, and an answ
 })
 
 test('verb forms are answered with the subject pronoun; every pronoun that fits counts', async () => {
-  const { container, storage } = await mount()
+  const { container } = await mount()
   await toggleChapter(container, 'Welcome')
   await chooseOption(container, 'Practise', 'articles')
   await openWords(container)
@@ -206,10 +208,10 @@ test('verb forms are answered with the subject pronoun; every pronoun that fits 
     expect(container.querySelectorAll('.answer-button.correct')).toHaveLength(new Set(fitting).size)
     await click(container, 'Next')
   }
-  const totals = Object.values(loadProgress(storage).forms).reduce((sum, form) => sum + (form.counts.amg?.[0] ?? 0), 0)
+  const totals = Object.values((await stored()).forms).reduce((sum, form) => sum + (form.c.amg?.[0] ?? 0), 0)
   expect(totals).toBe(15)
   // Fifteen forms make a review of 15 prompts: after the last, it ends with how it went, and is no longer saved.
   expect(container.querySelector('.summary-score')!.textContent).toBe('15 of 15right first time')
   expect(container.textContent).toContain('Nothing missed.')
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+  expect((await stored()).session).toBeUndefined()
 })

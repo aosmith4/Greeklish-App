@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { loadProgress, resetProgress, type ProgressTotals, type StorageLike } from '../localState'
+import type { LearnerStore } from '../learnerStore'
+import type { ProgressTotals } from '../localState'
 import { deriveVocabularyFilterOptions } from '../selection'
 import { computeStatistics, formatAccuracy, type AccuracyGroup } from '../statistics'
 import type { VocabularyEntry } from '../vocabulary'
@@ -8,7 +9,7 @@ import { activities, directions, levels, wordTypeLabel } from './types'
 interface StatisticsProps {
   /** The current vocabulary entries, or `undefined` when no vocabulary is available. */
   entries: readonly VocabularyEntry[] | undefined
-  storage: StorageLike | undefined
+  store: LearnerStore
   exercises: () => void
 }
 
@@ -16,9 +17,9 @@ const levelLabel = (key: string) => levels.find(level => level.value === key)?.l
 const activityLabel = (key: string) => activities.find(activity => activity.value === key)?.label ?? key
 const directionLabel = (key: string) => directions.find(direction => direction.value === key)?.label ?? key
 
-/** Every number here is derived from progress read from storage when the view opens and after a reset. */
-export function Statistics({ entries, storage, exercises }: StatisticsProps) {
-  const [progress, setProgress] = useState<ProgressTotals>(() => loadProgress(storage))
+/** Every number here is derived from the progress in memory when the view opens, and after a reset. */
+export function Statistics({ entries, store, exercises }: StatisticsProps) {
+  const [progress, setProgress] = useState<ProgressTotals>(() => store.progress)
   const [confirming, setConfirming] = useState(false)
   const [failed, setFailed] = useState(false)
   const [justReset, setJustReset] = useState(false)
@@ -48,12 +49,12 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
     return () => document.removeEventListener('keydown', onKey)
   }, [confirming])
 
-  const confirmReset = () => {
+  const confirmReset = async () => {
     setConfirming(false)
-    if (resetProgress(storage)) {
+    if (await store.resetProgress()) {
       setFailed(false)
       setJustReset(true)
-      setProgress(loadProgress(storage))
+      setProgress(store.progress)
     } else {
       setFailed(true)
     }
@@ -101,7 +102,7 @@ export function Statistics({ entries, storage, exercises }: StatisticsProps) {
               <p id="reset-detail">This permanently deletes all saved progress and statistics on this device. It keeps your settings, exercise selection, appearance, any review you can resume, and the saved vocabulary.</p>
               <div className="action-row">
                 <button ref={cancelRef} className="secondary-action" onClick={cancel}>Cancel</button>
-                <button className="danger-action" onClick={confirmReset}>Delete progress</button>
+                <button className="danger-action" onClick={() => { void confirmReset() }}>Delete progress</button>
               </div>
             </section>
           )}
