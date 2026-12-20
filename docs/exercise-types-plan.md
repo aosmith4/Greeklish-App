@@ -300,7 +300,7 @@ The first draft's questions were answered on 15 December 2026 (decisions 7–10)
 
 ## Listening
 
-Status: added to the plan on 20 December 2026 (decision 13); nothing is built yet. It comes after S3 in the order.
+Status: added to the plan on 20 December 2026 (decision 13); nothing is built yet. It comes after S3 in the order, as the learner confirmed on 20 December 2026, although L1 touches no storage and could come sooner.
 
 | Step | Contents | Storage change |
 |---|---|---|
@@ -343,4 +343,3 @@ Status: added to the plan on 20 December 2026 (decision 13); nothing is built ye
 - **Speed:** a Slower button beside the speaker, or one speed setting?
 - **Playing the right answer automatically** after each answer, as a setting?
 - **Dictation:** a second listening activity, hear the Greek and type it. Greek spelling cannot be told from sound alone, so it would forgive sound-alike letters as Meaning's Typing does.
-- **Place in the order:** after S3. L1 is small and touches no storage, so it could come sooner.
