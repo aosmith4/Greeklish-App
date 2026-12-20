@@ -48,6 +48,7 @@ export async function stored(): Promise<StoredState> {
   const database = await testDatabase()
   const state = await database.readState()
   database.close()
+  if (!state) throw new Error('the test database could not be read')
   return state
 }
 

@@ -75,10 +75,15 @@ export function App({ storage, database, loadOptions, now, random, createSession
   useEffect(() => {
     let mounted = true
     void (async () => {
-      const db = await opening
       // The records kept in localStorage before IndexedDB are removed, not copied: a fresh start (S2).
       removeLegacyRecords(storage)
-      const [next, loaded] = await Promise.all([loadVocabulary({ ...loadOptions, cache: loadOptions?.cache ?? db?.vocabularyCache }), loadLearnerStore(db)])
+      // The vocabulary is fetched while the database opens; only its cache waits for the database.
+      const cache = loadOptions?.cache ?? {
+        read: async () => (await opening)?.vocabularyCache.read(),
+        write: async (record: unknown) => (await opening)?.vocabularyCache.write(record) ?? false,
+      }
+      const [next, loaded] = await Promise.all([loadVocabulary({ ...loadOptions, cache }), opening.then(loadLearnerStore)])
+      const db = await opening
       if (!mounted) return
       if (next.status === 'network-data' || next.status === 'cached-fallback') {
         const saved = loadSettings(storage)

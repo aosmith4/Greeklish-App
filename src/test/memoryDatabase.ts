@@ -1,5 +1,5 @@
 import type { Database, MetaKey, StoredState } from '../database'
-import type { FormProgress, ProgressTotals, SavedSession } from '../localState'
+import { withAttempt, type AttemptRecord, type FormProgress, type ProgressTotals, type SavedSession } from '../localState'
 
 /**
  * A database kept in plain memory, for unit tests of code that only needs the `Database` interface. Every write is
@@ -31,10 +31,12 @@ export class MemoryDatabase implements Database {
     read: async () => structuredClone(this.vocabulary),
     write: async (record: unknown) => this.apply(() => { this.vocabulary = structuredClone(record) }),
   }
-  writeAnswer = async (forms: Readonly<Record<string, FormProgress>>, lastAttemptId: string | undefined, session: SavedSession) => this.apply(() => {
-    this.forms = { ...this.forms, ...structuredClone(forms) }
-    if (lastAttemptId) this.lastAttemptId = lastAttemptId
-    this.session = structuredClone(session)
+  writeAnswer = async (attempts: readonly AttemptRecord[], lastAttemptId: string, session: SavedSession | undefined) => this.apply(() => {
+    const forms = { ...this.forms }
+    for (const attempt of attempts) forms[attempt.entryId] = withAttempt(forms[attempt.entryId], attempt)
+    this.forms = forms
+    this.lastAttemptId = lastAttemptId
+    if (session) this.session = structuredClone(session)
   })
   writeSession = async (session: SavedSession | undefined) => this.apply(() => { this.session = structuredClone(session) })
   clearProgress = async () => this.apply(() => { this.forms = {} })

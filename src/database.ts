@@ -6,10 +6,9 @@
  * Writes are queued so they complete in order. A write that fails reopens the database and is tried once more:
  * Safari can close the database while the app is in the background, and the next write would otherwise fail.
  */
-import { isFormProgress, type FormProgress, type SavedSession } from './localState'
+import { isFormProgress, withAttempt, type AttemptRecord, type FormProgress, type SavedSession } from './localState'
 
 export const DATABASE_NAME = 'greek-learning-app'
-const DATABASE_VERSION = 1
 /** The format of the records inside the stores, kept in `meta` so a later change can tell old records apart. */
 export const FORMAT_VERSION = 1
 /** Opening has been seen to hang in some WebKit versions; past this, the database counts as unavailable. */
@@ -36,10 +35,14 @@ export interface VocabularyCacheStore {
 }
 
 export interface Database {
-  readState(): Promise<StoredState>
+  /** What is stored, or `undefined` when it could not be read. */
+  readState(): Promise<StoredState | undefined>
   readonly vocabularyCache: VocabularyCacheStore
-  /** One answer: the changed progress records, the latest attempt ID and the saved review, all or nothing. */
-  writeAnswer(forms: Readonly<Record<string, FormProgress>>, lastAttemptId: string | undefined, session: SavedSession): Promise<boolean>
+  /**
+   * One answer, all or nothing: each attempt is added to its form's record as stored now, so answers given in another
+   * tab are kept; then the latest attempt ID and, unless `undefined`, the saved review.
+   */
+  writeAnswer(attempts: readonly AttemptRecord[], lastAttemptId: string, session: SavedSession | undefined): Promise<boolean>
   /** Saves the review, or deletes it when `undefined`. */
   writeSession(session: SavedSession | undefined): Promise<boolean>
   clearProgress(): Promise<boolean>
@@ -94,9 +97,8 @@ class IndexedDatabase implements Database {
     write: (record) => this.write(['vocabulary'], (tx) => { tx.objectStore('vocabulary').put(record, CURRENT) }),
   }
 
-  readState(): Promise<StoredState> {
-    const empty: StoredState = { forms: {}, session: undefined }
-    return this.read(['progress', 'session', 'meta'], (tx) => {
+  readState(): Promise<StoredState | undefined> {
+    return this.read<StoredState | undefined>(['progress', 'session', 'meta'], (tx) => {
       const progress = tx.objectStore('progress')
       const keys = progress.getAllKeys()
       const values = progress.getAll()
@@ -115,15 +117,25 @@ class IndexedDatabase implements Database {
           ...(typeof attemptId === 'string' && attemptId ? { lastAttemptId: attemptId } : {}),
         }
       }
-    }, empty)
+    }, undefined)
   }
 
-  writeAnswer(forms: Readonly<Record<string, FormProgress>>, lastAttemptId: string | undefined, session: SavedSession): Promise<boolean> {
+  writeAnswer(attempts: readonly AttemptRecord[], lastAttemptId: string, session: SavedSession | undefined): Promise<boolean> {
     return this.write(['progress', 'meta', 'session'], (tx) => {
       const progress = tx.objectStore('progress')
-      for (const [entryId, form] of Object.entries(forms)) progress.put(form, entryId)
-      if (lastAttemptId) tx.objectStore('meta').put(lastAttemptId, 'lastAttemptId')
-      tx.objectStore('session').put(session, CURRENT)
+      const byForm = new Map<string, AttemptRecord[]>()
+      for (const attempt of attempts) byForm.set(attempt.entryId, [...(byForm.get(attempt.entryId) ?? []), attempt])
+      for (const [entryId, forForm] of byForm) {
+        const request = progress.get(entryId)
+        request.onsuccess = () => {
+          const stored: unknown = request.result
+          // A record that fails its check is not read at launch either, so it is started again.
+          const current = isFormProgress(stored) ? stored : undefined
+          progress.put(forForm.reduce<FormProgress | undefined>(withAttempt, current), entryId)
+        }
+      }
+      tx.objectStore('meta').put(lastAttemptId, 'lastAttemptId')
+      if (session) tx.objectStore('session').put(session, CURRENT)
     })
   }
 
@@ -229,7 +241,20 @@ function transact<T>(connection: IDBDatabase, stores: readonly StoreName[], mode
   })
 }
 
-function openConnection(factory: IDBFactory): Promise<IDBDatabase> {
+/**
+ * Opens the database at whatever version it is, creating it with its stores on first use. A database that exists
+ * without all the stores (one opened by hand, say from a console snippet, before the app ever ran) is reopened at the
+ * next version, which adds the missing ones.
+ */
+async function openConnection(factory: IDBFactory): Promise<IDBDatabase> {
+  const connection = await openRequest(factory)
+  if (STORES.every((name) => connection.objectStoreNames.contains(name))) return connection
+  const next = connection.version + 1
+  connection.close()
+  return openRequest(factory, next)
+}
+
+function openRequest(factory: IDBFactory, version?: number): Promise<IDBDatabase> {
   return new Promise<IDBDatabase>((resolve, reject) => {
     let settled = false
     const timer = setTimeout(() => {
@@ -245,7 +270,7 @@ function openConnection(factory: IDBFactory): Promise<IDBDatabase> {
     }
     let request: IDBOpenDBRequest
     try {
-      request = factory.open(DATABASE_NAME, DATABASE_VERSION)
+      request = version === undefined ? factory.open(DATABASE_NAME) : factory.open(DATABASE_NAME, version)
     } catch (error) {
       done(() => reject(error))
       return

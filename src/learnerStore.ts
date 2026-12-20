@@ -4,17 +4,18 @@
  * Study, Statistics and the review read memory, synchronously. No React or DOM dependency.
  */
 import type { Database, StoredState } from './database'
-import { addAttempt, emptyProgress, isAttemptRecord, isSavedSession, type AttemptRecord, type FormProgress, type ProgressTotals, type SavedSession } from './localState'
+import { addAttempt, emptyProgress, isAttemptRecord, isSavedSession, type AttemptRecord, type ProgressTotals, type SavedSession } from './localState'
 
 export interface LearnerStore {
-  /** False when the database could not be opened: everything works in memory, and nothing is saved. */
+  /** False when the database could not be opened or read: everything works in memory, and nothing is saved. */
   readonly available: boolean
   readonly progress: ProgressTotals
   /** The saved review, checked for shape but not against the vocabulary (see `isUsableSession`). */
   readonly session: SavedSession | undefined
   /**
    * Adds one answer to progress and saves it with the review, in one transaction. An answer with the attempt ID
-   * recorded last is not counted again; the review is still saved. `saved` resolves false when the write failed.
+   * recorded last is not counted again; the review is still saved. A review that fails its check is not saved, but
+   * the answer still counts. `saved` resolves false when the write failed or the review could not be saved.
    */
   recordAnswer(record: AttemptRecord, session: SavedSession): { readonly recorded: boolean; readonly saved: Promise<boolean> }
   saveSession(session: SavedSession): Promise<boolean>
@@ -27,9 +28,13 @@ export interface LearnerStore {
   idle(): Promise<void>
 }
 
-/** Reads progress and the saved review. */
+/**
+ * Reads progress and the saved review. When they cannot be read the store works without the database, as when it
+ * cannot be opened: writing answers over records it could not read would replace them.
+ */
 export async function loadLearnerStore(database: Database | undefined): Promise<LearnerStore> {
-  return database ? learnerStoreFrom(database, await database.readState()) : learnerStoreFrom(undefined, { forms: {}, session: undefined })
+  const state = await database?.readState()
+  return state ? learnerStoreFrom(database, state) : learnerStoreFrom(undefined, { forms: {}, session: undefined })
 }
 
 /** The store for what was read from the database. A saved review that fails its check is deleted. */
@@ -40,8 +45,11 @@ export function learnerStoreFrom(database: Database | undefined, state: StoredSt
 }
 
 class MemoryLearnerStore implements LearnerStore {
-  /** Forms whose last write failed. They go with the next answer, so they count once saving works again. */
-  private readonly unsaved = new Set<string>()
+  /**
+   * Answers not yet saved: their write failed, so they go with the next answer and count once saving works again.
+   * An answer is in here or in one queued write, never both, so it is never added twice.
+   */
+  private pending: AttemptRecord[] = []
 
   constructor(private readonly database: Database | undefined, private totals: ProgressTotals, private saved: SavedSession | undefined) {}
 
@@ -50,22 +58,18 @@ class MemoryLearnerStore implements LearnerStore {
   get session() { return this.saved }
 
   recordAnswer(record: AttemptRecord, session: SavedSession): { readonly recorded: boolean; readonly saved: Promise<boolean> } {
-    if (!isSavedSession(session)) return { recorded: false, saved: Promise.resolve(false) }
-    this.saved = session
-    if (!isAttemptRecord(record)) return { recorded: false, saved: this.saveSession(session).then(() => false) }
-    if (this.totals.lastAttemptId === record.attemptId) return { recorded: false, saved: this.saveSession(session) }
+    const validSession = isSavedSession(session)
+    if (validSession) this.saved = session
+    if (!isAttemptRecord(record)) return { recorded: false, saved: validSession ? this.saveSession(session).then(() => false) : Promise.resolve(false) }
+    if (this.totals.lastAttemptId === record.attemptId) return { recorded: false, saved: validSession ? this.saveSession(session) : Promise.resolve(false) }
     this.totals = addAttempt(this.totals, record)
     if (!this.database) return { recorded: true, saved: Promise.resolve(false) }
-    this.unsaved.add(record.entryId)
-    const forms: Record<string, FormProgress> = {}
-    for (const entryId of this.unsaved) {
-      const form = this.totals.forms[entryId]
-      if (form) forms[entryId] = form
-    }
-    const written = new Set(this.unsaved)
-    const saved = this.database.writeAnswer(forms, record.attemptId, session).then((ok) => {
-      if (ok) for (const entryId of written) this.unsaved.delete(entryId)
-      return ok
+    const attempts = [...this.pending, record]
+    this.pending = []
+    const saved = this.database.writeAnswer(attempts, record.attemptId, validSession ? session : undefined).then((ok) => {
+      // Kept in the order they were given, ahead of any answer recorded since.
+      if (!ok) this.pending = [...attempts, ...this.pending]
+      return ok && validSession
     })
     return { recorded: true, saved }
   }
@@ -84,7 +88,7 @@ class MemoryLearnerStore implements LearnerStore {
   async resetProgress(): Promise<boolean> {
     // With no database nothing is stored, so only this visit's answers are cleared.
     if (this.database && !await this.database.clearProgress()) return false
-    this.unsaved.clear()
+    this.pending = []
     this.totals = { ...emptyProgress, ...(this.totals.lastAttemptId ? { lastAttemptId: this.totals.lastAttemptId } : {}) }
     return true
   }
@@ -95,8 +99,8 @@ class MemoryLearnerStore implements LearnerStore {
     const forms = { ...this.totals.forms }
     for (const entryId of removed) {
       delete forms[entryId]
-      this.unsaved.delete(entryId)
     }
+    this.pending = this.pending.filter((attempt) => validEntryIds.has(attempt.entryId))
     this.totals = { ...this.totals, forms }
     return this.database ? this.database.deleteProgress(removed) : Promise.resolve(false)
   }

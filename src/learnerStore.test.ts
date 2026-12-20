@@ -67,6 +67,49 @@ test('a reset deletes progress once the database has, and keeps the saved review
   expect(relaunched.progress.lastAttemptId).toBe('s:1')
 })
 
+test('an answer whose write failed is added once, even with a write already queued', async () => {
+  const database = await testDatabase()
+  const store = await loadLearnerStore(database)
+  const transaction = vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(() => { throw new DOMException('closed', 'InvalidStateError') })
+  const failed = store.recordAnswer(record(1, 'a'), session()).saved
+  expect(await failed).toBe(false)
+  transaction.mockRestore()
+  // Two answers in quick succession: the failed one goes with the first of them only.
+  const second = store.recordAnswer(record(2, 'a'), session()).saved
+  const third = store.recordAnswer(record(3, 'a'), session()).saved
+  expect([await second, await third]).toEqual([true, true])
+  const relaunched = await loadLearnerStore(await relaunch(database))
+  expect(relaunched.progress.forms.a.c.lg).toEqual([3, 3])
+  expect(relaunched.progress).toEqual(store.progress)
+})
+
+test('an answer counts and is saved even when its review fails the check; the stored review is left as it was', async () => {
+  const database = await testDatabase()
+  const store = await loadLearnerStore(database)
+  await store.saveSession(session('good'))
+  const { recorded, saved } = store.recordAnswer(record(1), { ...session('bad'), compatibilityFingerprint: 'v1-wrong' })
+  expect(recorded).toBe(true)
+  // The review could not be saved, so the save warning shows; the answer itself is kept.
+  expect(await saved).toBe(false)
+  const relaunched = await loadLearnerStore(await relaunch(database))
+  expect(answeredCount(relaunched.progress)).toBe(1)
+  expect(relaunched.session?.sessionId).toBe('good')
+})
+
+test('when progress cannot be read at launch, nothing is written over it', async () => {
+  const database = await testDatabase()
+  const earlier = await loadLearnerStore(database)
+  await earlier.recordAnswer(record(1), session()).saved
+  vi.spyOn(database, 'readState').mockResolvedValueOnce(undefined)
+  const store = await loadLearnerStore(database)
+  expect(store.available).toBe(false)
+  expect(answeredCount(store.progress)).toBe(0)
+  expect(await store.recordAnswer(record(2), session('later')).saved).toBe(false)
+  const relaunched = await loadLearnerStore(await relaunch(database))
+  expect(relaunched.progress).toEqual(earlier.progress)
+  expect(relaunched.session).toEqual(session())
+})
+
 test('forms no longer in the vocabulary are dropped', async () => {
   const database = await testDatabase()
   const store = await loadLearnerStore(database)
@@ -84,7 +127,7 @@ test('a stored review that fails its check is deleted at launch', async () => {
   const store = await loadLearnerStore(database)
   expect(store.session).toBeUndefined()
   await store.idle()
-  expect((await database.readState()).session).toBeUndefined()
+  expect((await database.readState())?.session).toBeUndefined()
 })
 
 test('without a database everything works in memory, and nothing is reported saved', async () => {

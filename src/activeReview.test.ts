@@ -388,6 +388,7 @@ describe('active review persistence', () => {
       const answered = answer(first, true, context)
       expect(database.progress()).toEqual({ forms: {} })
       expect(savedSession(database)?.feedback).toBeUndefined()
+      await settled() // the failed write reports back before the next tap
       database.failWrites = false
       const next = advanceActiveReview(answered, context)!
       answer(next, false, context)

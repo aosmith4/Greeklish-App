@@ -186,6 +186,8 @@ Full export of the user data: settings, progress and the saved review (use befor
 ```js snippet:export
 (async () => {
   const settings = localStorage.getItem('greek-learning-app.local-state.settings.v1')
+  // Opening a database that does not exist would create an empty one, so check first.
+  if (!(await indexedDB.databases()).some((d) => d.name === 'greek-learning-app')) { console.log(JSON.stringify({ settings, progress: {}, session: null })); return }
   const db = await new Promise((ok, fail) => { const r = indexedDB.open('greek-learning-app'); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error) })
   const read = (r) => new Promise((ok, fail) => { r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error) })
   const t = db.transaction(['progress', 'session'])
