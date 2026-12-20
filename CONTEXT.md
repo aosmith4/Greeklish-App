@@ -46,6 +46,10 @@ _Avoid_: deck, course
 What a review practises with the chosen forms: Meaning (recall of the form in the other language), Articles & pronouns (the article of a noun form, or the subject pronoun of a verb form), Form building (a form given from its word's dictionary form and a grammar label), Name the form (the grammar of a shown form), Spelling (the letters of one vowel sound in a shown form), Accent (the stressed syllable of a shown form) or Agreement (an article, adjective and noun phrase in a given case and number). Chosen first, under Practise at the top of Study; each activity keeps its own forms preset and challenge level.
 _Avoid_: mode, game
 
+**Speaker button**:
+A button beside Greek text in a review that reads it aloud with the device's Greek voice, on a tap only. Shown beside a Greek prompt where hearing it gives nothing away (not in Accent before the answer), and beside the Greek answer in the feedback. Hidden when the device has no Greek voice.
+_Avoid_: audio, sound button
+
 **Challenge level**:
 The answer format for a review prompt: Multiple Choice, Loose Answer, or Strict Answer.
 _Avoid_: difficulty

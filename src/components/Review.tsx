@@ -7,7 +7,7 @@ import type { ReviewPrompt } from '../reviewEngine'
 import { definiteArticle } from '../vocab/grammar'
 import { formLabel, formLabelLong } from '../vocab/hints'
 import { ActionBar, Feedback, NextButton } from './ActionBar'
-import { GrammarLabel } from './controls'
+import { GrammarLabel, PromptLine, SpeakerButton } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 interface ReviewProps {
@@ -71,6 +71,12 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
     ? diffAnswer(answer, prompt.acceptedAnswers, level)
     : undefined
   const answerLang = prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined
+  // What the speakers read (L1): a Greek prompt (never an English one), and the Greek answer, when it says something
+  // the prompt's speaker does not. Agreement's adjective and noun are read as two items.
+  const greekPrompt = forms || prompt.direction === 'greek-to-english'
+  const promptSpeech = greekPrompt ? (agreement && noun ? `${adjective}, ${noun}` : prompt.promptText) : undefined
+  const answerSpeech = agreement ? prompt.expectedAnswer : withArticle(prompt)
+  const answerSpeaker = answerSpeech !== promptSpeech && <SpeakerButton text={answerSpeech} label="Listen to the answer" />
   // Focus the field inside the tap itself (iOS raises the keyboard only then); the next render makes it editable again.
   const goNext = () => {
     const input = field.current
@@ -81,9 +87,11 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
     <>
       <section className="card review-card" aria-labelledby="review-title">
         <p className="eyebrow">{agreement ? 'Agreement' : forms ? 'Form building' : prompt.direction === 'greek-to-english' ? 'Greek to English' : 'English to Greek'} · {LEVEL_NAMES[prompt.challengeLevel]}</p>
-        <h2 id="review-title" className={agreement && noun ? 'prompt-text agreement-prompt' : 'prompt-text'} lang={forms || prompt.direction === 'greek-to-english' ? 'el' : undefined}>
-          {agreement && noun ? <><span className="agree-part">{adjective}</span> <span className="agree-part">+ {noun}</span></> : prompt.promptText}
-        </h2>
+        <PromptLine speak={promptSpeech}>
+          <h2 id="review-title" className={agreement && noun ? 'prompt-text agreement-prompt' : 'prompt-text'} lang={greekPrompt ? 'el' : undefined}>
+            {agreement && noun ? <><span className="agree-part">{adjective}</span> <span className="agree-part">+ {noun}</span></> : prompt.promptText}
+          </h2>
+        </PromptLine>
         {prompt.hint && (hintVisible
           ? <p className="form-hint"><GrammarLabel key={prompt.attempt} short={prompt.hint} long={formLabelLong(prompt.entry.features, prompt.entry.pos)} /></p>
           : <button type="button" className="hint-button" onClick={() => setRevealedFor(prompt.attempt)}>Show hint</button>)}
@@ -138,8 +146,8 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
             ) : <span className="feedback-expected"> Expected answer: <span lang={answerLang}>{prompt.expectedAnswer}</span></span>)}
             {noArticle && <span className="feedback-alternatives"> The article is part of the answer.</span>}
             {agreement
-              ? <span className="feedback-form" lang="el"> {prompt.expectedAnswer}, {prompt.hint}</span>
-              : <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{forms || prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}</span>}
+              ? <span className="feedback-form" lang="el"> {prompt.expectedAnswer}, {prompt.hint}{answerSpeaker}</span>
+              : <span className="feedback-form" lang="el"> {withArticle(prompt)}{formLabel(prompt.entry.features, prompt.entry.pos) ? `, ${formLabel(prompt.entry.features, prompt.entry.pos)}` : ''}{forms || prompt.entry.greek === prompt.entry.wordGreek ? '' : ` (from ${prompt.entry.wordGreek})`}{answerSpeaker}</span>}
             {prompt.alsoAccepted.length > 0 && <span className="feedback-alternatives" lang={prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined}> Also accepted: {prompt.alsoAccepted.join(', ')}</span>}
             {forms && <span className="feedback-alternatives"> Meaning: {agreement && prompt.partner ? `${prompt.entry.wordEnglish} + ${prompt.partner.wordEnglish}` : prompt.entry.english}</span>}
           </Feedback>

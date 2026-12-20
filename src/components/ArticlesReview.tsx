@@ -1,5 +1,6 @@
 import type { ReviewPrompt } from '../reviewEngine'
 import { Feedback, NextButton } from './ActionBar'
+import { PromptLine, SpeakerButton } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 type Gender = 'm' | 'f' | 'n'
@@ -88,7 +89,9 @@ export function ArticlesReview({ prompt, feedback, choose, next }: ArticlesRevie
     <>
       <section className="card review-card" aria-labelledby="review-title">
         <p className="eyebrow">Articles &amp; pronouns</p>
-        <h2 id="review-title" className="prompt-text" lang="el">{prompt.promptText}</h2>
+        <PromptLine speak={prompt.promptText}>
+          <h2 id="review-title" className="prompt-text" lang="el">{prompt.promptText}</h2>
+        </PromptLine>
         <p className="articles-question">{verb ? 'Which pronoun goes with it?' : 'Which article goes with it?'}</p>
         {/* Every article: the table. Only ο η το (dictionary forms), the nominatives, or the pronouns: rows. */}
         {!verb && isEveryArticle(prompt)
@@ -118,7 +121,7 @@ export function ArticlesReview({ prompt, feedback, choose, next }: ArticlesRevie
         {feedback && (
           <Feedback correct={feedback.correct}>
             {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{prompt.acceptedAnswers.join(' or ')}</span></span>}
-            <span className="feedback-form" lang="el"> {readings.map(reading => reading.label ? `${reading.phrase}, ${reading.label}` : reading.phrase).join(' · ')}</span>
+            <span className="feedback-form" lang="el"> {readings.map(reading => reading.label ? `${reading.phrase}, ${reading.label}` : reading.phrase).join(' · ')}{readings[0] && <SpeakerButton text={readings[0].phrase} label="Listen to the answer" />}</span>
             <span className="feedback-alternatives"> Meaning: {meaning}</span>
           </Feedback>
         )}

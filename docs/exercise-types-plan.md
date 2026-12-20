@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built, and so is S2, the move of storage to IndexedDB as a fresh start (decisions 11 and 14). Step 5 (the per-word rollup in Statistics), built together with Weak words and Problem words, is next, then Daily Study (the name since decision 12). Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). Listening comes after that: speaker buttons to hear the prompt and the right answer, then a Listening activity (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built, and so is S2, the move of storage to IndexedDB as a fresh start (decisions 11 and 14). Step 5 (the per-word rollup in Statistics), built together with Weak words and Problem words, is next, then Daily Study (the name since decision 12). Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). L1, the speaker buttons to hear the prompt and the right answer, is built, ahead of the order (decision 15). The Listening activity, L2, comes after Daily Study (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 Since step 4, a design review (December 2026) reworked the Study screen and the frame around every activity; the step notes below describe each step as it was built. Today Study goes Practise (activity tiles with an example each), Chapters, a Words row holding word types and tags, Forms, How to answer (only for activities with Answer by), then Session length. Each activity keeps its own Forms preset and Answer by, and presets it cannot use are turned off (Dictionary for Form building and Name the form) rather than giving no prompts. Reviews have a length, a header with Pause and a count, one action bar for Check, Submit and Next, and an end screen with Practise these again; Articles lays all twelve articles out as the article table, and Accent's syllables are buttons in the word itself. The [README](../README.md) describes the current behaviour.
 
@@ -98,6 +98,7 @@ Answers from the learner, 20 December 2026:
 12. **Daily Study:** S3, first planned as Due today, is called Daily Study.
 13. **Listening:** add speaker buttons to hear the prompt and the right answer (L1), then a Listening activity in which the learner hears the prompt without seeing it and gives its meaning (L2, A10). See [Listening](#listening).
 14. **IndexedDB first:** S2 is built before step 5 and S1, as the top priority. Step 5 and S1 are still one change to Statistics, built next, then S3 and L1–L2.
+15. **L1 now, L2 later:** the speaker buttons are built now, ahead of step 5, S1 and S3, since they touch no storage. They read Greek only, never English. The Listening activity (L2) waits until after S3.
 
 ## Order
 
@@ -110,7 +111,8 @@ Answers from the learner, 20 December 2026:
 | S2 (done) | **Storage in IndexedDB**, a fresh start ([S2](#s2-storage-in-indexeddb)) | Room for the whole textbook, and answers that stay quick as it grows. First, as the top priority (decision 14). |
 | 5 + S1 | Per-word rollup in Statistics, with **Weak words** and **Problem words** ([S1](#s1-weak-words-and-problem-words)) | Shows when a word's meaning is known but its forms are not, and gathers the forms that stay hard. One change to Statistics (decision 10). |
 | S3 | **Daily Study** ([S3](#s3-daily-study)) | Remembering words weeks later, not only within a review. |
-| L1–L2 | **Speaker buttons**, then **A10 Listening** ([Listening](#listening)) | Hearing the words: how they are pronounced, and understanding Greek by ear (decision 13). |
+| L1 (done) | **Speaker buttons** ([L1](#l1-speaker-buttons)), built ahead of the order (decision 15) | Hearing how the words are pronounced (decision 13). |
+| L2 | **A10 Listening** ([Listening](#listening)) | Understanding Greek by ear (decision 13). |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
 | later | A9 Table, B1–B4 | Future improvements, or waiting on content. |
 
@@ -296,7 +298,7 @@ The design as planned:
 - **If the database cannot be opened:** the app says so under the header and in Settings, and answers are not saved. There is no `localStorage` fallback: it would keep a second storage path, and the installed apps on both phones always have IndexedDB, as do current Safari and Chrome in private browsing.
 - **Persistent storage:** ask once for persistent storage (`navigator.storage.persist()`) where the browser supports it, so the database is not cleared when the device runs short of space.
 - **Tests:** `fake-indexeddb`, as a development dependency only, gives the jsdom tests an IndexedDB. The first launch removes the old records and keeps settings; counts and schedules survive a reload; an interrupted answer write changes neither the count nor the saved review; a failed write reopens the database and retries once. `e2e:offline` and `e2e:update` still pass.
-- **On the devices:** on the iPhone 15 (Safari and the Home Screen app) and the Pixel 8 Pro (Chrome and the installed app): update, then check that settings are kept, Statistics starts empty, answers count across a relaunch and an offline launch, and launch does not feel slower. On the iPhone, leave the app in the background for a while in the middle of a review, come back, and check that answers still count.
+- **On the devices (still to check):** on the iPhone 15 (Safari and the Home Screen app) and the Pixel 8 Pro (Chrome and the installed app): update, then check that settings are kept, Statistics starts empty, answers count across a relaunch and an offline launch, and launch does not feel slower. On the iPhone, leave the app in the background for a while in the middle of a review, come back, and check that answers still count.
 
 ### S3: Daily Study
 
@@ -320,7 +322,7 @@ The first draft's questions were answered on 15 December 2026 (decisions 7–10)
 
 ## Listening
 
-Status: added to the plan on 20 December 2026 (decision 13); nothing is built yet. It comes after S3 in the order, as the learner confirmed on 20 December 2026, although L1 touches no storage and could come sooner.
+Status: added to the plan on 20 December 2026 (decision 13). L1 is built, ahead of the order (decision 15); L2 comes after S3.
 
 | Step | Contents | Storage change |
 |---|---|---|
@@ -337,6 +339,16 @@ Status: added to the plan on 20 December 2026 (decision 13); nothing is built ye
 
 ### L1: Speaker buttons
 
+Built as described below, in `src/speech.ts` (the only module that touches `speechSynthesis`), `SpeakerButton` and `PromptLine` in `src/components/controls.tsx`, the activity screens, and a Greek voice line in Settings. Details settled while building:
+
+- **Greek only.** A speaker is never shown for English text, and speech uses only a voice whose language is Greek (`el`, `el-GR`, `el_GR`).
+- **Which voice:** chosen automatically. A voice on the device comes first, since it works offline (Chrome on a computer also lists "Google Ελληνικά", which needs a connection); then an enhanced or premium one; then el-GR; then the browser's default. Settings names the voice in use ("The speaker buttons read Greek with Melina (el-GR).") or says none was found and how to add one on an iPhone or Android phone.
+- **One speaker for one text.** The feedback has its own speaker only when its Greek differs from what the prompt's speaker reads: the article with the form in Articles and Meaning (for adjectives), the answer in Form building and Agreement, the Greek in Meaning English to Greek. In Name the form and Spelling the prompt's speaker serves both.
+- **Accent** shows its speaker beside the word once the answer is in, not before.
+- **Agreement's prompt** is read as two items, "καινούριος, το μουσείο"; its answer as one phrase.
+- **Articles' answer** reads the first reading ("η κυρία" for κυρία, nom. or acc. sg.).
+- **Speed and autoplay:** normal speed only, and nothing plays on its own. Both stay open questions below, to settle once the learner has heard the voices on the phones.
+
 - **The right answer:** once the answer is shown, the feedback has a speaker button beside the Greek: the expected answer, in every activity (with its article in Articles and Form building, as the phrase in Agreement). In Meaning, English to Greek, this is the first chance to hear the word.
 - **The prompt:** a speaker button beside Greek prompt text, where hearing it gives nothing away:
   - Meaning, Greek to English: yes. English to Greek: no, the prompt is English.
@@ -346,7 +358,7 @@ Status: added to the plan on 20 December 2026 (decision 13); nothing is built ye
 - **What is spoken:** the Greek as written, a phrase as one phrase. A tap while speaking starts it again; leaving the prompt stops it.
 - **Nothing plays on its own** in L1; whether the right answer should play automatically is an open question.
 - **Tests:** which activities show a prompt button, Accent never before answering, buttons hidden without a Greek voice, and speech stopped on Next and Pause. The speech module is replaced by a stub, since jsdom has no speech synthesis.
-- **On the devices:** on the iPhone 15 and the Pixel 8 Pro, in the browser and the installed app: the voice is Greek and clear, it works offline, and on the iPhone, whether it plays with the ring/silent switch on silent.
+- **On the devices:** on the iPhone 15 and the Pixel 8 Pro, in the browser and the installed app: Settings names a Greek voice, the voice is Greek and clear, it works offline (airplane mode), and on the iPhone, whether it plays with the ring/silent switch on silent.
 
 ### L2: Listening (A10)
 

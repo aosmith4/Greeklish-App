@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useGreekVoice, useSpeech } from '../speech'
 
 /** One choice out of a few, as native radios styled as a segmented control. `twoColumns` puts them in rows of two. An option can be turned off. */
 export function Segmented<T extends string>({ legend, name, value, options, change, hideLegend = false, twoColumns = false }: {
@@ -92,4 +93,33 @@ export function ChipGroup({ label, options, selected, toggle, clear, count, labe
 
 export function toggleValue(values: readonly string[], value: string) {
   return values.includes(value) ? values.filter(v => v !== value) : [...values, value]
+}
+
+/**
+ * A speaker that reads Greek aloud with the device's Greek voice, on a tap only (L1). Without a Greek voice it is not
+ * shown. A tap while it speaks starts again. Only ever give it Greek text.
+ */
+export function SpeakerButton({ text, label = 'Listen' }: { text: string; label?: string }) {
+  const speech = useSpeech()
+  const voice = useGreekVoice()
+  if (!voice || !text.trim()) return null
+  return (
+    <button type="button" className="speaker-button" lang="en" aria-label={label} title={label} onClick={() => speech.speak(text)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
+        <path d="M15.5 9a4 4 0 0 1 0 6" />
+        <path d="M18 6.5a7.5 7.5 0 0 1 0 11" />
+      </svg>
+    </button>
+  )
+}
+
+/** A review prompt's heading with a speaker beside it when `speak` is given: the Greek to read aloud. */
+export function PromptLine({ speak, children }: { speak?: string; children: ReactNode }) {
+  return (
+    <div className="prompt-line">
+      {children}
+      {speak && <SpeakerButton text={speak} />}
+    </div>
+  )
 }
