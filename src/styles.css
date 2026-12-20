@@ -279,6 +279,16 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .summary-none { margin: 1.25rem 0 0; }
 .prompt-text { font-size: clamp(1.6rem, 8vw, 2.25rem); font-weight: 600; line-height: 1.2; margin-bottom: .75rem; overflow-wrap: anywhere; }
 .prompt-text[lang="el"] { font-weight: 500; }
+/* A prompt and its speaker (L1): the speaker keeps to the right of the first line, however the prompt wraps. */
+.prompt-line { align-items: flex-start; display: flex; gap: .5rem; }
+.prompt-line > .prompt-text { flex: 1; min-width: 0; }
+.speaker-button { align-items: center; background: transparent; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--accent-text); display: inline-flex; flex: none; height: 44px; justify-content: center; padding: 0; width: 44px; }
+.speaker-button svg { height: 22px; width: 22px; }
+.speaker-button:active { background: var(--track); }
+/* In feedback: the Greek answer and its speaker on one row, the speaker on the right under the prompt's. */
+.feedback-form:has(> .speaker-button) { align-items: center; display: flex; gap: .75rem; justify-content: space-between; }
+.feedback .speaker-button { height: 40px; margin: -.25rem 0; width: 40px; }
+.feedback .speaker-button svg { height: 20px; width: 20px; }
 .form-hint { color: var(--accent-text); font-size: .9375rem; font-weight: 600; margin: 0 0 1.25rem; }
 /* A grammar label a tap spells out; its hit area reaches past the text without moving it. */
 .grammar-label { background: none; border: 0; color: inherit; font: inherit; margin: -.55rem -.25rem; padding: .55rem .25rem; }

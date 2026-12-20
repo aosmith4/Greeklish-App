@@ -3,7 +3,7 @@ import type { ReviewPrompt } from '../reviewEngine'
 import { meaningOf } from '../spelling'
 import { formLabelLong } from '../vocab/hints'
 import { Feedback, NextButton } from './ActionBar'
-import { GrammarLabel } from './controls'
+import { GrammarLabel, PromptLine } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 interface AccentReviewProps {
@@ -43,13 +43,16 @@ export function AccentReview({ prompt, feedback, choose, next }: AccentReviewPro
     <>
       <section className="card review-card" aria-labelledby="review-title">
         <p className="eyebrow">Accent</p>
-        {word ? (
-          <h2 id="review-title" className="prompt-text accent-word" lang="el">
-            {word.before}
-            <span className="syllables" role="group" aria-label="Syllables">{buttons.map((button, index) => syllableButton(button, index, true))}</span>
-            {word.after}
-          </h2>
-        ) : <h2 id="review-title" className="prompt-text" lang="el">{feedback ? entry.greek : prompt.promptText}</h2>}
+        {/* No speaker before the answer: hearing the word gives the stress away. After it, the word can be heard. */}
+        <PromptLine speak={feedback ? entry.greek : undefined}>
+          {word ? (
+            <h2 id="review-title" className="prompt-text accent-word" lang="el">
+              {word.before}
+              <span className="syllables" role="group" aria-label="Syllables">{buttons.map((button, index) => syllableButton(button, index, true))}</span>
+              {word.after}
+            </h2>
+          ) : <h2 id="review-title" className="prompt-text" lang="el">{feedback ? entry.greek : prompt.promptText}</h2>}
+        </PromptLine>
         <p className="spelling-meaning">
           {meaningOf(entry)}
           {prompt.hint && <> · <GrammarLabel key={prompt.attempt} short={prompt.hint} long={formLabelLong(entry.features, entry.pos)} /></>}

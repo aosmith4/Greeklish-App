@@ -2,7 +2,7 @@ import type { ReviewPrompt } from '../reviewEngine'
 import { GAP, meaningOf } from '../spelling'
 import { formLabelLong } from '../vocab/hints'
 import { Feedback, NextButton } from './ActionBar'
-import { GrammarLabel } from './controls'
+import { GrammarLabel, PromptLine } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 interface SpellingReviewProps {
@@ -38,7 +38,10 @@ export function SpellingReview({ prompt, feedback, choose, next }: SpellingRevie
     <>
       <section className="card review-card" aria-labelledby="review-title">
         <p className="eyebrow">Spelling</p>
-        <h2 id="review-title" className="prompt-text" lang="el">{word(Boolean(feedback))}</h2>
+        {/* The whole word, gap filled: every spelling offered sounds the same, so hearing it gives nothing away. */}
+        <PromptLine speak={entry.greek}>
+          <h2 id="review-title" className="prompt-text" lang="el">{word(Boolean(feedback))}</h2>
+        </PromptLine>
         <p className="spelling-meaning">
           {meaningOf(entry)}
           {prompt.hint && <> · <GrammarLabel key={prompt.attempt} short={prompt.hint} long={formLabelLong(entry.features, entry.pos)} /></>}

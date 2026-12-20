@@ -3,6 +3,7 @@ import type { GrammarGroup } from '../nameTheForm'
 import type { ReviewPrompt } from '../reviewEngine'
 import { customGroupLabels } from './types'
 import { ActionBar, Feedback, NextButton } from './ActionBar'
+import { PromptLine } from './controls'
 import type { Feedback as FeedbackState } from './types'
 
 interface NameFormReviewProps {
@@ -51,7 +52,10 @@ export function NameFormReview({ prompt, feedback, choose, next }: NameFormRevie
     <>
       <section className="card review-card" aria-labelledby="review-title">
         <p className="eyebrow">Name the form</p>
-        <h2 id="review-title" className="prompt-text" lang="el">{prompt.promptText}</h2>
+        {/* The form on screen is the answer's Greek too, so one speaker serves the prompt and the feedback. */}
+        <PromptLine speak={prompt.promptText}>
+          <h2 id="review-title" className="prompt-text" lang="el">{prompt.promptText}</h2>
+        </PromptLine>
         {prompt.entry.wordGreek !== prompt.entry.greek && <p className="name-source">from <span lang="el">{prompt.entry.wordGreek}</span></p>}
         <p className="articles-question">Which form is it?</p>
         <div className="answer-rows">

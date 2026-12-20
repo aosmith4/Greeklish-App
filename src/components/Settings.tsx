@@ -4,6 +4,7 @@ import { hintPreferences, palettes, UNSAVED_NOTE } from './types'
 import { InstallHelp, type BeforeInstallPromptEvent, type InstallEnvironment } from './InstallHelp'
 import { buildInfo, formatBuildMarker, type BuildInfo } from '../buildInfo'
 import type { PwaUpdateState } from '../pwaUpdate'
+import { useGreekVoice, type VoiceInfo } from '../speech'
 import { summarizeContentStatus, type VocabularyLoadState } from '../vocabulary'
 
 interface SettingsProps {
@@ -28,6 +29,7 @@ const appearances: readonly { value: AppearancePreference; label: string }[] = [
 ]
 
 export function Settings({ appearance, saving = true, status, update, hints, palette, install, updateState, build = buildInfo }: SettingsProps) {
+  const voice = useGreekVoice()
   return (
     <section className="card" aria-labelledby="settings-title">
       <p className="eyebrow">Preferences</p>
@@ -53,6 +55,8 @@ export function Settings({ appearance, saving = true, status, update, hints, pal
           <p className="note">A hint such as "acc. pl." says which form is wanted. It is always shown when the prompt would otherwise have more than one answer.</p>
         </>
       )}
+      <h3>Greek voice</h3>
+      <GreekVoice voice={voice} />
       <h3>Saved on this device</h3>
       <p className="intro saving-status" role="status">{saving ? 'Progress and your review are saved on this device.' : UNSAVED_NOTE}</p>
       <h3>Vocabulary status</h3>
@@ -62,6 +66,23 @@ export function Settings({ appearance, saving = true, status, update, hints, pal
       <p className="intro build-marker">Version {formatBuildMarker(build)}</p>
       <p className="intro update-status" role="status">{updateState?.waiting ? 'Update ready. Use "Update now" in the banner, or it applies at the next launch.' : 'No update waiting.'}</p>
     </section>
+  )
+}
+
+/** Which voice the speaker buttons use, or why there are none and how to add one. */
+function GreekVoice({ voice }: { voice?: VoiceInfo }) {
+  if (voice) {
+    return (
+      <p className="intro greek-voice" role="status">
+        The speaker buttons read Greek with {voice.name} ({voice.lang}){voice.offline ? '.' : ', which needs an internet connection.'}
+      </p>
+    )
+  }
+  return (
+    <>
+      <p className="intro greek-voice" role="status">No Greek voice was found on this device, so the speaker buttons are hidden.</p>
+      <p className="note">To add one on an iPhone: Settings, Accessibility, Spoken Content, Voices, Greek. On Android: Settings, System, Languages, Text-to-speech output, then install Greek voice data for Speech Services by Google. Then reopen the app.</p>
+    </>
   )
 }
 

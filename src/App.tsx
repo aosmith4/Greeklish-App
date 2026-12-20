@@ -18,6 +18,7 @@ import { ReviewHeader } from './components/ReviewHeader'
 import { SessionSummary } from './components/SessionSummary'
 import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
+import { getDefaultSpeech, SpeechContext, type Speech } from './speech'
 import { activities, UNSAVED_NOTE, type TabView, type View } from './components/types'
 import { activityEntries, advanceActiveReview, answeredCount, hasResumableReview, isFinished, resumableReview, resumeActiveReview, startActiveReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { openDatabase, requestPersistence, type Database } from './database'
@@ -39,9 +40,16 @@ export interface AppProps {
   readonly createSessionId?: () => string
   /** Service-worker update state and actions; defaults to the real implementation. Tests inject a fake driver. */
   readonly pwaUpdate?: PwaUpdate
+  /** The device's Greek voice, for the speaker buttons; defaults to the browser's. Tests inject a fake driver. */
+  readonly speech?: Speech
 }
 
-export function App({ storage, database, loadOptions, now, random, createSessionId, pwaUpdate }: AppProps) {
+export function App({ speech, ...props }: AppProps) {
+  const voice = useMemo(() => speech ?? getDefaultSpeech(), [speech])
+  return <SpeechContext.Provider value={voice}><Learner {...props} speech={voice} /></SpeechContext.Provider>
+}
+
+function Learner({ storage, database, loadOptions, now, random, createSessionId, pwaUpdate, speech }: Omit<AppProps, 'speech'> & { readonly speech: Speech }) {
   const updates = useMemo(() => pwaUpdate ?? getDefaultPwaUpdate(), [pwaUpdate])
   const updateState = useSyncExternalStore(updates.subscribe, updates.getState)
   const opening = useMemo(() => database ?? openDatabase(), [database])
@@ -115,6 +123,7 @@ export function App({ storage, database, loadOptions, now, random, createSession
 
   // Leaving a review never ends it: the saved session stays in storage so it can be resumed.
   const leaveReview = () => {
+    speech.stop()
     setActive(undefined)
     setAnswer('')
     setResumable(entries && options && context ? savedReviewSummary(entries, options, context) : undefined)
@@ -177,6 +186,7 @@ export function App({ storage, database, loadOptions, now, random, createSession
 
   const next = () => {
     if (!active?.feedback) return
+    speech.stop()
     // The last prompt of a review with a length: show how it went. A finished review is not resumed.
     if (isFinished(active)) {
       void context.store.clearSession()
