@@ -9,13 +9,13 @@ const http = require('node:http')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
+const { dumpDatabase, settleWrites } = require('./e2e-storage.cjs')
 
 const ROOT = path.join(__dirname, '..')
 const PORT = 4180
 const BASE = `http://localhost:${PORT}/Greeklish-App/`
 const SHOTS = process.env.E2E_SHOTS || path.join(os.tmpdir(), 'greeklish-update-shots')
-const KEYS = ['greek-learning-app.local-state.settings.v1', 'greek-learning-app.local-state.progress.v1', 'greek-learning-app.local-state.saved-session.v1']
-const CACHE_KEY = 'greek-learning-app.vocabulary-cache.v2'
+const SETTINGS_KEY = 'greek-learning-app.local-state.settings.v1'
 const results = []
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`) }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -33,6 +33,8 @@ const server = http.createServer((req, res) => {
 })
 
 const nav = (page, name) => page.locator('nav').getByRole('button', { name, exact: true })
+// The tabs are hidden during a review; Pause goes back to Study with the review saved.
+const pause = (page) => page.getByRole('button', { name: 'Pause', exact: true }).click()
 const registrationState = (page) => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { waiting: Boolean(r && r.waiting), installing: Boolean(r && r.installing), active: Boolean(r && r.active) } })
 const triggerUpdate = (page) => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update() })
 const triggerVisibility = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
@@ -59,7 +61,16 @@ async function install(browser, label, viewport = { width: 393, height: 852 }) {
   return { context, page, controlled }
 }
 const counter = (page) => { const c = { navs: 0 }; page.on('framenavigated', (f) => { if (f === page.mainFrame()) c.navs += 1 }); return c }
-const snapshot = (page) => page.evaluate(([keys, cache]) => ({ keys: keys.map((k) => localStorage.getItem(k)), vocab: JSON.stringify((JSON.parse(localStorage.getItem(cache) || '{}')).sources) }), [KEYS, CACHE_KEY])
+// Settings (localStorage), progress and the saved review (IndexedDB) as text, and the cached vocabulary sources.
+const snapshot = async (page) => {
+  await settleWrites(page)
+  const db = await dumpDatabase(page)
+  const settings = await page.evaluate((key) => localStorage.getItem(key), SETTINGS_KEY)
+  return {
+    keys: [settings, db && Object.keys(db.progress).length ? JSON.stringify(db.progress) : null, db?.session.current ? JSON.stringify(db.session.current) : null],
+    vocab: JSON.stringify(db?.vocabulary.current?.sources),
+  }
+}
 
 const builds = {}
 let tmp
@@ -74,7 +85,7 @@ async function scenarioTapAndData(browser) {
   const promptText = await page.locator('#review-title').innerText()
   await page.locator('.choice').first().click()
   await page.locator('.feedback').waitFor()
-  await nav(page, 'Study').click()
+  await pause(page)
   const before = await snapshot(page)
   await page.evaluate(() => { window.__tab = 'same-tab' })
   served = builds.v2
@@ -85,16 +96,23 @@ async function scenarioTapAndData(browser) {
   check('(1) banner has role=status, aria-live=polite, no review note outside review', (await banner.getAttribute('role')) === 'status' && (await banner.getAttribute('aria-live')) === 'polite' && !/unsent typed answer/.test(await banner.innerText()))
 
   await page.getByRole('button', { name: 'Update now' }).click()
-  await waitFor(() => page.locator('nav').count().then((n) => n === 1).catch(() => false) && nc.navs >= 1)
+  // The app comes back where it was: on Study, or (as it does after a reload) in the review it resumed.
+  await waitFor(() => page.locator('nav, #review-title').count().then((n) => n >= 1).catch(() => false) && nc.navs >= 1)
   await sleep(2500)
   check('(2) tap Update: the page reloaded exactly once and never again', nc.navs === 1, `navigations=${nc.navs}`)
-  const m = await marker(page)
-  check('(2) Settings shows the v2 marker, no banner left', /\(v2\)/.test(m) && (await page.locator('.update-banner').count()) === 0, m)
   const after = await snapshot(page)
   check('(3) settings, progress and saved session are byte-identical after the update; vocabulary sources unchanged', JSON.stringify(after.keys) === JSON.stringify(before.keys) && after.vocab === before.vocab && before.keys.every(Boolean))
-  const resumeVisible = await page.getByRole('button', { name: 'Resume', exact: true }).count()
-  if (resumeVisible) await page.getByRole('button', { name: 'Resume', exact: true }).click()
-  const resumed = await page.locator('#review-title').count() ? await page.locator('#review-title').innerText() : ''
+  let resumed = ''
+  if (await page.locator('#review-title').count()) {
+    resumed = await page.locator('#review-title').innerText()
+    await pause(page)
+  }
+  const m = await marker(page)
+  check('(2) Settings shows the v2 marker, no banner left', /\(v2\)/.test(m) && (await page.locator('.update-banner').count()) === 0, m)
+  if (!resumed) {
+    await page.getByRole('button', { name: 'Resume', exact: true }).click()
+    resumed = await page.locator('#review-title').innerText()
+  }
   check('(3) Resume still works and shows the same prompt', resumed === promptText, `${promptText} -> ${resumed}`)
   await context.close()
 }
@@ -252,7 +270,7 @@ async function scenarioLayout(browser) {
       await page.locator('.choice').first().click()
       await page.locator('.feedback').waitFor()
       await assertLayout(`${tagBase} review-mc-feedback`)
-      await nav(page, 'Study').click()
+      await pause(page)
       // typed review
       await page.getByRole('radio', { name: 'Exact typing' }).check()
       await page.getByRole('button', { name: 'Start', exact: true }).click()
@@ -262,7 +280,7 @@ async function scenarioLayout(browser) {
       await page.getByRole('button', { name: 'Submit answer' }).click()
       await page.locator('.feedback').waitFor()
       await assertLayout(`${tagBase} review-typed-feedback`)
-      await nav(page, 'Study').click()
+      await pause(page)
     }
   }
   check('banner layout at 360x740, 393x852, 412x915 x light/dark/system(light,dark) x Study/Review(mc,typed,feedback): in flow under the header, no overlap with Submit/Next/inputs/choices, Update button >= 44x44, no horizontal overflow', failures === 0, `${combos} states checked, ${failures} problems; screenshots in ${SHOTS}`)

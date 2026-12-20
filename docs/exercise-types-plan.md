@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built; S2, the move of storage to IndexedDB as a fresh start (decision 11), is next (decision 14). Step 5 (the per-word rollup in Statistics), built together with Weak words and Problem words, follows, then Daily Study (the name since decision 12). Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). Listening comes after that: speaker buttons to hear the prompt and the right answer, then a Listening activity (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built, and so is S2, the move of storage to IndexedDB as a fresh start (decisions 11 and 14). Step 5 (the per-word rollup in Statistics), built together with Weak words and Problem words, is next, then Daily Study (the name since decision 12). Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). Listening comes after that: speaker buttons to hear the prompt and the right answer, then a Listening activity (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 Since step 4, a design review (December 2026) reworked the Study screen and the frame around every activity; the step notes below describe each step as it was built. Today Study goes Practise (activity tiles with an example each), Chapters, a Words row holding word types and tags, Forms, How to answer (only for activities with Answer by), then Session length. Each activity keeps its own Forms preset and Answer by, and presets it cannot use are turned off (Dictionary for Form building and Name the form) rather than giving no prompts. Reviews have a length, a header with Pause and a count, one action bar for Check, Submit and Next, and an end screen with Practise these again; Articles lays all twelve articles out as the article table, and Accent's syllables are buttons in the word itself. The [README](../README.md) describes the current behaviour.
 
@@ -107,7 +107,7 @@ Answers from the learner, 20 December 2026:
 | 2 (done) | **A2 Form building** + **A3 Name the form** | Declining words. Both use one engine. |
 | 3 (done) | **A5 Spelling** + **A4 Accent** | Spelling and accents: the errors Exact typing catches and Typing forgives. |
 | 4 (done) | **A6 Agreement** | Declining and articles together, on top of step 2. |
-| S2 | **Storage in IndexedDB**, a fresh start ([S2](#s2-storage-in-indexeddb)) | Room for the whole textbook, and answers that stay quick as it grows. First, as the top priority (decision 14). |
+| S2 (done) | **Storage in IndexedDB**, a fresh start ([S2](#s2-storage-in-indexeddb)) | Room for the whole textbook, and answers that stay quick as it grows. First, as the top priority (decision 14). |
 | 5 + S1 | Per-word rollup in Statistics, with **Weak words** and **Problem words** ([S1](#s1-weak-words-and-problem-words)) | Shows when a word's meaning is known but its forms are not, and gathers the forms that stay hard. One change to Statistics (decision 10). |
 | S3 | **Daily Study** ([S3](#s3-daily-study)) | Remembering words weeks later, not only within a review. |
 | L1–L2 | **Speaker buttons**, then **A10 Listening** ([Listening](#listening)) | Hearing the words: how they are pronounced, and understanding Greek by ear (decision 13). |
@@ -207,7 +207,7 @@ Built in `src/agreement.ts` (nouns, phrases, wrong choices, which forms), `creat
 
 ## Scheduling and storage
 
-Status: planned 15 December 2026 (decisions 6–10); S2 made a fresh start on 20 December 2026 (decision 11). Nothing is built yet.
+Status: planned 15 December 2026 (decisions 6–10); S2 made a fresh start on 20 December 2026 (decision 11). S2 is built; S1 and S3 are not.
 
 A missed form comes back within its review, but nothing brings a word back days later, and nothing gathers the forms that stay hard across reviews. Three steps add that:
 
@@ -254,6 +254,20 @@ S1 is built together with step 5, the per-word rollup, as one change to the Stat
 - **Tests:** the ranking with few answers; activities kept apart; forms outside the Study choices left out; a Weak words review grades against the chosen chapters' forms; both problem-word thresholds at their boundaries; a set-aside form is left out of the queue but still decides accepted answers, in that activity only.
 
 ### S2: Storage in IndexedDB
+
+Built as described below, in `src/database.ts` (the only module that touches IndexedDB), `src/learnerStore.ts` (progress and the saved review in memory), `src/schedule.ts` (the local day and the schedule rules) and `src/localState.ts` (the record format, the removal of the old keys). Details settled while building:
+
+- **An in-memory store between the app and the database.** `src/learnerStore.ts` reads progress, the saved review and `lastAttemptId` once at launch and keeps them in memory. Every change updates memory at once and queues the database write, which returns whether it worked; Study, a review and Statistics read memory synchronously, so nothing in a review waits for the database.
+- **The loading screen waits for progress too.** Progress is read while the vocabulary is fetched, so this adds no wait in practice, and it avoids drawing Study for a moment before a saved review reopens. Measured in Chromium on a laptop with every one of today's 11,295 forms answered: reading progress takes about 0.28 s and launch to Study about 0.37 s, against 0.2 s with no progress. Reading 23,500 records (the projection for the whole textbook) takes about 0.6–0.75 s. Grouping by word is still the fallback if the phones feel slow.
+- **Retry once.** A write that fails (the transaction cannot be started, or it aborts or errors) closes the connection, reopens it and tries once more; only then does it count as failed. A closed connection (`onclose`, or `onversionchange` when another tab or a script deletes the database) is marked stale, and the next write reopens it first.
+- **Answers that could not be saved go with the next one.** A form whose answer write failed is kept in an unsaved set and written with the next answer, so it counts once saving works again, as it did with `localStorage`.
+- **Opening gives up after 5 s,** as a guard against the old WebKit bug where `open` never answers; that counts as a database that cannot be opened.
+- **Reset waits for the database.** Reset progress clears the `progress` store and only then clears the numbers on screen; a failed reset leaves them. `lastAttemptId` is kept, so an answer recorded just before a reset cannot be counted again.
+- **The write is not instant.** An answer reaches the database about 7–8 ms after the tap (measured in Chromium). A page torn down inside that window loses that one answer; with `localStorage` the write was synchronous. The device checks below cover the backgrounded iPhone case.
+- **The schedule from the first answer:** `STEPS` is 1, 3, 7, 14, 28, 56 and 84 days. A wrong answer sets the run to 0, due the next day; a right one when due (or with no schedule yet) adds 1 to the run and sets the due day `STEPS[run]` days on. A right answer before the due day changes nothing. A right answer by Choices goes no further than run 2; past that it keeps its run and is due in 7 days. Tapping activities (Articles, Name the form, Spelling, Accent) count as typed answers. The day comes from the answer's own time, as a local calendar day.
+- **Tests:** the jsdom tests get a fresh fake IndexedDB each (`src/test/setup.ts`), and `src/test/database.ts` waits for its queued work, since React's `act()` does not. `e2e:kit` has a new scenario that upgrades from the last build before S2 (`SOURCE_REF=58e8573`): settings kept, the old keys removed, Statistics empty, no Resume, and an answer on the new build kept across a relaunch. The owner guide's console snippets (`snapshot`, `export`) now read the database.
+
+The design as planned:
 
 - **What is kept there:** the vocabulary copy, progress, the saved review and the set-aside list. Settings stay in `localStorage`. They are small, and they are read before the first render, so the palette and appearance are right from the start. The `sessionStorage` update guard does not change.
 - **One module:** a new `src/database.ts` is the only module that touches IndexedDB, as `src/pwaUpdate.ts` is for the service worker. The storage functions take the database as a parameter, as they take `StorageLike` today, so tests can pass their own.
