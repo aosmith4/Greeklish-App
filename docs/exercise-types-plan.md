@@ -1,6 +1,6 @@
 # Exercise types: plan
 
-Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built, and so are S2, the move of storage to IndexedDB as a fresh start (decisions 11 and 14), and step 5, the per-word rollup in Statistics, built together with Weak words and Problem words (S1). Daily Study (the name since decision 12) is next. Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). L1, the speaker buttons to hear the prompt and the right answer, is built, ahead of the order (decision 15). The Listening activity, L2, comes after Daily Study (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
+Status: steps 1 (Articles and pronouns, and the activity plumbing), 2 (Form building and Name the form), 3 (Spelling and Accent) and 4 (Agreement) are built, and so are S2, the move of storage to IndexedDB as a fresh start (decisions 11 and 14), and step 5, the per-word rollup in Statistics, built together with Weak words and Problem words (S1), and Daily Study (S3, the name since decision 12). That completes the plan for reviews over days. Together they make up the plan for reviews over days agreed on 15 December 2026: see [Scheduling and storage](#scheduling-and-storage). L1, the speaker buttons to hear the prompt and the right answer, is built, ahead of the order (decision 15). The Listening activity, L2, comes after Daily Study (decision 13; see [Listening](#listening)). The learner's priorities are recorded under Decisions. It lists the exercise types worth adding, what each one needs from the data and the code, and a suggested order. When a decision is made or changed, update this file in the same commit, as with [vocabulary-model.md](vocabulary-model.md).
 
 Since step 4, a design review (December 2026) reworked the Study screen and the frame around every activity; the step notes below describe each step as it was built. Today Study goes Practise (activity tiles with an example each), Chapters, a Words row holding word types and tags, Forms, How to answer (only for activities with Answer by), then Session length. Each activity keeps its own Forms preset and Answer by, and presets it cannot use are turned off (Dictionary for Form building and Name the form) rather than giving no prompts. Reviews have a length, a header with Pause and a count, one action bar for Check, Submit and Next, and an end screen with Practise these again; Articles lays all twelve articles out as the article table, and Accent's syllables are buttons in the word itself. The [README](../README.md) describes the current behaviour.
 
@@ -110,7 +110,7 @@ Answers from the learner, 20 December 2026:
 | 4 (done) | **A6 Agreement** | Declining and articles together, on top of step 2. |
 | S2 (done) | **Storage in IndexedDB**, a fresh start ([S2](#s2-storage-in-indexeddb)) | Room for the whole textbook, and answers that stay quick as it grows. First, as the top priority (decision 14). |
 | 5 + S1 (done) | Per-word rollup in Statistics, with **Weak words** and **Problem words** ([S1](#s1-weak-words-and-problem-words)) | Shows when a word's meaning is known but its forms are not, and gathers the forms that stay hard. One change to Statistics (decision 10). |
-| S3 | **Daily Study** ([S3](#s3-daily-study)) | Remembering words weeks later, not only within a review. |
+| S3 (done) | **Daily Study** ([S3](#s3-daily-study)) | Remembering words weeks later, not only within a review. |
 | L1 (done) | **Speaker buttons** ([L1](#l1-speaker-buttons)), built ahead of the order (decision 15) | Hearing how the words are pronounced (decision 13). |
 | L2 | **A10 Listening** ([Listening](#listening)) | Understanding Greek by ear (decision 13). |
 | 6 | **A7 Numbers**, **A8 Matching** | Not on the priority list. Numbers would also close DEF-007. |
@@ -209,7 +209,7 @@ Built in `src/agreement.ts` (nouns, phrases, wrong choices, which forms), `creat
 
 ## Scheduling and storage
 
-Status: planned 15 December 2026 (decisions 6–10); S2 made a fresh start on 20 December 2026 (decision 11). S2 and S1 are built; S3 is not.
+Status: planned 15 December 2026 (decisions 6–10); S2 made a fresh start on 20 December 2026 (decision 11). S2, S1 and S3 are built.
 
 A missed form comes back within its review, but nothing brings a word back days later, and nothing gathers the forms that stay hard across reviews. Three steps add that:
 
@@ -316,6 +316,17 @@ The design as planned:
 - **On the devices (still to check):** on the iPhone 15 (Safari and the Home Screen app) and the Pixel 8 Pro (Chrome and the installed app): update, then check that settings are kept, Statistics starts empty, answers count across a relaunch and an offline launch, and launch does not feel slower. On the iPhone, leave the app in the background for a while in the middle of a review, come back, and check that answers still count.
 
 ### S3: Daily Study
+
+Built as described below, in `src/dailyStudy.ts` (what is due, the order of a review, when the next forms are), the Daily Study section of Study, and `startDaily` in `src/App.tsx`, which shares `everyChapter` with Statistics' Practise these. The schedule itself was built with S2 (`src/schedule.ts`) and is unchanged. Details settled while building:
+
+- **On Study:** a Daily Study section under the Resume strip, above Start again: one button per activity with forms due, its name and count ("Meaning 34", "Articles & pronouns 12"), then "Forms due for review today, from every chapter. A tap reviews an activity’s 20 most overdue; the rest stay due." With nothing due: "Nothing due today. 8 due tomorrow." ("in 5 days" further off; a form due in two activities counts twice). Hidden until a form has a schedule, set-aside forms not counted.
+- **Counts come from the schedules alone,** one pass over progress in memory, over the forms in the vocabulary. Working out every activity's form pool over the whole vocabulary takes about 0.8 s on a development machine (Accent alone about 0.4 s), too slow for every visit to Study, so a tap works out only that activity's pool. A due form the activity can no longer ask (Form building by Choices needs three different forms) is then left out, and if none is left Study says so instead of starting.
+- **Most overdue first:** by due day, then the shorter run (the form less well known), then vocabulary order. The review takes the first, up to the session length (all of them with no limit), one prompt each, and ends with the usual results, as a Weak words review does. Missed forms come back within it and count as prompts, so a form queued last can stay due for the next day.
+- **Today** is read from the clock each time Study is drawn, so a Study left open past midnight counts the new day's forms on its next draw.
+- **The review** is saved like any other, with no chapters in its selection, so Resume and the end screen name it "Meaning in all chapters". It is not a setup for Start again, and Study's own choices are not changed.
+- **Tests:** `src/dailyStudy.test.ts` (due on the day and after, activities apart, never answered never due, set aside never due, forms gone from the vocabulary, next due, most overdue first) and `src/App.daily.test.tsx` (hidden before any schedule, counts over every chapter, a review graded against every chapter, the session length cap, the day turning over at local midnight, Put back). The schedule rules, Choices up to and past 1 week, the tapping activities and the local day across time zones are tested in `src/schedule.test.ts` since S2.
+
+The design as planned:
 
 - **What is scheduled:** each form, separately in each activity it has been answered in, using `s` from S2. A form never answered in an activity is never due there; new words come in through ordinary reviews by chapter. A set-aside form is not due until it is put back.
 - **The steps (decision 9):** 1 day after a miss; then 3 days, 1 week, 2 weeks, 4 weeks, 8 weeks and 12 weeks. A form that reaches 12 weeks stays there. The steps are one constant, so they can be tuned later.

@@ -27,6 +27,8 @@ import { applySetup, chooseActivity, defaultLearnerSettings, loadSettings, noneS
 import type { RandomSource } from './reviewEngine'
 import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, inChapters, reconcileLearnerSettings, type VocabularyFilterOptions } from './selection'
 import { queueable, weakForms } from './weakWords'
+import { dailyStudy, dueForms } from './dailyStudy'
+import { localDay } from './schedule'
 import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyEntry, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps {
@@ -90,6 +92,11 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
   // during a review.
   const progress = view === 'study' ? store?.progress : undefined
   const weak = useMemo(() => progress ? weakForms(eligible, progress, settings.activity, setAside) : [], [eligible, progress, settings.activity, setAside])
+  // Daily Study: what is due today in each activity, from every chapter. Today is read on every draw of Study, so a
+  // Study left open past midnight counts the new day's forms on its next draw.
+  const today = localDay((now ?? (() => new Date()))())
+  const entryIds = useMemo(() => new Set((entries ?? []).map(entry => entry.id)), [entries])
+  const daily = useMemo(() => progress && dailyStudy(progress, entryIds, setAside, today), [progress, entryIds, setAside, today])
 
   useEffect(() => {
     let mounted = true
@@ -207,10 +214,24 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
    * Direction are the activity's own. False when the activity can use none of them now.
    */
   const practiseForms = (activity: Activity, entryIds: readonly string[]): boolean => {
-    const chosen: LearnerSettings = { ...chooseActivity(settings, activity), selectedChapters: [], selectedWordTypes: [], selectedTags: [], formsPreset: 'all', customForms: {} }
-    const pool = activityEntries(entries, chosen, wordForms, spellings, entries)
+    const { chosen, pool } = everyChapter(activity)
     const ids = new Set(entryIds)
     return startFocused(chosen, pool, pool.filter(entry => ids.has(entry.id)))
+  }
+  /** Daily Study: the most overdue forms of one activity, from every chapter, up to the session length. */
+  const startDaily = (activity: Activity): boolean => {
+    const { chosen, pool } = everyChapter(activity)
+    const due = dueForms(pool, store.progress, activity, setAside, today)
+    return startFocused(chosen, pool, due.slice(0, chosen.sessionLength || due.length))
+  }
+  /**
+   * The Study choices for a review of one activity over every chapter, whatever Study's chapters, word types, tags
+   * and forms are, and every form that activity can use, which decide wrong choices, hints and accepted answers.
+   * Answer by and Direction are the activity's own (what it last used); Study's choices are not changed.
+   */
+  function everyChapter(activity: Activity): { chosen: LearnerSettings; pool: readonly VocabularyEntry[] } {
+    const chosen: LearnerSettings = { ...chooseActivity(settings, activity), selectedChapters: [], selectedWordTypes: [], selectedTags: [], formsPreset: 'all', customForms: {} }
+    return { chosen, pool: activityEntries(entries!, chosen, wordForms, spellings, entries) }
   }
   const setFormAside = (activity: Activity, entryId: string, aside: boolean) => {
     const saved = store.setFormAside(activity, entryId, aside)
@@ -279,7 +300,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {!store.available && <p className="content-status save-warning" role="alert">{UNSAVED_NOTE}</p>}
       {store.available && saveFailed && <p className="content-status save-warning" role="alert">Your answers can’t be saved on this device right now, so progress from here on may be lost. The phone may be low on storage, or this may be a private browsing window.</p>}
-      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={queue.length} allSetAside={queue.length === 0 && eligible.length > 0} weakCount={weak.length} startWeak={startWeak} update={update} start={start} startSetup={startSetup} resumable={resumable} resume={resume} />}
+      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={queue.length} allSetAside={queue.length === 0 && eligible.length > 0} weakCount={weak.length} startWeak={startWeak} daily={daily} today={today} startDaily={startDaily} update={update} start={start} startSetup={startSetup} resumable={resumable} resume={resume} />}
       {view === 'statistics' && <Statistics entries={entries} store={store} exercises={() => navigate('study')} setAside={setAside} setFormAside={setFormAside} practise={practiseForms} />}
       {view === 'summary' && done && <SessionSummary done={done} entries={entries} options={options} practiseMissed={practiseMissed} startAnother={startAnother} study={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} saving={store.available} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}
