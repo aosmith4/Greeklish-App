@@ -82,6 +82,10 @@ _Avoid_: attempt accuracy
 The persisted ordered set of upcoming eligible vocabulary entries, including reintroduced missed entries. A review of the forms missed in another review queues only those, while that review's eligible entries still decide wrong choices, hints and accepted answers.
 _Avoid_: session history
 
+**Daily Study**:
+A review of the forms due today in one activity, from every chapter, most overdue first, up to the session length. A form is due in an activity once it has been answered there and its next review day, set by its run of right answers, has come.
+_Avoid_: due today, flashcards, spaced repetition deck
+
 **Weak words**:
 The forms of the current exercise selection missed at least once in the chosen activity, ranked worst first by first-attempt accuracy with an allowance for few answers. Study offers a review of the worst of them, one prompt each, up to the session length.
 _Avoid_: mistakes, hard words

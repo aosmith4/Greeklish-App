@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { chooseActivity, presetUsable, sameSetup, setupOf, usesAnswerBy, type Activity, type RecentSetup, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference, type SessionLength } from '../localState'
 import { countStudyOptions, describeChapters, inChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
+import { describeNext, type DailyStudy } from '../dailyStudy'
 import { ChipGroup, Segmented, Tiles, toggleValue } from './controls'
 import { activities, activityNotes, activityTiles, agreementLevelNotes, answerSummary, customGroupLabels, customValueLabel, directions, formLevelNotes, formsPresets, formsPresetSummary, levelNotes, levels, sessionLengths, tagLabel, wordTypeLabel } from './types'
 
@@ -17,6 +18,12 @@ interface StudyProps {
   weakCount?: number
   /** Starts a review of the weak forms, worst first. */
   startWeak?: () => void
+  /** What is due today in each activity, from every chapter; `undefined` hides Daily Study. */
+  daily?: DailyStudy
+  /** Today's local day, for when the next forms are due. */
+  today?: number
+  /** Starts a review of one activity's due forms; false when it can ask none of them now. */
+  startDaily?: (activity: Activity) => boolean
   update: (fn: (settings: LearnerSettings) => LearnerSettings) => void
   start: () => void
   /** Applies a recent setup and starts it. */
@@ -62,9 +69,11 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
  * (word types and tags, folded into one row), which forms, and how to answer. The activity comes first because it
  * decides which Forms presets work and whether Answer by and Direction apply.
  */
-export function Study({ settings, options, entries, count, allSetAside = false, weakCount = 0, startWeak, update, start, startSetup, resumable, resume }: StudyProps) {
+export function Study({ settings, options, entries, count, allSetAside = false, weakCount = 0, startWeak, daily, today = 0, startDaily, update, start, startSetup, resumable, resume }: StudyProps) {
   const counts = useMemo(() => countStudyOptions(entries, settings), [entries, settings])
   const [wordsOpen, setWordsOpen] = useState(false)
+  // The Daily Study activity whose due forms could not be asked, for the note under it.
+  const [dailyFailed, setDailyFailed] = useState<Activity>()
   const chosen = settings.selectedChapters
   const set = <K extends keyof LearnerSettings>(key: K, value: LearnerSettings[K]) => update(s => ({ ...s, [key]: value }))
   const setCustom = (feature: CustomFormFeature, values: readonly string[]) => update(s => ({ ...s, customForms: { ...s.customForms, [feature]: values } }))
@@ -105,6 +114,31 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
           <p><strong>Resume your review</strong>{resumable}</p>
           <button type="button" className="ghost-action" onClick={resume}>Resume</button>
         </div>
+      )}
+
+      {daily?.scheduled && startDaily && (
+        <section className="study-section" aria-labelledby="daily-title">
+          <div className="section-head"><h2 id="daily-title">Daily Study</h2></div>
+          {daily.due.length > 0 ? (
+            <>
+              <div className="daily-activities">
+                {daily.due.map(({ activity, count: due }) => {
+                  const label = activities.find(item => item.value === activity)?.label ?? activity
+                  return (
+                    <button type="button" className="daily-activity" key={activity} aria-label={`${label}, ${due} due`} onClick={() => setDailyFailed(startDaily(activity) ? undefined : activity)}>
+                      <span className="daily-label">{label}</span>
+                      <span className="daily-count">{due}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              <p className="note">{settings.sessionLength
+                ? `Forms due for review today, from every chapter. A tap reviews an activity’s ${settings.sessionLength} most overdue; the rest stay due.`
+                : 'Forms due for review today, from every chapter. A tap reviews all of an activity’s, most overdue first.'}</p>
+              {dailyFailed && <p className="note" role="status">{`${activities.find(item => item.value === dailyFailed)?.label} can’t ask for its due forms now, so there is nothing to review.`}</p>}
+            </>
+          ) : <p className="note">{`Nothing due today. ${daily.next ? `${describeNext(daily.next, today)}.` : ''}`}</p>}
+        </section>
       )}
 
       {recent.length > 0 && (

@@ -210,6 +210,11 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .resume-strip, .weak-strip { align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; display: flex; gap: 1rem; padding: .85rem 1rem; }
 .resume-strip p, .weak-strip p { color: var(--ink-soft); flex: 1; font-size: .875rem; line-height: 1.35; margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .resume-strip strong, .weak-strip strong { color: var(--ink); display: block; font-size: 1rem; font-weight: 650; }
+/* Daily Study: one button per activity with forms due, its count in large type. */
+.daily-activities { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.daily-activity { align-items: baseline; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; display: flex; gap: .5rem; justify-content: space-between; min-height: 52px; padding: .6rem .9rem; text-align: left; }
+.daily-label { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.daily-count { color: var(--accent-text); flex: none; font-size: 1.25rem; font-variant-numeric: tabular-nums; font-weight: 650; }
 /* Weak words, after Resume and Start again: a strip like Resume's, since it starts a review in one tap too. */
 .weak-strip { margin-top: 1rem; }
 .study > .weak-strip:first-child { margin-top: 0; }
