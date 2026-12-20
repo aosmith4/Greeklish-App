@@ -2,7 +2,9 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { LOCAL_STATE_KEYS, defaultLearnerSettings, loadSettings, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { defaultLearnerSettings, loadSettings, saveSettings, type LearnerSettings, type StorageLike } from './localState'
+import { IDBFactory } from 'fake-indexeddb'
+import { settle, stored } from './test/database'
 import { chooseOption } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 
@@ -27,6 +29,7 @@ async function renderApp(storage: StorageLike, fetcher: (url: string) => Promise
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher }} />) })
+  await settle()
   return { root, container }
 }
 
@@ -75,10 +78,12 @@ test('shows loading, cached fallback, and unavailable states', async () => {
   const loading = await renderApp(storage, pending)
   expect(loading.container.textContent).toContain('Loading vocabulary')
   await act(async () => { release?.() })
-  await act(async () => {})
+  await settle()
   expect(loading.container.textContent).toContain('2 prompts')
   const fallback = await renderApp(storage, unavailable)
   expect(fallback.container.textContent).toContain('Using saved vocabulary')
+  // A device with nothing saved: its own empty database.
+  globalThis.indexedDB = new IDBFactory()
   const noData = await renderApp(new MemoryStorage(), unavailable)
   expect(noData.container.textContent).toContain('Vocabulary unavailable')
 })
@@ -182,7 +187,7 @@ test('a review shows how far it has got, ends with what was missed, and practise
   // The end: the score, the form missed with its meaning, and no saved review to resume.
   expect(container.querySelector('.summary-score')!.textContent).toBe('1 of 2right first time')
   expect(container.querySelector('.missed-list')!.textContent).toBe(`${missed}${meaning[missed]}`)
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+  expect((await stored()).session).toBeUndefined()
   expect(document.activeElement?.textContent).toBe('Practise this one again')
 
   // Practising what was missed is a review of that form alone.

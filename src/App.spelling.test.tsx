@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { loadProgress, type StorageLike } from './localState'
+import { settle, stored } from './test/database'
+import { type StorageLike } from './localState'
 import { candidateGaps, spellingLookup, spellingPool } from './spelling'
 import { chooseOption, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
@@ -34,6 +35,7 @@ async function mount(storage: StorageLike = new MemoryStorage()) {
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(published()) }} />) })
+  await settle()
   return { container, root, storage }
 }
 const buttons = (container: HTMLElement) => Array.from(container.querySelectorAll('button'))
@@ -82,7 +84,7 @@ test('tapping the letters: one button is right, the gap shows the answer after, 
   await click(first.container, rightAnswer(first.container))
   expect(verdict(first.container)).toBe('Correct!')
   expect(answerButtons(first.container).filter(b => b.classList.contains('correct'))).toHaveLength(1)
-  expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ pmg: [1, 1] }])
+  expect(Object.values((await stored()).forms).map(form => form.c)).toEqual([{ pmg: [1, 1] }])
 
   await click(first.container, 'Next')
   const answer = rightAnswer(first.container)

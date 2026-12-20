@@ -10,7 +10,7 @@ Commands are written for a Linux/macOS shell run from the repository root after 
 
 Production (`https://aosmith4.github.io/Greeklish-App/`) must never receive a bad CSV or a fake version bump, so the update and refresh tests use a second site.
 
-- A separate **throwaway GitHub repository also named `Greeklish-App`**, so the `/Greeklish-App/` base path still works. A repository name is unique per account, so it has to live under a **different GitHub account or organization** than production. Its origin is `https://<TEST_OWNER>.github.io`, which is a different origin from production: separate `localStorage`, separate service worker, separate install (both can sit on your Home Screen at once).
+- A separate **throwaway GitHub repository also named `Greeklish-App`**, so the `/Greeklish-App/` base path still works. A repository name is unique per account, so it has to live under a **different GitHub account or organization** than production. Its origin is `https://<TEST_OWNER>.github.io`, which is a different origin from production: separate storage, separate service worker, separate install (both can sit on your Home Screen at once).
 - Pages serves from the `gh-pages` branch (not from Actions), so the repository only ever contains built files.
 - A free account needs the repository to be **public**. It holds only the app build and the vocabulary CSV that is already public.
 - On both phones, tell the two installs apart by Settings > App version: the test origin always shows a label such as `(t1)`; production shows none. On iPhone, rename the test Home Screen icon in the Add to Home Screen dialog (for example "GL TEST").
@@ -132,7 +132,7 @@ You need it for: snapshots of the stored data (to detect data loss exactly), the
 2. Mac: Safari > Settings > Advanced > **Show features for web developers** (older macOS: "Show Develop menu in menu bar").
 3. Connect the iPhone by cable, unlock it, tap **Trust**.
 4. Open the page on the iPhone (a Safari tab, or the Home Screen app). In Safari on the Mac, open the **Develop** menu > your iPhone's name. A Safari tab is listed under "Safari"; the installed Home Screen app is listed under its own name (for example "Greek Learning") **only while it is running in the foreground or just backgrounded**. Choose the entry for the right origin and the Web Inspector opens.
-5. **Storage** tab > **Local Storage** > the origin: lists the keys named in 3.4. **Console** tab: paste the snippets from 3.4. The Console is the reliable place to read service worker state in Safari.
+5. **Storage** tab > **Indexed Databases** > `greek-learning-app` holds progress, the saved review and the vocabulary copy; **Local Storage** > the origin holds settings (see 3.4). **Console** tab: paste the snippets from 3.4. The Console is the reliable place to read service worker state in Safari.
 6. After a force-quit the Home Screen app disappears from the Develop menu until you launch it again, so take a snapshot before the force-quit and another after the relaunch.
 
 ### 3.2 Pixel 8 Pro from any computer with Chrome (untestable here)
@@ -140,7 +140,7 @@ You need it for: snapshots of the stored data (to detect data loss exactly), the
 1. Pixel: Settings > About phone > tap **Build number** 7 times; then Settings > System > Developer options > **USB debugging** on.
 2. Connect by cable; accept the "Allow USB debugging" prompt on the phone.
 3. Computer: Chrome > `chrome://inspect/#devices` > check "Discover USB devices". Your Pixel appears with its open Chrome tabs **and installed web apps** (the app shows as its own entry while open). Click **inspect** next to the right one.
-4. **Application** tab > **Local Storage** > the origin (keys in 3.4). **Application > Service workers** shows "activated and running", and a "waiting to activate" row when an update is waiting (do not click skipWaiting). **Console** accepts the snippets in 3.4.
+4. **Application** tab > **IndexedDB** > `greek-learning-app` (progress, saved review, vocabulary) and **Local Storage** > the origin (settings); see 3.4. **Application > Service workers** shows "activated and running", and a "waiting to activate" row when an update is waiting (do not click skipWaiting). **Console** accepts the snippets in 3.4.
 
 ### 3.3 No Mac (iPhone only)
 
@@ -156,29 +156,45 @@ No substitute exists for reading `persisted()` on iOS; the iPhone half of D-e5 c
 
 ### 3.4 Console snippets
 
-Paste into the inspector Console. Keys: `settings.v1`, `progress.v1`, `saved-session.v1` (all under `greek-learning-app.local-state.`) and `greek-learning-app.vocabulary-cache.v2` (builds before the per-form vocabulary used `.v1`).
+Paste into the inspector Console. Settings are in `localStorage` under `greek-learning-app.local-state.settings.v1`. Progress, the saved review and the vocabulary copy are in the IndexedDB database `greek-learning-app`, in the stores `progress` (one record per form), `session`, `vocabulary` and `meta`. Builds before S2 kept these in `localStorage` too (`progress.v1`, `saved-session.v1`, `vocabulary-cache.v2`); the first launch of an S2 build removes those keys and starts progress afresh.
 
-Snapshot (prints, per key, size, a short hash and the item count; two snapshots with equal lines mean the data is byte-identical). Name the snapshots S0, S1, ... in your notes and paste the output into the Result line:
+Snapshot (prints, for settings and each store, the size, a short hash and the record count; two snapshots with equal lines mean the data is identical). Name the snapshots S0, S1, ... in your notes and paste the output into the Result line:
 
 ```js snippet:snapshot
-(() => {
-  const keys = ['greek-learning-app.local-state.settings.v1', 'greek-learning-app.local-state.progress.v1', 'greek-learning-app.local-state.saved-session.v1', 'greek-learning-app.vocabulary-cache.v2']
+(async () => {
   const hash = (s) => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(16) }
-  const lines = keys.map((k) => {
-    const v = localStorage.getItem(k)
-    if (v === null) return k.replace('greek-learning-app.', '') + ': MISSING'
-    let items = ''
-    try { const j = JSON.parse(v); if (Array.isArray(j.value)) items = ', ' + j.value.length + ' items'; else if (j.sources) items = ', ' + (j.sources['forms.csv'].trim().split('\n').length - 1) + ' forms' } catch (e) { items = ', unreadable JSON' }
-    return k.replace('greek-learning-app.', '') + ': ' + v.length + ' chars, hash ' + hash(v) + items
-  })
+  const describe = (name, text, extra) => name + ': ' + text.length + ' chars, hash ' + hash(text) + extra
+  const settings = localStorage.getItem('greek-learning-app.local-state.settings.v1')
+  const lines = [settings === null ? 'settings.v1: MISSING' : describe('settings.v1', settings, '')]
+  if (!(await indexedDB.databases()).some((d) => d.name === 'greek-learning-app')) { lines.push('database: MISSING'); console.log(lines.join('\n')); return }
+  const db = await new Promise((ok, fail) => { const r = indexedDB.open('greek-learning-app'); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error) })
+  const read = (r) => new Promise((ok, fail) => { r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error) })
+  for (const store of ['progress', 'session', 'vocabulary', 'meta']) {
+    const t = db.transaction(store).objectStore(store)
+    const [keys, values] = await Promise.all([read(t.getAllKeys()), read(t.getAll())])
+    const text = JSON.stringify(keys.map((k, i) => [k, values[i]]))
+    const forms = store === 'vocabulary' && values[0] && values[0].sources ? ', ' + (values[0].sources['forms.csv'].trim().split('\n').length - 1) + ' forms' : ''
+    lines.push(describe(store, text, ', ' + keys.length + ' records' + forms))
+  }
+  db.close()
   console.log(lines.join('\n'))
 })()
 ```
 
-Full export of the three user-data keys (use before a destructive test if you want a restorable copy; Chrome and Safari both provide `copy()`, otherwise select the printed text):
+Full export of the user data: settings, progress and the saved review (use before a destructive test if you want a copy; Chrome and Safari both provide `copy()`, otherwise select the printed text):
 
 ```js snippet:export
-console.log(JSON.stringify({ settings: localStorage.getItem('greek-learning-app.local-state.settings.v1'), progress: localStorage.getItem('greek-learning-app.local-state.progress.v1'), session: localStorage.getItem('greek-learning-app.local-state.saved-session.v1') }))
+(async () => {
+  const settings = localStorage.getItem('greek-learning-app.local-state.settings.v1')
+  // Opening a database that does not exist would create an empty one, so check first.
+  if (!(await indexedDB.databases()).some((d) => d.name === 'greek-learning-app')) { console.log(JSON.stringify({ settings, progress: {}, session: null })); return }
+  const db = await new Promise((ok, fail) => { const r = indexedDB.open('greek-learning-app'); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error) })
+  const read = (r) => new Promise((ok, fail) => { r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error) })
+  const t = db.transaction(['progress', 'session'])
+  const [ids, forms, session] = await Promise.all([read(t.objectStore('progress').getAllKeys()), read(t.objectStore('progress').getAll()), read(t.objectStore('session').get('current'))])
+  db.close()
+  console.log(JSON.stringify({ settings, progress: Object.fromEntries(ids.map((id, i) => [id, forms[i]])), session: session === undefined ? null : session }))
+})()
 ```
 
 Service worker state (`waiting` is non-null when an update is waiting; `controlled: true` when the worker serves this page):

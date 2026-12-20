@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { loadProgress, type StorageLike } from './localState'
+import { settle, stored } from './test/database'
+import { type StorageLike } from './localState'
 import { accentPool, accentTargets, accentWord, candidateTargets } from './accent'
 import { spellingLookup } from './spelling'
 import { chooseOption, toggleChapter } from './test/ui'
@@ -35,6 +36,7 @@ async function mount(storage: StorageLike = new MemoryStorage()) {
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(published()) }} />) })
+  await settle()
   return { container, root, storage }
 }
 const buttons = (container: HTMLElement) => Array.from(container.querySelectorAll('button'))
@@ -85,7 +87,7 @@ test('tapping a syllable: one is right, the accent is shown after, and the revie
   expect(first.container.querySelector('.prompt-text .correct')!.textContent!.normalize('NFD')).toContain('\u0301')
   // After an answer the word is shown with its accent.
   expect(first.container.querySelector('.prompt-text')!.textContent!.normalize('NFD')).toContain('\u0301')
-  expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ tmg: [1, 1] }])
+  expect(Object.values((await stored()).forms).map(form => form.c)).toEqual([{ tmg: [1, 1] }])
 
   await click(first.container, 'Next')
   const answer = rightAnswer(first.container)

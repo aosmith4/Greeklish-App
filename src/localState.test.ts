@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
+  LEGACY_KEYS,
   LOCAL_STATE_KEYS,
   defaultLearnerSettings,
   applySetup,
@@ -9,16 +10,12 @@ import {
   addAttempt,
   answeredCount,
   emptyProgress,
-  progressFromAttempts,
-  recordAttempt,
-  clearSavedSession,
-  loadProgress,
-  loadSavedSession,
+  isFormProgress,
+  isSavedSession,
+  isUsableSession,
   loadSettings,
   reconcileProgress,
-  resetProgress,
-  saveProgress,
-  saveSavedSession,
+  removeLegacyRecords,
   saveSettings,
   sessionCompatibilityFingerprint,
   totalsKey,
@@ -28,6 +25,8 @@ import {
   type SavedSessionSelection,
   type StorageLike,
 } from './localState'
+import { localDay } from './schedule'
+import { progressFrom } from './test/progress'
 
 class MemoryStorage implements StorageLike {
   readonly values = new Map<string, string>()
@@ -45,53 +44,46 @@ const attempt = (n: number, entryId = 'v1:one', correct = true): AttemptRecord =
   attemptId: `s1:${n}`, sessionId: 's1', entryId, recordedAt: '2026-01-01T00:00:00.000Z', correct,
   challengeLevel: 'strict-answer', direction: 'greek-to-english', source: 'normal-cycle',
 })
-const progress = progressFromAttempts([attempt(1), attempt(2, 'v1:two', false)])
+const progress = progressFrom([attempt(1), attempt(2, 'v1:two', false)])
 const session = (): SavedSession => ({
   sessionId: 's1', eligibleEntryIds: ['v1:one', 'v1:two'], selection, queue: { any: 'engine data' },
   compatibilityFingerprint: sessionCompatibilityFingerprint(['v1:one', 'v1:two'], selection),
 })
+const day = (iso: string) => localDay(new Date(iso))
 
 describe('local learner state', () => {
   test('provides sensible first-launch defaults', () => {
-    const storage = new MemoryStorage()
-    expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
-    expect(loadProgress(storage)).toEqual(emptyProgress)
-    expect(loadSavedSession({}, storage)).toBeUndefined()
+    expect(loadSettings(new MemoryStorage())).toEqual(defaultLearnerSettings)
+    expect(answeredCount(emptyProgress)).toBe(0)
   })
 
-  test('round-trips settings, progress, and a compatible saved session', () => {
+  test('round-trips settings and migrates a validated v0 record, but ignores unknown versions', () => {
     const storage = new MemoryStorage()
     expect(saveSettings(settings, storage)).toBe(true)
-    expect(saveProgress(progress, storage)).toBe(true)
-    expect(saveSavedSession(session(), storage)).toBe(true)
     expect(loadSettings(storage)).toEqual(settings)
-    expect(loadProgress(storage)).toEqual(progress)
-    expect(loadSavedSession({ validEntryIds: new Set(['v1:one', 'v1:two']), selection }, storage)).toEqual(session())
-  })
-
-  test('migrates a validated v0 record but safely ignores unknown versions', () => {
-    const storage = new MemoryStorage()
     storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 0, value: settings }))
     expect(loadSettings(storage)).toEqual(settings)
-    storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 99, value: progress }))
-    expect(loadProgress(storage)).toEqual(emptyProgress)
-    // Version 1 was the earlier per-entry totals format. It is ignored, not misread.
-    storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 1, value: { 'v1:one': { entryId: 'v1:one', attempts: 1, correctFirstAttempts: 1, incorrectFirstAttempts: 0 } } }))
-    expect(loadProgress(storage)).toEqual(emptyProgress)
-    storage.setItem(LOCAL_STATE_KEYS.savedSession, JSON.stringify({ version: 1, value: session() }))
-    expect(loadSavedSession({}, storage)).toBeUndefined()
+    storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 99, value: settings }))
+    expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
+    storage.setItem(LOCAL_STATE_KEYS.settings, '{bad json')
+    expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
   })
 
-  test('contains corrupt or invalid portions without losing valid portions', () => {
+  test('settings are the only record kept in localStorage', () => {
+    expect(Object.values(LOCAL_STATE_KEYS)).toEqual(['greek-learning-app.local-state.settings.v1'])
+  })
+
+  test('the fresh start removes the old progress, review and vocabulary records and keeps settings', () => {
     const storage = new MemoryStorage()
     saveSettings(settings, storage)
-    saveProgress(progress, storage)
-    saveSavedSession(session(), storage)
-    storage.setItem(LOCAL_STATE_KEYS.settings, '{bad json')
-    storage.setItem(LOCAL_STATE_KEYS.progress, '{bad json')
-    expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
-    expect(loadProgress(storage)).toEqual(emptyProgress)
-    expect(loadSavedSession({}, storage)).toEqual(session())
+    for (const key of LEGACY_KEYS) storage.setItem(key, 'old')
+    storage.setItem('another-site-key', 'kept')
+    removeLegacyRecords(storage)
+    expect([...storage.values.keys()].sort()).toEqual(['another-site-key', LOCAL_STATE_KEYS.settings])
+    expect(loadSettings(storage)).toEqual(settings)
+    // A storage that throws is left as it is.
+    const broken: StorageLike = { getItem: () => null, setItem: () => {}, removeItem: () => { throw new Error('remove') } }
+    expect(() => removeLegacyRecords(broken)).not.toThrow()
   })
 
   test('completes settings saved before the palette, tags, custom forms and last chapters existed', () => {
@@ -113,115 +105,85 @@ describe('local learner state', () => {
     }
   })
 
-  test('rejects invalid settings enums and progress counter invariants', () => {
+  test('rejects invalid settings enums', () => {
     const storage = new MemoryStorage()
     storage.setItem(LOCAL_STATE_KEYS.settings, JSON.stringify({ version: 1, value: { ...settings, appearancePreference: 'neon' } }))
-    storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 2, value: [{ ...attempt(1), challengeLevel: 'impossible' }, attempt(2), attempt(2), { ...attempt(3), recordedAt: 'yesterday' }, { ...attempt(4), attemptId: 'other:4' }] }))
     expect(loadSettings(storage)).toEqual(defaultLearnerSettings)
-    // When an old answer log is converted, invalid and duplicate records are dropped one by one. The valid record is kept.
-    expect(loadProgress(storage)).toEqual(progressFromAttempts([attempt(2)]))
-    // Totals where more answers are correct than answered, or with an unknown mode, are not read.
-    for (const counts of [{ se: [1, 2] }, { xe: [1, 1] }, { se: [1.5, 1] }]) {
-      storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 3, value: { forms: { 'v1:one': { counts, lastSeen: '2026-01-01T00:00:00.000Z', lastCorrect: true } } } }))
-      expect(loadProgress(storage)).toEqual(emptyProgress)
-    }
-  })
-
-  test('clears only incompatible saved sessions', () => {
-    const storage = new MemoryStorage()
-    saveSettings(settings, storage); saveProgress(progress, storage); saveSavedSession(session(), storage)
-    expect(loadSavedSession({ validEntryIds: new Set(['v1:one']) }, storage)).toBeUndefined()
-    expect(loadSettings(storage)).toEqual(settings)
-    expect(loadProgress(storage)).toEqual(progress)
-  })
-
-  test('rejects a session whose fingerprint no longer matches its contents', () => {
-    const storage = new MemoryStorage()
-    storage.setItem(LOCAL_STATE_KEYS.savedSession, JSON.stringify({ version: 1, value: { ...session(), compatibilityFingerprint: 'v1-tampered' } }))
-    expect(loadSavedSession({}, storage)).toBeUndefined()
-  })
-
-  test('reset removes progress only and leaves session, settings, and vocabulary cache intact', () => {
-    const storage = new MemoryStorage()
-    saveSettings(settings, storage); saveProgress(progress, storage); saveSavedSession(session(), storage)
-    storage.setItem('greek-learning-app.vocabulary-cache.v1', 'cached vocabulary')
-    expect(resetProgress(storage)).toBe(true)
-    expect(loadProgress(storage)).toEqual(emptyProgress)
-    expect(loadSettings(storage)).toEqual(settings)
-    expect(loadSavedSession({}, storage)).toEqual(session())
-    expect(storage.getItem('greek-learning-app.vocabulary-cache.v1')).toBe('cached vocabulary')
-  })
-
-  test('preserves retained IDs across refreshes and safely omits removed IDs during reconciliation', () => {
-    const retained = reconcileProgress(progressFromAttempts([attempt(1), attempt(2, 'v1:two', false), attempt(3, 'removed')]), new Set(['v1:one', 'v1:two', 'v1:new']))
-    expect(retained.forms).toEqual(progress.forms)
-    expect(reconcileProgress(progress, new Set(['v1:one'])).forms).toEqual(progressFromAttempts([attempt(1)]).forms)
   })
 
   test('returns safe results if storage is unavailable or I/O fails', () => {
     const broken: StorageLike = { getItem: () => { throw new Error('read') }, setItem: () => { throw new Error('write') }, removeItem: () => { throw new Error('remove') } }
-    // In a non-browser runtime the module's browser-storage lookup returns undefined;
-    // an I/O failure follows the same safe-default/failure-result contract.
     expect(loadSettings(broken)).toEqual(defaultLearnerSettings)
-    expect(loadProgress(broken)).toEqual(emptyProgress)
     expect(saveSettings(settings, broken)).toBe(false)
-    expect(saveProgress(progress, broken)).toBe(false)
-    expect(recordAttempt(attempt(1), broken)).toBe('failed')
-    expect(clearSavedSession(broken)).toBe(false)
-    expect(resetProgress(broken)).toBe(false)
   })
 
-  test('counts the latest attempt ID once and adds each answer to the totals', () => {
-    const storage = new MemoryStorage()
-    expect(recordAttempt(attempt(1), storage)).toBe('recorded')
-    expect(recordAttempt(attempt(1, 'v1:one', false), storage)).toBe('duplicate')
-    expect(recordAttempt(attempt(2), storage)).toBe('recorded')
-    expect(loadProgress(storage)).toEqual(progressFromAttempts([attempt(1), attempt(2)]))
-    expect(answeredCount(loadProgress(storage))).toBe(2)
-    expect(recordAttempt({ ...attempt(3), attemptId: 'wrong-prefix:3' }, storage)).toBe('failed')
-  })
+  describe('progress records', () => {
+    test('one record per form: counts per answer mode and direction, and a schedule per activity', () => {
+      let totals = addAttempt(emptyProgress, attempt(1))
+      totals = addAttempt(totals, { ...attempt(2, 'v1:one', false), challengeLevel: 'multiple-choice', direction: 'english-to-greek', recordedAt: '2026-01-02T00:00:00.000Z' })
+      totals = addAttempt(totals, { ...attempt(3), recordedAt: '2026-01-03T00:00:00.000Z' })
+      // The miss on day 2 set the run to 0, due on day 3; the right answer on day 3 starts run 1, due 3 days later.
+      expect(totals).toEqual({
+        forms: { 'v1:one': { c: { se: [2, 2], mg: [1, 0] }, s: { r: [1, day('2026-01-03T00:00:00.000Z') + 3] } } },
+        lastAttemptId: 's1:3',
+      })
+    })
 
-  test('keeps totals per answer mode and direction, and the latest answer', () => {
-    let totals = addAttempt(emptyProgress, attempt(1))
-    totals = addAttempt(totals, { ...attempt(2, 'v1:one', false), challengeLevel: 'multiple-choice', direction: 'english-to-greek', recordedAt: '2026-01-02T00:00:00.000Z' })
-    totals = addAttempt(totals, { ...attempt(3), recordedAt: '2026-01-03T00:00:00.000Z' })
-    expect(totals).toEqual({
-      forms: { 'v1:one': { counts: { se: [2, 2], mg: [1, 0] }, lastSeen: '2026-01-03T00:00:00.000Z', lastCorrect: true } },
-      lastAttemptId: 's1:3',
+    test('each activity keeps its own schedule', () => {
+      const totals = progressFrom([
+        { ...attempt(1), challengeLevel: 'multiple-choice', direction: 'english-to-greek', activity: 'articles' },
+        { ...attempt(2), challengeLevel: 'multiple-choice', direction: 'english-to-greek' },
+        { ...attempt(3), activity: 'forms', correct: false },
+      ])
+      const today = day('2026-01-01T00:00:00.000Z')
+      expect(totals.forms['v1:one'].s).toEqual({ a: [1, today + 3], r: [1, today + 3], f: [0, today + 1] })
+    })
+
+    test('a record must have counts no larger than answered and schedules of whole numbers', () => {
+      expect(isFormProgress({ c: { se: [2, 1] }, s: { r: [1, 20000] } })).toBe(true)
+      expect(isFormProgress({ c: {}, s: {} })).toBe(true)
+      for (const bad of [
+        { c: { se: [1, 2] }, s: {} },
+        { c: { xe: [1, 1] }, s: {} },
+        { c: { se: [1.5, 1] }, s: {} },
+        { c: { se: [1, 1] } },
+        { c: { se: [1, 1] }, s: { r: [1] } },
+        { c: { se: [1, 1] }, s: { r: [-1, 20000] } },
+        { c: { se: [1, 1] }, s: { zz: [1, 20000] } },
+        { counts: { se: [1, 1] }, lastSeen: '2026-01-01T00:00:00.000Z', lastCorrect: true },
+      ]) expect(isFormProgress(bad)).toBe(false)
+    })
+
+    test('counts every answer and the latest attempt ID', () => {
+      const totals = progressFrom([attempt(1), attempt(2)])
+      expect(answeredCount(totals)).toBe(2)
+      expect(totals.lastAttemptId).toBe('s1:2')
+    })
+
+    test('preserves retained IDs across refreshes and safely omits removed IDs during reconciliation', () => {
+      const retained = reconcileProgress(progressFrom([attempt(1), attempt(2, 'v1:two', false), attempt(3, 'removed')]), new Set(['v1:one', 'v1:two', 'v1:new']))
+      expect(retained.forms).toEqual(progress.forms)
+      expect(reconcileProgress(progress, new Set(['v1:one'])).forms).toEqual(progressFrom([attempt(1)]).forms)
     })
   })
 
-  test('converts an answer log saved by an earlier version once, and keeps it if the new totals cannot be saved', () => {
-    const log = [attempt(1), attempt(2, 'v1:two', false)]
-    const storage = new MemoryStorage()
-    storage.setItem(LOCAL_STATE_KEYS.progress, JSON.stringify({ version: 2, value: log }))
-    expect(loadProgress(storage)).toEqual(progress)
-    expect(JSON.parse(storage.getItem(LOCAL_STATE_KEYS.progress)!)).toEqual({ version: 3, value: progress })
+  describe('saved reviews', () => {
+    test('a compatible review is usable; one for removed forms or another selection is not', () => {
+      expect(isUsableSession(session(), { validEntryIds: new Set(['v1:one', 'v1:two']), selection })).toBe(true)
+      expect(isUsableSession(session(), { validEntryIds: new Set(['v1:one']) })).toBe(false)
+      expect(isUsableSession(session(), { selection: { ...selection, challengeLevel: 'loose-answer' } })).toBe(false)
+    })
 
-    const full = new MemoryStorage()
-    const stored = JSON.stringify({ version: 2, value: log })
-    full.setItem(LOCAL_STATE_KEYS.progress, stored)
-    full.setItem = () => { throw new Error('quota') }
-    expect(loadProgress(full)).toEqual(progress)
-    expect(full.getItem(LOCAL_STATE_KEYS.progress)).toBe(stored)
-  })
+    test('rejects a review whose fingerprint no longer matches its contents', () => {
+      expect(isSavedSession({ ...session(), compatibilityFingerprint: 'v1-tampered' })).toBe(false)
+    })
 
-  test('clears only the saved session', () => {
-    const storage = new MemoryStorage()
-    saveSettings(settings, storage); saveProgress(progress, storage); saveSavedSession(session(), storage)
-    expect(clearSavedSession(storage)).toBe(true)
-    expect(loadSavedSession({}, storage)).toBeUndefined()
-    expect(loadSettings(storage)).toEqual(settings)
-    expect(loadProgress(storage)).toEqual(progress)
-  })
-
-  test('rejects saved sessions that have no queue or a bad feedback value', () => {
-    const storage = new MemoryStorage()
-    for (const bad of [{ ...session(), queue: null }, { ...session(), feedback: { correct: 'yes' } }, { ...session(), sessionId: '' }, { ...session(), eligibleEntryIds: ['v1:one', 'v1:one'] }]) {
-      storage.setItem(LOCAL_STATE_KEYS.savedSession, JSON.stringify({ version: 2, value: bad }))
-      expect(loadSavedSession({}, storage)).toBeUndefined()
-    }
-    expect(saveSavedSession({ ...session(), feedback: { correct: true, selected: 'x' } }, storage)).toBe(true)
+    test('rejects reviews that have no queue or a bad feedback value, and old versioned wrappers', () => {
+      for (const bad of [{ ...session(), queue: null }, { ...session(), feedback: { correct: 'yes' } }, { ...session(), sessionId: '' }, { ...session(), eligibleEntryIds: ['v1:one', 'v1:one'] }, { version: 2, value: session() }, '{bad json']) {
+        expect(isSavedSession(bad)).toBe(false)
+      }
+      expect(isSavedSession({ ...session(), feedback: { correct: true, selected: 'x' } })).toBe(true)
+    })
   })
 
   describe('choosing an activity', () => {
@@ -324,21 +286,20 @@ describe('local learner state', () => {
       expect(totalsKey('loose-answer', 'english-to-greek', 'recall')).toBe('lg')
       expect(totalsKey('multiple-choice', 'english-to-greek', 'articles')).toBe('amg')
       expect(totalsKey('strict-answer', 'english-to-greek', 'forms')).toBe('fsg')
-      const storage = new MemoryStorage()
-      expect(recordAttempt({ ...attempt(1), challengeLevel: 'multiple-choice', direction: 'english-to-greek', activity: 'articles' }, storage)).toBe('recorded')
-      expect(recordAttempt({ ...attempt(2), challengeLevel: 'multiple-choice', direction: 'english-to-greek' }, storage)).toBe('recorded')
-      expect(loadProgress(storage).forms['v1:one'].counts).toEqual({ amg: [1, 1], mg: [1, 1] })
-      expect(answeredCount(loadProgress(storage))).toBe(2)
+      const totals = progressFrom([
+        { ...attempt(1), challengeLevel: 'multiple-choice', direction: 'english-to-greek', activity: 'articles' },
+        { ...attempt(2), challengeLevel: 'multiple-choice', direction: 'english-to-greek' },
+      ])
+      expect(totals.forms['v1:one'].c).toEqual({ amg: [1, 1], mg: [1, 1] })
+      expect(answeredCount(totals)).toBe(2)
     })
 
     test('a session saved before activities existed keeps its fingerprint, so it still resumes', () => {
       const older: SavedSessionSelection = { selectedChapters: selection.selectedChapters, selectedWordTypes: selection.selectedWordTypes, challengeLevel: selection.challengeLevel, promptDirectionPreference: selection.promptDirectionPreference }
       expect(sessionCompatibilityFingerprint(['a'], { ...older, activity: 'recall' })).toBe(sessionCompatibilityFingerprint(['a'], older))
       expect(sessionCompatibilityFingerprint(['a'], { ...older, activity: 'articles' })).not.toBe(sessionCompatibilityFingerprint(['a'], older))
-      const storage = new MemoryStorage()
       const articles = { ...selection, activity: 'articles' as const }
-      expect(saveSavedSession({ ...session(), selection: articles, compatibilityFingerprint: sessionCompatibilityFingerprint(['v1:one', 'v1:two'], articles) }, storage)).toBe(true)
-      expect(loadSavedSession({}, storage)?.selection.activity).toBe('articles')
+      expect(isSavedSession({ ...session(), selection: articles, compatibilityFingerprint: sessionCompatibilityFingerprint(['v1:one', 'v1:two'], articles) })).toBe(true)
     })
   })
 })

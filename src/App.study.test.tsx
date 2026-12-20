@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App'
-import { LOCAL_STATE_KEYS, loadSettings, type StorageLike } from './localState'
+import { settle, testDatabase } from './test/database'
+import { loadSettings, type StorageLike } from './localState'
 import { chapterTile, chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
@@ -39,6 +40,7 @@ async function mount(storage: StorageLike = new MemoryStorage(), sources: Vocabu
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(sources) }} />) })
+  await settle()
   return { container, root, storage }
 }
 const button = (container: HTMLElement, text: string) => Array.from(container.querySelectorAll('button')).find(b => b.textContent === text)
@@ -177,23 +179,25 @@ test('Start again offers the last setups other than the one chosen now, and star
   expect(tiles()).toEqual(['AccentChapter 2, dictionary form, 20 prompts'])
 })
 
-test('the Resume strip follows the saved review, and taps on Study do not read it', async () => {
-  const reads: string[] = []
+test('the Resume strip follows the saved review, and taps on Study do not read storage', async () => {
   const storage = new MemoryStorage()
-  const counting: StorageLike = { getItem: key => { reads.push(key); return storage.getItem(key) }, setItem: (k, v) => storage.setItem(k, v), removeItem: k => storage.removeItem(k) }
-  const { container } = await mount(counting)
+  const first = await mount(storage)
+  const { container } = first
   expect(container.querySelector('.resume-strip')).toBeNull()
   await toggleChapter(container, 'Communicate')
   await click(container, 'Start')
   await click(container, 'Pause')
   expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
 
-  // Changing the choices on Study neither reads the saved review nor changes the strip.
-  reads.length = 0
+  // Changing the choices on Study neither reads the database nor changes the strip.
+  await settle()
+  const reads = vi.spyOn(IDBObjectStore.prototype, 'get')
   await toggleChapter(container, 'Welcome')
   await openWords(container)
   await act(async () => { chip(container, 'Word types', 'Nouns').click() })
-  expect(reads.filter(key => key === LOCAL_STATE_KEYS.savedSession)).toEqual([])
+  await settle()
+  expect(reads).not.toHaveBeenCalled()
+  reads.mockRestore()
   expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapter 2, 0 of 20 answered')
 
   // A new review replaces the saved one, and the strip describes the new one.
@@ -202,10 +206,13 @@ test('the Resume strip follows the saved review, and taps on Study do not read i
   expect(container.querySelector('.resume-strip')!.textContent).toContain('Meaning in chapters 1, 2, 0 of 20 answered')
 
   // Once the saved review is gone, the strip goes too.
-  storage.removeItem(LOCAL_STATE_KEYS.savedSession)
-  await click(container, 'Statistics')
-  await click(container, 'Study')
-  expect(container.querySelector('.resume-strip')).toBeNull()
+  await settle()
+  await act(async () => { first.root.unmount() })
+  const database = await testDatabase()
+  await database.writeSession(undefined)
+  database.close()
+  const second = await mount(storage)
+  expect(second.container.querySelector('.resume-strip')).toBeNull()
 })
 
 test('Tags appear only when the vocabulary has tags, and narrow the words', async () => {

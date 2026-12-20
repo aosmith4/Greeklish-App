@@ -1,7 +1,10 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
+import { IDBFactory } from 'fake-indexeddb'
 import { App } from './App'
+import { openDatabase } from './database'
+import { settle } from './test/database'
 import { chooseOption } from './test/ui'
 import { defaultLearnerSettings, loadSettings, saveSettings, type StorageLike } from './localState'
 import { vocabFetcher } from './test/vocabFixture'
@@ -19,11 +22,15 @@ const oneEntry = 'hello,γεια,expression,Indeclinable,Base,,γεια,,hello,O
 const threeEntries = [oneEntry, 'run,τρέχω,verb,Indeclinable,Base,,τρέχω,,run,Two', 'book,βιβλίο,noun,Common,Base,,βιβλίο,,book,Three'].join('\n')
 const responseFor = (rows: string) => vocabFetcher(rows.split('\n'))
 
-async function renderApp(storage = new MemoryStorage(), rows = threeEntries, fetcher: (url: string) => Promise<Response> = responseFor(rows)): Promise<{ root: Root; container: HTMLElement; storage: MemoryStorage }> {
+/** Without `storage`, the app runs as on a new device: empty settings and an empty database of its own. */
+async function renderApp(given?: MemoryStorage, rows = threeEntries, fetcher: (url: string) => Promise<Response> = responseFor(rows)): Promise<{ root: Root; container: HTMLElement; storage: MemoryStorage }> {
+  const storage = given ?? new MemoryStorage()
+  const database = given ? undefined : openDatabase(new IDBFactory())
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
-  await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher }} />) })
+  await act(async () => { root.render(<App storage={storage} database={database} loadOptions={{ fetcher }} />) })
+  await settle()
   return { root, container, storage }
 }
 

@@ -4,9 +4,10 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
+import { settle, stored } from './test/database'
 import { agreementNouns, agreementPool, phrase } from './agreement'
 import { wordFormsLookup } from './articles'
-import { loadProgress, type StorageLike } from './localState'
+import { type StorageLike } from './localState'
 import { chooseOption, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import { formLabel } from './vocab/hints'
@@ -35,6 +36,7 @@ async function mount(storage: StorageLike = new MemoryStorage()) {
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(published()) }} />) })
+  await settle()
   return { container, root, storage }
 }
 const buttons = (container: HTMLElement) => Array.from(container.querySelectorAll('button'))
@@ -102,7 +104,7 @@ test('typing the phrase: every letter counts, the article is required, and the r
   await type(first.container, answer.normalize('NFD').replace(/́/gu, ''))
   expect(verdict(first.container)).toBe('Correct!')
   expect(first.container.querySelector('.feedback-form')!.textContent).toBe(` ${answer}, ${label(first.container)}`)
-  expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ clg: [1, 1] }])
+  expect(Object.values((await stored()).forms).map(form => form.c)).toEqual([{ clg: [1, 1] }])
 
   await click(first.container, 'Next')
   const second = rightAnswer(first.container)
@@ -133,7 +135,7 @@ test('with Choices, one of three phrases is right and they differ in the adjecti
   for (const choice of choices) expect([choice.textContent!.split(' ')[0], choice.textContent!.split(' ')[2]]).toEqual([article, noun])
   await act(async () => { choices[0].click() })
   expect(container.querySelectorAll('.choices .choice.correct')).toHaveLength(1)
-  expect(Object.values(loadProgress(storage).forms).map(form => Object.keys(form.counts))).toEqual([['cmg']])
+  expect(Object.values((await stored()).forms).map(form => Object.keys(form.c))).toEqual([['cmg']])
 })
 
 test('the adjective and "+ the noun" are set on their own lines, and read as one phrase', async () => {

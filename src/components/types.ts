@@ -134,3 +134,6 @@ const CUSTOM_VALUE_LABELS: Record<string, string> = {
 }
 
 export const customValueLabel = (value: string) => CUSTOM_VALUE_LABELS[value] ?? value
+
+/** Shown under the header and in Settings when the database cannot be opened. */
+export const UNSAVED_NOTE = 'Your answers can’t be saved: this browser’s storage could not be opened. Reviews still work, but progress isn’t kept.'

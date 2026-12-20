@@ -1,9 +1,11 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App'
+import { seedProgress, settle, stored, storedVocabulary, testDatabase } from './test/database'
 import { chooseOption } from './test/ui'
-import { LOCAL_STATE_KEYS, answeredCount, emptyProgress, progressFromAttempts, defaultLearnerSettings, loadProgress, loadSettings, saveProgress, saveSettings, type AttemptRecord, type StorageLike } from './localState'
+import { LOCAL_STATE_KEYS, answeredCount, defaultLearnerSettings, loadSettings, saveSettings, type AttemptRecord, type SavedSession, type StorageLike } from './localState'
+import { progressFrom } from './test/progress'
 import { vocabFetcher } from './test/vocabFixture'
 import { readVocabularyCache } from './vocabulary'
 
@@ -11,10 +13,9 @@ import { readVocabularyCache } from './vocabulary'
 
 class MemoryStorage implements StorageLike {
   readonly values = new Map<string, string>()
-  failRemove = false
   getItem(key: string) { return this.values.get(key) ?? null }
   setItem(key: string, value: string) { this.values.set(key, value) }
-  removeItem(key: string) { if (this.failRemove) throw new Error('remove'); this.values.delete(key) }
+  removeItem(key: string) { this.values.delete(key) }
 }
 
 const rows = [
@@ -33,6 +34,7 @@ async function mount(storage: StorageLike, fetch: (url: string) => Promise<Respo
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: fetch }} random={makeRandom()} {...base} />) })
+  await settle()
   return { root, container }
 }
 const button = (container: HTMLElement, text: string) => Array.from(container.querySelectorAll('button')).find(item => item.textContent === text) as HTMLButtonElement | undefined
@@ -54,15 +56,15 @@ const startStrict = async (container: HTMLElement) => {
 }
 
 /** Entry IDs come from the cached vocabulary the app wrote on first load. */
-const entryIds = (storage: MemoryStorage): string[] => readVocabularyCache(storage)!.entries.map(entry => entry.id)
+const entryIds = async (): Promise<string[]> => (await readVocabularyCache({ read: storedVocabulary, write: async () => false }))!.entries.map(entry => entry.id)
 const record = (n: number, entryId: string, correct: boolean, challengeLevel: AttemptRecord['challengeLevel'] = 'multiple-choice'): AttemptRecord =>
   ({ attemptId: `old:${n}`, sessionId: 'old', entryId, recordedAt: '2026-01-01T00:00:00.000Z', correct, challengeLevel, direction: 'greek-to-english', source: 'normal-cycle' })
 async function seeded(correct = 7, wrong = 3) {
   const storage = new MemoryStorage()
   await unmount(await mount(storage)) // writes the vocabulary cache
-  const ids = entryIds(storage)
+  const ids = await entryIds()
   const records = [...Array(correct).fill(true), ...Array(wrong).fill(false)].map((c, i) => record(i + 1, ids[i % 2], c))
-  saveProgress(progressFromAttempts(records), storage)
+  await seedProgress(progressFrom(records).forms)
   return { storage, ids }
 }
 const unmount = async ({ root }: { root: Root }) => { await act(async () => { root.unmount() }) }
@@ -95,13 +97,15 @@ test('shows overall, chapter, word type and level numbers from saved progress', 
   expect(container.querySelector('[aria-label="By direction"]')!.textContent).toBe('By directionTo GreekNo answers yetTo English70% (7 of 10)')
 })
 
-test('Statistics read saved progress each time they open', async () => {
-  const { storage, ids } = await seeded(0, 0)
+test('Statistics count the answers given since they were last open', async () => {
+  const { storage } = await seeded(0, 0)
   const { container } = await mount(storage)
   await click(container, 'Statistics')
   expect(container.textContent).toContain('No answers yet')
   await click(container, 'Study')
-  saveProgress(progressFromAttempts([record(1, ids[0], true)]), storage) // an answer recorded elsewhere
+  await startStrict(container)
+  await type(container, 'wrong'); await submit(container)
+  await click(container, 'Pause')
   await click(container, 'Statistics')
   expect(container.textContent).toContain('Insufficient data (1 answered)')
 })
@@ -111,22 +115,22 @@ test('reset does nothing until confirmed; Cancel and Escape close the panel with
   const { container } = await mount(storage)
   await click(container, 'Statistics')
   await click(container, 'Reset progress')
-  expect(answeredCount(loadProgress(storage))).toBe(10)
+  expect(answeredCount(await stored())).toBe(10)
   const panel = container.querySelector('[role="alertdialog"]')!
   expect(panel.textContent).toContain('keeps your settings')
   expect(document.activeElement).toBe(button(container, 'Cancel'))
   await click(container, 'Cancel')
   expect(container.querySelector('[role="alertdialog"]')).toBeNull()
-  expect(answeredCount(loadProgress(storage))).toBe(10)
+  expect(answeredCount(await stored())).toBe(10)
   await click(container, 'Reset progress')
   await escape()
   expect(container.querySelector('[role="alertdialog"]')).toBeNull()
-  expect(answeredCount(loadProgress(storage))).toBe(10)
+  expect(answeredCount(await stored())).toBe(10)
   await click(container, 'Reset progress')
   await click(container, 'Settings') // navigating away
   await click(container, 'Statistics')
   expect(container.querySelector('[role="alertdialog"]')).toBeNull()
-  expect(answeredCount(loadProgress(storage))).toBe(10)
+  expect(answeredCount(await stored())).toBe(10)
 })
 
 test('confirmed reset clears progress only and shows the empty state', async () => {
@@ -134,18 +138,19 @@ test('confirmed reset clears progress only and shows the empty state', async () 
   saveSettings({ ...defaultLearnerSettings, appearancePreference: 'dark' }, storage)
   const first = await mount(storage)
   await startStrict(first.container)
-  const sessionBefore = storage.getItem(LOCAL_STATE_KEYS.savedSession)
-  const cacheBefore = storage.getItem('greek-learning-app.vocabulary-cache.v2')
+  const sessionBefore = JSON.stringify((await stored()).session)
+  const cacheBefore = JSON.stringify(await storedVocabulary())
   const settingsBefore = storage.getItem(LOCAL_STATE_KEYS.settings)
   await click(first.container, 'Pause')
   await click(first.container, 'Statistics')
   await click(first.container, 'Reset progress')
   await click(first.container, 'Delete progress')
-  expect(loadProgress(storage)).toEqual(emptyProgress)
+  await settle()
+  expect((await stored()).forms).toEqual({})
   expect(first.container.querySelector('[role="status"]')!.textContent).toContain('No answers yet')
   expect(button(first.container, 'Reset progress')).toBeUndefined()
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(sessionBefore)
-  expect(storage.getItem('greek-learning-app.vocabulary-cache.v2')).toBe(cacheBefore)
+  expect(JSON.stringify((await stored()).session)).toBe(sessionBefore)
+  expect(JSON.stringify(await storedVocabulary())).toBe(cacheBefore)
   expect(storage.getItem(LOCAL_STATE_KEYS.settings)).toBe(settingsBefore)
   expect(loadSettings(storage).appearancePreference).toBe('dark')
 })
@@ -154,12 +159,14 @@ test('a failed reset shows a message and keeps the numbers', async () => {
   const { storage } = await seeded()
   const { container } = await mount(storage)
   await click(container, 'Statistics')
-  storage.failRemove = true
+  const clear = vi.spyOn(IDBObjectStore.prototype, 'clear').mockImplementation(() => { throw new DOMException('closed', 'InvalidStateError') })
   await click(container, 'Reset progress')
   await click(container, 'Delete progress')
+  await settle()
   expect(container.querySelector('[role="alert"]')!.textContent).toBe('Progress could not be reset')
   expect(container.textContent).toContain('70% (7 of 10)')
-  expect(answeredCount(loadProgress(storage))).toBe(10)
+  expect(answeredCount(await stored())).toBe(10)
+  clear.mockRestore()
 })
 
 test('opening Settings or Statistics keeps the saved session, and Resume restores the exact prompt and feedback', async () => {
@@ -169,21 +176,21 @@ test('opening Settings or Statistics keeps the saved session, and Resume restore
   await type(container, 'wrong'); await submit(container)
   const prompt = container.querySelector('#review-title')!.textContent
   expect(container.querySelector('.feedback')!.textContent).toContain('Your answer: wrong')
-  const saved = storage.getItem(LOCAL_STATE_KEYS.savedSession)
+  const saved = JSON.stringify((await stored()).session)
   expect(saved).toContain('feedback')
 
   // A review shows Pause in place of the tabs.
   await click(container, 'Pause')
   await click(container, 'Settings')
   await click(container, 'Statistics')
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBe(saved)
+  expect(JSON.stringify((await stored()).session)).toBe(saved)
   await click(container, 'Study')
   expect(button(container, 'Resume')).toBeDefined()
   await click(container, 'Resume')
   expect(container.querySelector('#review-title')!.textContent).toBe(prompt)
   // The verdict and expected answer come back; the typed answer is never saved, so it is not marked again.
   expect(container.querySelector('.feedback')!.textContent).toBe('Not quite. Expected answer: βιβλίο το βιβλίο, nom. sg.')
-  expect(answeredCount(loadProgress(storage))).toBe(1)
+  expect(answeredCount(await stored())).toBe(1)
   await click(container, 'Next')
   expect(container.querySelector('.feedback')).toBeNull()
 })
@@ -193,11 +200,11 @@ test('Exercises tab keeps the session; Begin review replaces it; no Resume witho
   const { container } = await mount(storage)
   expect(button(container, 'Resume')).toBeUndefined()
   await startStrict(container)
-  const first = JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId
+  const first = ((await stored()).session as SavedSession).sessionId
   await click(container, 'Pause')
   expect(button(container, 'Resume')).toBeDefined()
   await click(container, 'Start')
-  expect(JSON.parse(storage.getItem(LOCAL_STATE_KEYS.savedSession)!).value.sessionId).not.toBe(first)
+  expect(((await stored()).session as SavedSession).sessionId).not.toBe(first)
 })
 
 test('a settings change after leaving a review does not stop Resume from working', async () => {
@@ -212,11 +219,12 @@ test('a settings change after leaving a review does not stop Resume from working
 })
 
 test('Resume is hidden, and the invalid session removed, when the saved session is invalid', async () => {
-  const storage = new MemoryStorage()
-  storage.setItem(LOCAL_STATE_KEYS.savedSession, '{nope')
-  const { container } = await mount(storage)
+  const database = await testDatabase()
+  await database.writeSession('{nope' as unknown as SavedSession)
+  database.close()
+  const { container } = await mount(new MemoryStorage())
   expect(button(container, 'Resume')).toBeUndefined()
-  expect(storage.getItem(LOCAL_STATE_KEYS.savedSession)).toBeNull()
+  expect((await stored()).session).toBeUndefined()
 })
 
 test('pressing the tab you are on resumes the saved review', async () => {

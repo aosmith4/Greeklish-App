@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
-import { loadProgress, loadSettings, type StorageLike } from './localState'
+import { settle, stored } from './test/database'
+import { loadSettings, type StorageLike } from './localState'
 import { chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import { definiteArticle, type Case, type GrammaticalNumber, type Gender } from './vocab/grammar'
@@ -51,6 +52,7 @@ async function mount(storage: StorageLike = new MemoryStorage()) {
   document.body.append(container)
   const root = createRoot(container)
   await act(async () => { root.render(<App storage={storage} loadOptions={{ fetcher: vocabFetcher(published()) }} />) })
+  await settle()
   return { container, root, storage }
 }
 const buttons = (container: HTMLElement) => Array.from(container.querySelectorAll('button'))
@@ -110,7 +112,7 @@ test('Form building keeps Answer by, hides Direction, and turns Dictionary off',
 })
 
 test('typing a noun form: accents are forgiven, the article is required', async () => {
-  const { container, storage } = await mount()
+  const { container } = await mount()
   await startNouns(container, 'loose-answer')
   expect(container.querySelector('.eyebrow')!.textContent).toBe('Form building · Typing')
   expect(container.querySelector('.form-instruction')!.textContent).toBe('Give it with its article.')
@@ -120,7 +122,7 @@ test('typing a noun form: accents are forgiven, the article is required', async 
   await submit(container)
   expect(verdict(container)).toBe('Correct!')
   expect(container.textContent).toContain('Meaning:')
-  expect(Object.values(loadProgress(storage).forms).map(form => form.counts)).toEqual([{ flg: [1, 1] }])
+  expect(Object.values((await stored()).forms).map(form => form.c)).toEqual([{ flg: [1, 1] }])
 
   await click(container, 'Next')
   const second = answerOnScreen(container)

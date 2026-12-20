@@ -57,21 +57,19 @@ export type VocabularyLoadState =
 export const initialVocabularyLoadState: VocabularyLoadState = { status: 'loading', diagnostics: [] }
 
 /** The cache holds the three source files as fetched; they are validated again whenever they are read. */
-const CACHE_KEY = 'greek-learning-app.vocabulary-cache.v2'
-const LEGACY_CACHE_KEY = 'greek-learning-app.vocabulary-cache.v1'
 const CACHE_VERSION = 2
 
-interface VocabularyCacheRecord {
+export interface VocabularyCacheRecord {
   readonly version: number
   readonly cachedAt: string
   readonly sourceUrl: string
   readonly sources: VocabularySources
 }
 
-interface StorageLike {
-  getItem(key: string): string | null
-  setItem(key: string, value: string): void
-  removeItem?(key: string): void
+/** Where the saved copy is kept: the `vocabulary` store of the database (src/database.ts). */
+export interface VocabularyCache {
+  read(): Promise<unknown>
+  write(record: VocabularyCacheRecord): Promise<boolean>
 }
 
 interface FetchResponse {
@@ -82,7 +80,8 @@ interface FetchResponse {
 
 export interface LoadVocabularyOptions {
   readonly fetcher?: (url: string) => Promise<FetchResponse>
-  readonly storage?: StorageLike
+  /** The saved copy; without one, the vocabulary is used from the network or the precached files only. */
+  readonly cache?: VocabularyCache
   readonly now?: () => Date
   /** Directory URL the three files are served from; defaults to `<base>vocab/`. */
   readonly baseUrl?: string
@@ -93,7 +92,7 @@ export function vocabularyBaseUrl(basePath = import.meta.env.BASE_URL): string {
 }
 
 /**
- * Cache authority: the validated localStorage catalog is authoritative. The launch fetch uses this URL, which the
+ * Cache authority: the validated saved catalog (in IndexedDB) is authoritative. The launch fetch uses this URL, which the
  * service worker does not precache (the precache key is the plain URL), so it always reaches the network and a
  * deployed vocabulary edit arrives on the next launch without a service-worker update. The plain, precached URLs are
  * read only when the network is unreachable and there is no valid saved catalog.
@@ -139,12 +138,10 @@ function toDiagnostic(issue: VocabularyIssue): ContentDiagnostic {
   return { code: 'invalid-data', message: issue.message, file: `${issue.file}.csv`, ...(issue.line ? { line: issue.line } : {}) }
 }
 
-export function readVocabularyCache(storage: StorageLike | undefined): VocabularyDataset | undefined {
-  if (!storage) return undefined
+export async function readVocabularyCache(cache: VocabularyCache | undefined): Promise<VocabularyDataset | undefined> {
+  if (!cache) return undefined
   try {
-    const serialized = storage.getItem(CACHE_KEY)
-    if (!serialized) return undefined
-    const record: unknown = JSON.parse(serialized)
+    const record = await cache.read()
     if (!isCacheRecord(record)) return undefined
     const built = buildVocabularyEntries(record.sources)
     if (built.diagnostics.length > 0) return undefined
@@ -167,14 +164,17 @@ async function fetchSources(fetcher: NonNullable<LoadVocabularyOptions['fetcher'
   return Object.fromEntries(VOCABULARY_FILES.map((file, index) => [file, texts[index]])) as VocabularySources
 }
 
-function writeCache(storage: StorageLike | undefined, dataset: VocabularyDataset, sources: VocabularySources): void {
-  storage?.setItem(CACHE_KEY, JSON.stringify({ version: CACHE_VERSION, cachedAt: dataset.loadedAt, sourceUrl: dataset.sourceUrl, sources } satisfies VocabularyCacheRecord))
-  // The single-CSV cache from before the structured vocabulary can never be used again.
-  try { storage?.removeItem?.(LEGACY_CACHE_KEY) } catch { /* harmless */ }
+async function writeCache(cache: VocabularyCache | undefined, dataset: VocabularyDataset, sources: VocabularySources): Promise<boolean> {
+  if (!cache) return false
+  try {
+    return await cache.write({ version: CACHE_VERSION, cachedAt: dataset.loadedAt, sourceUrl: dataset.sourceUrl, sources })
+  } catch {
+    return false
+  }
 }
 
 export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promise<VocabularyLoadState> {
-  const storage = options.storage ?? getBrowserStorage()
+  const { cache } = options
   const baseUrl = options.baseUrl ?? vocabularyBaseUrl()
   const now = options.now ?? (() => new Date())
   const diagnostics: ContentDiagnostic[] = []
@@ -188,9 +188,7 @@ export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promi
       throw new InvalidData()
     }
     const dataset: VocabularyDataset = { entries: built.entries, loadedAt: now().toISOString(), sourceUrl: baseUrl }
-    try {
-      writeCache(storage, dataset, sources)
-    } catch {
+    if (cache && !await writeCache(cache, dataset, sources)) {
       diagnostics.push({ code: 'cache-write', message: 'Current vocabulary was loaded, but could not be saved for offline use.' })
     }
     return { status: 'network-data', dataset, diagnostics }
@@ -200,27 +198,26 @@ export async function loadVocabulary(options: LoadVocabularyOptions = {}): Promi
         ? { code: 'http', message: `Vocabulary request failed with HTTP ${error.status}.` }
         : { code: 'network', message: 'Vocabulary could not be loaded from the network.' })
     }
-    const cached = readVocabularyCache(storage)
+    const cached = await readVocabularyCache(cache)
     if (cached) return { status: 'cached-fallback', dataset: cached, diagnostics: [...diagnostics, { code: 'cache-fallback', message: 'Using the last valid saved vocabulary.' }] }
     // Offline with no saved catalog: the vocabulary precached with the app is the only fallback.
     if (diagnostics[0]?.code === 'network') {
-      const bundled = await loadBundledVocabulary(fetcher, baseUrl, storage, now)
+      const bundled = await loadBundledVocabulary(fetcher, baseUrl, cache, now)
       if (bundled) return { status: 'cached-fallback', dataset: bundled, diagnostics: [...diagnostics, { code: 'cache-fallback', message: 'Using the vocabulary bundled with the app.' }] }
     }
     return { status: 'first-load-failure', diagnostics }
   }
 }
 
-async function loadBundledVocabulary(fetcher: NonNullable<LoadVocabularyOptions['fetcher']>, baseUrl: string, storage: StorageLike | undefined, now: () => Date): Promise<VocabularyDataset | undefined> {
+async function loadBundledVocabulary(fetcher: NonNullable<LoadVocabularyOptions['fetcher']>, baseUrl: string, cache: VocabularyCache | undefined, now: () => Date): Promise<VocabularyDataset | undefined> {
   try {
     const sources = await fetchSources(fetcher, baseUrl, false)
     const built = buildVocabularyEntries(sources)
     if (built.diagnostics.length > 0) return undefined
     const dataset: VocabularyDataset = { entries: built.entries, loadedAt: now().toISOString(), sourceUrl: baseUrl }
     // Never overwrite: save only when there is still no valid catalog.
-    if (!readVocabularyCache(storage)) {
-      try { writeCache(storage, dataset, sources) } catch { /* in-memory use still works */ }
-    }
+    // In-memory use still works when this write fails.
+    if (!await readVocabularyCache(cache)) await writeCache(cache, dataset, sources)
     return dataset
   } catch {
     return undefined
@@ -248,10 +245,6 @@ export function summarizeContentStatus(state: VocabularyLoadState): ContentStatu
   return state.status === 'cached-fallback'
     ? { source: 'cached', reason, cachedAt: state.dataset.loadedAt }
     : { source: 'unavailable', reason }
-}
-
-function getBrowserStorage(): StorageLike | undefined {
-  try { return typeof localStorage === 'undefined' ? undefined : localStorage } catch { return undefined }
 }
 
 function isCacheRecord(value: unknown): value is VocabularyCacheRecord {

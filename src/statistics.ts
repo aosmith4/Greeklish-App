@@ -76,7 +76,7 @@ export function computeStatistics({ progress, lookup, chapterOrder = [], wordTyp
     const metadata = lookup(entryId)
     if (!metadata) continue
     for (const { key, activity, level, direction } of TOTALS_KEYS) {
-      const pair = form.counts[key]
+      const pair = form.c[key]
       if (!pair) continue
       const [answered, correct] = pair
       // Answer mode and direction describe Meaning answers; Articles is always tapped, in Greek.

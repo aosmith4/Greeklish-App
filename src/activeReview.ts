@@ -1,21 +1,18 @@
 /**
  * The active review: one engine session, the prompt on screen, and its feedback.
  * This module saves and restores that state. It has no React or DOM dependency.
- * Storage is always reached through an injected `StorageLike`, and time through `now`.
+ * Progress and the saved review are reached through an injected `LearnerStore`, and time through `now`.
  */
 import {
-  LOCAL_STATE_KEYS,
-  recordAttempt,
-  clearSavedSession,
-  loadSavedSession,
-  saveSavedSession,
+  isUsableSession,
   sessionCompatibilityFingerprint,
   type LearnerSettings,
   type SavedFeedback,
+  type SavedSession,
   type SavedSessionSelection,
   type SessionResults,
-  type StorageLike,
 } from './localState'
+import type { LearnerStore } from './learnerStore'
 import { articlesPool, wordFormsLookup } from './articles'
 import { formsPool } from './formBuilding'
 import { namePool } from './nameTheForm'
@@ -56,13 +53,16 @@ export function isFinished(active: ActiveReview): boolean {
 }
 
 export interface ReviewContext {
-  readonly storage?: StorageLike
+  readonly store: LearnerStore
   /** Injected so tests give fixed timestamps. */
   readonly now?: () => Date
   /** Injected so tests give fixed queues. It is never saved. */
   readonly random?: RandomSource
   readonly createSessionId?: () => string
-  /** Told after every save whether progress and the review could be written, so the app can warn when storage fails. */
+  /**
+   * Told when each save finishes whether progress and the review could be written, so the app can warn when storage
+   * fails. Saving happens after the screen has changed: feedback never waits for it.
+   */
   readonly onSaved?: (ok: boolean) => void
 }
 
@@ -150,7 +150,7 @@ function begin(
   const session = createReviewSession({ ...sessionOptions(eligible, selection, context.random, allEntries), ...(queue ? { queueEntries: queue } : {}) })
   const first = session.nextPrompt()
   if (first.status !== 'ready') {
-    clearSavedSession(context.storage)
+    void context.store.clearSession()
     return undefined
   }
   const active: ActiveReview = {
@@ -163,8 +163,7 @@ function begin(
     results: NO_RESULTS,
     ...(queue ? { queueEntryIds: queue.map((entry) => entry.id) } : {}),
   }
-  const saved = persist(active, context)
-  context.onSaved?.(saved)
+  report(context.store.saveSession(snapshotOf(active)), context)
   return active
 }
 
@@ -175,9 +174,14 @@ function begin(
 export function submitActiveReview(active: ActiveReview, answer: { readonly correct: boolean; readonly selected?: string }, context: ReviewContext): ActiveReview {
   if (active.feedback) return active
   const { prompt } = active
-  // Progress is written first. If the app stops before the session is saved, a restored
-  // prompt is unanswered, and the duplicate attempt ID stops a second record.
-  const recorded = recordAttempt({
+  active.session.recordAnswer(prompt, answer.correct ? 'correct' : 'incorrect')
+  const { correct, missed } = active.results
+  const results: SessionResults = answer.correct
+    ? { correct: correct + 1, missed }
+    : { correct, missed: missed.includes(prompt.entry.id) ? missed : [...missed, prompt.entry.id] }
+  const answered: ActiveReview = { ...active, results, feedback: { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) } }
+  // The answer and the review that shows it are saved in one transaction: after a reload both are there, or neither.
+  const { saved } = context.store.recordAnswer({
     attemptId: `${active.sessionId}:${prompt.attempt}`,
     sessionId: active.sessionId,
     entryId: prompt.entry.id,
@@ -187,15 +191,8 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
     direction: prompt.direction,
     source: prompt.source,
     ...(prompt.activity === 'recall' ? {} : { activity: prompt.activity }),
-  }, context.storage)
-  active.session.recordAnswer(prompt, answer.correct ? 'correct' : 'incorrect')
-  const { correct, missed } = active.results
-  const results: SessionResults = answer.correct
-    ? { correct: correct + 1, missed }
-    : { correct, missed: missed.includes(prompt.entry.id) ? missed : [...missed, prompt.entry.id] }
-  const answered: ActiveReview = { ...active, results, feedback: { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) } }
-  const saved = persist(answered, context)
-  context.onSaved?.(recorded !== 'failed' && saved)
+  }, snapshotOf(answered))
+  report(saved, context)
   return answered
 }
 
@@ -203,7 +200,7 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
 export function advanceActiveReview(active: ActiveReview, context: ReviewContext): ActiveReview | undefined {
   const next = active.session.nextPrompt()
   if (next.status !== 'ready') {
-    clearSavedSession(context.storage)
+    void context.store.clearSession()
     return undefined
   }
   // The same review on its next prompt, without the last prompt's feedback.
@@ -217,8 +214,7 @@ export function advanceActiveReview(active: ActiveReview, context: ReviewContext
     results: active.results,
     ...(active.queueEntryIds ? { queueEntryIds: active.queueEntryIds } : {}),
   }
-  const saved = persist(advanced, context)
-  context.onSaved?.(saved)
+  report(context.store.saveSession(snapshotOf(advanced)), context)
   return advanced
 }
 
@@ -230,25 +226,25 @@ export function advanceActiveReview(active: ActiveReview, context: ReviewContext
  */
 export function resumeActiveReview(entries: readonly VocabularyEntry[], context: ReviewContext): ActiveReview | undefined {
   const restored = tryRestore(entries, context)
-  if (!restored && hasSavedRecord(context.storage)) clearSavedSession(context.storage)
+  if (!restored && context.store.session) void context.store.clearSession()
   return restored
 }
 
-/** True when a valid saved session exists. It reads storage and never changes it. */
+/** True when a valid saved session exists. It never changes the saved review. */
 export function hasResumableReview(entries: readonly VocabularyEntry[], context: ReviewContext): boolean {
   return tryRestore(entries, context) !== undefined
 }
 
-/** The saved session, rebuilt but not resumed, for Study's Resume strip. It reads storage and never changes it. */
+/** The saved session, rebuilt but not resumed, for Study's Resume strip. It never changes the saved review. */
 export function resumableReview(entries: readonly VocabularyEntry[], context: ReviewContext): ActiveReview | undefined {
   return tryRestore(entries, context)
 }
 
-/** Validates and rebuilds the saved session without changing storage. */
+/** Validates and rebuilds the saved session without changing it. */
 function tryRestore(entries: readonly VocabularyEntry[], context: ReviewContext): ActiveReview | undefined {
   const byId = new Map(entries.map((entry) => [entry.id, entry]))
-  const saved = loadSavedSession({ validEntryIds: new Set(byId.keys()) }, context.storage)
-  if (!saved) return undefined
+  const saved = context.store.session
+  if (!saved || !isUsableSession(saved, { validEntryIds: new Set(byId.keys()) })) return undefined
   // The saved queue is restored for the saved entry IDs. New CSV rows do not change it.
   const eligible = saved.eligibleEntryIds.map((id) => byId.get(id)).filter(isEntry)
   const queue = saved.queueEntryIds?.map((id) => byId.get(id)).filter(isEntry)
@@ -290,8 +286,9 @@ function feedbackMatches(prompt: ReviewPrompt, recorded: boolean, feedback: Save
   return choice !== undefined && choice.isCorrect === feedback.correct
 }
 
-function persist(active: ActiveReview, context: ReviewContext): boolean {
-  return saveSavedSession({
+/** The review as it is saved. */
+function snapshotOf(active: ActiveReview): SavedSession {
+  return {
     sessionId: active.sessionId,
     selection: active.selection,
     eligibleEntryIds: active.eligibleEntryIds,
@@ -301,12 +298,13 @@ function persist(active: ActiveReview, context: ReviewContext): boolean {
     ...(active.limit ? { limit: active.limit } : {}),
     results: active.results,
     ...(active.queueEntryIds ? { queueEntryIds: active.queueEntryIds } : {}),
-  }, context.storage)
+  }
 }
 
-function hasSavedRecord(storage: StorageLike | undefined): boolean {
-  try { return storage?.getItem(LOCAL_STATE_KEYS.savedSession) != null } catch { return false }
+function report(saved: Promise<boolean>, context: ReviewContext): void {
+  void saved.then((ok) => context.onSaved?.(ok))
 }
+
 function defaultSessionId(): string {
   const randomUUID = globalThis.crypto?.randomUUID?.bind(globalThis.crypto)
   return randomUUID ? randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`

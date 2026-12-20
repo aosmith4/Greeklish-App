@@ -3,21 +3,26 @@
  * algorithm, UI, or statistics calculations so those features can evolve independently.
  */
 import { FEATURE_VALUES } from './vocab/grammar'
+import { isSchedule, localDay, nextSchedule, type Schedule } from './schedule'
 
+/** Settings stay in localStorage: they are small, and read before the first render. Everything else is in IndexedDB. */
 export const LOCAL_STATE_KEYS = {
   settings: 'greek-learning-app.local-state.settings.v1',
-  progress: 'greek-learning-app.local-state.progress.v1',
-  savedSession: 'greek-learning-app.local-state.saved-session.v1',
 } as const
 
 /**
- * Each stored record has its own schema version. Version 2 of progress and saved sessions
- * replaced the earlier per-entry totals and index-based queue. The app never wrote those
- * shapes, so a record with any other version is ignored and later overwritten.
- * Version 3 of progress keeps running totals per form; a version 2 answer log is converted once.
+ * Records kept in localStorage before storage moved to IndexedDB (S2). The move was a fresh start: they are
+ * removed, not copied (docs/exercise-types-plan.md, decision 11).
  */
-const SCHEMA_VERSIONS = { settings: 1, progress: 3, savedSession: 2 } as const
-const ANSWER_LOG_VERSION = 2
+export const LEGACY_KEYS = [
+  'greek-learning-app.local-state.progress.v1',
+  'greek-learning-app.local-state.saved-session.v1',
+  'greek-learning-app.vocabulary-cache.v2',
+  'greek-learning-app.vocabulary-cache.v1',
+] as const
+
+/** The stored settings record has its own schema version; a record with any other version is ignored. */
+const SCHEMA_VERSIONS = { settings: 1 } as const
 
 export type ChallengeLevel = 'multiple-choice' | 'loose-answer' | 'strict-answer'
 export type PromptDirectionPreference = 'english-to-greek' | 'greek-to-english' | 'random'
@@ -192,21 +197,25 @@ export const TOTALS_KEYS: readonly { readonly key: TotalsKey; readonly activity:
   ACTIVITIES.flatMap((activity) => (['multiple-choice', 'loose-answer', 'strict-answer'] as const).flatMap((level) =>
     (['english-to-greek', 'greek-to-english'] as const).map((direction) => ({ key: totalsKey(level, direction, activity), activity, level, direction }))))
 
-/** Running totals for one form. Size depends on how many forms were practised, never on how often. */
+/** The schedule of a form in one activity: `r` for Meaning, the others by their activity letter. */
+export type ScheduleKey = 'r' | 'a' | 'f' | 'n' | 'p' | 't' | 'c'
+export const scheduleKey = (activity: Activity = 'recall'): ScheduleKey => ACTIVITY_CODES[activity] || 'r'
+const SCHEDULE_KEYS: readonly string[] = ['r', 'a', 'f', 'n', 'p', 't', 'c']
+
+/** One form's progress, as stored: one record per form. Its size depends on how many activities, never on how often. */
 export interface FormProgress {
-  /** [answered, correct] first attempts per activity, answer mode and direction; a missing key means none. */
-  readonly counts: Readonly<Partial<Record<TotalsKey, readonly [answered: number, correct: number]>>>
-  /** ISO-8601 UTC time of the latest answer, and whether it was correct (for later spaced repetition). */
-  readonly lastSeen: string
-  readonly lastCorrect: boolean
+  /** [answered, right first time] per activity, answer mode and direction; a missing key means none. */
+  readonly c: Readonly<Partial<Record<TotalsKey, readonly [answered: number, correct: number]>>>
+  /** When the form is next due in each activity it has been answered in (see `nextSchedule`). */
+  readonly s: Readonly<Partial<Record<ScheduleKey, Schedule>>>
 }
 
 export interface ProgressTotals {
-  /** Totals per form ID. */
+  /** Progress per form ID. */
   readonly forms: Readonly<Record<string, FormProgress>>
   /**
-   * The attempt ID of the latest recorded answer. If the app stops after recording an answer but before saving
-   * the review, the restored prompt is answered again with the same attempt ID, and this stops a second count.
+   * The attempt ID of the latest recorded answer. It is saved with the answer and the review in one transaction, and
+   * stops a repeated submit of the same prompt from counting twice.
    */
   readonly lastAttemptId?: string
 }
@@ -310,95 +319,28 @@ export function chooseActivity(settings: LearnerSettings, activity: Activity): L
   }
 }
 
-/**
- * The last progress read or written, per storage, with the exact text stored. Reading the same text again
- * returns it without parsing and checking every form, which keeps saving an answer quick when many forms
- * have been practised. Progress objects are never changed in place, so sharing one is safe.
- */
-const progressCache = new WeakMap<StorageLike, { readonly serialized: string; readonly value: ProgressTotals }>()
-
-export function saveProgress(progress: ProgressTotals, storage = getBrowserStorage()): boolean {
-  // Only the outer shape is checked here: the app builds totals itself, and every read checks them in full.
-  if (!storage || !isRecord(progress) || !isRecord(progress.forms)) return false
-  try {
-    const serialized = JSON.stringify({ version: SCHEMA_VERSIONS.progress, value: progress } satisfies VersionedRecord<ProgressTotals>)
-    storage.setItem(LOCAL_STATE_KEYS.progress, serialized)
-    progressCache.set(storage, { serialized, value: progress })
-    return true
-  } catch {
-    return false
-  }
-}
-
-/**
- * Reads the running totals. An answer log saved by an earlier version is converted to totals and saved
- * in the new form; if that save fails the log is left as it was, and is converted again next time.
- */
-export function loadProgress(storage = getBrowserStorage()): ProgressTotals {
-  if (!storage) return emptyProgress
-  let serialized: string | null
-  try {
-    serialized = storage.getItem(LOCAL_STATE_KEYS.progress)
-  } catch {
-    return emptyProgress
-  }
-  if (!serialized) return emptyProgress
-  const cached = progressCache.get(storage)
-  if (cached?.serialized === serialized) return cached.value
-  let stored: Partial<VersionedRecord<unknown>>
-  try {
-    stored = JSON.parse(serialized) as Partial<VersionedRecord<unknown>>
-  } catch {
-    return emptyProgress
-  }
-  if (!isRecord(stored)) return emptyProgress
-  // Version 0 is read like the current version (see readRecord).
-  if ((stored.version === SCHEMA_VERSIONS.progress || stored.version === 0) && isProgressTotals(stored.value)) {
-    progressCache.set(storage, { serialized, value: stored.value })
-    return stored.value
-  }
-  if (stored.version !== ANSWER_LOG_VERSION || !Array.isArray(stored.value)) return emptyProgress
-  const converted = progressFromAttempts(uniqueByAttemptId(stored.value.filter(isAttemptRecord)))
-  saveProgress(converted, storage)
-  return converted
-}
-
-/** Adds one answer to a form's totals. Pure: the caller decides whether to save the result. */
+/** Adds one answer to a form's counts and schedule. Pure: the caller decides whether to save the result. */
 export function addAttempt(progress: ProgressTotals, record: AttemptRecord): ProgressTotals {
   return { forms: { ...progress.forms, [record.entryId]: withAttempt(progress.forms[record.entryId], record) }, lastAttemptId: record.attemptId }
 }
 
-/** One form's totals with one more answer. */
-function withAttempt(current: FormProgress | undefined, record: AttemptRecord): FormProgress {
+/** One form's progress with one more answer. */
+export function withAttempt(current: FormProgress | undefined, record: AttemptRecord): FormProgress {
   const key = totalsKey(record.challengeLevel, record.direction, record.activity)
-  const [answered, correct] = current?.counts[key] ?? [0, 0]
-  const later = !current || record.recordedAt >= current.lastSeen
+  const [answered, correct] = current?.c[key] ?? [0, 0]
+  const activity = record.activity ?? 'recall'
+  const schedule = scheduleKey(activity)
   return {
-    counts: { ...current?.counts, [key]: [answered + 1, correct + (record.correct ? 1 : 0)] },
-    lastSeen: later ? record.recordedAt : current.lastSeen,
-    lastCorrect: later ? record.correct : current.lastCorrect,
+    c: { ...current?.c, [key]: [answered + 1, correct + (record.correct ? 1 : 0)] },
+    s: {
+      ...current?.s,
+      [schedule]: nextSchedule(current?.s[schedule], {
+        correct: record.correct,
+        choices: record.challengeLevel === 'multiple-choice' && usesAnswerBy(activity),
+        today: localDay(new Date(record.recordedAt)),
+      }),
+    },
   }
-}
-
-/** Totals for a list of answers, oldest first. Used to convert the earlier answer log; linear in its length. */
-export function progressFromAttempts(records: readonly AttemptRecord[]): ProgressTotals {
-  const sorted = [...records].sort((first, second) => first.recordedAt.localeCompare(second.recordedAt))
-  const forms: Record<string, FormProgress> = {}
-  for (const record of sorted) forms[record.entryId] = withAttempt(forms[record.entryId], record)
-  const last = sorted.at(-1)
-  return last ? { forms, lastAttemptId: last.attemptId } : { forms }
-}
-
-/**
- * Adds one answer to the saved totals, unless it is the answer recorded last (see `lastAttemptId`).
- * This is the only write path that review uses, so a repeated submit can never count twice.
- * Returns `recorded`, `duplicate`, or `failed` when storage cannot be written.
- */
-export function recordAttempt(record: AttemptRecord, storage = getBrowserStorage()): 'recorded' | 'duplicate' | 'failed' {
-  if (!isAttemptRecord(record)) return 'failed'
-  const existing = loadProgress(storage)
-  if (existing.lastAttemptId === record.attemptId) return 'duplicate'
-  return saveProgress(addAttempt(existing, record), storage) ? 'recorded' : 'failed'
 }
 
 /** Keeps only the forms that are in the current vocabulary dataset. */
@@ -410,27 +352,19 @@ export function reconcileProgress(progress: ProgressTotals, validEntryIds: Reado
 /** The number of first attempts recorded, over every form, mode and direction. */
 export function answeredCount(progress: ProgressTotals, entryId?: string): number {
   const forms = entryId ? [progress.forms[entryId]].filter(Boolean) : Object.values(progress.forms)
-  return forms.reduce((sum, form) => sum + Object.values(form.counts).reduce((n, pair) => n + (pair?.[0] ?? 0), 0), 0)
+  return forms.reduce((sum, form) => sum + Object.values(form.c).reduce((n, pair) => n + (pair?.[0] ?? 0), 0), 0)
 }
 
-/** Removes performance history only; settings, snapshots, and vocabulary cache are untouched. */
-export function resetProgress(storage = getBrowserStorage()): boolean {
-  return removeRecord(LOCAL_STATE_KEYS.progress, storage)
+/** Removes the records kept in localStorage before S2. Settings are kept. Safe to call on every launch. */
+export function removeLegacyRecords(storage = getBrowserStorage()): void {
+  for (const key of LEGACY_KEYS) {
+    try { storage?.removeItem(key) } catch { /* nothing to free */ }
+  }
 }
 
-export function saveSavedSession(session: SavedSession, storage = getBrowserStorage()): boolean {
-  return isSavedSession(session) && writeRecord(LOCAL_STATE_KEYS.savedSession, SCHEMA_VERSIONS.savedSession, session, storage)
-}
-
-export function loadSavedSession(compatibility: SessionCompatibility = {}, storage = getBrowserStorage()): SavedSession | undefined {
-  const session = readRecord(LOCAL_STATE_KEYS.savedSession, SCHEMA_VERSIONS.savedSession, isSavedSession, storage)
-  if (!session || !isCompatibleSession(session, compatibility)) return undefined
-  return session
-}
-
-/** Removes only the saved active session. Settings and progress are untouched. */
-export function clearSavedSession(storage = getBrowserStorage()): boolean {
-  return removeRecord(LOCAL_STATE_KEYS.savedSession, storage)
+/** True when a saved review read from storage is valid and fits the current vocabulary and, if given, the selection. */
+export function isUsableSession(value: unknown, compatibility: SessionCompatibility = {}): value is SavedSession {
+  return isSavedSession(value) && isCompatibleSession(value, compatibility)
 }
 
 /** Produces a stable, non-cryptographic compatibility marker for local session restoration. */
@@ -456,16 +390,6 @@ function writeRecord<T>(key: string, version: number, value: T, storage: Storage
   if (!storage) return false
   try {
     storage.setItem(key, JSON.stringify({ version, value } satisfies VersionedRecord<T>))
-    return true
-  } catch {
-    return false
-  }
-}
-
-function removeRecord(key: string, storage: StorageLike | undefined): boolean {
-  if (!storage) return false
-  try {
-    storage.removeItem(key)
     return true
   } catch {
     return false
@@ -537,7 +461,7 @@ function isStoredSettings(value: unknown): value is Omit<LearnerSettings, LaterS
     && isOneOf(value.appearancePreference, ['system', 'light', 'dark'])
 }
 
-function isAttemptRecord(value: unknown): value is AttemptRecord {
+export function isAttemptRecord(value: unknown): value is AttemptRecord {
   return isRecord(value)
     && isNonEmptyString(value.attemptId)
     && isNonEmptyString(value.sessionId)
@@ -551,24 +475,19 @@ function isAttemptRecord(value: unknown): value is AttemptRecord {
     && (value.activity === undefined || isOneOf(value.activity, ACTIVITIES))
 }
 
-function isProgressTotals(value: unknown): value is ProgressTotals {
-  if (!isRecord(value) || !isRecord(value.forms)) return false
-  if (value.lastAttemptId !== undefined && !isNonEmptyString(value.lastAttemptId)) return false
-  const keys = new Set<string>(TOTALS_KEYS.map(({ key }) => key))
-  return Object.values(value.forms).every((form) => isRecord(form)
-    && isRecord(form.counts)
-    && Object.entries(form.counts).every(([key, pair]) => keys.has(key) && Array.isArray(pair) && pair.length === 2
+const TOTALS_KEY_SET = new Set<string>(TOTALS_KEYS.map(({ key }) => key))
+
+/** Checks one stored progress record. */
+export function isFormProgress(value: unknown): value is FormProgress {
+  return isRecord(value)
+    && isRecord(value.c)
+    && Object.entries(value.c).every(([key, pair]) => TOTALS_KEY_SET.has(key) && Array.isArray(pair) && pair.length === 2
       && Number.isSafeInteger(pair[0]) && Number.isSafeInteger(pair[1]) && pair[1] >= 0 && pair[1] <= pair[0])
-    && isUtcTimestamp(form.lastSeen)
-    && typeof form.lastCorrect === 'boolean')
+    && isRecord(value.s)
+    && Object.entries(value.s).every(([key, schedule]) => SCHEDULE_KEYS.includes(key) && isSchedule(schedule))
 }
 
-function uniqueByAttemptId(records: readonly AttemptRecord[]): readonly AttemptRecord[] {
-  const seen = new Set<string>()
-  return records.filter((record) => !seen.has(record.attemptId) && Boolean(seen.add(record.attemptId)))
-}
-
-function isSavedSession(value: unknown): value is SavedSession {
+export function isSavedSession(value: unknown): value is SavedSession {
   if (!isRecord(value) || !isNonEmptyString(value.sessionId) || !isSessionSelection(value.selection) || !isStringArray(value.eligibleEntryIds) || typeof value.compatibilityFingerprint !== 'string') return false
   if (value.queue === undefined || value.queue === null) return false
   if (new Set(value.eligibleEntryIds).size !== value.eligibleEntryIds.length) return false

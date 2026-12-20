@@ -4,17 +4,20 @@ const { chromium } = require('playwright')
 const { spawn } = require('node:child_process')
 const fs = require('node:fs')
 const path = require('node:path')
+const { dumpDatabase, deleteDatabase, settleWrites } = require('./e2e-storage.cjs')
 
 const PORT = 4173
 const BASE = `http://localhost:${PORT}/Greeklish-App/`
 const CSV_FILE = path.join(__dirname, '..', 'dist', 'vocab', 'forms.csv')
 const results = []
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`) }
+// The cached vocabulary record in IndexedDB, once the launch's write has landed.
+const cachedVocabulary = async (page) => { await settleWrites(page); return (await dumpDatabase(page))?.vocabulary.current }
 // Number of forms in the cached forms.csv (data lines after the header).
-const cacheLength = (page) => page.evaluate(() => {
-  const record = JSON.parse(localStorage.getItem('greek-learning-app.vocabulary-cache.v2') || '{}')
-  return record.sources ? record.sources['forms.csv'].trim().split('\n').length - 1 : 0
-})
+const cacheLength = async (page) => {
+  const record = await cachedVocabulary(page)
+  return record?.sources ? record.sources['forms.csv'].trim().split('\n').length - 1 : 0
+}
 
 async function waitForServer() {
   for (let i = 0; i < 50; i++) {
@@ -69,6 +72,7 @@ async function startReview(page) {
     await deep.close()
 
     // Precached vocabulary is the fallback when offline and nothing is saved.
+    await deleteDatabase(page)
     await page.evaluate(() => localStorage.clear())
     await page.goto(BASE)
     await page.waitForSelector('.start-action')
@@ -83,7 +87,7 @@ async function startReview(page) {
     fs.writeFileSync(CSV_FILE, [lines[0], cells.join(','), ...lines.slice(2)].join('\n'))
     await page.reload()
     await page.waitForSelector('.start-action')
-    const edited = await page.evaluate(() => JSON.parse(localStorage.getItem('greek-learning-app.vocabulary-cache.v2')).sources['forms.csv'])
+    const edited = (await cachedVocabulary(page)).sources['forms.csv']
     check('online launch picks up an edited forms.csv without a service worker update', edited.split('\n')[1].split(',')[2] === 'άνδρας' && await cacheLength(page) === online)
     fs.writeFileSync(CSV_FILE, original)
 
