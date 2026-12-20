@@ -145,9 +145,9 @@ The Study screen shows these in this order: Practise (the activity), Chapters, a
 
 ## Progress
 
-- Progress is kept per form ID, as running totals for each activity, answer mode and direction, with the time and result of the latest answer (see `src/localState.ts`).
-- Planned, not built: statistics that roll up per word, e.g. *φίλος: meaning 90% · forms 62%*, to show when a word is ready to move from dictionary form to all forms.
-- Planned, not built: progress moves to IndexedDB as one record per form, and the time and result of the latest answer give way to a schedule per activity (a run of right answers and the day it is next due) for Daily Study. See [Scheduling and storage](exercise-types-plan.md#scheduling-and-storage).
+- Progress is kept per form ID in IndexedDB, one record per form: running totals for each activity, answer mode and direction, and a schedule per activity (a run of right answers and the day it is next due) for Daily Study (see `src/localState.ts` and [Scheduling and storage](exercise-types-plan.md#scheduling-and-storage)).
+- Statistics roll up per word (By word): a word's accuracy in each activity over all its forms, e.g. *φίλος: Meaning 90% · Form building 62%*, to show when a word is ready to move from dictionary form to all forms.
+- Weak words, Problem words and the set-aside list are worked out per form and per activity from the same totals (see [S1](exercise-types-plan.md#s1-weak-words-and-problem-words)); the set-aside list is the only thing they store.
 - Moving from the current CSV resets progress once; old records are keyed to content hashes of the old rows.
 
 ## Adding vocabulary (workflow)

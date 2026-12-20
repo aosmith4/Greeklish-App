@@ -82,6 +82,18 @@ _Avoid_: attempt accuracy
 The persisted ordered set of upcoming eligible vocabulary entries, including reintroduced missed entries. A review of the forms missed in another review queues only those, while that review's eligible entries still decide wrong choices, hints and accepted answers.
 _Avoid_: session history
 
+**Weak words**:
+The forms of the current exercise selection missed at least once in the chosen activity, ranked worst first by first-attempt accuracy with an allowance for few answers. Study offers a review of the worst of them, one prompt each, up to the session length.
+_Avoid_: mistakes, hard words
+
+**Problem word**:
+A form missed at least 6 times in an activity, with fewer than half its first answers there right. Listed in Statistics per activity, where it can be practised or set aside.
+_Avoid_: weak word, leech
+
+**Set-aside form**:
+A form the learner has taken out of one activity's review queues by hand, from Problem words. It still decides wrong choices, hints and accepted answers, and can be put back. Reset progress keeps it set aside.
+_Avoid_: suspended, hidden, deleted
+
 **Session length**:
 How many prompts a review has before it ends with its results: 10, 20, 50 or no limit, capped at the forms the review can use. Missed entries that come back count as prompts.
 _Avoid_: deck size, goal
@@ -95,9 +107,13 @@ The most recent successfully loaded vocabulary catalog retained locally for offl
 _Avoid_: backup, cloud copy
 
 **Progress reset**:
-A confirmed deletion of performance history only; it retains the learner’s exercise selection, review queue, challenge level, and appearance settings.
+A confirmed deletion of performance history only; it retains the learner’s exercise selection, review queue, challenge level, set-aside forms, and appearance settings.
 _Avoid_: factory reset
 
 **Progress record**:
 Device-local performance history associated with a vocabulary entry and retained when an unchanged entry appears in a later CSV update.
 _Avoid_: account, cloud profile
+
+**Per-word rollup**:
+A word's first-attempt accuracy in each activity, over all its forms, in Statistics: φίλος, Meaning 93% · Form building 32%.
+_Avoid_: word score

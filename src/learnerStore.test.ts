@@ -143,3 +143,28 @@ test('without a database everything works in memory, and nothing is reported sav
   expect(await store.resetProgress()).toBe(true)
   expect(answeredCount(store.progress)).toBe(0)
 })
+
+test('a form set aside counts at once, is saved, and is kept by a reset; forms that leave the vocabulary leave the list', async () => {
+  const database = await testDatabase()
+  const store = await loadLearnerStore(database)
+  expect(store.setAside).toEqual({})
+  const saved = store.setFormAside('forms', 'a', true)
+  expect(store.setAside).toEqual({ forms: ['a'] })
+  expect(await saved).toBe(true)
+  await store.setFormAside('recall', 'gone', true)
+  await store.recordAnswer(record(1), session()).saved
+  expect(await store.resetProgress()).toBe(true)
+  expect(store.setAside).toEqual({ forms: ['a'], recall: ['gone'] })
+  expect(await store.retainOnly(new Set(['a', 'b', 'c']))).toBe(true)
+  expect(store.setAside).toEqual({ forms: ['a'] })
+  const relaunched = await loadLearnerStore(await relaunch(database))
+  expect(relaunched.setAside).toEqual({ forms: ['a'] })
+  await relaunched.setFormAside('forms', 'a', false)
+  expect((await loadLearnerStore(await relaunch(database))).setAside).toEqual({})
+})
+
+test('without a database a form is set aside for this visit only', async () => {
+  const store = await loadLearnerStore(undefined)
+  expect(await store.setFormAside('forms', 'a', true)).toBe(false)
+  expect(store.setAside).toEqual({ forms: ['a'] })
+})

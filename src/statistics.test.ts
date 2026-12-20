@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import type { AttemptRecord, ChallengeLevel } from './localState'
 import { progressFrom } from './test/progress'
-import { MIN_ANSWERS_FOR_PERCENT, computeStatistics, formatAccuracy, roundedPercent, type EntryLookup } from './statistics'
+import { MIN_ANSWERS_FOR_PERCENT, computeStatistics, formatAccuracy, formatShortAccuracy, roundedPercent, type EntryLookup } from './statistics'
 
 const meta: Record<string, { chapter: string; wordType: string }> = {
   a: { chapter: 'One', wordType: 'noun' },
@@ -109,5 +109,36 @@ describe('activities', () => {
     expect(stats.challengeLevels.map(g => [g.key, g.correct, g.answered])).toEqual([['multiple-choice', 0, 0], ['loose-answer', 1, 2], ['strict-answer', 0, 0]])
     expect(stats.directions.reduce((sum, g) => sum + g.answered, 0)).toBe(2)
     expect(stats.chapters.map(g => [g.key, g.answered])).toEqual([['One', 6], ['Two', 2]])
+  })
+})
+
+describe('the per-word rollup', () => {
+  const words: Record<string, { chapter: string; wordType: string; wordId: string }> = {
+    'filos:nom.sg': { chapter: 'One', wordType: 'noun', wordId: 'filos' },
+    'filos:acc.pl': { chapter: 'One', wordType: 'noun', wordId: 'filos' },
+    'grafo:1sg': { chapter: 'One', wordType: 'verb', wordId: 'grafo' },
+    'kalos:m': { chapter: 'Two', wordType: 'adjective', wordId: 'kalos' },
+  }
+  const inActivity = (entryId: string, correct: boolean, activity: AttemptRecord['activity']): AttemptRecord => ({ ...rec(entryId, correct), ...(activity ? { activity } : {}) })
+
+  test('adds up every form of a word, per activity, so meaning and forms can be told apart', () => {
+    const records = [
+      ...many('filos:nom.sg', 9, 1),
+      ...[true, false, false].map(c => inActivity('filos:acc.pl', c, 'forms')),
+      inActivity('filos:acc.pl', true, undefined),
+      inActivity('grafo:1sg', false, 'articles'),
+    ]
+    const stats = computeStatistics({ progress: progressFrom(records), lookup: id => words[id], wordOrder: ['grafo', 'filos', 'kalos'] })
+    // In the vocabulary's order, words with answers only.
+    expect(stats.words.map(word => word.wordId)).toEqual(['grafo', 'filos'])
+    const filos = stats.words[1].activities
+    expect(filos.map(g => [g.key, g.correct, g.answered, g.percent])).toEqual([['recall', 10, 11, 91], ['forms', 1, 3, undefined]])
+    expect(filos.map(formatShortAccuracy)).toEqual(['91%', '1 of 3'])
+  })
+
+  test('forms without a word ID are counted everywhere else, but not by word', () => {
+    const stats = computeStatistics({ progress: progressFrom([rec('a', true)]), lookup })
+    expect(stats.words).toEqual([])
+    expect(stats.overall.answered).toBe(1)
   })
 })

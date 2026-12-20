@@ -20,12 +20,13 @@ import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
 import { getDefaultSpeech, SpeechContext, type Speech } from './speech'
 import { activities, UNSAVED_NOTE, type TabView, type View } from './components/types'
-import { activityEntries, advanceActiveReview, answeredCount, hasResumableReview, isFinished, resumableReview, resumeActiveReview, startActiveReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { activityEntries, advanceActiveReview, answeredCount, hasResumableReview, isFinished, resumableReview, resumeActiveReview, startActiveReview, startFocusedReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { openDatabase, requestPersistence, type Database } from './database'
 import { loadLearnerStore, type LearnerStore } from './learnerStore'
-import { applySetup, defaultLearnerSettings, loadSettings, removeLegacyRecords, saveSettings, withRecentSetup, type LearnerSettings, type RecentSetup, type StorageLike } from './localState'
+import { applySetup, chooseActivity, defaultLearnerSettings, loadSettings, noneSetAside, removeLegacyRecords, saveSettings, withRecentSetup, type Activity, type LearnerSettings, type RecentSetup, type SetAside, type StorageLike } from './localState'
 import type { RandomSource } from './reviewEngine'
 import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries, inChapters, reconcileLearnerSettings, type VocabularyFilterOptions } from './selection'
+import { queueable, weakForms } from './weakWords'
 import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyEntry, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps {
@@ -71,6 +72,8 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
   // What the saved review covers, for Study's Resume strip. It is read from storage only when the
   // saved review can have changed (leaving a review, starting one), not on every tap.
   const [resumable, setResumable] = useState<string>()
+  // Forms set aside by hand, per activity: kept in the store, mirrored here so Study and Statistics redraw on a change.
+  const [setAside, setSetAside] = useState<SetAside>(noneSetAside)
 
   const entries = content.status === 'loading' || content.status === 'first-load-failure' ? undefined : content.dataset.entries
   // The vocabulary and settings are replaced, never edited in place, so these recount on every change.
@@ -79,6 +82,14 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
   const spellings = useMemo(() => spellingLookup(entries ?? []), [entries])
   // The forms the next review would practise: the Study choices, narrowed to what the chosen activity can use.
   const eligible = useMemo(() => entries ? activityEntries(filterEligibleEntries(entries, settings), settings, wordForms, spellings, entries) : [], [entries, settings, wordForms, spellings])
+  // What a review queues: the eligible forms but those set aside in the activity. The others still decide wrong
+  // choices, hints and accepted answers.
+  const queue = useMemo(() => queueable(eligible, setAside, settings.activity), [eligible, setAside, settings.activity])
+  // Weak words: the eligible forms missed before in this activity, worst first, for Study. Progress is replaced on
+  // every answer, never edited in place, so this recounts only when progress or the choices change, and not at all
+  // during a review.
+  const progress = view === 'study' ? store?.progress : undefined
+  const weak = useMemo(() => progress ? weakForms(eligible, progress, settings.activity, setAside) : [], [eligible, progress, settings.activity, setAside])
 
   useEffect(() => {
     let mounted = true
@@ -105,6 +116,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
         if (restored) { setActive(restored); setView('review') }
       }
       setStore(loaded)
+      setSetAside(loaded.setAside)
       setContent(next)
       void requestPersistence(db)
     })()
@@ -157,8 +169,9 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
 
   /** Starts a review of `pool` with `chosen` Study choices; false when there is nothing to start. */
   const startWith = (chosen: LearnerSettings, pool: readonly VocabularyEntry[]): boolean => {
-    if (!pool.length) return false
-    const fresh = startActiveReview(pool, chosen, context, entries)
+    const forms = queueable(pool, setAside, chosen.activity)
+    if (!forms.length) return false
+    const fresh = startActiveReview(pool, chosen, context, entries, forms)
     // A start that finds no prompt clears the saved review.
     if (!fresh) setResumable(undefined)
     // A started setup becomes the latest for Start again, and its chapters the ones Last used brings back.
@@ -174,6 +187,35 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
     const chosen = applySetup(settings, setup)
     update(s => applySetup(s, setup))
     startWith(chosen, activityEntries(filterEligibleEntries(entries, chosen), chosen, wordForms, spellings, entries))
+  }
+
+  /** Starts a review of only `forms`, once each, out of `pool`; not a setup for Start again. */
+  const startFocused = (chosen: LearnerSettings, pool: readonly VocabularyEntry[], forms: readonly VocabularyEntry[]): boolean => {
+    const fresh = startFocusedReview(pool, forms, chosen, context, entries)
+    if (!fresh) return false
+    setAnswer('')
+    setDone(undefined)
+    setActive(fresh)
+    setView('review')
+    return true
+  }
+  /** Weak words: the worst of them, up to the session length, with the Study choices. */
+  const startWeak = () => startFocused(settings, eligible, weak.slice(0, settings.sessionLength || weak.length))
+  /**
+   * Practise these, from Statistics: a review of some forms in one activity, whatever Study's chapters, word types,
+   * tags and forms are. Every form the activity can use is eligible, so it grades as in any review; Answer by and
+   * Direction are the activity's own. False when the activity can use none of them now.
+   */
+  const practiseForms = (activity: Activity, entryIds: readonly string[]): boolean => {
+    const chosen: LearnerSettings = { ...chooseActivity(settings, activity), selectedChapters: [], selectedWordTypes: [], selectedTags: [], formsPreset: 'all', customForms: {} }
+    const pool = activityEntries(entries, chosen, wordForms, spellings, entries)
+    const ids = new Set(entryIds)
+    return startFocused(chosen, pool, pool.filter(entry => ids.has(entry.id)))
+  }
+  const setFormAside = (activity: Activity, entryId: string, aside: boolean) => {
+    const saved = store.setFormAside(activity, entryId, aside)
+    setSetAside(store.setAside)
+    void saved.then(ok => setSaveFailed(!ok))
   }
 
   const resume = () => {
@@ -237,8 +279,8 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {!store.available && <p className="content-status save-warning" role="alert">{UNSAVED_NOTE}</p>}
       {store.available && saveFailed && <p className="content-status save-warning" role="alert">Your answers can’t be saved on this device right now, so progress from here on may be lost. The phone may be low on storage, or this may be a private browsing window.</p>}
-      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={eligible.length} update={update} start={start} startSetup={startSetup} resumable={resumable} resume={resume} />}
-      {view === 'statistics' && <Statistics entries={entries} store={store} exercises={() => navigate('study')} />}
+      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={queue.length} allSetAside={queue.length === 0 && eligible.length > 0} weakCount={weak.length} startWeak={startWeak} update={update} start={start} startSetup={startSetup} resumable={resumable} resume={resume} />}
+      {view === 'statistics' && <Statistics entries={entries} store={store} exercises={() => navigate('study')} setAside={setAside} setFormAside={setFormAside} practise={practiseForms} />}
       {view === 'summary' && done && <SessionSummary done={done} entries={entries} options={options} practiseMissed={practiseMissed} startAnother={startAnother} study={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} saving={store.available} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}
       {view === 'review' && active && active.prompt.activity === 'articles' && (

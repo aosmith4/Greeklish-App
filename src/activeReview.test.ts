@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
 import { describe, expect, test, vi } from 'vitest'
-import { advanceActiveReview, answeredCount as answeredInReview, hasResumableReview, isFinished, resumeActiveReview, startActiveReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { advanceActiveReview, answeredCount as answeredInReview, hasResumableReview, isFinished, resumeActiveReview, startActiveReview, startFocusedReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { learnerStoreFrom } from './learnerStore'
 import { answeredCount, defaultLearnerSettings, totalsKey, type LearnerSettings, type SavedSession } from './localState'
 import { localDay } from './schedule'
@@ -146,6 +146,62 @@ describe('review length, results and practising what was missed', () => {
     // Nothing missed, or a missed form gone from the vocabulary: nothing to practise.
     expect(startMissedReview(again, entries, context)).toBeUndefined()
     expect(startMissedReview(done, entries.filter(item => item.id !== missed[0]), context)).toBeUndefined()
+  })
+})
+
+describe('set-aside forms, Weak words and Problem words', () => {
+  const many = Array.from({ length: 12 }, (_, index) => entry(`w${index}`))
+  /** Every form a review shows before it ends, answering each right. */
+  const shownIn = (active: ActiveReview, context: ReviewContext) => {
+    const shown: string[] = []
+    for (;;) {
+      shown.push(active.prompt.entry.id)
+      active = answer(active, true, context)
+      if (isFinished(active)) return shown
+      active = advanceActiveReview(active, context)!
+    }
+  }
+
+  test('a set-aside form is left out of the queue, but still decides wrong choices', () => {
+    const { context } = setup()
+    const queue = many.filter(item => item.id !== 'w0')
+    const active = startActiveReview(many, settings({ sessionLength: 0, challengeLevel: 'multiple-choice' }), context, many, queue)!
+    expect(active.limit).toBeUndefined()
+    expect(active.eligibleEntryIds).toEqual(many.map(item => item.id))
+    expect(active.queueEntryIds).toEqual(queue.map(item => item.id))
+    // A pass through the queue never shows the set-aside form.
+    let current = active
+    const shown = new Set<string>()
+    for (let index = 0; index < queue.length; index += 1) {
+      shown.add(current.prompt.entry.id)
+      current = advanceActiveReview(answer(current, true, context), context)!
+    }
+    expect(shown.has('w0')).toBe(false)
+    expect(shown.size).toBe(queue.length)
+    // With nothing set aside the queue is the whole pool, as before.
+    expect(startActiveReview(many, settings(), context, many, many)!.queueEntryIds).toBeUndefined()
+    // The length is capped at the forms the queue has.
+    expect(startActiveReview(entries, settings({ sessionLength: 10 }), context, entries, entries.slice(0, 2))!.limit).toBe(2)
+    expect(startActiveReview(entries, settings(), context, entries, [])).toBeUndefined()
+  })
+
+  test('a focused review draws only its forms, once each, graded against the whole pool', () => {
+    const { context } = setup()
+    const weak = [many[3], many[7], many[9]]
+    const active = startFocusedReview(many, weak, settings({ sessionLength: 20, challengeLevel: 'multiple-choice' }), context)!
+    expect(active).toMatchObject({ limit: 3, queueEntryIds: ['w3', 'w7', 'w9'], eligibleEntryIds: many.map(item => item.id) })
+    expect(active.prompt.multipleChoice?.status).toBe('available')
+    expect(shownIn(active, context).sort()).toEqual(['w3', 'w7', 'w9'])
+    // A resumed focused review keeps its queue.
+    const again = startFocusedReview(many, weak, settings(), context)!
+    expect(restore(context, many)).toMatchObject({ sessionId: again.sessionId, queueEntryIds: ['w3', 'w7', 'w9'], limit: 3 })
+  })
+
+  test('forms the pool cannot use are left out of a focused review; with none left, nothing starts', () => {
+    const { context } = setup()
+    const active = startFocusedReview(entries, [entries[1], entry('elsewhere')], settings(), context)!
+    expect(active.queueEntryIds).toEqual([entries[1].id])
+    expect(startFocusedReview(entries, [entry('elsewhere')], settings(), context)).toBeUndefined()
   })
 })
 
