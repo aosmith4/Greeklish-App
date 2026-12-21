@@ -212,7 +212,8 @@ export function Study({ settings, options, entries, count, chapterAccuracy, allS
               >
                 <span className="tile-name">{numbered ? id : title}</span>
                 <span className="tile-count">{plural(words, 'word')}</span>
-                {percent !== undefined && <span className="tile-accuracy">{`${percent}%`}</span>}
+                {/* A quiet bar along the tile's foot, as long as the accuracy; the figure itself is in the tile's label. */}
+                {percent !== undefined && <span className="tile-accuracy" aria-hidden="true" style={{ width: `${percent}%` }} />}
               </button>
             )
           })}
