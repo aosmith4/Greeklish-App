@@ -128,7 +128,8 @@ test('a typed answer keeps the field focused, and Enter or Next moves on without
   await typeAndSubmit()
   expect(container.querySelector('.feedback')).not.toBeNull()
   expect(container.querySelector('.action-bar')!.textContent).toBe('Next')
-  expect(container.querySelector('.feedback button')).toBeNull()
+  // The only button in the feedback is Count as correct, which keeps the field's focus when tapped.
+  expect(Array.from(container.querySelectorAll('.feedback button')).map(button => button.textContent)).toEqual(['Count as correct'])
   expect(input.className).toBe('answer-wrong')
   // Read-only, not disabled: the field keeps focus (and a phone its keyboard) and still shows what was typed.
   expect(input.readOnly).toBe(true)
@@ -202,6 +203,72 @@ test('a review shows how far it has got, ends with what was missed, and practise
   await click('Back to Study')
   expect(container.querySelector('.study')).not.toBeNull()
   expect(container.querySelector('.resume-strip')).toBeNull()
+})
+
+/** Typed Meaning, Greek to English, over the two forms; returns helpers for a review. */
+async function typedReview(sessionLength: string) {
+  const { container } = await renderApp(new MemoryStorage())
+  await chooseOption(container, 'Answer by', 'loose-answer')
+  await chooseOption(container, 'Direction', 'greek-to-english')
+  await chooseOption(container, 'Session length', sessionLength)
+  const button = (text: string) => Array.from(container.querySelectorAll('button')).find((item) => item.textContent === text)
+  const click = async (text: string) => { await act(async () => { button(text)!.click() }) }
+  const input = () => container.querySelector('#typed-answer') as HTMLInputElement
+  const meaning: Record<string, string> = { γεια: 'hello', τρέχω: 'run' }
+  const reply = async (right: boolean) => {
+    const text = right ? meaning[container.querySelector('#review-title')!.textContent!] : 'wrong'
+    await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input(), text); input().dispatchEvent(new Event('input', { bubbles: true })) })
+    await act(async () => { (container.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+  }
+  return { container, button, click, reply, meaning }
+}
+
+test('End review ends a review with no limit and shows how it went; with nothing answered it goes back to Study', async () => {
+  const { container, button, click, reply, meaning } = await typedReview('0')
+  await click('Start')
+  expect(container.querySelector('.review-count')!.textContent).toBe('0 answered')
+  // With nothing answered there is nothing to show: Study, and no review to resume.
+  await click('End review')
+  expect(container.querySelector('.study')).not.toBeNull()
+  expect(container.querySelector('.resume-strip')).toBeNull()
+  expect((await stored()).session).toBeUndefined()
+
+  await click('Start')
+  const missed = container.querySelector('#review-title')!.textContent!
+  await reply(false)
+  await click('Next')
+  await reply(true)
+  await click('Next')
+  // The third prompt is on screen, unanswered; it is not counted.
+  await click('End review')
+  expect(container.querySelector('.summary-score')!.textContent).toBe('1 of 2right first time')
+  expect(container.querySelector('.missed-list')!.textContent).toBe(`${missed}${meaning[missed]}`)
+  expect((await stored()).session).toBeUndefined()
+  expect(button('Practise this one again')).toBeDefined()
+  await click('Back to Study')
+  expect(container.querySelector('.resume-strip')).toBeNull()
+})
+
+test('Count as correct turns a wrong answer into a right one: the verdict, the score and what was missed', async () => {
+  const { container, button, click, reply } = await typedReview('10')
+  await click('Start')
+  await reply(false)
+  const feedback = () => container.querySelector('.feedback')!
+  expect(feedback().querySelector('.feedback-verdict')!.textContent).toBe('Not quite.')
+  await click('Count as correct')
+  expect(feedback().className).toContain('correct-feedback')
+  expect(feedback().querySelector('.feedback-verdict')!.textContent).toBe('Counted as correct.')
+  expect((container.querySelector('#typed-answer') as HTMLInputElement).className).toBe('answer-correct')
+  // The expected answer stays, and the link has gone.
+  expect(feedback().textContent).toContain('Expected answer')
+  expect(button('Count as correct')).toBeUndefined()
+  await click('Next')
+  await reply(true)
+  // A right answer has nothing to count.
+  expect(button('Count as correct')).toBeUndefined()
+  await click('Next')
+  expect(container.querySelector('.summary-score')!.textContent).toBe('2 of 2right first time')
+  expect(container.textContent).toContain('Nothing missed.')
 })
 
 test('multiple choice unavailable explains the limitation and keeps a route to exercises', async () => {

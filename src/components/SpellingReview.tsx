@@ -10,6 +10,8 @@ interface SpellingReviewProps {
   feedback?: FeedbackState
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
+  /** Counts the wrong answer on screen as correct; absent when it cannot be. */
+  countAsCorrect?: () => void
 }
 
 /**
@@ -17,7 +19,7 @@ interface SpellingReviewProps {
  * dictionary form its grammar label, which decides the ending. The learner taps the letters that fill the gap; only
  * one button is ever right (see `spellingGaps`). After an answer the gap shows the right letters.
  */
-export function SpellingReview({ prompt, feedback, choose, next }: SpellingReviewProps) {
+export function SpellingReview({ prompt, feedback, choose, next, countAsCorrect }: SpellingReviewProps) {
   const [before, after] = prompt.promptText.split(GAP)
   const accepted = new Set(prompt.acceptedAnswers)
   const { entry } = prompt
@@ -69,7 +71,7 @@ export function SpellingReview({ prompt, feedback, choose, next }: SpellingRevie
           ))}
         </div>
         {feedback && (
-          <Feedback correct={feedback.correct}>
+          <Feedback correct={feedback.correct} counted={feedback.counted} countAsCorrect={countAsCorrect}>
             {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{prompt.expectedAnswer}</span></span>}
             <span className="feedback-form"> <span lang="el">{entry.greek}</span>{entry.wordGreek !== entry.greek && <>, from <span lang="el">{entry.wordGreek}</span></>}</span>
           </Feedback>

@@ -45,6 +45,11 @@ export interface Database {
    * tab are kept; then the latest attempt ID and, unless `undefined`, the saved review.
    */
   writeAnswer(attempts: readonly AttemptRecord[], lastAttemptId: string, session: SavedSession | undefined): Promise<boolean>
+  /**
+   * Replaces one form's progress and saves the review, in one transaction: Count as correct, which recomputes the
+   * form's progress from what it was before the answer it corrects.
+   */
+  writeForm(entryId: string, form: FormProgress | undefined, session: SavedSession | undefined): Promise<boolean>
   /** Saves the review, or deletes it when `undefined`. */
   writeSession(session: SavedSession | undefined): Promise<boolean>
   clearProgress(): Promise<boolean>
@@ -145,6 +150,14 @@ class IndexedDatabase implements Database {
         }
       }
       tx.objectStore('meta').put(lastAttemptId, 'lastAttemptId')
+      if (session) tx.objectStore('session').put(session, CURRENT)
+    })
+  }
+
+  writeForm(entryId: string, form: FormProgress | undefined, session: SavedSession | undefined): Promise<boolean> {
+    return this.write(['progress', 'session'], (tx) => {
+      if (form) tx.objectStore('progress').put(form, entryId)
+      else tx.objectStore('progress').delete(entryId)
       if (session) tx.objectStore('session').put(session, CURRENT)
     })
   }

@@ -49,6 +49,13 @@ export class MemoryDatabase implements Database {
     this.lastAttemptId = lastAttemptId
     if (session) this.session = structuredClone(session)
   })
+  writeForm = async (entryId: string, form: FormProgress | undefined, session: SavedSession | undefined) => this.apply(() => {
+    const forms = { ...this.forms }
+    if (form) forms[entryId] = structuredClone(form)
+    else delete forms[entryId]
+    this.forms = forms
+    if (session) this.session = structuredClone(session)
+  })
   writeSession = async (session: SavedSession | undefined) => this.apply(() => { this.session = structuredClone(session) })
   clearProgress = async () => this.apply(() => { this.forms = {} })
   deleteProgress = async (entryIds: readonly string[]) => this.apply(() => {

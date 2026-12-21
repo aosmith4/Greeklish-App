@@ -11,6 +11,8 @@ import {
   type SavedSession,
   type SavedSessionSelection,
   type SessionResults,
+  type AttemptRecord,
+  type FormProgress,
 } from './localState'
 import type { LearnerStore } from './learnerStore'
 import { articlesPool, wordFormsLookup } from './articles'
@@ -39,6 +41,20 @@ export interface ActiveReview {
   readonly results: SessionResults
   /** The entries prompts are drawn from, when only some of `eligibleEntryIds` are practised (see `startMissedReview`). */
   readonly queueEntryIds?: readonly string[]
+  /**
+   * Present while a wrong answer's feedback is shown in this visit: what Count as correct needs to undo the miss.
+   * It is not saved, so after a reload the feedback has no Count as correct.
+   */
+  readonly amendable?: Amendable
+}
+
+interface Amendable {
+  /** The answer as recorded. */
+  readonly record: AttemptRecord
+  /** The form's progress just before it was recorded. */
+  readonly before: FormProgress | undefined
+  /** The review's results just before it was recorded. */
+  readonly results: SessionResults
 }
 
 const NO_RESULTS: SessionResults = { correct: 0, missed: [] }
@@ -208,9 +224,10 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
   const results: SessionResults = answer.correct
     ? { correct: correct + 1, missed }
     : { correct, missed: missed.includes(prompt.entry.id) ? missed : [...missed, prompt.entry.id] }
-  const answered: ActiveReview = { ...active, results, feedback: { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) } }
-  // The answer and the review that shows it are saved in one transaction: after a reload both are there, or neither.
-  const { saved } = context.store.recordAnswer({
+  const feedback = { correct: answer.correct, ...(answer.selected === undefined ? {} : { selected: answer.selected }) }
+  const answered: ActiveReview = { ...active, results, feedback }
+  const before = context.store.progress.forms[prompt.entry.id]
+  const record: AttemptRecord = {
     attemptId: `${active.sessionId}:${prompt.attempt}`,
     sessionId: active.sessionId,
     entryId: prompt.entry.id,
@@ -220,9 +237,35 @@ export function submitActiveReview(active: ActiveReview, answer: { readonly corr
     direction: prompt.direction,
     source: prompt.source,
     ...(prompt.activity === 'recall' ? {} : { activity: prompt.activity }),
-  }, snapshotOf(answered))
+  }
+  // The answer and the review that shows it are saved in one transaction: after a reload both are there, or neither.
+  const { recorded, saved } = context.store.recordAnswer(record, snapshotOf(answered))
   report(saved, context)
-  return answered
+  return !answer.correct && recorded ? { ...answered, amendable: { record, before, results: active.results } } : answered
+}
+
+/** True when the prompt on screen was answered wrong and can still be counted as correct. */
+export function canCountAsCorrect(active: ActiveReview): boolean {
+  return active.amendable !== undefined && active.feedback?.correct === false && !active.feedback.counted
+}
+
+/**
+ * Count as correct: the wrong answer on screen counts as right first time, as if it had been graded so. The form's
+ * progress and schedule, the review's results and the repeat the miss queued are all put as a correct answer
+ * leaves them. The feedback keeps the grade and is marked `counted`. Returns `active` unchanged when it cannot.
+ */
+export function countAsCorrect(active: ActiveReview, context: ReviewContext): ActiveReview {
+  const { amendable, feedback } = active
+  if (!amendable || !feedback || !canCountAsCorrect(active)) return active
+  if (!active.session.amendMiss(active.prompt)) return active
+  const counted: ActiveReview = {
+    ...active,
+    results: { correct: amendable.results.correct + 1, missed: amendable.results.missed },
+    feedback: { ...feedback, counted: true },
+    amendable: undefined,
+  }
+  report(context.store.amendAnswer({ ...amendable.record, correct: true }, amendable.before, snapshotOf(counted)), context)
+  return counted
 }
 
 /** Moves to the next prompt and saves it. Returns `undefined` if no prompt is available. */

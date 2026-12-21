@@ -11,6 +11,8 @@ interface NameFormReviewProps {
   feedback?: FeedbackState
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
+  /** Counts the wrong answer on screen as correct; absent when it cannot be. */
+  countAsCorrect?: () => void
 }
 
 const GROUP_LABELS: Record<GrammarGroup, string> = { ...customGroupLabels, person: 'Person' }
@@ -34,7 +36,7 @@ const VALUE_NAMES: Record<string, string> = {
  * case and number). The learner picks one value per row, then checks. Any reading that fits the spelling counts.
  * The picks are kept until Check and never saved, like a typed answer; the App remounts this per prompt.
  */
-export function NameFormReview({ prompt, feedback, choose, next }: NameFormReviewProps) {
+export function NameFormReview({ prompt, feedback, choose, next, countAsCorrect }: NameFormReviewProps) {
   const groups = prompt.grammarGroups ?? []
   const [picked, setPicked] = useState<Partial<Record<GrammarGroup, string>>>({})
   const accepted = new Set(prompt.acceptedAnswers)
@@ -83,7 +85,7 @@ export function NameFormReview({ prompt, feedback, choose, next }: NameFormRevie
           ))}
         </div>
         {feedback && (
-          <Feedback correct={feedback.correct}>
+          <Feedback correct={feedback.correct} counted={feedback.counted} countAsCorrect={countAsCorrect}>
             {!feedback.correct && <span className="feedback-expected"> Expected answer: {labels.join(' or ')}</span>}
             {feedback.correct && labels.length > 1 && <span className="feedback-alternatives"> It can be {labels.join(' or ')}.</span>}
             <span className="feedback-form"> <span lang="el">{prompt.entry.greek}</span>{prompt.entry.wordGreek !== prompt.entry.greek && <>, from <span lang="el">{prompt.entry.wordGreek}</span></>}</span>

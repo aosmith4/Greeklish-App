@@ -52,7 +52,10 @@ const lastSpoken = (fake: FakeSpeech) => fake.spoken.at(-1)?.text
 test('without a Greek voice Listening is turned off, with the reason', async () => {
   const container = await mount(createFakeSpeech([]))
   expect(radioFor(container, 'Practise', 'listening').disabled).toBe(true)
-  expect(container.querySelector('.study')!.textContent).toContain('Listening is off: this device has no Greek voice to play the words.')
+  // The reason is on the tile, read with it, and not in a note above every tile.
+  const radio = radioFor(container, 'Practise', 'listening')
+  expect(document.getElementById(radio.getAttribute('aria-describedby')!)!.textContent).toBe('Needs a Greek voice. See Settings.')
+  expect(container.querySelector('.study')!.textContent).not.toContain('Listening is off')
 
   // Settings saved with Listening chosen: Start is off and says why.
   const storage = new MemoryStorage()

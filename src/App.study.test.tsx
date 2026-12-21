@@ -87,7 +87,9 @@ test('the Start bar names the activity and how it is answered', async () => {
 test('Practise comes first, and each activity keeps its own Forms and Answer by', async () => {
   const { container, storage } = await mount()
   const headings = () => Array.from(container.querySelectorAll('.study h2')).map(h => h.textContent)
-  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'How to answer', 'Session length'])
+  const options = () => Array.from(container.querySelectorAll('.option-row .disclosure-label')).map(label => label.textContent)
+  expect(headings()).toEqual(['Practise', 'Chapters', 'Options'])
+  expect(options()).toEqual(['Forms', 'How to answer', 'Session length'])
   await chooseOption(container, 'Answer by', 'loose-answer')
 
   await chooseOption(container, 'Practise', 'forms')
@@ -98,7 +100,7 @@ test('Practise comes first, and each activity keeps its own Forms and Answer by'
 
   // Accent is answered by tapping, so How to answer goes, and its Forms preset is its own.
   await chooseOption(container, 'Practise', 'accent')
-  expect(headings()).toEqual(['Practise', 'Chapters', 'Forms', 'Session length'])
+  expect(options()).toEqual(['Forms', 'Session length'])
   await chooseOption(container, 'Forms', 'dictionary')
 
   await chooseOption(container, 'Practise', 'recall')
@@ -112,6 +114,35 @@ test('Practise comes first, and each activity keeps its own Forms and Answer by'
     accent: { formsPreset: 'dictionary' },
     forms: { formsPreset: 'all', challengeLevel: 'strict-answer' },
   })
+})
+
+test('Options fold Forms, How to answer and Session length into rows that say what is chosen', async () => {
+  const { container } = await mount()
+  const row = (label: string) => Array.from(container.querySelectorAll<HTMLButtonElement>('.option-row')).find(item => item.querySelector('.disclosure-label')!.textContent === label)!
+  const value = (label: string) => row(label).querySelector('.disclosure-value')!.textContent
+  const panel = (label: string) => document.getElementById(row(label).getAttribute('aria-controls')!)!
+
+  // Closed at first: each row names what is chosen, and its controls are in the page but hidden.
+  expect(['Forms', 'How to answer', 'Session length'].map(value)).toEqual(['Dictionary form', 'Choices · Mixed', '20 prompts'])
+  for (const label of ['Forms', 'How to answer', 'Session length']) {
+    expect(row(label).getAttribute('aria-expanded')).toBe('false')
+    expect(panel(label).hidden).toBe(true)
+  }
+
+  // A tap opens one row alone; its value follows what is chosen inside.
+  await act(async () => { row('How to answer').click() })
+  expect(row('How to answer').getAttribute('aria-expanded')).toBe('true')
+  expect(panel('How to answer').hidden).toBe(false)
+  expect(panel('Forms').hidden).toBe(true)
+  await chooseOption(container, 'Answer by', 'loose-answer')
+  await chooseOption(container, 'Direction', 'greek-to-english')
+  expect(value('How to answer')).toBe('Typing · To English')
+  await chooseOption(container, 'Session length', '0')
+  expect(value('Session length')).toBe('No limit')
+  await chooseOption(container, 'Forms', 'common')
+  expect(value('Forms')).toBe('Common forms')
+  await act(async () => { row('How to answer').click() })
+  expect(panel('How to answer').hidden).toBe(true)
 })
 
 test('word chips count words in the chosen chapters and hide types with none', async () => {

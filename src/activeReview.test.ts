@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests edit untyped saved JSON on purpose */
 import { describe, expect, test, vi } from 'vitest'
-import { advanceActiveReview, answeredCount as answeredInReview, hasResumableReview, isFinished, resumeActiveReview, startActiveReview, startFocusedReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { advanceActiveReview, answeredCount as answeredInReview, canCountAsCorrect, countAsCorrect, hasResumableReview, isFinished, resumeActiveReview, startActiveReview, startFocusedReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { learnerStoreFrom } from './learnerStore'
 import { answeredCount, defaultLearnerSettings, totalsKey, type LearnerSettings, type SavedSession } from './localState'
 import { localDay } from './schedule'
@@ -454,5 +454,57 @@ describe('active review persistence', () => {
       expect(answeredCount(database.progress())).toBe(2)
       expect(savedSession(database)?.feedback).toEqual({ correct: false })
     })
+  })
+})
+
+describe('Count as correct', () => {
+  test('a wrong answer counted as correct leaves results, progress and the queue as a right answer would', async () => {
+    const wrong = setup()
+    const right = setup()
+    const shown = start(wrong.context)
+    const answered = answer(shown, false, wrong.context)
+    expect(answered.session.getQueueState().pendingReintroductions).toHaveLength(1)
+    expect(canCountAsCorrect(answered)).toBe(true)
+
+    const counted = countAsCorrect(answered, wrong.context)
+    expect(counted.feedback).toEqual({ correct: false, counted: true })
+    expect(counted.results).toEqual({ correct: 1, missed: [] })
+    expect(counted.session.getQueueState().pendingReintroductions).toEqual([])
+    expect(canCountAsCorrect(counted)).toBe(false)
+    // A second use changes nothing.
+    expect(countAsCorrect(counted, wrong.context)).toBe(counted)
+
+    const rightAnswer = answer(start(right.context), true, right.context)
+    expect(rightAnswer.prompt.entry.id).toBe(shown.prompt.entry.id)
+    expect(wrong.context.store.progress.forms[shown.prompt.entry.id]).toEqual(right.context.store.progress.forms[shown.prompt.entry.id])
+
+    // After a reload the feedback still says it was counted, and cannot be counted again.
+    await settled()
+    expect(savedSession(wrong.database)!.feedback).toEqual({ correct: false, counted: true })
+    const restored = restore(wrong.context)!
+    expect(restored.feedback).toEqual({ correct: false, counted: true })
+    expect(restored.results).toEqual({ correct: 1, missed: [] })
+    expect(canCountAsCorrect(restored)).toBe(false)
+    expect(wrong.database.forms[shown.prompt.entry.id]).toEqual(right.context.store.progress.forms[shown.prompt.entry.id])
+  })
+
+  test('a form missed earlier in the review stays in its missed list', () => {
+    const { context } = setup()
+    const solo = [entry('only')]
+    let active = startActiveReview(solo, settings(), context)!
+    active = advanceActiveReview(answer(active, false, context), context)!
+    expect(active.prompt.entry.id).toBe('only')
+    const counted = countAsCorrect(answer(active, false, context), context)
+    expect(counted.results).toEqual({ correct: 1, missed: ['only'] })
+  })
+
+  test('is not offered for a right answer, before an answer, or after a reload', () => {
+    const { context } = setup()
+    const shown = start(context)
+    expect(canCountAsCorrect(shown)).toBe(false)
+    expect(canCountAsCorrect(answer(shown, true, context))).toBe(false)
+    const other = setup()
+    answer(start(other.context), false, other.context)
+    expect(canCountAsCorrect(restore(other.context)!)).toBe(false)
   })
 })

@@ -20,7 +20,7 @@ import { UpdateBanner } from './components/UpdateBanner'
 import { getDefaultPwaUpdate, type PwaUpdate } from './pwaUpdate'
 import { getDefaultSpeech, SpeechContext, type Speech } from './speech'
 import { activities, UNSAVED_NOTE, type TabView, type View } from './components/types'
-import { activityEntries, advanceActiveReview, answeredCount, hasResumableReview, isFinished, resumableReview, resumeActiveReview, startActiveReview, startFocusedReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
+import { activityEntries, advanceActiveReview, answeredCount, canCountAsCorrect, countAsCorrect, hasResumableReview, isFinished, resumableReview, resumeActiveReview, startActiveReview, startFocusedReview, startMissedReview, submitActiveReview, type ActiveReview, type ReviewContext } from './activeReview'
 import { openDatabase, requestPersistence, type Database } from './database'
 import { loadLearnerStore, type LearnerStore } from './learnerStore'
 import { applySetup, chooseActivity, defaultLearnerSettings, loadSettings, noneSetAside, removeLegacyRecords, saveSettings, withRecentSetup, type Activity, type LearnerSettings, type RecentSetup, type SetAside, type StorageLike } from './localState'
@@ -302,6 +302,9 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
     if (active) setActive(submitActiveReview(active, { correct: choice.isCorrect, selected: choice.text }, context))
   }
 
+  /** Count as correct, while a wrong answer's feedback can still be counted. */
+  const countCorrect = active && canCountAsCorrect(active) ? () => setActive(countAsCorrect(active, context)) : undefined
+
   const practiseMissed = () => {
     const fresh = done && startMissedReview(done, entries, context)
     setDone(undefined)
@@ -313,7 +316,26 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
     setDone(undefined)
     if (!start()) setView('study')
   }
-  const header = view === 'review' && active ? <ReviewHeader answered={answeredCount(active)} limit={active.limit} pause={resetReview} /> : undefined
+  /**
+   * End review: the review ends where it is and is no longer saved. With answers, the summary shows how it went and
+   * offers the missed forms again, as at the end of a review with a length; with none, Study.
+   */
+  const endReview = () => {
+    if (!active) return
+    speech.stop()
+    void context.store.clearSession()
+    setResumable(undefined)
+    setAnswer('')
+    if (answeredCount(active) === 0) {
+      setActive(undefined)
+      setView('study')
+      return
+    }
+    setDone(active)
+    setActive(undefined)
+    setView('summary')
+  }
+  const header = view === 'review' && active ? <ReviewHeader answered={answeredCount(active)} limit={active.limit} pause={resetReview} end={endReview} /> : undefined
 
   return (
     <Shell view={view} navigate={navigate} appearance={settings.appearancePreference} palette={settings.palettePreference} banner={banner} header={header}>
@@ -325,16 +347,16 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
       {view === 'summary' && done && <SessionSummary done={done} entries={entries} options={options} practiseMissed={practiseMissed} startAnother={startAnother} study={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} saving={store.available} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}
       {view === 'review' && active && active.prompt.activity === 'articles' && (
-        <ArticlesReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
+        <ArticlesReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} countAsCorrect={countCorrect} />
       )}
       {view === 'review' && active && active.prompt.activity === 'name' && (
-        <NameFormReview key={`${active.sessionId}:${active.prompt.attempt}`} prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
+        <NameFormReview key={`${active.sessionId}:${active.prompt.attempt}`} prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} countAsCorrect={countCorrect} />
       )}
       {view === 'review' && active && active.prompt.activity === 'spelling' && (
-        <SpellingReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
+        <SpellingReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} countAsCorrect={countCorrect} />
       )}
       {view === 'review' && active && active.prompt.activity === 'accent' && (
-        <AccentReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} />
+        <AccentReview prompt={active.prompt} feedback={active.feedback} choose={choose} next={next} countAsCorrect={countCorrect} />
       )}
       {view === 'review' && active && (active.prompt.activity === 'recall' || active.prompt.activity === 'forms' || active.prompt.activity === 'agreement' || active.prompt.activity === 'listening') && (
         <Review
@@ -347,6 +369,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
           submit={submit}
           choose={choose}
           next={next}
+          countAsCorrect={countCorrect}
           exercises={resetReview}
           hintPreference={settings.hintPreference}
         />

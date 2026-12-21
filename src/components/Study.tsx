@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { chooseActivity, presetUsable, sameSetup, setupOf, usesAnswerBy, type Activity, type RecentSetup, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference, type SessionLength } from '../localState'
 import { countStudyOptions, describeChapters, inChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
@@ -62,11 +62,31 @@ const NOTHING_FOR: Record<Activity, string> = {
   listening: 'Nothing matches. Change a choice above.',
 }
 
-/** Shown under Practise, and in the Start bar, when Listening is chosen on a device with no Greek voice. */
+/** Shown in the Start bar when Listening is chosen on a device with no Greek voice. */
 const NO_VOICE = 'Listening is off: this device has no Greek voice to play the words. Settings says how to add one.'
+
+/** On the Listening tile, in place of its example, on a device with no Greek voice. */
+const NEEDS_VOICE = 'Needs a Greek voice. See Settings.'
 
 /** Shown in the Start bar when forms match but every one is set aside in the activity. */
 const ALL_SET_ASIDE = 'Every form here is set aside. Put some back in Statistics, or change a choice above.'
+
+/**
+ * One folded option on Study: a row with its name and what is chosen, which opens its controls below it. Closed, the
+ * controls stay in the page, hidden, so the row's aria-controls always names them.
+ */
+function OptionRow({ id, label, value, children }: { id: string; label: string; value: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button type="button" className="disclosure-row option-row" aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(was => !was)}>
+        <span className="disclosure-label">{label}</span>
+        <span className="disclosure-value">{value}</span>
+      </button>
+      <div className="option-panel" id={`${id}-panel`} hidden={!open}>{children}</div>
+    </>
+  )
+}
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(value => b.includes(value))
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
@@ -85,7 +105,7 @@ export function Study({ settings, options, entries, count, chapterAccuracy, allS
   // Listening needs the device's Greek voice; without one it is turned off, as a Forms preset an activity cannot use.
   const voice = useGreekVoice()
   const listeningOff = settings.activity === 'listening' && !voice
-  const tiles = activityTiles.map(tile => ({ ...tile, disabled: tile.value === 'listening' && !voice }))
+  const tiles = activityTiles.map(tile => tile.value === 'listening' && !voice ? { ...tile, disabled: true, note: NEEDS_VOICE } : tile)
   const chosen = settings.selectedChapters
   const set = <K extends keyof LearnerSettings>(key: K, value: LearnerSettings[K]) => update(s => ({ ...s, [key]: value }))
   const setCustom = (feature: CustomFormFeature, values: readonly string[]) => update(s => ({ ...s, customForms: { ...s.customForms, [feature]: values } }))
@@ -117,6 +137,8 @@ export function Study({ settings, options, entries, count, chapterAccuracy, allS
   const weakDetail = weakCount === 1 ? `A form in ${weakWhere} you have missed before.`
     : settings.sessionLength && weakCount > settings.sessionLength ? `Forms in ${weakWhere} you have missed before. A review takes the worst ${settings.sessionLength}.`
       : `Forms in ${weakWhere} you have missed before, worst first.`
+  // How to answer's row, in the words of its own controls, short enough for one line: "Choices · Mixed".
+  const answerRowValue = [levels.find(level => level.value === settings.challengeLevel)?.label, settings.activity === 'recall' ? directions.find(direction => direction.value === settings.promptDirectionPreference)?.label : undefined].filter(Boolean).join(' · ')
   const presetOffNote = formsPresets.some(preset => !presetUsable(settings.activity, preset.value)) ? PRESET_OFF_NOTES[settings.activity] : undefined
 
   return (
@@ -180,7 +202,6 @@ export function Study({ settings, options, entries, count, chapterAccuracy, allS
       <section className="study-section" aria-labelledby="practise-title">
         <div className="section-head"><h2 id="practise-title">Practise</h2></div>
         <p className="note lead-note">{activityNotes[settings.activity]}</p>
-        {!voice && <p className="note lead-note">{NO_VOICE}</p>}
         <Tiles legend="Practise" name="activity" value={settings.activity} options={tiles} change={(v: Activity) => update(s => chooseActivity(s, v))} />
       </section>
 
@@ -254,56 +275,58 @@ export function Study({ settings, options, entries, count, chapterAccuracy, allS
         )}
       </section>
 
-      <section className="study-section" aria-labelledby="forms-title">
-        <div className="section-head"><h2 id="forms-title">Forms</h2></div>
-        <Segmented
-          legend="Forms"
-          hideLegend
-          name="forms"
-          value={settings.formsPreset}
-          options={formsPresets.map(preset => ({ ...preset, disabled: !presetUsable(settings.activity, preset.value) }))}
-          change={v => set('formsPreset', v)}
-        />
-        <p className="note">{FORMS_NOTES[settings.formsPreset].split(/(φίλος, καλός, μιλάω)/).map((part, i) => i === 1 ? <span lang="el" className="greek" key={i}>{part}</span> : part)}</p>
-        {presetOffNote && <p className="note">{presetOffNote}</p>}
-        {settings.formsPreset === 'custom' && (
-          <div className="custom-forms">
-            {counts.customGroups.length === 0 && <p className="note">The chosen words have only one form each.</p>}
-            {counts.customGroups.map(group => (
-              <div className="custom-group" key={group.feature}>
-                <p className="field-caption" id={`custom-${group.feature}`}>{customGroupLabels[group.feature]}</p>
-                <ChipGroup
-                  label={customGroupLabels[group.feature]}
-                  options={group.values}
-                  selected={settings.customForms[group.feature] ?? []}
-                  toggle={v => setCustom(group.feature, toggleValue(settings.customForms[group.feature] ?? [], v))}
-                  clear={() => setCustom(group.feature, [])}
-                  labelOf={customValueLabel}
-                />
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Articles, Name the form, Spelling and Accent are answered by tapping, so they have no section here. Each activity keeps its own Answer by. */}
-      {usesAnswerBy(settings.activity) && (
-        <section className="study-section" aria-labelledby="answer-title">
-          <div className="section-head"><h2 id="answer-title">How to answer</h2></div>
-          <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
-          <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : settings.activity === 'listening' ? listeningLevelNotes : levelNotes)[settings.challengeLevel]}</p>
-          {settings.activity === 'recall' && (
-            <Segmented legend="Direction" name="direction" value={settings.promptDirectionPreference} options={directions} change={(v: PromptDirectionPreference) => set('promptDirectionPreference', v)} />
+      {/*
+        Options: the choices most sessions leave as they are, each folded into one row that says what is chosen, as
+        the Words row does; the Start bar sums them all up too. Articles, Name the form, Spelling and Accent are
+        answered by tapping, so they have no How to answer. Each activity keeps its own Answer by.
+      */}
+      <section className="study-section" aria-labelledby="options-title">
+        <div className="section-head"><h2 id="options-title">Options</h2></div>
+        <OptionRow id="forms" label="Forms" value={capitalise(formsPresetSummary[settings.formsPreset])}>
+          <Segmented
+            legend="Forms"
+            hideLegend
+            name="forms"
+            value={settings.formsPreset}
+            options={formsPresets.map(preset => ({ ...preset, disabled: !presetUsable(settings.activity, preset.value) }))}
+            change={v => set('formsPreset', v)}
+          />
+          <p className="note">{FORMS_NOTES[settings.formsPreset].split(/(φίλος, καλός, μιλάω)/).map((part, i) => i === 1 ? <span lang="el" className="greek" key={i}>{part}</span> : part)}</p>
+          {presetOffNote && <p className="note">{presetOffNote}</p>}
+          {settings.formsPreset === 'custom' && (
+            <div className="custom-forms">
+              {counts.customGroups.length === 0 && <p className="note">The chosen words have only one form each.</p>}
+              {counts.customGroups.map(group => (
+                <div className="custom-group" key={group.feature}>
+                  <p className="field-caption" id={`custom-${group.feature}`}>{customGroupLabels[group.feature]}</p>
+                  <ChipGroup
+                    label={customGroupLabels[group.feature]}
+                    options={group.values}
+                    selected={settings.customForms[group.feature] ?? []}
+                    toggle={v => setCustom(group.feature, toggleValue(settings.customForms[group.feature] ?? [], v))}
+                    clear={() => setCustom(group.feature, [])}
+                    labelOf={customValueLabel}
+                  />
+                </div>
+              ))}
+            </div>
           )}
-        </section>
-      )}
-
-      <section className="study-section" aria-labelledby="length-title">
-        <div className="section-head"><h2 id="length-title">Session length</h2></div>
-        <Segmented legend="Session length" hideLegend name="length" value={String(settings.sessionLength)} options={sessionLengths} change={v => set('sessionLength', Number(v) as SessionLength)} />
-        <p className="note">{settings.sessionLength
-          ? 'A review ends after this many prompts and lists what you missed, ready to practise again. Missed forms come back during it and count as prompts.'
-          : 'A review goes on until you pause it.'}</p>
+        </OptionRow>
+        {usesAnswerBy(settings.activity) && (
+          <OptionRow id="answer" label="How to answer" value={answerRowValue}>
+            <Segmented legend="Answer by" name="level" value={settings.challengeLevel} options={levels} change={(v: ChallengeLevel) => set('challengeLevel', v)} />
+            <p className="note">{(settings.activity === 'forms' ? formLevelNotes : settings.activity === 'agreement' ? agreementLevelNotes : settings.activity === 'listening' ? listeningLevelNotes : levelNotes)[settings.challengeLevel]}</p>
+            {settings.activity === 'recall' && (
+              <Segmented legend="Direction" name="direction" value={settings.promptDirectionPreference} options={directions} change={(v: PromptDirectionPreference) => set('promptDirectionPreference', v)} />
+            )}
+          </OptionRow>
+        )}
+        <OptionRow id="length" label="Session length" value={settings.sessionLength ? plural(settings.sessionLength, 'prompt') : 'No limit'}>
+          <Segmented legend="Session length" hideLegend name="length" value={String(settings.sessionLength)} options={sessionLengths} change={v => set('sessionLength', Number(v) as SessionLength)} />
+          <p className="note">{settings.sessionLength
+            ? 'A review ends after this many prompts and lists what you missed, ready to practise again. Missed forms come back during it and count as prompts.'
+            : 'A review goes on until you end it.'}</p>
+        </OptionRow>
       </section>
 
       <div className="start-bar">

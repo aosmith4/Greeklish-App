@@ -8,8 +8,25 @@ export function radioFor(container: HTMLElement, legend: string, value: string):
   return input
 }
 
+/** Chooses an option as a learner would: a Study option folded behind its row (Options) is opened first. */
 export async function chooseOption(container: HTMLElement, legend: string, value: string) {
+  await openOptionFor(container, legend)
   await act(async () => { radioFor(container, legend, value).click() })
+}
+
+/** Opens the Study Options row whose panel holds the control named `legend`, if it is closed. */
+export async function openOptionFor(container: HTMLElement, legend: string) {
+  const panel = radioFor(container, legend, radioValues(container, legend)[0]).closest<HTMLElement>('.option-panel')
+  if (!panel?.hidden) return
+  const row = container.querySelector<HTMLButtonElement>(`[aria-controls="${panel.id}"]`)
+  if (!row) throw new Error(`no row opens ${legend}`)
+  await act(async () => { row.click() })
+}
+
+const radioValues = (container: HTMLElement, legend: string) => {
+  const group = Array.from(container.querySelectorAll('fieldset')).find(fieldset => fieldset.querySelector('legend')?.textContent === legend)
+  if (!group) throw new Error(`no ${legend}`)
+  return Array.from(group.querySelectorAll('input')).map(input => input.value)
 }
 
 /** The Study screen's tile for a chapter, found by its title (or number). */

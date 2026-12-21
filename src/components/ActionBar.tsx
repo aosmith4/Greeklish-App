@@ -38,15 +38,34 @@ export function NextButton({ onNext, autoFocus = true }: { onNext: () => void; a
 /**
  * A review's feedback: the verdict in green or red, then the details in ordinary text. It is scrolled into view when it
  * appears, clear of the action bar (see scroll-padding in styles.css).
+ *
+ * A wrong answer offers Count as correct when `countAsCorrect` is given, for an answer that was right but not in the
+ * list, or a mistaken tap. Once used (`counted`), the verdict says so and the details stay, so the learner still sees
+ * what was expected.
  */
-export function Feedback({ correct, children }: { correct: boolean; children?: ReactNode }) {
+export function Feedback({ correct, counted = false, countAsCorrect, children }: { correct: boolean; counted?: boolean; countAsCorrect?: () => void; children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   // jsdom has no scrollIntoView.
   useEffect(() => { box.current?.scrollIntoView?.({ block: 'nearest' }) }, [])
+  const right = correct || counted
   return (
-    <div ref={box} className={correct ? 'feedback correct-feedback' : 'feedback incorrect-feedback'} role="status">
-      <strong className="feedback-verdict">{correct ? 'Correct!' : 'Not quite.'}</strong>
+    <div ref={box} className={right ? 'feedback correct-feedback' : 'feedback incorrect-feedback'} role="status">
+      <strong className="feedback-verdict">{counted ? 'Counted as correct.' : correct ? 'Correct!' : 'Not quite.'}</strong>
       {children}
+      {!right && countAsCorrect && (
+        <button
+          type="button"
+          className="text-action count-correct"
+          // A tap must not take focus from a typed answer's field, which keeps the phone's keyboard up.
+          onPointerDown={event => event.preventDefault()}
+          onClick={event => {
+            // From the keyboard, focus goes on to Next, since this button is about to go.
+            const fromKeyboard = document.activeElement === event.currentTarget
+            countAsCorrect()
+            if (fromKeyboard) setTimeout(() => document.querySelector<HTMLElement>('.action-bar .primary-action')?.focus())
+          }}
+        >Count as correct</button>
+      )}
     </div>
   )
 }
