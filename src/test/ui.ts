@@ -29,3 +29,11 @@ export async function openWords(container: HTMLElement) {
   if (!row) throw new Error('no Words row')
   if (row.getAttribute('aria-expanded') !== 'true') await act(async () => { row.click() })
 }
+
+/** Opens one of the Statistics breakdowns ("By chapter", "By activity"…) and returns what it shows when open. */
+export async function openStatGroup(container: HTMLElement, label: string): Promise<HTMLElement> {
+  const row = container.querySelector<HTMLButtonElement>(`[aria-label="${label}"] .disclosure-row`)
+  if (!row) throw new Error(`no ${label} row`)
+  if (row.getAttribute('aria-expanded') !== 'true') await act(async () => { row.click() })
+  return container.querySelector<HTMLElement>(`[aria-label="${label}"] .collapsible-body`)!
+}

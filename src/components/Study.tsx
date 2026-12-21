@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { chooseActivity, presetUsable, sameSetup, setupOf, usesAnswerBy, type Activity, type RecentSetup, type ChallengeLevel, type CustomFormFeature, type FormsPreset, type LearnerSettings, type PromptDirectionPreference, type SessionLength } from '../localState'
 import { countStudyOptions, describeChapters, inChapters, type VocabularyFilterOptions } from '../selection'
 import type { VocabularyEntry } from '../vocabulary'
+import type { AccuracyGroup } from '../statistics'
 import { describeNext, type DailyStudy } from '../dailyStudy'
 import { ChipGroup, Segmented, Tiles, toggleValue } from './controls'
 import { useGreekVoice } from '../speech'
@@ -13,6 +14,8 @@ interface StudyProps {
   entries: readonly VocabularyEntry[]
   /** Forms a review of the current choices queues: those that match, but the ones set aside. */
   count: number
+  /** First-attempt accuracy in each chapter, over every activity, as Statistics counts it; shown on the chapter tiles. */
+  chapterAccuracy?: ReadonlyMap<string, AccuracyGroup>
   /** True when forms match but every one is set aside in the activity. */
   allSetAside?: boolean
   /** Forms that match the current choices and were missed before in the activity (Weak words). */
@@ -74,7 +77,7 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
  * (word types and tags, folded into one row), which forms, and how to answer. The activity comes first because it
  * decides which Forms presets work and whether Answer by and Direction apply.
  */
-export function Study({ settings, options, entries, count, allSetAside = false, weakCount = 0, startWeak, daily, today = 0, startDaily, update, start, startSetup, resumable, resume }: StudyProps) {
+export function Study({ settings, options, entries, count, chapterAccuracy, allSetAside = false, weakCount = 0, startWeak, daily, today = 0, startDaily, update, start, startSetup, resumable, resume }: StudyProps) {
   const counts = useMemo(() => countStudyOptions(entries, settings), [entries, settings])
   const [wordsOpen, setWordsOpen] = useState(false)
   // The Daily Study activity whose due forms could not be asked, for the note under it.
@@ -176,9 +179,9 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
 
       <section className="study-section" aria-labelledby="practise-title">
         <div className="section-head"><h2 id="practise-title">Practise</h2></div>
+        <p className="note lead-note">{activityNotes[settings.activity]}</p>
+        {!voice && <p className="note lead-note">{NO_VOICE}</p>}
         <Tiles legend="Practise" name="activity" value={settings.activity} options={tiles} change={(v: Activity) => update(s => chooseActivity(s, v))} />
-        <p className="note">{activityNotes[settings.activity]}</p>
-        {!voice && <p className="note">{NO_VOICE}</p>}
       </section>
 
       <section className="study-section" aria-labelledby="chapters-title">
@@ -189,29 +192,31 @@ export function Study({ settings, options, entries, count, allSetAside = false, 
             {chosen.length > 0 && <button type="button" className="text-action" onClick={() => set('selectedChapters', [])}>Clear</button>}
           </div>
         </div>
+        <p className="picked" aria-live="polite">
+          {chosen.length ? options.chapters.filter(c => chosen.includes(c)).map(c => options.chapterTitles.get(c) ?? c).join(' · ') : 'No chapter chosen, so every chapter is included.'}
+        </p>
         <div className="chapter-grid">
           {options.chapters.map(id => {
             const title = options.chapterTitles.get(id) ?? id
             const numbered = /^\d+$/.test(id)
             const words = counts.chapters.get(id) ?? 0
+            const percent = chapterAccuracy?.get(id)?.percent
             return (
               <button
                 type="button"
                 key={id}
                 className={numbered ? 'chapter-tile' : 'chapter-tile named'}
                 aria-pressed={chosen.includes(id)}
-                aria-label={`${numbered ? `Chapter ${id}, ` : ''}${title}, ${plural(words, 'word')}`}
+                aria-label={`${numbered ? `Chapter ${id}, ` : ''}${title}, ${plural(words, 'word')}${percent === undefined ? '' : `, ${percent}% right`}`}
                 onClick={() => set('selectedChapters', toggleValue(chosen, id))}
               >
                 <span className="tile-name">{numbered ? id : title}</span>
                 <span className="tile-count">{plural(words, 'word')}</span>
+                {percent !== undefined && <span className="tile-accuracy">{`${percent}%`}</span>}
               </button>
             )
           })}
         </div>
-        <p className="picked" aria-live="polite">
-          {chosen.length ? options.chapters.filter(c => chosen.includes(c)).map(c => options.chapterTitles.get(c) ?? c).join(' · ') : 'No chapter chosen, so every chapter is included.'}
-        </p>
 
         {/* Word types and tags narrow the chosen chapters. Most sessions leave them on All, so they wait behind one row. */}
         <button type="button" className="disclosure-row" aria-expanded={wordsOpen} aria-controls={wordsOpen ? 'words-panel' : undefined} onClick={() => setWordsOpen(open => !open)}>

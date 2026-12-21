@@ -111,6 +111,7 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .intro, .note { color: var(--ink-soft); line-height: 1.5; overflow-wrap: anywhere; }
 .note { font-size: .875rem; margin: .6rem 0 0; }
+.note.lead-note { margin: 0 0 .75rem; }
 .eyebrow { color: var(--ink-soft); font-size: .8125rem; font-weight: 500; letter-spacing: .01em; margin-bottom: .35rem; }
 .field-caption { color: var(--ink-soft); display: block; font-size: .875rem; font-weight: 500; margin: 0 0 .4rem; padding: 0; }
 
@@ -234,7 +235,9 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .tile-name { font-family: var(--greek); font-size: 1.6rem; font-weight: 500; line-height: 1; }
 .named .tile-name { font-size: 1.05rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
 .tile-count { color: var(--ink-soft); font-size: .6875rem; font-variant-numeric: tabular-nums; margin-top: .35rem; white-space: nowrap; }
-.picked { color: var(--ink-soft); font-size: .875rem; margin: .75rem 0 0; min-height: 1.3em; }
+.picked { color: var(--ink-soft); font-size: .875rem; margin: 0 0 .75rem; min-height: 1.3em; }
+.tile-accuracy { color: var(--accent); font-size: .6875rem; font-variant-numeric: tabular-nums; font-weight: 600; margin-top: .1rem; white-space: nowrap; }
+.chapter-tile[aria-pressed="true"] .tile-accuracy { color: var(--on-accent); }
 
 /* Words: one row that opens the word-type and tag chips. It says what they allow, so a choice is never hidden. */
 .disclosure-row { align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; display: flex; gap: .75rem; margin-top: 1rem; min-height: 48px; padding: .6rem .9rem; text-align: left; width: 100%; }
@@ -412,8 +415,22 @@ input[type="text"], input:not([type]), #typed-answer, select {
 .form-list li { align-items: center; border-bottom: 1px solid var(--rule); display: flex; gap: .75rem; padding: .35rem 0; }
 .form-text { flex: 1; min-width: 0; }
 .form-list .text-action { flex: none; }
-/* By word: each word's dictionary form and meaning, then its accuracy per activity. */
-.word-stats { margin-top: .5rem; }
+/* The breakdowns: each behind one row, opened to show its figures. */
+.stat-group.collapsible h3 { margin: .6rem 0 0; }
+.stat-group.collapsible .disclosure-row { margin-top: 0; }
+.stat-group.collapsible .disclosure-value { font-weight: 400; }
+.collapsible-body { margin-top: .5rem; }
+/* By chapter: the chapter's number, as on the Study tiles, and each row opens to its words. */
+.chapter-label { align-items: center; display: inline-flex; gap: .6rem; }
+.chapter-number { align-items: center; border: 1px solid var(--rule-strong); border-radius: 8px; display: inline-flex; flex: none; font-family: var(--greek); font-size: 1rem; font-weight: 500; height: 1.9rem; justify-content: center; min-width: 1.9rem; padding: 0 .3rem; }
+.chapter-stats > li { display: block; padding: 0; }
+.chapter-row { align-items: center; background: none; border: 0; display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; min-height: 44px; padding: .5rem 2.1rem .5rem .85rem; position: relative; text-align: left; width: 100%; }
+.chapter-row::after { border-bottom: 2px solid var(--ink-soft); border-right: 2px solid var(--ink-soft); content: ""; height: .45rem; margin-top: -.35rem; position: absolute; right: .9rem; top: 50%; transform: rotate(45deg); width: .45rem; }
+.chapter-row[aria-expanded="true"]::after { margin-top: -.1rem; transform: rotate(-135deg); }
+.chapter-stats .word-stats { border-top: 1px solid var(--rule); display: grid; gap: 0; list-style: none; margin: 0; padding: 0 .85rem; }
+.chapter-stats .word-stats li { border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; display: flex; gap: .15rem; min-height: 0; padding: .5rem 0; }
+.chapter-stats .word-stats li:last-child { border-bottom: 0; }
+/* Each word's dictionary form and meaning, then its accuracy per activity. */
 .word-stats li { align-items: flex-start; flex-direction: column; }
 .word-activity { white-space: nowrap; }
 .word-meaning { color: var(--ink-soft); font-weight: 400; margin-left: .5rem; }
@@ -430,5 +447,5 @@ input[type="text"], input:not([type]), #typed-answer, select {
   .app-shell { padding-inline: .75rem; }
   .segment span { font-size: .8125rem; }
   .tile-name { font-size: 1.35rem; }
-  .tile-count { font-size: .625rem; }
+  .tile-count, .tile-accuracy { font-size: .625rem; }
 }

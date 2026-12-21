@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { seedProgress, settle, stored, storedVocabulary, testDatabase } from './test/database'
-import { chooseOption } from './test/ui'
+import { chooseOption, openStatGroup } from './test/ui'
 import { LOCAL_STATE_KEYS, answeredCount, defaultLearnerSettings, loadSettings, saveSettings, type AttemptRecord, type SavedSession, type StorageLike } from './localState'
 import { progressFrom } from './test/progress'
 import { vocabFetcher } from './test/vocabFixture'
@@ -92,9 +92,12 @@ test('shows overall, chapter, word type and level numbers from saved progress', 
   const { container } = await mount(storage)
   await click(container, 'Statistics')
   expect(container.textContent).toContain('70% (7 of 10)')
-  expect(container.querySelector('[aria-label="By challenge level"]')!.textContent).toContain('TypingNo answers yet')
-  expect(container.querySelector('[aria-label="By chapter"]')!.textContent).toContain('Insufficient data')
-  expect(container.querySelector('[aria-label="By direction"]')!.textContent).toBe('By directionTo GreekNo answers yetTo English70% (7 of 10)')
+  // The breakdowns are folded away until opened.
+  expect(container.querySelector('.collapsible-body')).toBeNull()
+  expect(container.querySelector('[aria-label="By chapter"] .disclosure-row')!.textContent).toBe('By chapter2 chapters')
+  expect((await openStatGroup(container, 'By challenge level')).textContent).toContain('TypingNo answers yet')
+  expect((await openStatGroup(container, 'By chapter')).textContent).toContain('Insufficient data')
+  expect((await openStatGroup(container, 'By direction')).textContent).toBe('Counts Meaning answers only.To GreekNo answers yetTo English70% (7 of 10)')
 })
 
 test('Statistics count the answers given since they were last open', async () => {
