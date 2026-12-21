@@ -95,8 +95,9 @@ test('submitting records one progress record, and a remount after the answer kee
   expect(answeredCount(await stored())).toBe(1)
   // A miss: the run starts at 0 and the form is due the next day (3 February 2026 is day 20487).
   expect(Object.values((await stored()).forms)).toEqual([{ c: { sg: [1, 0] }, s: { r: [0, 20488] } }])
-  // The typed answer is marked against the expected one; it is never saved, so after a remount only the expected answer shows.
-  expect(first.container.querySelector('.feedback')!.textContent).toBe('Not quite.Your answer: wrongExpected answer: βιβλίο το βιβλίο, nom. sg.')
+  // The typed answer is marked against the expected one; it is never saved, so after a remount only the expected answer
+  // shows. Count as correct is offered in the visit the answer was given, not after a remount.
+  expect(first.container.querySelector('.feedback')!.textContent).toBe('Not quite.Your answer: wrongExpected answer: βιβλίο το βιβλίο, nom. sg.Count as correct')
   await unmount(first)
 
   const second = await mount(storage)

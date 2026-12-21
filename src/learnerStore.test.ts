@@ -168,3 +168,31 @@ test('without a database a form is set aside for this visit only', async () => {
   expect(await store.setFormAside('forms', 'a', true)).toBe(false)
   expect(store.setAside).toEqual({ forms: ['a'] })
 })
+
+test('Count as correct makes the form’s progress what a right answer gives, and saves it with the review', async () => {
+  const database = await testDatabase()
+  const store = await loadLearnerStore(database)
+  const right = await loadLearnerStore(undefined)
+  right.recordAnswer(record(1, 'a', true), session())
+  // Corrected before the wrong answer's own write has finished.
+  void store.recordAnswer(record(1, 'a', false), session())
+  expect(await store.amendAnswer(record(1, 'a', true), undefined, session('counted'))).toBe(true)
+  expect(store.progress.forms.a).toEqual(right.progress.forms.a)
+  const relaunched = await loadLearnerStore(await relaunch(database))
+  expect(relaunched.progress.forms.a).toEqual(right.progress.forms.a)
+  expect(relaunched.session?.sessionId).toBe('counted')
+})
+
+test('a wrong answer whose write failed is corrected while it waits, and saved right with the next answer', async () => {
+  const database = await testDatabase()
+  const store = await loadLearnerStore(database)
+  const right = await loadLearnerStore(undefined)
+  right.recordAnswer(record(1, 'a', true), session())
+  const transaction = vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(() => { throw new DOMException('closed', 'InvalidStateError') })
+  expect(await store.recordAnswer(record(1, 'a', false), session()).saved).toBe(false)
+  transaction.mockRestore()
+  await store.amendAnswer(record(1, 'a', true), undefined, session())
+  expect(await store.recordAnswer(record(2, 'b'), session()).saved).toBe(true)
+  const relaunched = await loadLearnerStore(await relaunch(database))
+  expect(relaunched.progress.forms.a).toEqual(right.progress.forms.a)
+})

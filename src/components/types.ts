@@ -3,7 +3,7 @@ import { usesAnswerBy, type Activity, type ChallengeLevel, type CustomFormFeatur
 export type View = 'study' | 'statistics' | 'settings' | 'review' | 'summary'
 /** The views the tabs lead to. */
 export type TabView = Exclude<View, 'review' | 'summary'>
-export type Feedback = { correct: boolean; selected?: string }
+export type Feedback = { correct: boolean; selected?: string; counted?: boolean }
 
 export const activities: readonly { value: Activity; label: string }[] = [
   { value: 'recall', label: 'Meaning' },

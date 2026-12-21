@@ -1,12 +1,16 @@
 /**
  * The header of a review, in place of the tabs: Pause, which goes to Study with the review saved (Study then offers
- * Resume), and how far the review has got, as "12 of 20" over a thin bar, or "12 answered" when it has no limit.
+ * Resume); End review, which ends it here and shows how it went; and how far the review has got, as "12 of 20" over
+ * a thin bar, or "12 answered" when it has no limit.
  */
-export function ReviewHeader({ answered, limit, pause }: { answered: number; limit?: number; pause: () => void }) {
+export function ReviewHeader({ answered, limit, pause, end }: { answered: number; limit?: number; pause: () => void; end: () => void }) {
   return (
     <div className="review-header">
       <div className="review-header-row">
-        <button type="button" className="pause-button" onClick={pause}>Pause</button>
+        <div className="review-header-actions">
+          <button type="button" className="pause-button" onClick={pause}>Pause</button>
+          <button type="button" className="pause-button" onClick={end}>End review</button>
+        </div>
         <span className="review-count">{limit ? `${answered} of ${limit}` : `${answered} answered`}</span>
       </div>
       {limit !== undefined && (

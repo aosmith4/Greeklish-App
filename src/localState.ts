@@ -267,6 +267,8 @@ export interface SavedFeedback {
   readonly correct: boolean
   /** The multiple-choice text that was selected, when the prompt was multiple choice. */
   readonly selected?: string
+  /** True when the answer was graded wrong and the learner counted it as correct (Count as correct). */
+  readonly counted?: boolean
 }
 
 export interface SavedSession {
@@ -534,6 +536,7 @@ export function isSavedSession(value: unknown): value is SavedSession {
 
 function isSavedFeedback(value: unknown): value is SavedFeedback {
   return isRecord(value) && typeof value.correct === 'boolean' && (value.selected === undefined || typeof value.selected === 'string')
+    && (value.counted === undefined || (value.counted === true && value.correct === false))
 }
 
 function isCompatibleSession(session: SavedSession, compatibility: SessionCompatibility): boolean {

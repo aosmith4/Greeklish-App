@@ -74,13 +74,15 @@ interface ArticlesReviewProps {
   feedback?: FeedbackState
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
+  /** Counts the wrong answer on screen as correct; absent when it cannot be. */
+  countAsCorrect?: () => void
 }
 
 /**
  * One Articles & pronouns prompt: a noun or verb form alone, and fixed rows of article or pronoun buttons that
  * stay in the same place for the whole review. Every button whose answer fits the spelling is correct.
  */
-export function ArticlesReview({ prompt, feedback, choose, next }: ArticlesReviewProps) {
+export function ArticlesReview({ prompt, feedback, choose, next, countAsCorrect }: ArticlesReviewProps) {
   const verb = prompt.entry.pos === 'verb'
   const accepted = new Set(prompt.acceptedAnswers)
   const readings = prompt.readings ?? []
@@ -119,7 +121,7 @@ export function ArticlesReview({ prompt, feedback, choose, next }: ArticlesRevie
           ))}
         </div>}
         {feedback && (
-          <Feedback correct={feedback.correct}>
+          <Feedback correct={feedback.correct} counted={feedback.counted} countAsCorrect={countAsCorrect}>
             {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{prompt.acceptedAnswers.join(' or ')}</span></span>}
             <span className="feedback-form" lang="el"> {readings.map(reading => reading.label ? `${reading.phrase}, ${reading.label}` : reading.phrase).join(' · ')}{readings[0] && <SpeakerButton text={readings[0].phrase} label="Listen to the answer" />}</span>
             <span className="feedback-alternatives"> Meaning: {meaning}</span>

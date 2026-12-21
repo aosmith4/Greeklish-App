@@ -28,13 +28,14 @@ export function Segmented<T extends string>({ legend, name, value, options, chan
 
 /**
  * One choice out of several, as native radios styled as tiles in two columns, each with a short example. A `wide`
- * tile takes a whole row. The example is decoration for sighted users; the label alone names the choice.
+ * tile takes a whole row. The example is decoration for sighted users; the label alone names the choice. A `note`
+ * takes the example's place and is read with the choice: why a turned-off tile is off.
  */
 export function Tiles<T extends string>({ legend, name, value, options, change }: {
   legend: string
   name: string
   value: T
-  options: readonly { value: T; label: string; example: string; wide?: boolean; disabled?: boolean }[]
+  options: readonly { value: T; label: string; example: string; wide?: boolean; disabled?: boolean; note?: string }[]
   change: (value: T) => void
 }) {
   return (
@@ -42,9 +43,11 @@ export function Tiles<T extends string>({ legend, name, value, options, change }
       <legend className="visually-hidden">{legend}</legend>
       {options.map(option => (
         <label className={option.wide ? 'tile wide' : 'tile'} key={option.value}>
-          <input type="radio" name={name} value={option.value} checked={value === option.value} disabled={option.disabled} onChange={() => change(option.value)} />
+          <input type="radio" name={name} value={option.value} checked={value === option.value} disabled={option.disabled} onChange={() => change(option.value)} aria-describedby={option.note ? `${name}-${option.value}-note` : undefined} />
           <span className="tile-label">{option.label}</span>
-          <span className="tile-example" lang="el" aria-hidden="true">{option.example}</span>
+          {option.note
+            ? <span className="tile-example tile-note" id={`${name}-${option.value}-note`}>{option.note}</span>
+            : <span className="tile-example" lang="el" aria-hidden="true">{option.example}</span>}
         </label>
       ))}
     </fieldset>

@@ -62,8 +62,11 @@ const NOTHING_FOR: Record<Activity, string> = {
   listening: 'Nothing matches. Change a choice above.',
 }
 
-/** Shown under Practise, and in the Start bar, when Listening is chosen on a device with no Greek voice. */
+/** Shown in the Start bar when Listening is chosen on a device with no Greek voice. */
 const NO_VOICE = 'Listening is off: this device has no Greek voice to play the words. Settings says how to add one.'
+
+/** On the Listening tile, in place of its example, on a device with no Greek voice. */
+const NEEDS_VOICE = 'Needs a Greek voice. See Settings.'
 
 /** Shown in the Start bar when forms match but every one is set aside in the activity. */
 const ALL_SET_ASIDE = 'Every form here is set aside. Put some back in Statistics, or change a choice above.'
@@ -85,7 +88,7 @@ export function Study({ settings, options, entries, count, chapterAccuracy, allS
   // Listening needs the device's Greek voice; without one it is turned off, as a Forms preset an activity cannot use.
   const voice = useGreekVoice()
   const listeningOff = settings.activity === 'listening' && !voice
-  const tiles = activityTiles.map(tile => ({ ...tile, disabled: tile.value === 'listening' && !voice }))
+  const tiles = activityTiles.map(tile => tile.value === 'listening' && !voice ? { ...tile, disabled: true, note: NEEDS_VOICE } : tile)
   const chosen = settings.selectedChapters
   const set = <K extends keyof LearnerSettings>(key: K, value: LearnerSettings[K]) => update(s => ({ ...s, [key]: value }))
   const setCustom = (feature: CustomFormFeature, values: readonly string[]) => update(s => ({ ...s, customForms: { ...s.customForms, [feature]: values } }))
@@ -180,7 +183,6 @@ export function Study({ settings, options, entries, count, chapterAccuracy, allS
       <section className="study-section" aria-labelledby="practise-title">
         <div className="section-head"><h2 id="practise-title">Practise</h2></div>
         <p className="note lead-note">{activityNotes[settings.activity]}</p>
-        {!voice && <p className="note lead-note">{NO_VOICE}</p>}
         <Tiles legend="Practise" name="activity" value={settings.activity} options={tiles} change={(v: Activity) => update(s => chooseActivity(s, v))} />
       </section>
 

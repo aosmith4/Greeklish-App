@@ -11,6 +11,8 @@ interface AccentReviewProps {
   feedback?: FeedbackState
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
+  /** Counts the wrong answer on screen as correct; absent when it cannot be. */
+  countAsCorrect?: () => void
 }
 
 /** Up to five syllables in one row; longer words in two rows, so each button stays a comfortable size on a phone. */
@@ -22,7 +24,7 @@ const columnsFor = (count: number) => (count <= 5 ? count : Math.ceil(count / 2)
  * buttons, in place, so it is shown once. After an answer they spell the word with its accent, the right syllable
  * marked; only one is ever right (see `accentTargets`).
  */
-export function AccentReview({ prompt, feedback, choose, next }: AccentReviewProps) {
+export function AccentReview({ prompt, feedback, choose, next, countAsCorrect }: AccentReviewProps) {
   const accepted = new Set(prompt.acceptedAnswers)
   const { entry } = prompt
   const buttons = prompt.answerRows?.[0]?.buttons ?? []
@@ -68,7 +70,7 @@ export function AccentReview({ prompt, feedback, choose, next }: AccentReviewPro
           </div>
         )}
         {feedback && (
-          <Feedback correct={feedback.correct}>
+          <Feedback correct={feedback.correct} counted={feedback.counted} countAsCorrect={countAsCorrect}>
             {!feedback.correct && <span className="feedback-expected"> Expected answer: <span lang="el">{entry.greek}</span></span>}
             {entry.wordGreek !== entry.greek && <span className="feedback-form"> From <span lang="el">{entry.wordGreek}</span></span>}
           </Feedback>

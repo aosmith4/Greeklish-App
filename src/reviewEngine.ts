@@ -136,6 +136,12 @@ export interface ReviewSession {
   readonly rotation: readonly VocabularyEntry[]
   nextPrompt(): NextReviewPrompt
   recordAnswer(prompt: ReviewPrompt, outcome: AnswerOutcome): AnswerRecordResult
+  /**
+   * Counts the miss recorded for `prompt`, the prompt on screen, as correct (Count as correct): the repeat it
+   * scheduled is dropped and its miss streak cleared, as a correct answer would have left them. False when `prompt`
+   * is not the current prompt or no repeat is waiting for it.
+   */
+  amendMiss(prompt: ReviewPrompt): boolean
   getQueueState(): ReviewQueueState
   /** Returns plain JSON-safe data that `hydrateReviewSession` can restore exactly. */
   snapshot(): ReviewSessionSnapshot
@@ -344,6 +350,16 @@ function buildSession(options: ReviewSessionOptions, state: SessionState): Revie
         missStreak,
       })
       return { status: 'recorded' }
+    },
+    amendMiss: (prompt) => {
+      if (state.currentPrompt?.attempt !== prompt.attempt || !recordedAttempts.has(prompt.attempt)) return false
+      // The repeat this miss scheduled: the latest for the form, due after this attempt.
+      let index = -1
+      pending.forEach((repeat, i) => { if (repeat.entryId === prompt.entry.id && repeat.dueAttempt > prompt.attempt) index = i })
+      if (index < 0) return false
+      pending.splice(index, 1)
+      missStreaks.delete(prompt.entry.id)
+      return true
     },
     getQueueState: () => ({
       cycle: state.cycle,

@@ -4,7 +4,7 @@
  * Study, Statistics and the review read memory, synchronously. No React or DOM dependency.
  */
 import type { Database, StoredState } from './database'
-import { addAttempt, emptyProgress, isAttemptRecord, isSavedSession, noneSetAside, retainSetAside, withSetAside, type Activity, type AttemptRecord, type ProgressTotals, type SavedSession, type SetAside } from './localState'
+import { addAttempt, emptyProgress, isAttemptRecord, isSavedSession, noneSetAside, retainSetAside, withAttempt, withSetAside, type Activity, type AttemptRecord, type FormProgress, type ProgressTotals, type SavedSession, type SetAside } from './localState'
 
 export interface LearnerStore {
   /** False when the database could not be opened or read: everything works in memory, and nothing is saved. */
@@ -25,6 +25,12 @@ export interface LearnerStore {
    * the answer still counts. `saved` resolves false when the write failed or the review could not be saved.
    */
   recordAnswer(record: AttemptRecord, session: SavedSession): { readonly recorded: boolean; readonly saved: Promise<boolean> }
+  /**
+   * Counts an answer recorded as wrong as correct (Count as correct). `record` is the answer as recorded, now with
+   * `correct: true`; `before` is the form's progress just before it was recorded. The form's progress becomes
+   * `before` with the corrected answer, and is saved with the review in one transaction.
+   */
+  amendAnswer(record: AttemptRecord, before: FormProgress | undefined, session: SavedSession): Promise<boolean>
   saveSession(session: SavedSession): Promise<boolean>
   clearSession(): Promise<boolean>
   /** Deletes progress only, once the database has done so; a failed reset keeps it. The saved review is kept. */
@@ -57,6 +63,8 @@ class MemoryLearnerStore implements LearnerStore {
    * An answer is in here or in one queued write, never both, so it is never added twice.
    */
   private pending: AttemptRecord[] = []
+  /** The write of each answer still being saved, by attempt ID: true once stored, false when it failed. */
+  private writing = new Map<string, Promise<boolean>>()
 
   constructor(private readonly database: Database | undefined, private totals: ProgressTotals, private saved: SavedSession | undefined, private aside: SetAside) {}
 
@@ -80,12 +88,34 @@ class MemoryLearnerStore implements LearnerStore {
     if (!this.database) return { recorded: true, saved: Promise.resolve(false) }
     const attempts = [...this.pending, record]
     this.pending = []
-    const saved = this.database.writeAnswer(attempts, record.attemptId, validSession ? session : undefined).then((ok) => {
+    const written = this.database.writeAnswer(attempts, record.attemptId, validSession ? session : undefined).then((ok) => {
       // Kept in the order they were given, ahead of any answer recorded since.
       if (!ok) this.pending = [...attempts, ...this.pending]
-      return ok && validSession
+      return ok
     })
+    this.writing.set(record.attemptId, written)
+    void written.then(() => { if (this.writing.get(record.attemptId) === written) this.writing.delete(record.attemptId) })
+    const saved = written.then((ok) => ok && validSession)
     return { recorded: true, saved }
+  }
+
+  amendAnswer(record: AttemptRecord, before: FormProgress | undefined, session: SavedSession): Promise<boolean> {
+    if (!isAttemptRecord(record)) return Promise.resolve(false)
+    const form = withAttempt(before, record)
+    this.totals = { ...this.totals, forms: { ...this.totals.forms, [record.entryId]: form } }
+    const validSession = isSavedSession(session)
+    if (validSession) this.saved = session
+    // The answer's own write may not have finished: once it has, either it is stored, and the form's progress is
+    // replaced, or it failed and waits in `pending`, where it is corrected and saved with the next answer.
+    const written = this.writing.get(record.attemptId) ?? Promise.resolve(true)
+    return written.then((ok) => {
+      const waiting = this.pending.findIndex((attempt) => attempt.attemptId === record.attemptId)
+      if (!ok || waiting >= 0) {
+        if (waiting >= 0) this.pending = this.pending.map((attempt, index) => index === waiting ? record : attempt)
+        return validSession ? this.saveSession(session) : false
+      }
+      return this.database ? this.database.writeForm(record.entryId, form, validSession ? session : undefined).then((saved) => saved && validSession) : false
+    })
   }
 
   saveSession(session: SavedSession): Promise<boolean> {

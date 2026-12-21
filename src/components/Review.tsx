@@ -21,6 +21,8 @@ interface ReviewProps {
   submit: () => void
   choose: (choice: { text: string; isCorrect: boolean }) => void
   next: () => void
+  /** Counts the wrong answer on screen as correct; absent when it cannot be. */
+  countAsCorrect?: () => void
   exercises: () => void
   hintPreference?: HintPreference
 }
@@ -47,7 +49,7 @@ function formInstruction(prompt: ReviewPrompt): string | undefined {
   return undefined
 }
 
-export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, submit, choose, next, exercises, hintPreference = 'always' }: ReviewProps) {
+export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, submit, choose, next, countAsCorrect, exercises, hintPreference = 'always' }: ReviewProps) {
   const [revealedFor, setRevealedFor] = useState<number>()
   // The typed answer field stays mounted, focused and read-only through feedback, so a phone keeps its keyboard up
   // from one prompt to the next: Enter, or a tap on Next, moves on without leaving the field.
@@ -138,7 +140,7 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
                 ref={field}
                 value={answer}
                 readOnly={Boolean(feedback)}
-                className={feedback ? (feedback.correct ? 'answer-correct' : 'answer-wrong') : undefined}
+                className={feedback ? (feedback.correct || feedback.counted ? 'answer-correct' : 'answer-wrong') : undefined}
                 lang={greek ? 'el' : undefined}
                 inputMode="text"
                 onFocus={greek ? onHint : undefined}
@@ -154,7 +156,7 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
           </form>
         )}
         {feedback && (
-          <Feedback correct={feedback.correct}>
+          <Feedback correct={feedback.correct} counted={feedback.counted} countAsCorrect={countAsCorrect}>
             {!feedback.correct && (diff ? (
               <span className="feedback-diff">
                 <span className="diff-row"><span className="diff-label">Your answer:</span> <span lang={answerLang}>{marked(diff.typed, 'del')}</span></span>
