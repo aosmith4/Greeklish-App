@@ -250,6 +250,9 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .disclosure-row::after { border-bottom: 2px solid var(--ink-soft); border-right: 2px solid var(--ink-soft); content: ""; flex: none; height: .5rem; margin-top: -.25rem; transform: rotate(45deg); width: .5rem; }
 .disclosure-row[aria-expanded="true"]::after { margin-top: .25rem; transform: rotate(-135deg); }
 .words-panel { margin-top: .75rem; }
+/* Study's Options: folded rows, closer together than the Words row, each opening its controls below it. */
+.option-row { margin-top: .5rem; }
+.option-panel { margin: .75rem 0 1.25rem; }
 .words-panel .field-caption + .chips + .field-caption { margin-top: 1rem; }
 
 .custom-forms { border: 1px dashed var(--rule-strong); border-radius: 14px; margin-top: 1rem; padding: 1rem; }
