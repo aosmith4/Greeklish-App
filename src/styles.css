@@ -236,8 +236,9 @@ h3 { font-size: 1rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
 .named .tile-name { font-size: 1.05rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
 .tile-count { color: var(--ink-soft); font-size: .6875rem; font-variant-numeric: tabular-nums; margin-top: .35rem; white-space: nowrap; }
 .picked { color: var(--ink-soft); font-size: .875rem; margin: 0 0 .75rem; min-height: 1.3em; }
-.tile-accuracy { color: var(--accent); font-size: .6875rem; font-variant-numeric: tabular-nums; font-weight: 600; margin-top: .1rem; white-space: nowrap; }
-.chapter-tile[aria-pressed="true"] .tile-accuracy { color: var(--on-accent); }
+.chapter-tile { overflow: hidden; position: relative; }
+.tile-accuracy { background: var(--accent); bottom: 0; height: 3px; left: 0; opacity: .55; position: absolute; }
+.chapter-tile[aria-pressed="true"] .tile-accuracy { background: var(--on-accent); }
 
 /* Words: one row that opens the word-type and tag chips. It says what they allow, so a choice is never hidden. */
 .disclosure-row { align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; display: flex; gap: .75rem; margin-top: 1rem; min-height: 48px; padding: .6rem .9rem; text-align: left; width: 100%; }
@@ -447,5 +448,5 @@ input[type="text"], input:not([type]), #typed-answer, select {
   .app-shell { padding-inline: .75rem; }
   .segment span { font-size: .8125rem; }
   .tile-name { font-size: 1.35rem; }
-  .tile-count, .tile-accuracy { font-size: .625rem; }
+  .tile-count { font-size: .625rem; }
 }

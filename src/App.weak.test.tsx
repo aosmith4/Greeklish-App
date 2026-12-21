@@ -204,10 +204,10 @@ test('By chapter opens to each word’s forms added up per activity, under the w
   expect(rows[0].getAttribute('aria-expanded')).toBe('false')
 })
 
-test('Study shows each chapter’s accuracy on its tile once it has enough answers', async () => {
+test('Study marks each chapter’s accuracy with a bar on its tile once it has enough answers', async () => {
   const { container } = await mount(await seeded([...answers('book:acc.pl.n', 1, 2, 'forms'), ...answers('book:nom.sg.n', 9, 1)]))
   const tile = (id: string) => container.querySelector<HTMLButtonElement>(`.chapter-tile[aria-label^="Chapter ${id},"]`)!
-  expect(tile('1').querySelector('.tile-accuracy')!.textContent).toBe('36%')
+  expect(tile('1').querySelector<HTMLElement>('.tile-accuracy')!.style.width).toBe('36%')
   expect(tile('1').getAttribute('aria-label')).toBe('Chapter 1, 1, 3 words, 36% right')
-  expect(tile('2').querySelector('.tile-accuracy')!.textContent).toBe('71%')
+  expect(tile('2').querySelector<HTMLElement>('.tile-accuracy')!.style.width).toBe('71%')
 })
