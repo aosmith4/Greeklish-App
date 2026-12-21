@@ -29,6 +29,7 @@ import { describeChapters, deriveVocabularyFilterOptions, filterEligibleEntries,
 import { queueable, weakForms } from './weakWords'
 import { dailyStudy, dueForms } from './dailyStudy'
 import { localDay } from './schedule'
+import { computeStatistics } from './statistics'
 import { initialVocabularyLoadState, loadVocabulary, summarizeContentStatus, type LoadVocabularyOptions, type VocabularyEntry, type VocabularyLoadState } from './vocabulary'
 
 export interface AppProps {
@@ -97,6 +98,13 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
   const today = localDay((now ?? (() => new Date()))())
   const entryIds = useMemo(() => new Set((entries ?? []).map(entry => entry.id)), [entries])
   const daily = useMemo(() => progress && dailyStudy(progress, entryIds, setAside, today), [progress, entryIds, setAside, today])
+  // Each chapter's accuracy over every activity, as Statistics counts it, for the chapter tiles on Study.
+  const entriesById = useMemo(() => new Map((entries ?? []).map(entry => [entry.id, entry])), [entries])
+  const chapterAccuracy = useMemo(() => {
+    if (!progress) return undefined
+    const { chapters } = computeStatistics({ progress, lookup: id => { const entry = entriesById.get(id); return entry && { chapter: entry.chapter, wordType: entry.pos } } })
+    return new Map(chapters.map(group => [group.key, group]))
+  }, [progress, entriesById])
 
   useEffect(() => {
     let mounted = true
@@ -312,7 +320,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
       {content.status === 'cached-fallback' && <p className="content-status" role="status">Using saved vocabulary because {summarizeContentStatus(content).reason}.</p>}
       {!store.available && <p className="content-status save-warning" role="alert">{UNSAVED_NOTE}</p>}
       {store.available && saveFailed && <p className="content-status save-warning" role="alert">Your answers can’t be saved on this device right now, so progress from here on may be lost. The phone may be low on storage, or this may be a private browsing window.</p>}
-      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={queue.length} allSetAside={queue.length === 0 && eligible.length > 0} weakCount={weak.length} startWeak={startWeak} daily={daily} today={today} startDaily={startDaily} update={update} start={start} startSetup={startSetup} resumable={resumable} resume={resume} />}
+      {view === 'study' && <Study settings={settings} options={options} entries={entries} count={queue.length} chapterAccuracy={chapterAccuracy} allSetAside={queue.length === 0 && eligible.length > 0} weakCount={weak.length} startWeak={startWeak} daily={daily} today={today} startDaily={startDaily} update={update} start={start} startSetup={startSetup} resumable={resumable} resume={resume} />}
       {view === 'statistics' && <Statistics entries={entries} store={store} exercises={() => navigate('study')} setAside={setAside} setFormAside={setFormAside} practise={practiseForms} />}
       {view === 'summary' && done && <SessionSummary done={done} entries={entries} options={options} practiseMissed={practiseMissed} startAnother={startAnother} study={() => navigate('study')} />}
       {view === 'settings' && <Settings updateState={updateState} saving={store.available} appearance={settings.appearancePreference} status={content} install={{ environment: installEnvironment, promptEvent: installPrompt.event, onPromptUsed: installPrompt.clear }} update={appearancePreference => update(s => ({ ...s, appearancePreference }))} hints={{ preference: settings.hintPreference, update: hintPreference => update(s => ({ ...s, hintPreference })) }} palette={{ preference: settings.palettePreference, update: palettePreference => update(s => ({ ...s, palettePreference })) }} />}

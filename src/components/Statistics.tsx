@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { LearnerStore } from '../learnerStore'
 import { ACTIVITIES, noneSetAside, usesAnswerBy, type Activity, type ProgressTotals, type SetAside } from '../localState'
 import { deriveVocabularyFilterOptions } from '../selection'
@@ -22,6 +22,7 @@ interface StatisticsProps {
 
 const levelLabel = (key: string) => levels.find(level => level.value === key)?.label ?? key
 const activityLabel = (key: string) => activities.find(activity => activity.value === key)?.label ?? key
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`
 const directionLabel = (key: string) => directions.find(direction => direction.value === key)?.label ?? key
 
 /** Every number here is derived from the progress in memory when the view opens, and after a reset. */
@@ -32,7 +33,13 @@ export function Statistics({ entries, store, exercises, setAside = noneSetAside,
   const [justReset, setJustReset] = useState(false)
   // The activity whose Practise these found nothing it can use now, for the note under it.
   const [cannotPractise, setCannotPractise] = useState<string>()
-  const [wordsOpen, setWordsOpen] = useState(false)
+  // The breakdowns are folded away until opened, so the screen does not scroll through every one of them.
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set())
+  const toggle = (section: string) => setOpened(current => {
+    const next = new Set(current)
+    if (!next.delete(section)) next.add(section)
+    return next
+  })
   const cancelRef = useRef<HTMLButtonElement>(null)
   const resetRef = useRef<HTMLButtonElement>(null)
 
@@ -106,7 +113,10 @@ export function Statistics({ entries, store, exercises, setAside = noneSetAside,
       ) : (
         <>
           <p className="intro">First-attempt accuracy: correct answers out of all answered prompts.</p>
-          <Table title="Overall" groups={[stats.overall]} label={() => 'All answers'} />
+          <section className="stat-group" aria-label="Overall">
+            <h3>Overall</h3>
+            <List groups={[stats.overall]} label={() => 'All answers'} />
+          </section>
           <section className="stat-group" aria-label="Problem words">
             <h3>Problem words</h3>
             <p className="note">{`Forms missed at least ${PROBLEM_MIN_MISSES} times in an activity, with fewer than half their answers right. Set one aside to leave it out of that activity’s reviews.`}</p>
@@ -126,13 +136,23 @@ export function Statistics({ entries, store, exercises, setAside = noneSetAside,
               ))}
             </section>
           )}
-          <Table title="By chapter" groups={stats.chapters} label={key => chapterTitles.get(key) ?? key} />
-          <Table title="By word type" groups={stats.wordTypes} label={wordTypeLabel} />
-          <Table title="By activity" groups={stats.activities} label={activityLabel} />
-          <WordTable rollups={stats.words} words={words} open={wordsOpen} toggle={() => setWordsOpen(open => !open)} />
-          <p className="note">Challenge level and direction count Meaning answers only.</p>
-          <Table title="By challenge level" groups={stats.challengeLevels} label={levelLabel} />
-          <Table title="By direction" groups={stats.directions} label={directionLabel} />
+          <Collapsible title="By chapter" summary={plural(stats.chapters.length, 'chapter')} open={opened.has('chapter')} toggle={() => toggle('chapter')}>
+            <ChapterList chapters={stats.chapters} titles={chapterTitles} rollups={stats.words} words={words} />
+          </Collapsible>
+          <Collapsible title="By word type" summary={plural(stats.wordTypes.length, 'word type')} open={opened.has('wordType')} toggle={() => toggle('wordType')}>
+            <List groups={stats.wordTypes} label={wordTypeLabel} />
+          </Collapsible>
+          <Collapsible title="By activity" summary={`${stats.activities.filter(group => group.answered > 0).length} of ${stats.activities.length} practised`} open={opened.has('activity')} toggle={() => toggle('activity')}>
+            <List groups={stats.activities} label={activityLabel} />
+          </Collapsible>
+          <Collapsible title="By challenge level" summary="Meaning only" open={opened.has('level')} toggle={() => toggle('level')}>
+            <p className="note lead-note">Counts Meaning answers only.</p>
+            <List groups={stats.challengeLevels} label={levelLabel} />
+          </Collapsible>
+          <Collapsible title="By direction" summary="Meaning only" open={opened.has('direction')} toggle={() => toggle('direction')}>
+            <p className="note lead-note">Counts Meaning answers only.</p>
+            <List groups={stats.directions} label={directionLabel} />
+          </Collapsible>
           {!confirming && <button ref={resetRef} className="secondary-action" onClick={() => { setFailed(false); setJustReset(false); setConfirming(true) }}>Reset progress</button>}
           {confirming && (
             <section className="confirm-panel" role="alertdialog" aria-labelledby="reset-title" aria-describedby="reset-detail">
@@ -150,19 +170,48 @@ export function Statistics({ entries, store, exercises, setAside = noneSetAside,
   )
 }
 
-function Table({ title, groups, label }: { title: string; groups: readonly AccuracyGroup[]; label: (key: string) => string }) {
+function List({ groups, label }: { groups: readonly AccuracyGroup[]; label: (key: string) => string }) {
   return (
-    <section className="stat-group" aria-label={title}>
-      <h3>{title}</h3>
-      <ul className="stat-list">
-        {groups.map(group => (
-          <li key={group.key}>
-            <span className="stat-label">{label(group.key)}</span>
-            <span className="stat-value">{formatAccuracy(group)}</span>
-          </li>
-        ))}
-      </ul>
+    <ul className="stat-list">
+      {groups.map(group => (
+        <li key={group.key}>
+          <span className="stat-label">{label(group.key)}</span>
+          <span className="stat-value">{formatAccuracy(group)}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** A breakdown behind one row: its title and a short summary, opened to show the figures. */
+function Collapsible({ title, summary, open, toggle, children }: { title: string; summary: string; open: boolean; toggle: () => void; children: ReactNode }) {
+  const id = `stats-${title.toLowerCase().replace(/\W+/g, '-')}`
+  return (
+    <section className="stat-group collapsible" aria-label={title}>
+      <h3>
+        <button type="button" className="disclosure-row" aria-expanded={open} aria-controls={open ? id : undefined} onClick={toggle}>
+          <span className="disclosure-label">{title}</span>
+          <span className="disclosure-value">{summary}</span>
+        </button>
+      </h3>
+      {open && <div className="collapsible-body" id={id}>{children}</div>}
     </section>
+  )
+}
+
+/** The chapter's name for reading out and for the words list: "Chapter 3, Geography", "Chapter 3", or "No chapter". */
+const chapterName = (id: string, title: string | undefined) =>
+  /^\d+$/.test(id) ? (title && title !== id ? `Chapter ${id}, ${title}` : `Chapter ${id}`) : title ?? (id || 'No chapter')
+
+/** The chapter's number, as on the Study tiles, and its title. */
+function ChapterLabel({ id, title }: { id: string; title: string | undefined }) {
+  const numbered = /^\d+$/.test(id)
+  const name = numbered ? (title !== id ? title : undefined) : title ?? (id || 'No chapter')
+  return (
+    <span className="stat-label chapter-label">
+      {numbered && <span className="chapter-number">{id}</span>}
+      {name && <span>{name}</span>}
+    </span>
   )
 }
 
@@ -202,32 +251,55 @@ function FormGroup({ activity, forms, action, act, practise, cannot }: {
 }
 
 /**
- * Accuracy per word in each activity, over all its forms: φίλος, Meaning 90% · Form building 62%. It shows when a
- * word's meaning is known but its forms are not. Long, so it waits behind one row.
+ * Each chapter's accuracy, opened to show its words' accuracy in each activity, over all their forms: φίλος,
+ * Meaning 90% · Form building 62%. It shows when a word's meaning is known but its forms are not.
  */
-function WordTable({ rollups, words, open, toggle }: { rollups: readonly WordRollup[]; words: ReadonlyMap<string, VocabularyEntry>; open: boolean; toggle: () => void }) {
+function ChapterList({ chapters, titles, rollups, words }: {
+  chapters: readonly AccuracyGroup[]
+  titles: ReadonlyMap<string, string>
+  rollups: readonly WordRollup[]
+  words: ReadonlyMap<string, VocabularyEntry>
+}) {
+  const [open, setOpen] = useState<string>()
+  const byChapter = useMemo(() => {
+    const grouped = new Map<string, WordRollup[]>()
+    for (const rollup of rollups) {
+      const chapter = words.get(rollup.wordId)?.chapter ?? ''
+      grouped.set(chapter, [...grouped.get(chapter) ?? [], rollup])
+    }
+    return grouped
+  }, [rollups, words])
   return (
-    <section className="stat-group" aria-label="By word">
-      <button type="button" className="disclosure-row" aria-expanded={open} aria-controls={open ? 'word-stats' : undefined} onClick={toggle}>
-        <span className="disclosure-label">By word</span>
-        <span className="disclosure-value">{rollups.length === 1 ? '1 word' : `${rollups.length} words`}</span>
-      </button>
-      {open && (
-        <ul className="stat-list word-stats" id="word-stats">
-          {rollups.map(({ wordId, activities: groups }) => {
-            const word = words.get(wordId)
-            return (
-              <li key={wordId}>
-                <span className="stat-label"><span lang="el" className="greek">{word?.wordGreek ?? wordId}</span>{word && <span className="word-meaning">{word.wordEnglish}</span>}</span>
-                <span className="stat-value">{groups.map((group, index) => (
-                  // Each activity's figure stays on one line; a long list wraps between them, after the dot.
-                  <Fragment key={group.key}>{index > 0 && ' '}<span className="word-activity">{`${activityLabel(group.key)} ${formatShortAccuracy(group)}${index < groups.length - 1 ? ' ·' : ''}`}</span></Fragment>
-                ))}</span>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </section>
+    <ul className="stat-list chapter-stats">
+      {chapters.map(group => {
+        const chapterWords = byChapter.get(group.key) ?? []
+        const expanded = open === group.key
+        const listId = `chapter-words-${group.key || 'none'}`
+        return (
+          <li key={group.key}>
+            <button type="button" className="chapter-row" aria-label={`${chapterName(group.key, titles.get(group.key))}: ${formatAccuracy(group)}`} aria-expanded={expanded} aria-controls={expanded ? listId : undefined} onClick={() => setOpen(expanded ? undefined : group.key)}>
+              <ChapterLabel id={group.key} title={titles.get(group.key)} />
+              <span className="stat-value">{formatAccuracy(group)}</span>
+            </button>
+            {expanded && (
+              <ul className="word-stats" id={listId} aria-label={`Words in ${chapterName(group.key, titles.get(group.key))}`}>
+                {chapterWords.map(({ wordId, activities: groups }) => {
+                  const word = words.get(wordId)
+                  return (
+                    <li key={wordId}>
+                      <span className="stat-label"><span lang="el" className="greek">{word?.wordGreek ?? wordId}</span>{word && <span className="word-meaning">{word.wordEnglish}</span>}</span>
+                      <span className="stat-value">{groups.map((activity, index) => (
+                        // Each activity's figure stays on one line; a long list wraps between them, after the dot.
+                        <Fragment key={activity.key}>{index > 0 && ' '}<span className="word-activity">{`${activityLabel(activity.key)} ${formatShortAccuracy(activity)}${index < groups.length - 1 ? ' ·' : ''}`}</span></Fragment>
+                      ))}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </li>
+        )
+      })}
+    </ul>
   )
 }

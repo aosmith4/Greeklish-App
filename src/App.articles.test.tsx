@@ -6,7 +6,7 @@ import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { settle, stored } from './test/database'
 import { loadSettings, type StorageLike } from './localState'
-import { chooseOption, openWords, toggleChapter } from './test/ui'
+import { chooseOption, openWords, toggleChapter, openStatGroup } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import type { VocabularySources } from './vocabulary'
 
@@ -125,8 +125,8 @@ test('an Articles review resumes after a reload, and Statistics counts it by act
 
   await click(second.container, 'Pause')
   await click(second.container, 'Statistics')
-  expect(second.container.querySelector('[aria-label="By activity"]')!.textContent).toBe('By activityMeaningNo answers yetArticles & pronounsInsufficient data (1 answered)Form buildingNo answers yetName the formNo answers yetSpellingNo answers yetAccentNo answers yetAgreementNo answers yetListeningNo answers yet')
-  expect(second.container.querySelector('[aria-label="By challenge level"]')!.textContent).not.toContain('answered')
+  expect((await openStatGroup(second.container, 'By activity')).textContent).toBe('MeaningNo answers yetArticles & pronounsInsufficient data (1 answered)Form buildingNo answers yetName the formNo answers yetSpellingNo answers yetAccentNo answers yetAgreementNo answers yetListeningNo answers yet')
+  expect((await openStatGroup(second.container, 'By challenge level')).textContent).not.toContain('answered')
 
   // Study shows what the saved review covers, activity included.
   await click(second.container, 'Study')

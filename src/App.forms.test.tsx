@@ -6,7 +6,7 @@ import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { settle, stored } from './test/database'
 import { loadSettings, type StorageLike } from './localState'
-import { chooseOption, openWords, radioFor, toggleChapter } from './test/ui'
+import { chooseOption, openWords, radioFor, toggleChapter, openStatGroup } from './test/ui'
 import { vocabFetcher } from './test/vocabFixture'
 import { definiteArticle, type Case, type GrammaticalNumber, type Gender } from './vocab/grammar'
 import { formLabel } from './vocab/hints'
@@ -155,7 +155,7 @@ test('Choices offer three forms of the same word, and the review resumes after a
   expect(verdict(second.container)).toBe('Correct!')
   await click(second.container, 'Pause')
   await click(second.container, 'Statistics')
-  expect(second.container.querySelector('[aria-label="By activity"]')!.textContent).toContain('Form buildingInsufficient data (1 answered)')
+  expect((await openStatGroup(second.container, 'By activity')).textContent).toContain('Form buildingInsufficient data (1 answered)')
   await click(second.container, 'Study')
   expect(second.container.querySelector('.resume-strip')!.textContent).toContain('Form building in chapter 1, 1 of 20 answered')
 })

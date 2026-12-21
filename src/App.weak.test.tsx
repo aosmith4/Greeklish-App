@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, expect, test } from 'vitest'
 import { App } from './App'
 import { seedProgress, settle, stored } from './test/database'
-import { openWords, toggleChapter } from './test/ui'
+import { openStatGroup, openWords, toggleChapter } from './test/ui'
 import type { Activity, AttemptRecord, SavedSession, StorageLike } from './localState'
 import { progressFrom } from './test/progress'
 import { vocabFetcher } from './test/vocabFixture'
@@ -178,19 +178,36 @@ test('Practise these says so when the activity cannot use the forms now', async 
   expect(container.querySelector('.review-card')).toBeNull()
 })
 
-test('By word adds up each word’s forms, per activity', async () => {
+test('By chapter opens to each word’s forms added up per activity, under the word’s chapter', async () => {
   const { container } = await mount(await seeded([...answers('book:acc.pl.n', 1, 2, 'forms'), ...answers('book:nom.sg.n', 9, 1)]))
   await click(container, 'Statistics')
-  const words = group(container, 'By word')!
-  expect(words.textContent).toContain('5 words')
-  expect(words.querySelector('.word-stats')).toBeNull()
-  await click(container, 'By word5 words')
-  const rows = Array.from(words.querySelectorAll('.word-stats li')).map(row => row.textContent)
-  expect(rows).toEqual([
+  const chapters = await openStatGroup(container, 'By chapter')
+  expect(chapters.querySelector('.word-stats')).toBeNull()
+  const rows = Array.from(chapters.querySelectorAll<HTMLButtonElement>('.chapter-row'))
+  // Each chapter shows its number, as on the Study tiles.
+  expect(rows.map(row => row.getAttribute('aria-label'))).toEqual(['Chapter 1: 36% (4 of 11)', 'Chapter 2: 71% (10 of 14)'])
+  expect(rows.map(row => row.querySelector('.chapter-number')!.textContent)).toEqual(['1', '2'])
+  const words = async (row: HTMLButtonElement) => {
+    await act(async () => { row.click() })
+    return Array.from(chapters.querySelectorAll('.word-stats li')).map(item => item.textContent)
+  }
+  expect(await words(rows[0])).toEqual([
     'γειαhelloMeaning 0 of 6',
     'ευχαριστώthanksMeaning 1 of 2',
     'ναιyesMeaning 3 of 3',
+  ])
+  // One chapter is open at a time.
+  expect(await words(rows[1])).toEqual([
     'όχιnoMeaning 0 of 1',
     'βιβλίοbookMeaning 90% · Form building 1 of 3',
   ])
+  expect(rows[0].getAttribute('aria-expanded')).toBe('false')
+})
+
+test('Study shows each chapter’s accuracy on its tile once it has enough answers', async () => {
+  const { container } = await mount(await seeded([...answers('book:acc.pl.n', 1, 2, 'forms'), ...answers('book:nom.sg.n', 9, 1)]))
+  const tile = (id: string) => container.querySelector<HTMLButtonElement>(`.chapter-tile[aria-label^="Chapter ${id},"]`)!
+  expect(tile('1').querySelector('.tile-accuracy')!.textContent).toBe('36%')
+  expect(tile('1').getAttribute('aria-label')).toBe('Chapter 1, 1, 3 words, 36% right')
+  expect(tile('2').querySelector('.tile-accuracy')!.textContent).toBe('71%')
 })
