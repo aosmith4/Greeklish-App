@@ -26,6 +26,12 @@ const server = createSiteServer(() => served)
 const nav = (page, name) => page.locator('nav').getByRole('button', { name, exact: true })
 // The tabs are hidden during a review; Pause goes back to Study with the review saved.
 const pause = (page) => page.getByRole('button', { name: 'Pause', exact: true }).click()
+// Answer by and Direction are folded into one row on Study, closed each time Study opens.
+async function chooseAnswering(page, option) {
+  const row = page.getByRole('button', { name: /^How to answer/ })
+  if ((await row.getAttribute('aria-expanded')) === 'false') await row.click()
+  await page.getByRole('radio', { name: option, exact: true }).check()
+}
 const registrationState = (page) => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { waiting: Boolean(r && r.waiting), installing: Boolean(r && r.installing), active: Boolean(r && r.active) } })
 const triggerUpdate = (page) => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update() })
 const triggerVisibility = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
@@ -71,7 +77,7 @@ async function scenarioTapAndData(browser) {
   check('(1) v1 loaded and controlled by its service worker', controlled && /\(v1\)/.test(await marker(page)))
   const nc = counter(page)
   // Progress + saved session on v1.
-  await page.getByRole('radio', { name: 'To English' }).check()
+  await chooseAnswering(page, 'To English')
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   const promptText = await page.locator('#review-title').innerText()
   await page.locator('.choice').first().click()
@@ -228,17 +234,19 @@ async function scenarioLayout(browser) {
       const rect = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height } }
       const banner = document.querySelector('.update-banner')
       const button = banner && banner.querySelector('button')
-      const others = Array.from(document.querySelectorAll('main button, main input, main select, main label.radio-option, main label.check-option, main .choice')).map(rect)
+      const others = Array.from(document.querySelectorAll('main button, main input, main select, main label.segment, main .choice')).map(rect)
       return {
         banner: banner && rect(banner), button: button && rect(button), others,
         position: banner && getComputedStyle(banner).position, overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         headerBottom: rect(document.querySelector('header')).y + rect(document.querySelector('header')).height,
+        // Feedback scrolls the page to show itself, which moves the banner under the sticky header, so its place is taken from the top of the page.
+        bannerTop: banner && rect(banner).y + window.scrollY,
         note: banner ? /unsent typed answer/.test(banner.textContent) : false,
       }
     })
     combos += 1
-    const bad = !info.banner || info.others.some((o) => overlap(info.banner, o)) || info.button.width < 44 || info.button.height < 44 || info.position !== 'static' || info.overflowX || info.banner.y < info.headerBottom - 1
-    if (bad) { failures += 1; console.log(`      layout problem at ${tag}: ${JSON.stringify({ banner: info.banner, button: info.button, position: info.position, overflowX: info.overflowX })}`) }
+    const bad = !info.banner || info.others.some((o) => overlap(info.banner, o)) || info.button.width < 44 || info.button.height < 44 || info.position !== 'static' || info.overflowX || info.bannerTop < info.headerBottom - 1
+    if (bad) { failures += 1; console.log(`      layout problem at ${tag}: ${JSON.stringify({ banner: info.banner, bannerTop: info.bannerTop, headerBottom: info.headerBottom, button: info.button, position: info.position, overflowX: info.overflowX })}`) }
     return info
   }
   const shot = (tag) => page.screenshot({ path: path.join(SHOTS, `${tag}.png`) })
@@ -254,7 +262,7 @@ async function scenarioLayout(browser) {
       const ex = await assertLayout(`${tagBase} exercises`); noteOnlyInReview = noteOnlyInReview && !ex.note
       await shot(`${tagBase}-exercises`)
       // multiple-choice review
-      await page.getByRole('radio', { name: 'Choices' }).check()
+      await chooseAnswering(page, 'Choices')
       await page.getByRole('button', { name: 'Start', exact: true }).click()
       const mc = await assertLayout(`${tagBase} review-mc`); noteOnlyInReview = noteOnlyInReview && mc.note
       await shot(`${tagBase}-review-mc`)
@@ -263,7 +271,7 @@ async function scenarioLayout(browser) {
       await assertLayout(`${tagBase} review-mc-feedback`)
       await pause(page)
       // typed review
-      await page.getByRole('radio', { name: 'Exact typing' }).check()
+      await chooseAnswering(page, 'Exact typing')
       await page.getByRole('button', { name: 'Start', exact: true }).click()
       const ty = await assertLayout(`${tagBase} review-typed`); noteOnlyInReview = noteOnlyInReview && ty.note
       await shot(`${tagBase}-review-typed`)

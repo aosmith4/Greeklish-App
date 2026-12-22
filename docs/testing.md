@@ -5,7 +5,7 @@
 `npm run check-vocab`, `npm run lint`, `npm test` and `npm run build` run on every pull request. Two more checks use Chromium through Playwright and are run by hand:
 
 - `npm run e2e:offline` (after `npm run build`): install, offline launch and study, and vocabulary updates.
-- `npm run e2e:update`: the "Update ready" flow, across three builds it makes itself. **Two of its scenarios fail at the moment** (`scenarioTapAndData` and `scenarioLayout`): they look for answer options that are now folded away on Study.
+- `npm run e2e:update`: the "Update ready" flow, across three builds it makes itself.
 
 To see a layout on a phone before it is deployed, build, run `node scripts/serve-site.cjs dist 4190`, and open an HTTPS tunnel to port 4190 (for example `cloudflared tunnel --url http://localhost:4190`), adding `/Greeklish-App/` to its address. Each tunnel address starts with empty storage, so use it for layout only.
 
