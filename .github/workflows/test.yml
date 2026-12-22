@@ -1,0 +1,34 @@
+name: Tests
+
+# Runs on every pull request, so a broken change is caught before it reaches main, which deploys to the live site.
+# To block merging until it passes, require the "test" status check in the repository's ruleset for main.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only: this job runs code from the pull request and the install scripts of dependencies.
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check-vocab
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

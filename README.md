@@ -107,3 +107,5 @@ The Phase 3 regression checklist, with what is verified automatically, in emulat
 ## Deployment
 
 The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the site and deploys `dist` whenever changes are pushed to `main`. Enable **Settings → Pages → Source → GitHub Actions** once in the repository settings.
+
+Every pull request into `main` runs `.github/workflows/test.yml`: the vocabulary check, lint, tests and build. To block a merge until it passes, add a ruleset for `main` that requires a pull request and the `test` status check (**Settings → Rules → Rulesets**).
