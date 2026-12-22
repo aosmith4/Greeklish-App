@@ -1,6 +1,6 @@
 /**
- * Reads and validates words.csv and forms.csv (see docs/vocabulary-model.md).
- * Used by `npm run check-vocab` and, later, by the app's vocabulary loader. Free of browser and Node APIs.
+ * Reads and validates chapters.csv, words.csv and forms.csv (see docs/vocabulary-model.md).
+ * Used by `npm run check-vocab` and by the app's vocabulary loader (src/vocabulary.ts). Free of browser and Node APIs.
  */
 import { parseCsv } from './csv.ts'
 import {

@@ -99,7 +99,7 @@ export function toggleValue(values: readonly string[], value: string) {
 }
 
 /**
- * A speaker that reads Greek aloud with the device's Greek voice, on a tap only (L1). Without a Greek voice it is not
+ * A speaker that reads Greek aloud with the device's Greek voice, on a tap only. Without a Greek voice it is not
  * shown. A tap while it speaks starts again. Only ever give it Greek text.
  */
 export function SpeakerButton({ text, label = 'Listen', large = false }: { text: string; label?: string; large?: boolean }) {

@@ -1,5 +1,5 @@
 /**
- * The Articles and pronouns activity (docs/exercise-types-plan.md, step 1): a noun form is shown without its
+ * The Articles & pronouns activity: a noun form is shown without its
  * article and the learner taps the article; a verb form is shown without its pronoun and the learner taps
  * the subject pronoun. Pure: no React, DOM or storage.
  */

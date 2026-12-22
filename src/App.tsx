@@ -48,11 +48,13 @@ export interface AppProps {
   readonly speech?: Speech
 }
 
+/** Gives everything in the app the device's Greek voice. */
 export function App({ speech, ...props }: AppProps) {
   const voice = useMemo(() => speech ?? getDefaultSpeech(), [speech])
   return <SpeechContext.Provider value={voice}><Learner {...props} speech={voice} /></SpeechContext.Provider>
 }
 
+/** The app itself: the launch, the Study choices, the review on screen, and which view shows. */
 function Learner({ storage, database, loadOptions, now, random, createSessionId, pwaUpdate, speech }: Omit<AppProps, 'speech'> & { readonly speech: Speech }) {
   const updates = useMemo(() => pwaUpdate ?? getDefaultPwaUpdate(), [pwaUpdate])
   const updateState = useSyncExternalStore(updates.subscribe, updates.getState)
@@ -109,7 +111,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
   useEffect(() => {
     let mounted = true
     void (async () => {
-      // The records kept in localStorage before IndexedDB are removed, not copied: a fresh start (S2).
+      // The records kept in localStorage before IndexedDB are removed, not copied.
       removeLegacyRecords(storage)
       // The vocabulary is fetched while the database opens; only its cache waits for the database.
       const cache = loadOptions?.cache ?? {
@@ -182,7 +184,6 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
     )
   }
 
-  /** Starts a review of `pool` with `chosen` Study choices; false when there is nothing to start. */
   /**
    * Shows a review, and plays a Listening prompt that is waiting for its answer. Called from the tap that opens it
    * (Start, Next, Resume), because iOS speaks only in answer to a tap.
@@ -194,6 +195,7 @@ function Learner({ storage, database, loadOptions, now, random, createSessionId,
   /** Listening needs the device's Greek voice; without one it does not start. */
   const canStart = (activity: Activity) => activity !== 'listening' || speech.getState().voice !== undefined
 
+  /** Starts a review of `pool` with `chosen` Study choices; false when there is nothing to start. */
   const startWith = (chosen: LearnerSettings, pool: readonly VocabularyEntry[]): boolean => {
     const forms = queueable(pool, setAside, chosen.activity)
     if (!forms.length || !canStart(chosen.activity)) return false

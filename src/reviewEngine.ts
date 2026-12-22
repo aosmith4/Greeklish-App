@@ -1,3 +1,8 @@
+/**
+ * The review engine: queues the forms of a review, brings missed ones back, builds each activity's prompts and wrong
+ * choices, and saves and restores a session. Which forms and answers an activity allows is in its own module
+ * (src/articles.ts, src/spelling.ts …). No React, DOM or storage.
+ */
 import { answerVariants, normalizeLooseAnswer } from './answerMatching'
 import { answerRowsFor, readingsFor, type AnswerButtonRow, type Reading } from './articles'
 import { acceptedFormAnswers, dictionaryPrompt, distractorTiers, formAnswer } from './formBuilding'
@@ -57,7 +62,7 @@ export interface ReviewPrompt {
    */
   readonly hintRequired: boolean
   readonly challengeLevel: ChallengeLevel
-  /** Present only for the Multiple Choice challenge level of recall and Form building. */
+  /** Present only with Choices, in the activities that have Answer by. */
   readonly multipleChoice?: MultipleChoiceResult
   readonly activity: Activity
   /** Articles, Spelling and Accent: the fixed buttons, in rows. Any button whose value is in `acceptedAnswers` is correct. */
@@ -132,7 +137,7 @@ export interface ReviewSessionOptions {
 }
 
 export interface ReviewSession {
-  /** The randomized first normal cycle, retained for backwards-compatible inspection. */
+  /** The randomized first normal cycle. Nothing in the app reads it; it is here to inspect. */
   readonly rotation: readonly VocabularyEntry[]
   nextPrompt(): NextReviewPrompt
   recordAnswer(prompt: ReviewPrompt, outcome: AnswerOutcome): AnswerRecordResult
@@ -147,6 +152,7 @@ export interface ReviewSession {
   snapshot(): ReviewSessionSnapshot
 }
 
+/** The format of a saved session. Raise it when the format changes, and keep reading the versions below. */
 export const REVIEW_SNAPSHOT_VERSION = 4
 /** Version 2 stored the cycle as entry IDs; it is still read, so a review saved before an update can resume. */
 const LEGACY_SNAPSHOT_VERSION = 2

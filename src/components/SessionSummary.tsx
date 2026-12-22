@@ -18,7 +18,7 @@ interface SessionSummaryProps {
 }
 
 /**
- * The end of a review with a length: how many prompts were right first time, and the forms missed, which can be
+ * The end of a review, after its last prompt or End review: how many prompts were right first time, and the forms missed, which can be
  * practised again in one tap. The review is no longer saved, so this screen is not restored after a reload.
  */
 export function SessionSummary({ done, entries, options, practiseMissed, startAnother, study }: SessionSummaryProps) {

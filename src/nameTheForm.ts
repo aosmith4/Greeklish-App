@@ -1,5 +1,5 @@
 /**
- * The Name the form activity (docs/exercise-types-plan.md, step 2, A3), the reverse of Form building: the learner
+ * The Name the form activity, the reverse of Form building: the learner
  * sees a form, μιλήσαμε, and picks its grammar, one value in each group (tense, then person). Where a spelling fits
  * more than one form of the word (καλές is fem. nom. and acc. pl.), any of them is right. Pure: no React, DOM or storage.
  */

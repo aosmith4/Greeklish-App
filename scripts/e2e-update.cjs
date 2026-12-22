@@ -1,4 +1,4 @@
-// Emulated update-ready checks (Phase 4.2). Run: npm run e2e:update   (no build needed; it builds v1/v2/v3 itself)
+// Emulated update-ready checks (see docs/testing.md). Run: npm run e2e:update   (no build needed; it builds v1/v2/v3 itself)
 // Builds three variants with `vite build --outDir <tmp>` and distinct VITE_BUILD_LABEL values (no source edits),
 // serves the "currently deployed" one from a tiny static server under /Greeklish-App/ and swaps it between scenarios.
 // Needs the preinstalled Playwright/Chromium (do not reinstall). Exits non-zero if any check fails.

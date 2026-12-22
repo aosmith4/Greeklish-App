@@ -1,4 +1,4 @@
-// The only module that touches speech synthesis (L1 in docs/exercise-types-plan.md, "Listening").
+// The only module that touches speech synthesis.
 //
 // Rules this module enforces:
 //  - Only Greek is spoken, and only with a Greek voice: with none, `voice` is undefined and the speaker buttons are hidden.

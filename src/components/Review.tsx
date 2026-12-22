@@ -77,7 +77,7 @@ export function Review({ prompt, feedback, answer, hintSeen, setAnswer, onHint, 
     ? diffAnswer(answer, prompt.acceptedAnswers, level)
     : undefined
   const answerLang = prompt.requiredAnswerLanguage === 'Greek' ? 'el' : undefined
-  // What the speakers read (L1): a Greek prompt (never an English one), and the Greek answer, when it says something
+  // What the speakers read: a Greek prompt (never an English one), and the Greek answer, when it says something
   // the prompt's speaker does not. Agreement's adjective and noun are read as two items.
   const greekPrompt = forms || prompt.direction === 'greek-to-english'
   const promptSpeech = greekPrompt ? (agreement && noun ? `${adjective}, ${noun}` : prompt.promptText) : undefined

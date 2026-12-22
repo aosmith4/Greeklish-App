@@ -144,7 +144,7 @@ test('leaving the review keeps the saved session, progress and settings', async 
   expect(answeredCount(await stored())).toBe(1)
   expect(loadSettings(storage)).toMatchObject({ challengeLevel: 'strict-answer', promptDirectionPreference: 'english-to-greek' })
   await unmount(first)
-  // Launch restores the kept session, as in Phase 3.2.
+  // Launch restores the kept session.
   const second = await mount(storage)
   expect(second.container.querySelector('#review-title')).not.toBeNull()
 })
