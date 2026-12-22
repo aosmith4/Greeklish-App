@@ -28,7 +28,7 @@ Choose an activity, chapters, word types or tags, and which forms of each word t
 
 ## Develop
 
-Needs Node.js 22.18 or later.
+Needs Node.js 22.22.2 or later (24.15 or later on Node 24).
 
 ```sh
 npm ci
@@ -45,6 +45,8 @@ npm run icons        # redraw the PNG icons from public/*.svg (needs Playwright)
 The browser checks (`npm run e2e:offline`, `npm run e2e:update`) and the phone checklist are in [docs/testing.md](docs/testing.md).
 
 Built with React, TypeScript and Vite, with a service worker from `vite-plugin-pwa`.
+
+The `overrides` entry in `package.json` gives that plugin's `workbox-build` a newer `glob` than it asks for, because the older one has known security flaws. Remove it once `workbox-build` asks for `glob` 14.0.6 or later itself.
 
 ## Add vocabulary
 
