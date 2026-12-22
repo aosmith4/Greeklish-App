@@ -1,7 +1,7 @@
 /**
- * The Agreement activity (docs/exercise-types-plan.md, step 4, A6): the learner sees an adjective, a noun and a case
+ * The Agreement activity: the learner sees an adjective, a noun and a case
  * and number, "καλός + η γυναίκα · acc. sg.", and builds the phrase: την καλή γυναίκα. Any adjective goes with any
- * noun (decision 4), so odd but grammatical phrases are fine. Typing checks every letter, as Form building does.
+ * noun, so odd but grammatical phrases are fine. Typing checks every letter, as Form building does.
  * Pure: no React, DOM or storage.
  */
 import { normalizeStrictAnswer } from './answerMatching'
@@ -69,8 +69,8 @@ function distance(a: VocabularyEntry, b: VocabularyEntry): number {
 
 /**
  * Wrong choices: the right article and noun with another form of the adjective (την καλό γυναίκα), never one spelled
- * like a right answer (καλή is nom. and acc. sg.) and never a vocative. Forms closest in grammar come first. Each tier is shuffled by the
- * caller.
+ * like a right answer (καλή is nom. and acc. sg.) and never a vocative. Forms closest in grammar come first. Each
+ * tier is shuffled by the caller.
  */
 export function agreementDistractorTiers(adjective: VocabularyEntry, noun: VocabularyEntry, adjectiveForms: readonly VocabularyEntry[]): readonly (readonly string[])[] {
   const seen = new Set(acceptedPhrases(adjective, noun).map(normalizeStrictAnswer))

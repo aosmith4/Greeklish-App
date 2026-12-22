@@ -1,5 +1,5 @@
 /**
- * The Listening activity (L2, A10 in docs/exercise-types-plan.md): a Greek form is heard, not shown, and its meaning
+ * The Listening activity: a Greek form is heard, not shown, and its meaning
  * is given in English. Many forms sound the same (καλή and καλοί; η φίλη and οι φίλοι), so every meaning of every
  * vocabulary form that sounds like the one heard is right, and none is offered as a wrong choice. Pure: no React,
  * DOM or speech.

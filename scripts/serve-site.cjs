@@ -1,5 +1,5 @@
-// Serves a built site directory under /Greeklish-App/ (the app's base path). Used to dry-run a test deploy locally
-// and for the phone layout preview through an HTTPS tunnel (see docs/phase-4-3-owner-guide.md).
+// Serves a built site directory under /Greeklish-App/ (the app's base path). Used by e2e-update.cjs, and to
+// preview layouts on a phone through an HTTPS tunnel (see docs/testing.md).
 // Usage: node scripts/serve-site.cjs <dir> [port]      (default port 4190, listens on 127.0.0.1)
 // Unlike `vite preview`, it accepts any Host header, which a tunnel needs. Responses are sent with no-cache.
 const http = require('node:http')

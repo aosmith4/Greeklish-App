@@ -1,5 +1,5 @@
 /**
- * Daily Study (see docs/exercise-types-plan.md, S3): the forms due for review today, per activity, from the schedule
+ * Daily Study (see docs/behaviour.md, Scheduling and weak forms): the forms due for review today, per activity, from the schedule
  * each answer records (src/schedule.ts). A form is due in an activity once it has been answered there and its due
  * day has come; a form never answered in an activity is never due there, and a set-aside form is not due until it is
  * put back. Pure: no React, DOM or storage.

@@ -1,6 +1,6 @@
 /**
  * The learner's data in IndexedDB: the vocabulary copy, progress (one record per form), the saved review and a few
- * meta values (see docs/exercise-types-plan.md, S2). This is the only module that touches IndexedDB, as
+ * meta values (see docs/behaviour.md, Storage). This is the only module that touches IndexedDB, as
  * src/pwaUpdate.ts is for the service worker. Settings stay in localStorage (src/localState.ts).
  *
  * Writes are queued so they complete in order. A write that fails reopens the database and is tried once more:

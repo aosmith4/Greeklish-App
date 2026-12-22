@@ -1,3 +1,7 @@
+/**
+ * Loads the vocabulary at launch, from the network, the saved copy or the precached files, and turns it into review
+ * entries. The rules are in docs/behaviour.md, Vocabulary and offline use.
+ */
 import { PARADIGMS, featureKey, formId, type Features, type PartOfSpeech } from './vocab/grammar'
 import { readVocabularyData, type VocabularyIssue } from './vocab/vocabularyData'
 

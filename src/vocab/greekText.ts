@@ -1,4 +1,4 @@
-/** Greek spelling helpers shared by the validator and the Spelling and Accent activities. */
+/** Greek spelling helpers shared by the validator and the Spelling, Accent and Listening activities. */
 
 const TONOS = '\u0301'
 const DIAERESIS = '\u0308'

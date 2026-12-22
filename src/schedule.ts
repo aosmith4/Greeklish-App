@@ -1,6 +1,6 @@
 /**
- * When a form is next due in an activity (see docs/exercise-types-plan.md, S2 and S3). Recorded from the first
- * answer, so Daily Study has real answers to work from. Pure: no React, DOM or storage.
+ * When a form is next due in an activity (see docs/behaviour.md, Scheduling and weak forms). Recorded
+ * with every answer, for Daily Study. Pure: no React, DOM or storage.
  */
 
 /** [run of right answers, local day the form is next due]. */

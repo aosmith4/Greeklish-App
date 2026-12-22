@@ -1,5 +1,5 @@
 /**
- * The Form building activity (docs/exercise-types-plan.md, step 2, A2): the learner sees a word's dictionary form
+ * The Form building activity: the learner sees a word's dictionary form
  * and a grammar label, "ο φίλος · acc. pl.", and gives that form: τους φίλους. Nouns are answered with their
  * article; a verb's subject pronoun is optional (μιλήσαμε or εμείς μιλήσαμε). Pure: no React, DOM or storage.
  */

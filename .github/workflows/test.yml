@@ -1,7 +1,7 @@
 name: Tests
 
 # Runs on every pull request, so a broken change is caught before it reaches main, which deploys to the live site.
-# To block merging until it passes, require the "test" status check in the repository's ruleset for main.
+# The "Protect main" ruleset requires this check by its job name, "test": renaming the job blocks every merge.
 on:
   pull_request:
     branches: [main]

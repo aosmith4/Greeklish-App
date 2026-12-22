@@ -1,9 +1,9 @@
 /**
- * The Spelling activity (docs/exercise-types-plan.md, step 3, A5): the learner sees a word with one vowel sound
+ * The Spelling activity: the learner sees a word with one vowel sound
  * left out, κ_λός, with its meaning, and taps the letters that fill the gap: ι η υ ει οι for the /i/ sound, ο ω for
  * /o/, ε αι for /e/. These are the spellings Typing forgives and Exact typing does not. Pure: no React, DOM or storage.
  *
- * Principle 4 (never mark a right answer wrong): a gap is used only when no other option spells a word in the
+ * A right answer is never marked wrong: a gap is used only when no other option spells a word in the
  * vocabulary that the prompt cannot rule out, so exactly one button is right.
  */
 import type { AnswerButtonRow } from './articles'

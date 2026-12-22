@@ -11,8 +11,8 @@ export const LOCAL_STATE_KEYS = {
 } as const
 
 /**
- * Records kept in localStorage before storage moved to IndexedDB (S2). The move was a fresh start: they are
- * removed, not copied (docs/exercise-types-plan.md, decision 11).
+ * Records kept in localStorage before storage moved to IndexedDB. The move was a fresh start: they are
+ * removed, not copied.
  */
 export const LEGACY_KEYS = [
   'greek-learning-app.local-state.progress.v1',
@@ -24,6 +24,7 @@ export const LEGACY_KEYS = [
 /** The stored settings record has its own schema version; a record with any other version is ignored. */
 const SCHEMA_VERSIONS = { settings: 1 } as const
 
+/** Answer by on Study: Choices, Typing and Exact typing, in this order. The stored names never change. */
 export type ChallengeLevel = 'multiple-choice' | 'loose-answer' | 'strict-answer'
 export type PromptDirectionPreference = 'english-to-greek' | 'greek-to-english' | 'random'
 export type AppearancePreference = 'system' | 'light' | 'dark'
@@ -39,7 +40,7 @@ export type PalettePreference = 'blue' | 'sand'
 /** Whether grammar hints are shown up front or on tap. A prompt that needs its hint always shows it. */
 export type HintPreference = 'always' | 'tap'
 /**
- * What a review practises (see docs/exercise-types-plan.md): `recall` is the meaning of a form in the other
+ * What a review practises (see docs/behaviour.md, Activities): `recall` is the meaning of a form in the other
  * language; `articles` is the article that goes with a noun form, or the subject pronoun of a verb form;
  * `forms` is building a form from the dictionary form and a grammar label;
  * `name` is the reverse, naming the grammar of a form; `spelling` is the letters of one vowel sound in a form;
@@ -225,7 +226,7 @@ export interface ProgressTotals {
 export const emptyProgress: ProgressTotals = { forms: {} }
 
 /**
- * Forms set aside by hand, per activity (see docs/exercise-types-plan.md, S1): left out of that activity's queues,
+ * Forms set aside by hand, per activity, from Problem words: left out of that activity's queues,
  * but still used for wrong choices, hints and accepted answers. A form is set aside in one activity only. Kept in
  * the database's `meta` store; Reset progress keeps it.
  */
@@ -318,10 +319,12 @@ export interface SessionCompatibility {
   readonly selection?: SavedSessionSelection
 }
 
+/** Saves the settings; false when they are invalid or storage refuses them. */
 export function saveSettings(settings: LearnerSettings, storage = getBrowserStorage()): boolean {
   return isSettings(settings) && writeRecord(LOCAL_STATE_KEYS.settings, SCHEMA_VERSIONS.settings, settings, storage)
 }
 
+/** The saved settings, or the defaults when there are none or they are invalid. */
 export function loadSettings(storage = getBrowserStorage()): LearnerSettings {
   // Settings saved before a field existed are completed with its default.
   const value = readRecord(LOCAL_STATE_KEYS.settings, SCHEMA_VERSIONS.settings, isStoredSettings, storage)
@@ -388,7 +391,7 @@ export function answeredCount(progress: ProgressTotals, entryId?: string): numbe
   return forms.reduce((sum, form) => sum + Object.values(form.c).reduce((n, pair) => n + (pair?.[0] ?? 0), 0), 0)
 }
 
-/** Removes the records kept in localStorage before S2. Settings are kept. Safe to call on every launch. */
+/** Removes the records kept in localStorage before IndexedDB. Settings are kept. Safe to call on every launch. */
 export function removeLegacyRecords(storage = getBrowserStorage()): void {
   for (const key of LEGACY_KEYS) {
     try { storage?.removeItem(key) } catch { /* nothing to free */ }

@@ -1,27 +1,27 @@
 # Greek Learning App
 
-The vocabulary-review context for a personal, offline-first companion to Greek lessons, a textbook, and a workbook. It defines the learning content and review concepts independently of the eventual interface and implementation.
+What each term means in this project. Use these terms in documentation, code comments and the app.
 
 ## Learning content
 
 **Vocabulary entry**:
-One source CSV row representing an exact Greek form and its expected English form, with its grammatical metadata.
+One exact Greek form with its English and its grammar: one row of `forms.csv`, joined with its word in `words.csv`.
 _Avoid_: word, card
 
 **Lemma**:
-The base Greek word that groups related vocabulary entries; it is not the answer target in Version 1.
+The word that groups related vocabulary entries, named by its dictionary form: one row of `words.csv`.
 _Avoid_: answer, form
 
 **Exact form**:
-The particular inflected or contextual Greek expression named by a vocabulary entry’s `Greek_Form` and `Form_Label`.
+The particular inflected Greek form a vocabulary entry stands for, identified by its word and its grammar.
 _Avoid_: lemma, base word
 
 **Answer form**:
-The `Greek_Form` field that is the Version 1 Greek answer target. An associated article or pronoun provides future grammar context but is not part of this answer.
+The Greek of a vocabulary entry, without an article or pronoun. It is the answer in Meaning; the activities that need an article or pronoun add it.
 _Avoid_: complete phrase, lemma
 
 **Form construction exercise**:
-The Form building activity: it presents a lemma and form label and requires the complete Greek expression assembled from its article (required for nouns) or pronoun (optional for verbs) and `Greek_Form`.
+The Form building activity: it presents a lemma and form label and requires the complete Greek expression assembled from its article (required for nouns) or pronoun (optional for verbs) and the answer form.
 _Avoid_: vocabulary recall, sentence-completion exercise
 
 **Sentence-completion exercise**:
@@ -55,11 +55,11 @@ Forms whose spoken Greek (nouns with their article) sounds the same: the same le
 _Avoid_: homophone, rhyme
 
 **Challenge level**:
-The answer format for a review prompt: Multiple Choice, Loose Answer, or Strict Answer.
+The answer format for a review prompt: multiple choice, loose answer or strict answer. The app shows it as Answer by: Choices, Typing or Exact typing.
 _Avoid_: difficulty
 
 **Prompt direction**:
-The language-to-language direction of a review prompt. In Random mode it is selected for each prompt with an approximately even English-to-Greek and Greek-to-English distribution.
+The language-to-language direction of a review prompt. In Random mode (Mixed in the app) it is selected for each prompt with an approximately even English-to-Greek and Greek-to-English distribution.
 _Avoid_: interface language
 
 **Spelling gap**:
@@ -67,7 +67,7 @@ One vowel sound left out of a shown form in the Spelling activity, filled by tap
 _Avoid_: blank, missing letter
 
 **Loose answer**:
-An answer judged with case, accent, formatting, and selected Greek sound-alike spelling differences normalized.
+A typed answer judged without case, accents or formatting. In Meaning, Greek sound-alike spellings are forgiven too.
 _Avoid_: strict answer
 
 **Phonetic-equivalent spelling**:
@@ -75,7 +75,7 @@ A Greek spelling difference accepted in a loose answer because it belongs to a c
 _Avoid_: misspelling
 
 **Distractor**:
-A distinct incorrect answer option in a multiple-choice prompt. In Meaning it is drawn from other words among the eligible vocabulary entries, preferably of the same word type and grammar label; forms of the prompt's own word are used only when nothing else is left.
+A distinct incorrect answer option in a multiple-choice prompt. In Meaning and Listening it comes from other words where possible; in Form building and Agreement it differs only in the form.
 _Avoid_: wrong question
 
 **First-attempt accuracy**:
@@ -107,11 +107,11 @@ How many prompts a review has before it ends with its results: 10, 20, 50 or no 
 _Avoid_: deck size, goal
 
 **Content refresh**:
-The launch-time update of the locally available vocabulary catalog from a newer deployed CSV. It makes added vocabulary immediately selectable without changing an already restored review queue.
+The launch-time update of the saved vocabulary from newer deployed files. It makes added vocabulary immediately selectable without changing an already restored review queue.
 _Avoid_: account sync
 
 **Saved vocabulary**:
-The most recent successfully loaded vocabulary catalog retained locally for offline review or when an updated CSV cannot be used.
+The most recent successfully loaded vocabulary catalog retained locally for offline review or when the updated files cannot be used.
 _Avoid_: backup, cloud copy
 
 **Progress reset**:
@@ -119,7 +119,7 @@ A confirmed deletion of performance history only; it retains the learner’s exe
 _Avoid_: factory reset
 
 **Progress record**:
-Device-local performance history associated with a vocabulary entry and retained when an unchanged entry appears in a later CSV update.
+Device-local performance history associated with a vocabulary entry and kept through corrections to that entry, as long as its ID stays in the vocabulary.
 _Avoid_: account, cloud profile
 
 **Per-word rollup**:

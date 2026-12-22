@@ -62,6 +62,8 @@ const rightAnswer = (container: HTMLElement) => {
   }
   throw new Error(`no phrase for ${shown(container)}`)
 }
+/** The letters as Typing compares them (no accents, ς as σ), sorted. */
+const letters = (text: string) => Array.from(text.normalize('NFD').replace(/\p{M}/gu, '').replace(/ς/gu, 'σ')).sort()
 const type = async (container: HTMLElement, text: string) => {
   const input = container.querySelector<HTMLInputElement>('#typed-answer')!
   await act(async () => {
@@ -110,9 +112,11 @@ test('typing the phrase: every letter counts, the article is required, and the r
   const second = rightAnswer(first.container)
   await type(first.container, second.split(' ').slice(1).join(' '))
   expect(verdict(first.container)).toBe('Not quite.')
-  // The phrase typed without its article: the article is marked as missing in the expected answer.
+  // The phrase typed without its article: the article's letters are marked as missing in the expected answer. They are
+  // compared in any order, because before a word that starts as the article ends (τους σ…) the marks are του and " σ".
   expect(first.container.querySelector('.feedback-expected')!.textContent).toBe(`Expected answer: ${second}`)
-  expect(first.container.querySelector('.feedback-expected ins')!.textContent).toBe(`${second.split(' ')[0]} `)
+  const marked = Array.from(first.container.querySelectorAll('.feedback-expected ins'), ins => ins.textContent).join('')
+  expect(letters(marked)).toEqual(letters(`${second.split(' ')[0]} `))
   expect(first.container.textContent).toContain('The article is part of the answer.')
   const onScreen = shown(first.container)
   await act(async () => { first.root.unmount() })

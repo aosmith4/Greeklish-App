@@ -1,4 +1,4 @@
-// The only module that touches service-worker registration (Phase 4.2).
+// The only module that touches service-worker registration (see docs/behaviour.md, App updates).
 //
 // Rules this module enforces:
 //  - skipWaiting is requested only (a) by applyUpdate(), i.e. a tap on "Update now", or
@@ -44,6 +44,7 @@ export interface GuardStorage {
 export const APPLY_GUARD_KEY = 'greeklish.pwa-update.apply-guard'
 /** An apply-reload suppresses any further automatic apply for this long. */
 export const APPLY_GUARD_WINDOW_MS = 30_000
+/** How long a launch waits for a waiting worker to take over before it renders anyway. */
 export const LAUNCH_TIMEOUT_MS = 1500
 export const CHECK_INTERVAL_MS = 45 * 60 * 1000
 export const SKIP_WAITING_MESSAGE = { type: 'SKIP_WAITING' } as const

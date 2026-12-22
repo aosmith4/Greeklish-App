@@ -1,3 +1,7 @@
+/**
+ * Which entries the Study choices select (chapters, word types, tags and forms), and what Study can offer. What an
+ * activity can use of them is decided by `activityEntries` in src/activeReview.ts. No React, DOM or storage.
+ */
 import { CUSTOM_FORM_FEATURES, type CustomFormFeature, type CustomForms, type FormsPreset, type LearnerSettings } from './localState'
 import { FEATURE_VALUES, PARTS_OF_SPEECH } from './vocab/grammar'
 import type { VocabularyEntry } from './vocabulary'
@@ -89,6 +93,7 @@ export function filterEligibleEntries(
   return entries.filter((entry) => matchesWords(entry, selection) && matchesFormsPreset(entry, preset, selection.customForms))
 }
 
+/** The settings without chapters, word types and tags that are no longer in the vocabulary. */
 export function reconcileLearnerSettings(settings: LearnerSettings, options: VocabularyFilterOptions): LearnerSettings {
   const chapters = new Set(options.chapters)
   // A recent setup keeps what still exists; one whose chapters are all gone would quietly become every chapter, so it goes.

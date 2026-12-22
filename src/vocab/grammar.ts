@@ -117,7 +117,7 @@ export const PARADIGMS = {
     ])),
     dictionary: { case: 'nom', number: 'sg', gender: 'm' },
   },
-  /** Pronouns that decline like adjectives without a vocative: αυτός, ποιος. */
+  /** Pronouns that decline like adjectives without a vocative: ποιος, εκείνος, άλλος. */
   'pronoun-gendered': { slots: product({ case: THREE_CASES, number: NUMBERS, gender: GENDERS }), dictionary: { case: 'nom', number: 'sg', gender: 'm' } },
   /** Singular declinable numbers: ένα, εκατόν ένα. The book lists the neuter. */
   'number-sg': { slots: product({ case: THREE_CASES, number: ['sg'], gender: GENDERS }), dictionary: { case: 'nom', number: 'sg', gender: 'n' } },

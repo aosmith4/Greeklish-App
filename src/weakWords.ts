@@ -1,5 +1,5 @@
 /**
- * Weak words and Problem words (see docs/exercise-types-plan.md, S1). Both are worked out from the saved counts,
+ * Weak words and Problem words (see docs/behaviour.md, Scheduling and weak forms). Both are worked out from the saved counts,
  * per activity, because a word's meaning can be known while its forms are not: an activity's answer modes and
  * directions are added together. Pure: no React, DOM or storage.
  */

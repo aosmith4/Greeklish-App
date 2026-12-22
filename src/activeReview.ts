@@ -83,6 +83,7 @@ export interface ReviewContext {
   readonly onSaved?: (ok: boolean) => void
 }
 
+/** The part of the settings a saved review keeps, so it can be restored whatever Study's choices are by then. */
 export function selectionOf(settings: LearnerSettings): SavedSessionSelection {
   return {
     selectedChapters: settings.selectedChapters,

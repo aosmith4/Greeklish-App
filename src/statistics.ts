@@ -26,7 +26,7 @@ export interface EntryMetadata {
 export type EntryLookup = (entryId: string) => EntryMetadata | undefined
 
 export interface AccuracyGroup {
-  /** The chapter, word type, or challenge level this group counts. `overall` for the total. */
+  /** What this group counts: a chapter, word type, activity, challenge level or direction; `overall` for the total. */
   readonly key: string
   readonly answered: number
   readonly correct: number
@@ -96,7 +96,7 @@ export function computeStatistics({ progress, lookup, chapterOrder = [], wordTyp
       const pair = form.c[key]
       if (!pair) continue
       const [answered, correct] = pair
-      // Answer mode and direction describe Meaning answers; Articles is always tapped, in Greek.
+      // Challenge levels and directions count Meaning answers only.
       const recallOnly = activity === 'recall' ? [levels.get(level)!, directions.get(direction)!] : []
       const word = metadata.wordId === undefined ? [] : [bucket(nested(words, metadata.wordId), activity)]
       for (const target of [overall, bucket(chapters, metadata.chapter), bucket(wordTypes, metadata.wordType), activities.get(activity)!, ...recallOnly, ...word]) {

@@ -1,9 +1,9 @@
 /**
- * The Accent activity (docs/exercise-types-plan.md, step 3, A4): the learner sees a word without its accent, with its
+ * The Accent activity: the learner sees a word without its accent, with its
  * meaning, and taps the stressed syllable. In a phrase one word is asked at a time; the others keep their accents.
  * Pure: no React, DOM or storage.
  *
- * Principle 4 (never mark a right answer wrong): a word is asked only when putting the accent on any other syllable
+ * A right answer is never marked wrong: a word is asked only when putting the accent on any other syllable
  * spells nothing in the vocabulary that the prompt cannot rule out, so exactly one button is right.
  */
 import type { AnswerButtonRow } from './articles'
